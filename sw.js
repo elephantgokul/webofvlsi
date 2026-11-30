@@ -2,10 +2,96 @@
    SERVICE WORKER (sw.js) — Lightweight offline support & cache
    ========================================================================= */
 
-var CACHE_NAME = 'vlsi-v24';
+var CACHE_NAME = 'vlsi-v26';
+
+var PRECACHE_ASSETS = [
+  './offline.html',
+  './css/tailwind.min.css',
+  './css/main.css',
+  './css/spatial.css',
+  './css/events-conducted.css',
+  './assets/images/department_logo.png',
+  './assets/images/college_logo.png',
+  './assets/images/achievements/badminton_team.webp',
+  './assets/images/achievements/entrepreneur-new.webp',
+  './assets/images/achievements/girl-medal-new.webp',
+  './assets/images/achievements/iit-tirupati.webp',
+  './assets/images/achievements/illusion_crew.webp',
+  './assets/images/achievements/karate_vijay.webp',
+  './assets/images/achievements/khokho-new.webp',
+  './assets/images/achievements/lost-silicon-quiz.webp',
+  './assets/images/achievements/lost_silicon.webp',
+  './assets/images/achievements/ncc_cadets_camp.webp',
+  './assets/images/achievements/ncc_cadets_rdc.webp',
+  './assets/images/achievements/neuromorphic-ieee-neuro26.webp',
+  './assets/images/achievements/neuromorphic_varsha.webp',
+  './assets/images/achievements/nptel-drones-elite-scorers.webp',
+  './assets/images/achievements/nptel-drones-participants.webp',
+  './assets/images/achievements/nptel-tcad-mohamed-jaim.webp',
+  './assets/images/achievements/roleup_hackathon.webp',
+  './assets/images/achievements/samsung_fellowship.webp',
+  './assets/images/achievements/samsung_fellowship_cropped.webp',
+  './assets/images/achievements/sanjey_throwing.webp',
+  './assets/images/achievements/semicon_india.webp',
+  './assets/images/achievements/vdat_2026.webp',
+  './assets/images/achievements/veltraxx26.webp',
+  './assets/images/achievements/volleyball-boy-new.webp',
+  './assets/images/college_logo.webp',
+  './assets/images/department_logo.webp',
+  './assets/images/events/altera-fpga/altera-fpga-session.webp',
+  './assets/images/events/backend-cadence/backend-cadence-lab.webp',
+  './assets/images/events/cadence-rtl-gds/cadence-rtl-gds-lab.webp',
+  './assets/images/events/chip-design/chip-design-training.webp',
+  './assets/images/events/frontend-cadence/frontend-cadence-session.webp',
+  './assets/images/events/synopsys-workshop/synopsys-workshop-session.webp',
+  './assets/images/events/tecktors-kalam26/tecktors-kalam26-session.webp',
+  './assets/images/events/veltraxx26/veltraxx26-team.webp',
+  './assets/images/events/veltraxx26/veltraxx26-workshop.webp',
+  './assets/images/faculty/dhilipkumar.webp',
+  './assets/images/faculty/prema.webp',
+  './assets/images/faculty/priscillasophia.webp',
+  './assets/images/faculty/renita.webp',
+  './assets/images/faculty/vasanthi.webp',
+  './js/animations.js',
+  './js/api.js',
+  './js/calendar.js',
+  './js/contact.js',
+  './js/event-detail.js',
+  './js/events-conducted.js',
+  './js/events-manager.js',
+  './js/faculty.js',
+  './js/gallery.js',
+  './js/hod.js',
+  './js/leaderboard.js',
+  './js/main.js',
+  './js/modal.js',
+  './js/scoring.js',
+  './js/search.js',
+  './js/sliders.js',
+  './js/spatial.js',
+  './js/stats.js',
+  './js/student-achievements-api.js',
+  './js/student-detail.js',
+  './js/students.js',
+  './js/supabase-config.js',
+  './js/supabaseClient.js',
+  './data/events-conducted.js',
+  './data/events-data.js',
+  './data/fallback-data.js',
+  './data/gallery-static.js',
+  './data/site-data.js'
+];
 
 self.addEventListener('install', function(e) {
-  self.skipWaiting();
+  e.waitUntil(
+    caches.open(CACHE_NAME).then(function(cache) {
+      return cache.addAll(PRECACHE_ASSETS);
+    }).catch(function() {
+      // Allow install even if an optional shell asset cannot be fetched immediately
+    }).then(function() {
+      return self.skipWaiting();
+    })
+  );
 });
 
 self.addEventListener('activate', function(e) {
@@ -33,7 +119,7 @@ self.addEventListener('fetch', function(e) {
     return;
   }
 
-  // Network-first strategy with cache fallback
+  // Network-first strategy with cache & offline fallback
   e.respondWith(
     fetch(e.request)
       .then(function(response) {
@@ -46,7 +132,13 @@ self.addEventListener('fetch', function(e) {
         return response;
       })
       .catch(function() {
-        return caches.match(e.request);
+        return caches.match(e.request).then(function(cached) {
+          if (cached) return cached;
+          if (e.request.mode === 'navigate') {
+            return caches.match('./offline.html');
+          }
+          return undefined;
+        });
       })
   );
 });
