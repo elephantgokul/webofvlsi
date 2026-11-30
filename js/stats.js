@@ -238,7 +238,7 @@ function renderDonutChart(metrics) {
   var yearCounts = metrics.yearCounts;
   var total = Object.values(yearCounts).reduce(function(a, b) { return a + b; }, 0);
   if (total === 0) {
-    svg.innerHTML = '<text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" style="fill:var(--clr-text-muted);font-family:IBM Plex Sans">No data</text>';
+    svg.innerHTML = '<text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" style="fill:var(--clr-text-muted);font-family:Inter, sans-serif">No data</text>';
     return;
   }
 
@@ -278,7 +278,7 @@ function renderDonutChart(metrics) {
     '<svg width="280" height="280" viewBox="0 0 280 280" role="img" aria-label="Student distribution by year">',
     segmentsHtml,
     '<text x="140" y="132" dominant-baseline="middle" text-anchor="middle" style="fill:var(--clr-text-primary,#0b1b33);font-family:Space Grotesk,sans-serif;font-weight:700;font-size:2rem">' + total + '</text>',
-    '<text x="140" y="158" dominant-baseline="middle" text-anchor="middle" style="fill:var(--clr-text-muted,#5b6478);font-family:IBM Plex Mono,monospace;font-size:0.65rem;text-transform:uppercase;letter-spacing:0.08em">Total Students</text>',
+    '<text x="140" y="158" dominant-baseline="middle" text-anchor="middle" style="fill:var(--clr-text-muted,#5b6478);font-family:JetBrains Mono,monospace;font-size:0.65rem;text-transform:uppercase;letter-spacing:0.08em">Total Students</text>',
     '</svg>'
   ].join('');
 

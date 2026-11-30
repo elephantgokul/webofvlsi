@@ -226,8 +226,12 @@ window.safeUrl = safeUrl;
   btn.classList.toggle("is-visible", window.scrollY > 500);
   window.addEventListener("scroll", toggle, { passive: true });
 
-  btn.addEventListener("click", () => {
+  const scrollTopFn = () => {
     window.scrollTo({ top: 0, behavior: prefersReducedMotion.matches ? "auto" : "smooth" });
+  };
+  btn.addEventListener("click", scrollTopFn);
+  document.querySelectorAll(".footer-back-to-top").forEach((el) => {
+    el.addEventListener("click", scrollTopFn);
   });
 })();
 

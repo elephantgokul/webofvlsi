@@ -27,7 +27,7 @@
         '<div style="display:flex;gap:.9rem;align-items:flex-start;background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:1rem;margin-bottom:.9rem">',
           '<div style="flex-shrink:0;width:3rem;height:3rem;border-radius:10px;background:#1652c4;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff">',
             '<span style="font-size:1.15rem;font-family:\'Space Grotesk\',sans-serif;font-weight:700;line-height:1">',escapeHtml(e.day),'</span>',
-            '<span style="font-size:.65rem;font-family:\'IBM Plex Mono\',monospace;margin-top:.1rem">',escapeHtml(e.month),'</span>',
+            '<span style="font-size:.65rem;font-family:\'JetBrains Mono\',monospace;margin-top:.1rem">',escapeHtml(e.month),'</span>',
           '</div>',
           '<div>',
             '<p style="font-family:\'Space Grotesk\',sans-serif;font-weight:600;font-size:.83rem;color:#0b1b33;line-height:1.35">',escapeHtml(e.title),'</p>',
@@ -52,7 +52,7 @@
             ? '<span style="flex-shrink:0;margin-top:.45rem;width:7px;height:7px;border-radius:999px;background:#2fe6dd;box-shadow:0 0 0 3px rgba(47,230,221,.18);display:block"></span>'
             : '<span style="flex-shrink:0;margin-top:.45rem;width:7px;height:7px;display:block"></span>',
           '<div>',
-            '<p style="font-size:.7rem;font-family:\'IBM Plex Mono\',monospace;color:#5b6478;margin-bottom:.2rem">',
+            '<p style="font-size:.7rem;font-family:\'JetBrains Mono\',monospace;color:#5b6478;margin-bottom:.2rem">',
               escapeHtml(n.date),
               n.isNew ? '<span style="margin-left:.4rem;color:#2fe6dd;font-weight:700">NEW</span>' : '',
             '</p>',

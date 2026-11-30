@@ -87,12 +87,17 @@
 html {
   scroll-behavior: smooth;
 }
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
 
 body {
   font-family: var(--font-body);
   color: var(--slate-900);
   background: var(--paper);
-  overflow-x: hidden;
+  overflow-x: clip;
   margin: 0;
   padding: 0;
   -webkit-font-smoothing: antialiased;
@@ -707,7 +712,7 @@ body.menu-open {
   border: 1px solid var(--clr-border);
   color: var(--clr-text-primary);
   touch-action: manipulation;
-  min-height: 38px;
+  min-height: 44px;
 }
 .filter-btn.active {
   background: var(--circuit-blue) !important;
@@ -891,9 +896,11 @@ body.menu-open {
   background: linear-gradient(135deg, var(--ink-navy-light), var(--ink-navy));
   transition: transform 0.2s cubic-bezier(0.2, 0, 0, 1), box-shadow 0.2s cubic-bezier(0.2, 0, 0, 1);
 }
-.gallery-card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 10px 24px -10px rgba(11, 27, 51, 0.15);
+@media (hover: hover) {
+  .gallery-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px -10px rgba(11, 27, 51, 0.15);
+  }
 }
 .gallery-card .gallery-overlay {
   position: absolute;
@@ -905,8 +912,10 @@ body.menu-open {
   opacity: 0;
   transition: opacity 0.3s ease;
 }
-.gallery-card:hover .gallery-overlay {
-  opacity: 1;
+@media (hover: hover) {
+  .gallery-card:hover .gallery-overlay {
+    opacity: 1;
+  }
 }
 
 #gallery-grid {
@@ -937,11 +946,13 @@ body.menu-open {
   justify-content: flex-end;
   padding: 0.75rem;
 }
-.gallery-item:hover .gallery-overlay { opacity: 1; }
-.gallery-item:hover .gallery-img-wrap img { transform: scale(1.01); }
+@media (hover: hover) {
+  .gallery-item:hover .gallery-overlay { opacity: 1; }
+  .gallery-item:hover .gallery-img-wrap img { transform: scale(1.01); }
+}
 .gallery-zoom-btn {
-  width: 2.5rem;
-  height: 2.5rem;
+  width: 2.75rem;
+  height: 2.75rem;
   border-radius: 50%;
   border: none;
   background: rgba(255, 255, 255, 0.15);
@@ -1581,7 +1592,7 @@ body.menu-open {
 .toast--error { background: linear-gradient(135deg, #b91c1c, #dc2626); color: #fff; }
 .toast--info { background: linear-gradient(135deg, #1652c4, #2fe6dd); color: #fff; }
 .toast--warning { background: linear-gradient(135deg, #d97706, #fbbf24); color: #0b1b33; }
-.toast-close { margin-left: auto; background: none; border: none; color: inherit; opacity: 0.7; cursor: pointer; font-size: 1rem; padding: 0; line-height: 1; }
+.toast-close { margin-left: auto; background: none; border: none; color: inherit; opacity: 0.85; cursor: pointer; font-size: 1.1rem; min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; padding: 0; line-height: 1; }
 
 .confetti { position: fixed; top: -10px; width: 10px; height: 10px; z-index: 9999; pointer-events: none; animation: confettiFall 3s ease-in forwards; }
 
@@ -1689,9 +1700,9 @@ body.menu-open {
     gap: 0;
   }
   .view-toggle-btn {
-    font-size: 0.72rem;
-    padding: 0.4rem 0.7rem;
-    min-height: 34px;
+    font-size: 0.78rem;
+    padding: 0.5rem 0.9rem;
+    min-height: 44px;
   }
 
   #toast-container {
@@ -3332,8 +3343,8 @@ dialog.dept-modal::backdrop {
 }
 
 .dept-modal-close {
-  width: 34px;
-  height: 34px;
+  width: 44px;
+  height: 44px;
   border-radius: 10px;
   border: 1px solid #e2e8f0;
   background: #ffffff !important;
@@ -3563,10 +3574,12 @@ dialog.dept-modal::backdrop {
   transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 }
 
-.interactive-detail-card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 10px 25px -5px rgba(22, 82, 196, 0.12), 0 8px 10px -6px rgba(22, 82, 196, 0.08) !important;
-  border-color: #93c5fd !important;
+@media (hover: hover) {
+  .interactive-detail-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px -5px rgba(22, 82, 196, 0.12), 0 8px 10px -6px rgba(22, 82, 196, 0.08) !important;
+    border-color: #93c5fd !important;
+  }
 }
 
 .view-details-hint {
@@ -3590,4 +3603,57 @@ dialog.dept-modal::backdrop {
 /* Portrait image crop framing */
 .object-top {
   object-position: top;
+}
+
+/* Mobile audit Batch 4 enhancements (MOB-14, MOB-15, MOB-16) */
+.min-h-\[44px\] {
+  min-height: 44px;
+}
+
+main [id],
+section[id] {
+  scroll-margin-top: 88px;
+}
+
+#site-header #menu-toggle {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+@media (hover: none), (pointer: coarse) {
+  .gallery-overlay,
+  .gallery-card .gallery-overlay {
+    opacity: 1;
+    background: linear-gradient(to top, rgba(11, 27, 51, 0.52) 0%, transparent 55%);
+  }
+  .surface-card:hover,
+  .faculty-card:hover,
+  .student-card:hover,
+  .research-card:hover,
+  .stat-card:hover,
+  .podium-place:hover,
+  .gallery-card:hover,
+  .interactive-detail-card:hover {
+    transform: none !important;
+  }
+}
+
+@media (max-width: 1023px) {
+  footer a,
+  footer button,
+  .filter-btn,
+  .tab-btn,
+  .ev-tab,
+  .type-btn,
+  .tag-btn,
+  .cat-btn,
+  .ach-chip,
+  .accordion-header {
+    min-height: 44px;
+  }
+  footer a,
+  footer button {
+    display: inline-flex;
+    align-items: center;
+  }
 }

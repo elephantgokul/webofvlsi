@@ -10,6 +10,9 @@
   <meta property="og:type" content="website"/>
   <meta property="og:url" content="https://elephantgokul.github.io/webofvlsi/pages/labs.html"/>
   <meta property="og:image" content="https://elephantgokul.github.io/webofvlsi/assets/images/department_logo.png"/>
+  <meta name="twitter:card" content="summary"/>
+  <meta name="twitter:title" content="Laboratories — VLSI | SIET"/>
+  <meta name="twitter:description" content="State-of-the-art semiconductor EDA tools, Cadence, Synopsys, and FPGA design laboratories at the SIET VLSI Department."/>
   <title>Laboratories — VLSI | SIET</title>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
@@ -42,38 +45,39 @@
 <!-- HEADER -->
 <header id="site-header">
   <div class="max-w-screen-xl mx-auto px-5 lg:px-8 flex items-center justify-between">
-    <a href="../index.html" class="flex items-center gap-3">
-      <picture class="flex-shrink-0 inline-flex items-center"><source srcset="../assets/images/college_logo.webp" type="image/webp"><img src="../assets/images/college_logo.png" alt="SIET Logo" class="h-9 w-auto object-contain flex-shrink-0" onerror="this.style.display='none'" width="1130" height="928"></picture>
-      <picture class="flex-shrink-0 inline-flex items-center"><source srcset="../assets/images/department_logo.webp" type="image/webp"><img src="../assets/images/department_logo.png" alt="VLSI Logo" class="h-9 w-auto object-contain flex-shrink-0" onerror="this.style.display='none'" width="461" height="479"></picture>
+    <a href="../index.html" class="flex items-center gap-3" aria-label="SIET VLSI Home">
+      <picture class="flex-shrink-0 inline-flex items-center"><source srcset="../assets/images/college_logo.webp" type="image/webp"><img src="../assets/images/college_logo.png" alt="SIET Logo" class="h-9 w-auto max-w-[140px] max-h-9 object-contain flex-shrink-0" onerror="this.style.display='none'" width="1130" height="928" /></picture>
+      <picture class="flex-shrink-0 inline-flex items-center"><source srcset="../assets/images/department_logo.webp" type="image/webp"><img src="../assets/images/department_logo.png" alt="VLSI Logo" class="h-9 w-auto max-w-[140px] max-h-9 object-contain flex-shrink-0" onerror="this.style.display='none'" width="461" height="479" /></picture>
       <div><p class="brand-text font-display font-semibold text-sm transition-colors">SIET</p><p class="brand-text text-xs opacity-60 mt-0.5 transition-colors">VLSI Design and Technology</p></div>
     </a>
-    <nav class="hidden lg:flex items-center gap-1">
+    <nav aria-label="Main navigation" class="hidden lg:flex items-center gap-1">
       <a href="../index.html#about" class="nav-link px-3.5 py-2 text-sm font-medium rounded-lg transition-all">About</a>
       <a href="hod.html"            class="nav-link px-3.5 py-2 text-sm font-medium rounded-lg transition-all">HOD</a>
       <a href="faculty.html"        class="nav-link px-3.5 py-2 text-sm font-medium rounded-lg transition-all">Faculty</a>
       <a href="students.html"       class="nav-link px-3.5 py-2 text-sm font-medium rounded-lg transition-all">Students</a>
-      <a href="events.html"        class="nav-link px-3.5 py-2 text-sm font-medium rounded-lg transition-all">Events</a>
-      <a href="leaderboard.html" class="nav-link px-3.5 py-2 text-sm font-medium rounded-lg transition-all duration-200">Leaderboard</a>
+      <a href="events.html"         class="nav-link px-3.5 py-2 text-sm font-medium rounded-lg transition-all">Events</a>
+      <a href="leaderboard.html"    class="nav-link px-3.5 py-2 text-sm font-medium rounded-lg transition-all">Leaderboard</a>
       <a href="achievements.html"   class="nav-link px-3.5 py-2 text-sm font-medium rounded-lg transition-all">Achievements</a>
       <a href="placements.html"     class="nav-link px-3.5 py-2 text-sm font-medium rounded-lg transition-all">Placements</a>
       <a href="contact.html"        class="nav-link px-3.5 py-2 text-sm font-medium rounded-lg transition-all">Contact</a>
     </nav>
     <a href="resources.html" class="hidden lg:inline-flex btn-primary text-sm font-semibold text-white rounded-xl">Resources</a>
-    <button id="menu-toggle" class="lg:hidden nav-link w-10 h-10 flex items-center justify-center rounded-xl" aria-expanded="false" aria-label="Toggle menu">
+    <button id="menu-toggle" class="lg:hidden nav-link w-11 h-11 flex items-center justify-center rounded-xl" aria-expanded="false" aria-label="Toggle menu">
       <i class="fa-solid fa-bars text-lg"></i><i class="fa-solid fa-xmark text-lg hidden"></i>
     </button>
   </div>
-  <nav id="mobile-menu">
+  <nav id="mobile-menu" aria-label="Mobile navigation">
     <div class="max-w-screen-xl mx-auto px-5 pt-3 pb-5 flex flex-col gap-1" style="background:rgba(255,255,255,.98);backdrop-filter:blur(20px);border-top:1px solid #e2e8f0;box-shadow:0 12px 24px -6px rgba(11,27,51,0.08)">
       <a href="../index.html#about" class="px-4 py-3 text-sm font-medium text-slate-700 hover:text-blue-600 rounded-xl hover:bg-blue-50 transition-all">About</a>
-      <a href="hod.html"            class="px-4 py-3 text-sm font-medium text-slate-700 hover:text-blue-600 rounded-xl hover:bg-blue-50 transition-all">HOD</a>
-      <a href="faculty.html"        class="px-4 py-3 text-sm font-medium text-slate-700 hover:text-blue-600 rounded-xl hover:bg-blue-50 transition-all">Faculty</a>
-      <a href="students.html"       class="px-4 py-3 text-sm font-medium text-slate-700 hover:text-blue-600 rounded-xl hover:bg-blue-50 transition-all">Students</a>
-      <a href="events.html"        class="px-4 py-3 text-sm font-medium text-slate-700 hover:text-blue-600 rounded-xl hover:bg-blue-50 transition-all">Events</a>
+      <a href="hod.html" class="px-4 py-3 text-sm font-medium text-slate-700 hover:text-blue-600 rounded-xl hover:bg-blue-50 transition-all">HOD</a>
+      <a href="faculty.html" class="px-4 py-3 text-sm font-medium text-slate-700 hover:text-blue-600 rounded-xl hover:bg-blue-50 transition-all">Faculty</a>
+      <a href="students.html" class="px-4 py-3 text-sm font-medium text-slate-700 hover:text-blue-600 rounded-xl hover:bg-blue-50 transition-all">Students</a>
+      <a href="events.html" class="px-4 py-3 text-sm font-medium text-slate-700 hover:text-blue-600 rounded-xl hover:bg-blue-50 transition-all">Events</a>
       <a href="leaderboard.html" class="px-4 py-3 text-sm font-medium text-slate-700 hover:text-blue-600 rounded-xl hover:bg-blue-50 transition-all">Leaderboard</a>
-      <a href="achievements.html"   class="px-4 py-3 text-sm font-medium text-slate-700 hover:text-blue-600 rounded-xl hover:bg-blue-50 transition-all">Achievements</a>
-      <a href="placements.html"     class="px-4 py-3 text-sm font-medium text-slate-700 hover:text-blue-600 rounded-xl hover:bg-blue-50 transition-all">Placements</a>
-      <a href="contact.html"        class="px-4 py-3 text-sm font-medium text-slate-700 hover:text-blue-600 rounded-xl hover:bg-blue-50 transition-all">Contact</a>
+      <a href="achievements.html" class="px-4 py-3 text-sm font-medium text-slate-700 hover:text-blue-600 rounded-xl hover:bg-blue-50 transition-all">Achievements</a>
+      <a href="placements.html" class="px-4 py-3 text-sm font-medium text-slate-700 hover:text-blue-600 rounded-xl hover:bg-blue-50 transition-all">Placements</a>
+      <a href="contact.html" class="px-4 py-3 text-sm font-medium text-slate-700 hover:text-blue-600 rounded-xl hover:bg-blue-50 transition-all">Contact</a>
+      <a href="resources.html" class="mt-2 btn-primary text-sm font-semibold text-white px-4 py-3 rounded-xl text-center">Resources &amp; Downloads</a>
     </div>
   </nav>
 </header>
@@ -123,10 +127,10 @@
     <div id="modal-hero" class="relative flex items-end" style="min-height:160px;padding:2rem;border-radius:1.5rem 1.5rem 0 0">
       <div style="position:absolute;inset:0;opacity:.12" aria-hidden="true"><svg width="100%" height="100%"><defs><pattern id="mp" width="60" height="60" patternUnits="userSpaceOnUse"><path d="M0 30H60M30 0V60" stroke="#93c5fd" stroke-width="1" fill="none"/></pattern></defs><rect width="100%" height="100%" fill="url(#mp)"/></svg></div>
       <div class="relative z-10">
-        <p class="font-mono text-xs mb-2" style="color:#5b6478" id="modal-lab-no"></p>
+        <p class="font-mono text-xs mb-2" style="color:rgba(255,255,255,.92)" id="modal-lab-no"></p>
         <h2 class="font-display font-bold text-xl text-white" id="modal-title"></h2>
       </div>
-      <button id="modal-close" class="absolute top-4 right-4 w-9 h-9 rounded-xl flex items-center justify-center transition-all" style="background:rgba(255,255,255,.15);color:#fff" onmouseover="this.style.background='rgba(255,255,255,.3)'" onmouseout="this.style.background='rgba(255,255,255,.15)'" aria-label="Close">
+      <button id="modal-close" class="absolute top-4 right-4 rounded-xl flex items-center justify-center transition-all" style="width:44px;height:44px;background:rgba(255,255,255,.18);color:#fff" onmouseover="this.style.background='rgba(255,255,255,.3)'" onmouseout="this.style.background='rgba(255,255,255,.15)'" aria-label="Close">
         <i class="fa-solid fa-xmark"></i>
       </button>
     </div>
@@ -137,16 +141,16 @@
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
         <!-- Equipment -->
         <div>
-          <h4 class="font-display font-semibold text-sm mb-3 flex items-center gap-2" style="color:#0b1b33">
+          <h3 class="font-display font-semibold text-sm mb-3 flex items-center gap-2" style="color:#0b1b33">
             <i class="fa-solid fa-screwdriver-wrench" style="color:#1652c4"></i> Key Equipment
-          </h4>
+          </h3>
           <ul id="modal-equipment" class="space-y-2"></ul>
         </div>
         <!-- Software -->
         <div>
-          <h4 class="font-display font-semibold text-sm mb-3 flex items-center gap-2" style="color:#0b1b33">
+          <h3 class="font-display font-semibold text-sm mb-3 flex items-center gap-2" style="color:#0b1b33">
             <i class="fa-solid fa-laptop-code" style="color:#1652c4"></i> Software &amp; Tools
-          </h4>
+          </h3>
           <ul id="modal-software" class="space-y-2"></ul>
         </div>
       </div>
@@ -165,10 +169,10 @@
       </div>
 
       <div class="flex flex-wrap gap-3 pt-2">
-        <a href="contact.html" class="btn-primary flex items-center gap-2 rounded-xl text-sm font-semibold text-white">
+        <a href="resources.html" class="btn-primary flex items-center gap-2 rounded-xl text-sm font-semibold text-white min-h-[44px]">
           <i class="fa-solid fa-book text-xs"></i> Lab Manual
         </a>
-        <a href="resources.html" class="flex items-center gap-2 rounded-xl text-sm font-semibold border transition-all" style="padding:.6rem 1.25rem;border-color:#e2e8f0;color:#5b6478" onmouseover="this.style.borderColor='#1652c4';this.style.color='#1652c4'" onmouseout="this.style.borderColor='#e2e8f0';this.style.color='#5b6478'">
+        <a href="gallery.html" class="flex items-center gap-2 rounded-xl text-sm font-semibold border transition-all min-h-[44px]" style="padding:.6rem 1.25rem;border-color:#e2e8f0;color:#5b6478" onmouseover="this.style.borderColor='#1652c4';this.style.color='#1652c4'" onmouseout="this.style.borderColor='#e2e8f0';this.style.color='#5b6478'">
           <i class="fa-solid fa-images text-xs"></i> Photo Gallery
         </a>
       </div>
@@ -177,9 +181,55 @@
 </div>
 
 <footer style="background:#f8fafc;border-top:1px solid #e2e8f0;color:#5b6478">
-  <p>&copy; <span id="current-year">2026</span> VLSI Department, SIET &nbsp;·&nbsp;
-     <a href="../index.html" class="hover:underline" style="color:#1652c4">Back to Home</a>
-  </p>
+  <div class="max-w-screen-xl mx-auto px-5 lg:px-8 py-24">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+      <div>
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-10 h-10 rounded-xl flex items-center justify-center text-white font-mono font-semibold text-xs" style="background:linear-gradient(135deg,#1652c4,#2fe6dd)">VLSI</div>
+          <div><p class="font-display font-semibold text-sm text-slate-900">SIET</p><p class="text-xs opacity-60">VLSI Design &amp; Technology</p></div>
+        </div>
+        <p class="text-xs leading-relaxed opacity-60">Department of VLSI Design and Technology, Sri Shakthi Institute of Engineering and Technology, Coimbatore.</p>
+        <a href="https://www.linkedin.com/in/siet-ee-vlsi-design-and-technology-6bb30541a" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 mt-4 text-xs hover:text-blue-600 transition-colors" style="color:#1652c4"><i class="fa-brands fa-linkedin"></i> LinkedIn</a>
+        <a href="https://www.instagram.com/vlsicrew_28/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 mt-4 text-xs hover:text-blue-600 transition-colors ml-4" style="color:#1652c4"><i class="fa-brands fa-instagram"></i> Instagram</a>
+      </div>
+      <div>
+        <h2 class="font-display font-semibold text-sm text-slate-900 mb-4">Quick Links</h2>
+        <ul class="space-y-2 text-xs">
+          <li><a href="../index.html" class="hover:text-blue-600 transition-colors">Home</a></li>
+          <li><a href="faculty.html" class="hover:text-blue-600 transition-colors">Faculty</a></li>
+          <li><a href="students.html" class="hover:text-blue-600 transition-colors">Students</a></li>
+          <li><a href="events.html" class="hover:text-blue-600 transition-colors">Events</a></li>
+          <li><a href="leaderboard.html" class="hover:text-blue-600 transition-colors">Leaderboard</a></li>
+          <li><a href="labs.html" class="hover:text-blue-600 transition-colors">Laboratories</a></li>
+          <li><a href="research.html" class="hover:text-blue-600 transition-colors">Research</a></li>
+          <li><a href="placements.html" class="hover:text-blue-600 transition-colors">Placements</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="font-display font-semibold text-sm text-slate-900 mb-4">Academics</h2>
+        <ul class="space-y-2 text-xs">
+          <li><a href="resources.html" class="hover:text-blue-600 transition-colors">Resources &amp; Downloads</a></li>
+          <li><a href="gallery.html" class="hover:text-blue-600 transition-colors">Gallery</a></li>
+          <li><a href="achievements.html" class="hover:text-blue-600 transition-colors">Achievements</a></li>
+          <li><a href="workshops.html" class="hover:text-blue-600 transition-colors">Workshops</a></li>
+          <li><a href="events.html" class="hover:text-blue-600 transition-colors">Events</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="font-display font-semibold text-sm text-slate-900 mb-4">Contact</h2>
+        <ul class="space-y-3 text-xs">
+          <li class="flex items-start gap-2"><i class="fa-solid fa-location-dot mt-0.5" style="color:#1652c4"></i>Sri Shakthi Institute of Engineering and Technology, Coimbatore, Tamil Nadu</li>
+          <li class="flex items-center gap-2"><i class="fa-solid fa-envelope" style="color:#1652c4"></i>hodvlsi@siet.ac.in</li>
+          <li class="flex items-center gap-2"><i class="fa-solid fa-phone" style="color:#1652c4"></i>+91 96295 61731</li>
+          <li class="flex items-center gap-2"><i class="fa-solid fa-clock" style="color:#1652c4"></i>Mon–Sat, 9:00 AM – 4:30 PM</li>
+        </ul>
+      </div>
+    </div>
+    <div class="mt-12 pt-6 flex flex-col md:flex-row justify-between items-center gap-4 text-xs" style="border-top:1px solid #e2e8f0">
+      <p>&copy; <span id="current-year">2026</span> Department of VLSI Design and Technology, SIET. All rights reserved.</p>
+      <div class="flex items-center gap-4"><a href="privacy.html" class="hover:text-blue-600 transition-colors">Privacy Policy</a><button type="button" class="footer-back-to-top hover:text-blue-600 transition-colors">Back to Top ↑</button></div>
+    </div>
+  </div>
 </footer>
 <button id="back-to-top" aria-label="Back to top"><i class="fa-solid fa-arrow-up text-sm"></i></button>
 
@@ -227,7 +277,7 @@ var labsData = [
   },
   {
     no:"LAB 05", name:"Embedded Systems Lab",
-    icon:"fa-cpu", accent:"#8c4516",
+    icon:"fa-microchip", accent:"#8c4516",
     desc:"Practical lab for programming ARM Cortex-M based microcontrollers, interfacing sensors and actuators, and developing RTOS-based embedded applications.",
     equipment:["STM32 Nucleo Boards","Raspberry Pi 4","Arduino Mega/Uno","8051 Development kits","Sensor & actuator module kits"],
     software:["STM32CubeIDE","Keil µVision","FreeRTOS","Arduino IDE"],
@@ -273,7 +323,7 @@ grid.innerHTML = labsData.map(function(lab, i){
       '<div class="h-32 flex items-center justify-center relative" style="background:linear-gradient(135deg,'+lab.accent+','+lab.accent+'dd)">',
         '<div aria-hidden="true" style="position:absolute;inset:0;opacity:.15"><svg width="100%" height="100%"><defs><pattern id="lg'+i+'" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M0 20H40M20 0V40" stroke="#93c5fd" stroke-width=".8" fill="none"/></pattern></defs><rect width="100%" height="100%" fill="url(#lg'+i+')"/></svg></div>',
         '<i class="fa-solid '+lab.icon+' text-4xl text-white relative z-10" style="opacity:.9"></i>',
-        '<span class="absolute top-3 left-3 font-mono text-xs" style="color:#5b6478">'+lab.no+'</span>',
+        '<span class="absolute top-3 left-3 font-mono text-xs" style="color:rgba(255,255,255,.92)">'+lab.no+'</span>',
       '</div>',
       '<div class="p-5">',
         '<h3 class="font-display font-semibold text-sm mb-2" style="color:#0b1b33">'+lab.name+'</h3>',
@@ -282,7 +332,7 @@ grid.innerHTML = labsData.map(function(lab, i){
           lab.software.slice(0,3).map(function(s){ return '<span class="px-2 py-0.5 rounded-md text-[10px] font-mono" style="background:#f0f4ff;color:#1652c4">'+s+'</span>'; }).join(''),
         '</div>',
         '<div class="flex items-center justify-between pt-3" style="border-top:1px solid #e2e8f0">',
-          '<span class="text-xs font-mono" style="color:#aab4c8">'+lab.capacity+'</span>',
+          '<span class="text-xs font-mono" style="color:#5b6478">'+lab.capacity+'</span>',
           '<span class="flex items-center gap-1 text-xs font-semibold" style="color:#1652c4">Details <i class="fa-solid fa-arrow-right" style="font-size:.65rem"></i></span>',
         '</div>',
       '</div>',

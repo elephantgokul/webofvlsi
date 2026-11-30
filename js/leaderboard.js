@@ -136,18 +136,24 @@ function renderTable(students) {
 
 function triggerConfetti() {
   var colors = ['#fbbf24', '#f59e0b', '#2fe6dd', '#1652c4', '#fff'];
+  var wrapper = document.createElement('div');
+  wrapper.setAttribute('aria-hidden', 'true');
+  wrapper.style.cssText = 'position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:9999;';
+  document.body.appendChild(wrapper);
   for (var i = 0; i < 50; i++) {
     setTimeout(function() {
       var confetti = document.createElement('div');
       confetti.className = 'confetti';
-      confetti.style.left = Math.random() * 100 + 'vw';
+      confetti.style.position = 'absolute';
+      confetti.style.left = (Math.random() * 96) + '%';
       confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
       confetti.style.animationDuration = (2 + Math.random() * 2) + 's';
       confetti.style.width = confetti.style.height = (6 + Math.random() * 10) + 'px';
-      document.body.appendChild(confetti);
+      wrapper.appendChild(confetti);
       setTimeout(function() { confetti.remove(); }, 4000);
     }, i * 30);
   }
+  setTimeout(function() { wrapper.remove(); }, 5800);
 }
 
 async function initLeaderboard() {
