@@ -29,6 +29,10 @@
     .new-badge{animation:pulse-badge 2s ease-in-out infinite;}
     @keyframes pulse-badge{0%,100%{opacity:1}50%{opacity:.6}}
   </style>
+  <link rel="manifest" href="../manifest.json"/>
+  <meta name="theme-color" content="#ffffff"/>
+  <meta name="mobile-web-app-capable" content="yes"/>
+  <link rel="apple-touch-icon" href="../assets/images/icon-192.png"/>
 </head>
 <body class="font-body antialiased" style="color:#0b1b33;background:#fff">
 <a href="#main-content" class="skip-link sr-only focus:not-sr-only">Skip to main content</a>
@@ -142,12 +146,12 @@
 </footer>
 <button id="back-to-top" aria-label="Back to top"><i class="fa-solid fa-arrow-up text-sm"></i></button>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js" integrity="sha384-n1AULnKdMJlK1oQCLNDL9qZsDgXtH6jRYFCpBtWFc+a9Yve0KSoMn575rk755NJZ" crossorigin="anonymous"></script>
-<script src="../js/main.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0" integrity="sha384-gnyZit14c5lnGcarmA166QQjjJXpucw25ogZXuwH3HxxY904zHkBqmxVpelsPorb" crossorigin="anonymous"></script>
-<script src="../js/supabase-config.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js" integrity="sha384-n1AULnKdMJlK1oQCLNDL9qZsDgXtH6jRYFCpBtWFc+a9Yve0KSoMn575rk755NJZ" crossorigin="anonymous" defer></script>
+<script src="../js/main.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0" integrity="sha384-gnyZit14c5lnGcarmA166QQjjJXpucw25ogZXuwH3HxxY904zHkBqmxVpelsPorb" crossorigin="anonymous" defer></script>
+<script src="../js/supabase-config.js" defer></script>
 <script>
-AOS.init({duration:480,once:true,offset:60});
+document.addEventListener("DOMContentLoaded", function () { if (typeof AOS !== "undefined") AOS.init({duration:480,once:true,offset:60}); });
 
 var catColors={exam:'#1652c4',academic:'#0b6e8c',placement:'#166444',event:'#8c4516',scholarship:'#6416c4',general:'#5b6478'};
 var catLabels={exam:'Examinations',academic:'Academic',placement:'Placements',event:'Events',scholarship:'Scholarships',general:'General'};

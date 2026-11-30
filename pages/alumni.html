@@ -27,6 +27,10 @@
     .al-card{transition:transform .35s,box-shadow .35s,border-color .35s;}
     .al-card:hover{transform:translateY(-6px);box-shadow:0 24px 48px -20px rgba(11,27,51,.22);border-color:rgba(22,82,196,.3);}
   </style>
+  <link rel="manifest" href="../manifest.json"/>
+  <meta name="theme-color" content="#ffffff"/>
+  <meta name="mobile-web-app-capable" content="yes"/>
+  <link rel="apple-touch-icon" href="../assets/images/icon-192.png"/>
 </head>
 <body class="font-body antialiased" style="color:#0b1b33;background:#fff">
 <a href="#main-content" class="skip-link sr-only focus:not-sr-only">Skip to main content</a>
@@ -143,12 +147,12 @@
 </footer>
 <button id="back-to-top" aria-label="Back to top"><i class="fa-solid fa-arrow-up text-sm"></i></button>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js" integrity="sha384-n1AULnKdMJlK1oQCLNDL9qZsDgXtH6jRYFCpBtWFc+a9Yve0KSoMn575rk755NJZ" crossorigin="anonymous"></script>
-<script src="../js/main.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0" integrity="sha384-gnyZit14c5lnGcarmA166QQjjJXpucw25ogZXuwH3HxxY904zHkBqmxVpelsPorb" crossorigin="anonymous"></script>
-<script src="../js/supabase-config.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js" integrity="sha384-n1AULnKdMJlK1oQCLNDL9qZsDgXtH6jRYFCpBtWFc+a9Yve0KSoMn575rk755NJZ" crossorigin="anonymous" defer></script>
+<script src="../js/main.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0" integrity="sha384-gnyZit14c5lnGcarmA166QQjjJXpucw25ogZXuwH3HxxY904zHkBqmxVpelsPorb" crossorigin="anonymous" defer></script>
+<script src="../js/supabase-config.js" defer></script>
 <script>
-AOS.init({duration:480,once:true,offset:60});
+document.addEventListener("DOMContentLoaded", function () { if (typeof AOS !== "undefined") AOS.init({duration:480,once:true,offset:60}); });
 
 var gradients = [
   'linear-gradient(135deg,#1652c4,#2fe6dd)',

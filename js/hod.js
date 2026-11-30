@@ -48,24 +48,40 @@ document.addEventListener('DOMContentLoaded', async () => {
         }
     }
 
+    const LOCAL_FACULTY_WEBP = ['dhilipkumar', 'prema', 'priscillasophia', 'renita', 'vasanthi'];
+
+    function resolveFacultyPhotoChain(rawPhoto) {
+        const defaultAvatar = '../assets/images/department_logo.png';
+        const raw = String(rawPhoto || '').trim();
+        const baseName = raw ? raw.split('?')[0].split('#')[0].split('/').pop() : '';
+        const stem = baseName.replace(/\.[a-z0-9]+$/i, '').toLowerCase();
+        const localWebp = LOCAL_FACULTY_STEM_MATCH(stem) ? ('../assets/images/faculty/' + stem + '.webp') : '';
+        const localOrig = baseName ? ('../assets/images/faculty/' + baseName) : '';
+        const supaSrc = (raw && typeof resolveSupabaseImageUrl === 'function')
+            ? resolveSupabaseImageUrl(raw, 'faculty', raw)
+            : '';
+        const ordered = [localWebp, supaSrc, localOrig, defaultAvatar].filter(function (v, idx, arr) {
+            return v && arr.indexOf(v) === idx;
+        });
+        return {
+            primary: ordered[0] || defaultAvatar,
+            fb1: ordered[1] || defaultAvatar,
+            fb2: ordered[2] || defaultAvatar,
+            fbEnd: defaultAvatar
+        };
+    }
+
+    function LOCAL_FACULTY_STEM_MATCH(stem) {
+        return LOCAL_FACULTY_WEBP.indexOf(stem) !== -1;
+    }
+
     function renderHODProfile(hod) {
         const rawPhoto = hod.photoUrl || hod.photo_url || hod.image || '';
-        const localFallback = rawPhoto
-            ? ('../assets/images/faculty/' + String(rawPhoto).split('/').pop())
-            : '../assets/images/department_logo.png';
-        var photoSrc = '';
-        if (rawPhoto && typeof resolveSupabaseImageUrl === 'function') {
-            photoSrc = resolveSupabaseImageUrl(rawPhoto, 'faculty', rawPhoto);
-        } else if (rawPhoto && typeof resolveAssetPath === 'function') {
-            photoSrc = resolveAssetPath(rawPhoto);
-        } else {
-            photoSrc = localFallback;
-        }
-        if (!photoSrc) photoSrc = localFallback;
+        const chain = resolveFacultyPhotoChain(rawPhoto);
 
         const photoHtml = `
             <div class="relative w-40 h-40 rounded-full overflow-hidden mx-auto mb-4 border-4 border-blue-600 shadow-md bg-white">
-                <img src="${escapeHtml(photoSrc)}" alt="${escapeHtml(hod.name)}" class="w-full h-full object-cover" data-fallback="${escapeHtml(localFallback)}" onerror="if(this.dataset.fallback && !this.dataset.tried && this.src !== this.dataset.fallback){ this.dataset.tried='1'; this.src = this.dataset.fallback; } else { this.onerror=null; this.src='../assets/images/department_logo.png'; }">
+                <img src="${escapeHtml(chain.primary)}" alt="${escapeHtml(hod.name)}" width="160" height="160" class="w-full h-full object-cover object-top" data-fb1="${escapeHtml(chain.fb1)}" data-fb2="${escapeHtml(chain.fb2)}" data-fb-end="${escapeHtml(chain.fbEnd)}" onerror="var s=(+this.dataset.step||0)+1;this.dataset.step=s;if(s===1&&this.dataset.fb1&&this.src!==this.dataset.fb1){this.src=this.dataset.fb1;}else if(s===2&&this.dataset.fb2&&this.src!==this.dataset.fb2){this.src=this.dataset.fb2;}else{this.onerror=null;this.src=this.dataset.fbEnd||'../assets/images/department_logo.png';}">
             </div>
         `;
 

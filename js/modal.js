@@ -166,21 +166,35 @@
     return prefix + (category || 'faculty') + '/' + filename;
   }
 
+  var LOCAL_FACULTY_WEBP = ['dhilipkumar', 'prema', 'priscillasophia', 'renita', 'vasanthi'];
+
   function resolveFacultyModalAvatar(record) {
     var item = record || {};
     var primaryPhoto = item.photoUrl || item.photo_url || item.image || '';
     var fallbackPhoto = item.image || item.photo_url || item.photoUrl || '';
+    var raw = String(primaryPhoto || fallbackPhoto || '').trim();
+    var isInsidePages = typeof window !== 'undefined' && window.location && window.location.pathname.replace(/\\/g, '/').includes('/pages/');
+    var prefix = isInsidePages ? '../' : '';
+    var defaultAvatar = prefix + 'assets/images/department_logo.png';
+    var baseName = raw ? raw.split('?')[0].split('#')[0].split('/').pop() : '';
+    var stem = baseName.replace(/\.[a-z0-9]+$/i, '').toLowerCase();
+    var localWebp = (LOCAL_FACULTY_WEBP.indexOf(stem) !== -1) ? (prefix + 'assets/images/faculty/' + stem + '.webp') : '';
     var facultyBucket = (typeof window.SUPABASE_BUCKETS !== 'undefined' && window.SUPABASE_BUCKETS.faculty)
       ? window.SUPABASE_BUCKETS.faculty
       : 'faculty';
-    var photoSrc = resolveModalPhoto(primaryPhoto, facultyBucket, fallbackPhoto);
+    var supaSrc = resolveModalPhoto(primaryPhoto, facultyBucket, fallbackPhoto);
     var localFallback = (typeof window.getLocalAssetFallback === 'function')
       ? window.getLocalAssetFallback(fallbackPhoto, 'faculty')
-      : '';
-    var isInsidePages = typeof window !== 'undefined' && window.location && window.location.pathname.replace(/\\/g, '/').includes('/pages/');
-    var defaultAvatar = (isInsidePages ? '../' : '') + 'assets/images/department_logo.png';
-    if (!photoSrc) photoSrc = localFallback || defaultAvatar;
-    return { photoSrc: photoSrc, localFallback: localFallback, defaultAvatar: defaultAvatar };
+      : (baseName ? (prefix + 'assets/images/faculty/' + baseName) : '');
+    var chain = [localWebp, supaSrc, localFallback, defaultAvatar].filter(function (v, idx, arr) {
+      return v && arr.indexOf(v) === idx;
+    });
+    return {
+      photoSrc: chain[0] || defaultAvatar,
+      localFallback: chain[1] || defaultAvatar,
+      secondFallback: chain[2] || defaultAvatar,
+      defaultAvatar: defaultAvatar
+    };
   }
 
   /**
@@ -204,7 +218,7 @@
       '<div class="dept-modal-profile">',
       '  <div class="dept-modal-avatar-col">',
       '    <div class="dept-modal-avatar-wrapper">',
-      '      <img src="' + escapeHtml(photoSrc) + '" alt="' + name + '" class="dept-modal-avatar" data-fallback="' + escapeHtml(localFallback) + '" onerror="if(this.dataset.fallback && !this.dataset.tried && this.src !== this.dataset.fallback){ this.dataset.tried=\'1\'; this.src=this.dataset.fallback; } else { this.onerror=null; this.src=\'' + escapeHtml(defaultAvatar) + '\'; }">',
+      '      <img src="' + escapeHtml(photoSrc) + '" alt="' + name + '" class="dept-modal-avatar object-top" data-fallback="' + escapeHtml(localFallback) + '" data-fb2="' + escapeHtml(avatar.secondFallback || defaultAvatar) + '" onerror="var s=(+this.dataset.step||0)+1;this.dataset.step=s;if(s===1&&this.dataset.fallback&&this.src!==this.dataset.fallback){this.src=this.dataset.fallback;}else if(s===2&&this.dataset.fb2&&this.src!==this.dataset.fb2){this.src=this.dataset.fb2;}else{this.onerror=null;this.src=\'' + escapeHtml(defaultAvatar) + '\';}">',
       '    </div>',
       '  </div>',
       '  <div class="dept-modal-info-col">',
@@ -263,7 +277,7 @@
       '<div class="dept-modal-profile">',
       '  <div class="dept-modal-avatar-col">',
       '    <div class="dept-modal-avatar-wrapper">',
-      '      <img src="' + escapeHtml(avatar.photoSrc) + '" alt="' + name + '" class="dept-modal-avatar" data-fallback="' + escapeHtml(avatar.localFallback) + '" onerror="if(this.dataset.fallback && !this.dataset.tried && this.src !== this.dataset.fallback){ this.dataset.tried=\'1\'; this.src=this.dataset.fallback; } else { this.onerror=null; this.src=\'' + escapeHtml(avatar.defaultAvatar) + '\'; }">',
+      '      <img src="' + escapeHtml(avatar.photoSrc) + '" alt="' + name + '" class="dept-modal-avatar object-top" data-fallback="' + escapeHtml(avatar.localFallback) + '" data-fb2="' + escapeHtml(avatar.secondFallback || avatar.defaultAvatar) + '" onerror="var s=(+this.dataset.step||0)+1;this.dataset.step=s;if(s===1&&this.dataset.fallback&&this.src!==this.dataset.fallback){this.src=this.dataset.fallback;}else if(s===2&&this.dataset.fb2&&this.src!==this.dataset.fb2){this.src=this.dataset.fb2;}else{this.onerror=null;this.src=\'' + escapeHtml(avatar.defaultAvatar) + '\';}">',
       '    </div>',
       '  </div>',
       '  <div class="dept-modal-info-col">',
@@ -565,7 +579,7 @@
       '<div class="dept-modal-profile">',
       '  <div class="dept-modal-avatar-col">',
       '    <div class="dept-modal-avatar-wrapper">',
-      '      <img src="' + escapeHtml(photoSrc) + '" alt="' + name + '" class="dept-modal-avatar" data-fallback="' + escapeHtml(localFallback) + '" onerror="if(this.dataset.fallback && !this.dataset.tried && this.src !== this.dataset.fallback){ this.dataset.tried=\'1\'; this.src=this.dataset.fallback; } else { this.onerror=null; this.src=\'' + escapeHtml(defaultAvatar) + '\'; }">',
+      '      <img src="' + escapeHtml(photoSrc) + '" alt="' + name + '" class="dept-modal-avatar object-top" data-fallback="' + escapeHtml(localFallback) + '" data-fb2="' + escapeHtml(avatar.secondFallback || defaultAvatar) + '" onerror="var s=(+this.dataset.step||0)+1;this.dataset.step=s;if(s===1&&this.dataset.fallback&&this.src!==this.dataset.fallback){this.src=this.dataset.fallback;}else if(s===2&&this.dataset.fb2&&this.src!==this.dataset.fb2){this.src=this.dataset.fb2;}else{this.onerror=null;this.src=\'' + escapeHtml(defaultAvatar) + '\';}">',
       '    </div>',
       '  </div>',
       '  <div class="dept-modal-info-col">',

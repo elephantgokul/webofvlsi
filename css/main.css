@@ -3586,3 +3586,8 @@ dialog.dept-modal::backdrop {
 }
 
 
+
+/* Portrait image crop framing */
+.object-top {
+  object-position: top;
+}

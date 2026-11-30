@@ -122,19 +122,22 @@ document.addEventListener('DOMContentLoaded', async () => {
         var badgeColor = isProf ? '#fff' : (isAssoc ? '#0b1b33' : '#0a3320');
         var outerBg = isProf ? 'linear-gradient(145deg,#e8edf5,#d0daea)' : 'linear-gradient(145deg,#edf0f5,#d8dae8)';
 
+        var LOCAL_FACULTY_WEBP = ['dhilipkumar', 'prema', 'priscillasophia', 'renita', 'vasanthi'];
         var rawPhoto = fac.photoUrl || fac.photo_url || fac.image || '';
-        var localFallback = rawPhoto
-          ? ('../assets/images/faculty/' + String(rawPhoto).split('/').pop())
-          : '../assets/images/department_logo.png';
-        var photoSrc = '';
-        if (rawPhoto && typeof resolveSupabaseImageUrl === 'function') {
-            photoSrc = resolveSupabaseImageUrl(rawPhoto, 'faculty', rawPhoto);
-        } else if (rawPhoto && typeof resolveAssetPath === 'function') {
-            photoSrc = resolveAssetPath(rawPhoto);
-        } else {
-            photoSrc = localFallback;
-        }
-        if (!photoSrc) photoSrc = localFallback;
+        var baseName = rawPhoto ? String(rawPhoto).split('?')[0].split('#')[0].split('/').pop() : '';
+        var stem = baseName.replace(/\.[a-z0-9]+$/i, '').toLowerCase();
+        var defaultAvatar = '../assets/images/department_logo.png';
+        var localWebp = (LOCAL_FACULTY_WEBP.indexOf(stem) !== -1) ? ('../assets/images/faculty/' + stem + '.webp') : '';
+        var localOrig = baseName ? ('../assets/images/faculty/' + baseName) : '';
+        var supaSrc = (rawPhoto && typeof resolveSupabaseImageUrl === 'function')
+            ? resolveSupabaseImageUrl(rawPhoto, 'faculty', rawPhoto)
+            : '';
+        var chain = [localWebp, supaSrc, localOrig, defaultAvatar].filter(function (v, idx, arr) {
+            return v && arr.indexOf(v) === idx;
+        });
+        var photoSrc = chain[0] || defaultAvatar;
+        var fb1 = chain[1] || defaultAvatar;
+        var fb2 = chain[2] || defaultAvatar;
         var designationLabel = (fac.designation || '').replace('Assistant Professor', 'Asst. Prof').replace('Associate Professor & Head', 'Assoc. Prof & Head');
         var specialization = fac.specialization || 'VLSI Design and Technology';
 
@@ -155,7 +158,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         card.innerHTML = `
           <div class="h-44 flex items-center justify-center relative" style="background:${outerBg}">
             <div class="relative w-24 h-24 rounded-full overflow-hidden border-2 border-white shadow-md bg-white">
-              <img src="${escapeHtml(photoSrc)}" alt="${escapeHtml(fac.name)}" loading="lazy" decoding="async" class="w-full h-full object-cover" data-fallback="${escapeHtml(localFallback)}" onerror="if(this.dataset.fallback && !this.dataset.tried && this.src !== this.dataset.fallback){ this.dataset.tried='1'; this.src = this.dataset.fallback; } else { this.onerror=null; this.src='../assets/images/department_logo.png'; }">
+              <img src="${escapeHtml(photoSrc)}" alt="${escapeHtml(fac.name)}" width="96" height="96" loading="lazy" decoding="async" class="w-full h-full object-cover object-top" data-fb1="${escapeHtml(fb1)}" data-fb2="${escapeHtml(fb2)}" data-fb-end="${escapeHtml(defaultAvatar)}" onerror="var s=(+this.dataset.step||0)+1;this.dataset.step=s;if(s===1&&this.dataset.fb1&&this.src!==this.dataset.fb1){this.src=this.dataset.fb1;}else if(s===2&&this.dataset.fb2&&this.src!==this.dataset.fb2){this.src=this.dataset.fb2;}else{this.onerror=null;this.src=this.dataset.fbEnd||'../assets/images/department_logo.png';}">
             </div>
             <span class="absolute top-3 right-3 px-2.5 py-1 rounded-lg text-[11px] font-mono font-medium" style="background:${badgeBg};color:${badgeColor}">${escapeHtml(designationLabel)}</span>
           </div>

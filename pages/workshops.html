@@ -31,6 +31,10 @@
     #ws-modal-bg{position:absolute;inset:0;background:rgba(11,27,51,.7);backdrop-filter:blur(8px);}
     #ws-modal-box{position:relative;z-index:1;background:#fff;border-radius:1.5rem;max-width:700px;width:100%;max-height:90vh;overflow-y:auto;box-shadow:0 40px 80px -24px rgba(11,27,51,.4);}
   </style>
+  <link rel="manifest" href="../manifest.json"/>
+  <meta name="theme-color" content="#ffffff"/>
+  <meta name="mobile-web-app-capable" content="yes"/>
+  <link rel="apple-touch-icon" href="../assets/images/icon-192.png"/>
 </head>
 <body class="font-body antialiased" style="color:#0b1b33;background:#fff">
 <a href="#main-content" class="skip-link sr-only focus:not-sr-only">Skip to main content</a>
@@ -184,10 +188,10 @@
 </footer>
 <button id="back-to-top" aria-label="Back to top"><i class="fa-solid fa-arrow-up text-sm"></i></button>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js" integrity="sha384-n1AULnKdMJlK1oQCLNDL9qZsDgXtH6jRYFCpBtWFc+a9Yve0KSoMn575rk755NJZ" crossorigin="anonymous"></script>
-<script src="../js/main.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js" integrity="sha384-n1AULnKdMJlK1oQCLNDL9qZsDgXtH6jRYFCpBtWFc+a9Yve0KSoMn575rk755NJZ" crossorigin="anonymous" defer></script>
+<script src="../js/main.js" defer></script>
 <script>
-AOS.init({duration:480,once:true,offset:60});
+document.addEventListener("DOMContentLoaded", function () { if (typeof AOS !== "undefined") AOS.init({duration:480,once:true,offset:60}); });
 
 var wsData = [
   { type:"workshop", accent:"#1652c4", title:"PCB Design & Fabrication Workshop", date:"March 14–15, 2026", venue:"Electronics Lab 3", count:"85 students", dur:"2 Days", speaker:"Mr. [Speaker Name]", speakerorg:"Senior Engineer, Bosch India", desc:"End-to-end PCB design workshop covering schematic capture, layout design, DRC, and actual board fabrication using the department's PCB milling machine. Students took home a self-designed board.", topics:["KiCad / EasyEDA","Schematic Capture","PCB Layout & Routing","DRC & Gerber Export","Board Fabrication"] },

@@ -288,13 +288,25 @@ window.addEventListener("load", function () {
 
   var source = video.querySelector("source[data-src]");
   var motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
-  var mobilePreference = window.matchMedia("(max-width: 767px)");
+  var smallScreenPreference = window.matchMedia("(max-width: 1023px)");
+  var coarsePointerPreference = window.matchMedia("(pointer: coarse)");
   var sourceAssigned = false;
   var heroVisible = false;
 
+  function isConstrainedNetwork() {
+    var conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+    if (!conn) return false;
+    if (conn.saveData) return true;
+    if (conn.effectiveType && /^(?:slow-2g|2g|3g)$/i.test(conn.effectiveType)) return true;
+    if (typeof conn.downlink === "number" && conn.downlink > 0 && conn.downlink < 2.0) return true;
+    return false;
+  }
+
   function shouldSkipMotion() {
-    return motionPreference.matches || mobilePreference.matches ||
-      !!(navigator.connection && navigator.connection.saveData);
+    return motionPreference.matches ||
+      smallScreenPreference.matches ||
+      coarsePointerPreference.matches ||
+      isConstrainedNetwork();
   }
 
   function reconcilePlayback() {
@@ -326,7 +338,21 @@ window.addEventListener("load", function () {
   window.addEventListener("pagehide", function () { video.pause(); });
 
   if (motionPreference.addEventListener) motionPreference.addEventListener("change", reconcilePlayback);
-  if (mobilePreference.addEventListener) mobilePreference.addEventListener("change", reconcilePlayback);
+  if (smallScreenPreference.addEventListener) smallScreenPreference.addEventListener("change", reconcilePlayback);
+  if (coarsePointerPreference.addEventListener) coarsePointerPreference.addEventListener("change", reconcilePlayback);
+  if (navigator.connection && navigator.connection.addEventListener) {
+    navigator.connection.addEventListener("change", reconcilePlayback);
+  }
 
   reconcilePlayback();
+})();
+
+/* ---- Service worker registration across root & public subpages ------------- */
+(function registerServiceWorker() {
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function () {
+      var inPages = window.location.pathname.replace(/\\/g, "/").includes("/pages/");
+      navigator.serviceWorker.register(inPages ? "../sw.js" : "sw.js").catch(function () {});
+    });
+  }
 })();
