@@ -64,22 +64,80 @@ window.safeUrl = safeUrl;
   window.addEventListener("scroll", onScroll, { passive: true });
 
   if (menuToggle && mobileMenu) {
+    const desktopMq = window.matchMedia("(min-width: 1024px)");
+
+    const getMenuFocusables = () => [
+      menuToggle,
+      ...Array.from(mobileMenu.querySelectorAll("a[href], button:not([disabled])"))
+    ];
+
+    const setMenuOpen = (open, restoreFocus) => {
+      mobileMenu.classList.toggle("is-open", open);
+      mobileMenu.setAttribute("aria-hidden", String(!open));
+      menuToggle.setAttribute("aria-expanded", String(open));
+      document.body.classList.toggle("menu-open", open);
+      menuToggle.querySelector(".fa-bars")?.classList.toggle("hidden", open);
+      menuToggle.querySelector(".fa-xmark")?.classList.toggle("hidden", !open);
+      if (!open && restoreFocus) {
+        menuToggle.focus();
+      }
+    };
+
+    mobileMenu.setAttribute("aria-hidden", "true");
+
     menuToggle.addEventListener("click", () => {
-      const isOpen = mobileMenu.classList.toggle("is-open");
-      menuToggle.setAttribute("aria-expanded", String(isOpen));
-      menuToggle.querySelector(".fa-bars")?.classList.toggle("hidden", isOpen);
-      menuToggle.querySelector(".fa-xmark")?.classList.toggle("hidden", !isOpen);
+      const willOpen = !mobileMenu.classList.contains("is-open");
+      setMenuOpen(willOpen, false);
     });
 
     // close mobile menu after tapping a link
     mobileMenu.querySelectorAll("a").forEach((link) => {
-      link.addEventListener("click", () => {
-        mobileMenu.classList.remove("is-open");
-        menuToggle.setAttribute("aria-expanded", "false");
-        menuToggle.querySelector(".fa-bars")?.classList.remove("hidden");
-        menuToggle.querySelector(".fa-xmark")?.classList.add("hidden");
-      });
+      link.addEventListener("click", () => setMenuOpen(false, false));
     });
+
+    // close when tapping outside header/drawer
+    document.addEventListener("click", (e) => {
+      if (!mobileMenu.classList.contains("is-open")) return;
+      if (!header.contains(e.target)) {
+        setMenuOpen(false, false);
+      }
+    });
+
+    // Escape closes menu & returns focus; Tab wraps focus within open menu + toggle
+    document.addEventListener("keydown", (e) => {
+      if (!mobileMenu.classList.contains("is-open")) return;
+      if (e.key === "Escape") {
+        e.preventDefault();
+        setMenuOpen(false, true);
+        return;
+      }
+      if (e.key === "Tab") {
+        const focusables = getMenuFocusables();
+        if (!focusables.length) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey) {
+          if (document.activeElement === first || !focusables.includes(document.activeElement)) {
+            e.preventDefault();
+            last.focus();
+          }
+        } else if (document.activeElement === last || !focusables.includes(document.activeElement)) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    });
+
+    const onDesktopChange = (mq) => {
+      if (mq.matches && mobileMenu.classList.contains("is-open")) {
+        setMenuOpen(false, false);
+      }
+    };
+    if (typeof desktopMq.addEventListener === "function") {
+      desktopMq.addEventListener("change", onDesktopChange);
+    } else if (typeof desktopMq.addListener === "function") {
+      desktopMq.addListener(onDesktopChange);
+    }
   }
 })();
 

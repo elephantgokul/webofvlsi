@@ -16,10 +16,29 @@
    * @param {Object} [options] - { status: 'published', upcoming: true/false }
    * @returns {Promise<Array>}
    */
+  var lastFetchStatus = {
+    offline: false,
+    supabaseError: null,
+    usedFallback: false
+  };
+
+  function getLastFetchStatus() {
+    return {
+      offline: lastFetchStatus.offline,
+      supabaseError: lastFetchStatus.supabaseError,
+      usedFallback: lastFetchStatus.usedFallback
+    };
+  }
+
   async function fetchEvents(options) {
     var opts = options || {};
     var client = window.supabaseClient;
     var supabaseEvents = [];
+    lastFetchStatus = {
+      offline: (typeof navigator !== 'undefined' && navigator.onLine === false),
+      supabaseError: null,
+      usedFallback: false
+    };
 
     // 1. Try Supabase first
     if (client && typeof window.isSupabaseConfigured === 'function' && window.isSupabaseConfigured()) {
@@ -35,6 +54,7 @@
 
         var result = await query;
         if (result.error) {
+          lastFetchStatus.supabaseError = result.error.message || 'Supabase query failed';
           console.warn('[Events] Supabase query error:', result.error.message);
         } else if (result.data && result.data.length > 0) {
           supabaseEvents = (result.data || []).map(normalizeSupabaseEvent);
@@ -54,6 +74,7 @@
           }
         }
       } catch (err) {
+        lastFetchStatus.supabaseError = (err && err.message) ? err.message : 'Network error';
         console.warn('[Events] Supabase fetch failed, using fallback data:', err);
       }
     }
@@ -76,6 +97,7 @@
       return mergeAndDedupeEvents(supabaseEvents, staticEvents, opts);
     }
 
+    lastFetchStatus.usedFallback = !!(lastFetchStatus.offline || lastFetchStatus.supabaseError);
     return staticEvents;
   }
 
@@ -322,7 +344,9 @@
 
     var detailsButton = '';
     if (ev.id) {
-      detailsButton = '<a href="event-detail.html?id=' + encodeURIComponent(ev.id) + '" class="text-xs font-semibold hover:underline inline-flex items-center gap-1" style="color:#1652c4">Details <i class="fa-solid fa-arrow-right text-[10px]"></i></a>';
+      var inPagesDir = typeof window !== 'undefined' && window.location && /\/pages\//i.test(window.location.pathname || '');
+      var detailHref = (inPagesDir ? 'event-detail.html' : 'pages/event-detail.html') + '?id=' + encodeURIComponent(ev.id);
+      detailsButton = '<a href="' + detailHref + '" class="text-xs font-semibold hover:underline inline-flex items-center gap-1" style="color:#1652c4">Details <i class="fa-solid fa-arrow-right text-[10px]"></i></a>';
     }
 
     return [
@@ -385,6 +409,7 @@
 
   window.EventsManager = {
     fetchEvents: fetchEvents,
+    getLastFetchStatus: getLastFetchStatus,
     fetchEventById: fetchEventById,
     renderEventCard: renderEventCard,
     getCategoryColor: getCategoryColor,

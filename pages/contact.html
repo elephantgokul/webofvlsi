@@ -144,7 +144,7 @@
           <h2 class="font-display font-bold text-2xl mb-6" style="color:#111827">
             <i class="fa-solid fa-paper-plane mr-2" style="color:#1652c4"></i> Send a Message
           </h2>
-          <form id="contact-form" class="surface-card rounded-2xl p-8">
+          <form id="contact-form" class="surface-card rounded-2xl p-8" novalidate>
             <div class="sr-only" aria-hidden="true">
               <label for="hp-field">Leave this field empty</label>
               <input type="text" id="hp-field" name="website" tabindex="-1" autocomplete="off">
@@ -152,29 +152,37 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div class="form-group">
                 <label class="form-label" for="contact-name">Full Name</label>
-                <input type="text" id="contact-name" class="form-input" placeholder="Your name" maxlength="120" autocomplete="name" required>
+                <input type="text" id="contact-name" class="form-input" placeholder="Your name" maxlength="120" autocomplete="name" aria-describedby="err-contact-name" required>
+                <p class="field-error" id="err-contact-name" aria-live="polite"></p>
               </div>
               <div class="form-group">
                 <label class="form-label" for="contact-email">Email Address</label>
-                <input type="email" id="contact-email" class="form-input" placeholder="you@example.com" maxlength="254" autocomplete="email" required>
+                <input type="email" id="contact-email" class="form-input" inputmode="email" placeholder="you@example.com" maxlength="254" autocomplete="email" aria-describedby="err-contact-email" required>
+                <p class="field-error" id="err-contact-email" aria-live="polite"></p>
               </div>
             </div>
             <div class="form-group">
               <label class="form-label" for="contact-subject">Subject</label>
-              <input type="text" id="contact-subject" class="form-input" placeholder="What is this regarding?" minlength="4" maxlength="200" required>
+              <input type="text" id="contact-subject" class="form-input" placeholder="What is this regarding?" minlength="4" maxlength="200" autocomplete="off" aria-describedby="err-contact-subject" required>
+              <p class="field-error" id="err-contact-subject" aria-live="polite"></p>
             </div>
             <div class="form-group">
               <label class="form-label" for="contact-message">Message</label>
-              <textarea id="contact-message" class="form-textarea" placeholder="Write your message here..." minlength="20" maxlength="10000" required></textarea>
+              <textarea id="contact-message" class="form-textarea" placeholder="Write your message here..." minlength="20" maxlength="10000" aria-describedby="err-contact-message" required></textarea>
+              <p class="field-error" id="err-contact-message" aria-live="polite"></p>
             </div>
-            <button id="contact-submit" type="submit" class="btn-primary w-full py-3 rounded-xl text-sm font-semibold text-white flex items-center justify-center gap-2">
+            <button id="contact-submit" type="submit" class="btn-primary w-full py-3 rounded-xl text-sm font-semibold text-white flex items-center justify-center gap-2 min-h-[44px]">
               <i class="fa-solid fa-paper-plane"></i> Send Message
             </button>
 
-            <!-- Success message -->
-            <div id="form-success" class="mt-4 items-center gap-2 px-4 py-3 rounded-xl text-sm" role="status" aria-live="polite" style="display:none;background:rgba(5,150,105,.1);color:#059669">
+            <!-- Success / Error messages -->
+            <div id="form-success" class="mt-4 items-center gap-2 px-4 py-3 rounded-xl text-sm" role="status" aria-live="polite" style="display:none;background:rgba(5,150,105,.1);color:#047857">
               <i class="fa-solid fa-circle-check"></i>
               <span>Thank you! Your message has been received. We'll get back to you soon.</span>
+            </div>
+            <div id="form-error" class="mt-4 items-center gap-2 px-4 py-3 rounded-xl text-sm" role="alert" style="display:none;background:#fef2f2;color:#b91c1c;border:1px solid #fecaca">
+              <i class="fa-solid fa-triangle-exclamation"></i>
+              <span id="form-error-text">Please fix the errors highlighted above.</span>
             </div>
           </form>
           <p class="mt-4 text-center text-xs" style="color:#5B6575">

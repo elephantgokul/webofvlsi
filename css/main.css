@@ -254,14 +254,25 @@ body.home-page #site-header:not(.is-scrolled) .nav-link:hover {
   color: var(--signal-cyan);
 }
 
+body.menu-open {
+  overflow: hidden;
+}
+
 /* Mobile menu panel */
 #mobile-menu {
   max-height: 0;
   overflow: hidden;
-  transition: max-height 0.35s ease;
+  visibility: hidden;
+  transition: max-height 0.35s ease, visibility 0s linear 0.35s;
 }
 #mobile-menu.is-open {
-  max-height: 520px;
+  max-height: min(560px, calc(100vh - 64px));
+  max-height: min(560px, calc(100dvh - 64px));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  visibility: visible;
+  transition: max-height 0.35s ease, visibility 0s;
 }
 
 /* =========================================================================
@@ -1197,9 +1208,21 @@ body.home-page #site-header:not(.is-scrolled) .nav-link:hover {
   box-shadow: 0 0 0 3px rgba(22, 82, 196, 0.15);
 }
 .input-field::placeholder { color: var(--clr-text-muted); }
+.form-input.input-error,
+.form-textarea.input-error,
 .input-field.input-error { border-color: #dc2626; }
+.form-input.input-ok,
+.form-textarea.input-ok,
 .input-field.input-ok { border-color: #059669; }
 .field-error { color: #dc2626; font-size: 0.75rem; margin-top: 0.35rem; }
+.field-error:empty { display: none; }
+@media (max-width: 767px) {
+  .form-input,
+  .form-textarea,
+  .input-field {
+    font-size: 1rem;
+  }
+}
 
 /* =========================================================================
    RESEARCH & STAT CARDS

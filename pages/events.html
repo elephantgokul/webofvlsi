@@ -151,16 +151,35 @@
 <script>
 AOS.init({duration:400,once:true,offset:40,easing:"cubic-bezier(0.2,0,0,1)"});
 
+var cachedPageEvents = [];
+
+function renderEventsErrorBlock(offline) {
+  var msg = offline
+    ? 'You appear to be offline — live updates could not be reached'
+    : 'Failed to load live events';
+  return '<div class="col-span-full events-error" style="color:#475569">' +
+    '<i class="fa-solid fa-triangle-exclamation text-3xl mb-3" style="color:#dc2626"></i>' +
+    '<p class="text-sm font-semibold" style="color:#0b1b33">' + msg + '</p>' +
+    '<p class="text-xs mt-1" style="color:#475569">Check your connection and retry.</p>' +
+    '<button type="button" class="retry-events-btn btn-primary mt-4 px-4 py-2.5 rounded-xl text-xs font-semibold text-white min-h-[44px]">Retry</button>' +
+    '</div>';
+}
+
 // Load events from shared data source / Supabase
 async function loadEventsPage() {
   try {
     var upcoming = await EventsManager.fetchEvents({ upcoming: true });
+    var upStatus = typeof EventsManager.getLastFetchStatus === 'function' ? EventsManager.getLastFetchStatus() : {};
     var past = await EventsManager.fetchEvents({ upcoming: false });
+    var pastStatus = typeof EventsManager.getLastFetchStatus === 'function' ? EventsManager.getLastFetchStatus() : {};
+    cachedPageEvents = upcoming.concat(past);
 
     // Render upcoming
     var upGrid = document.getElementById('upcoming-grid');
-    if (upcoming.length === 0) {
-      upGrid.innerHTML = '<div class="col-span-full events-empty"><i class="fa-solid fa-calendar-xmark text-4xl mb-3"></i><p class="text-sm font-medium">No upcoming events</p><p class="text-xs mt-1">Check back later for new events!</p></div>';
+    if (upcoming.length === 0 && (upStatus.offline || upStatus.supabaseError)) {
+      upGrid.innerHTML = renderEventsErrorBlock(upStatus.offline);
+    } else if (upcoming.length === 0) {
+      upGrid.innerHTML = '<div class="col-span-full events-empty" style="color:#475569"><i class="fa-solid fa-calendar-xmark text-4xl mb-3"></i><p class="text-sm font-medium" style="color:#0b1b33">No upcoming events</p><p class="text-xs mt-1">Check back later for new events!</p></div>';
     } else {
       upGrid.innerHTML = upcoming.map(function(ev, i) {
         return EventsManager.renderEventCard(ev, i);
@@ -171,8 +190,10 @@ async function loadEventsPage() {
 
     // Render past
     var pastGrid = document.getElementById('past-grid');
-    if (past.length === 0) {
-      pastGrid.innerHTML = '<div class="col-span-full events-empty"><i class="fa-solid fa-calendar-xmark text-4xl mb-3"></i><p class="text-sm font-medium">No past events</p></div>';
+    if (past.length === 0 && (pastStatus.offline || pastStatus.supabaseError)) {
+      pastGrid.innerHTML = renderEventsErrorBlock(pastStatus.offline);
+    } else if (past.length === 0) {
+      pastGrid.innerHTML = '<div class="col-span-full events-empty" style="color:#475569"><i class="fa-solid fa-calendar-xmark text-4xl mb-3"></i><p class="text-sm font-medium" style="color:#0b1b33">No past events</p></div>';
     } else {
       pastGrid.innerHTML = past.map(function(ev, i) {
         return EventsManager.renderEventCard(ev, i);
@@ -184,10 +205,11 @@ async function loadEventsPage() {
     if (typeof AOS !== 'undefined') AOS.refreshHard();
   } catch (err) {
     console.error('[Events Page] Error loading events:', err);
-    var grid = document.getElementById('upcoming-grid');
-    if (grid) {
-      grid.innerHTML = '<div class="col-span-full events-error"><i class="fa-solid fa-triangle-exclamation text-3xl mb-3"></i><p class="text-sm font-medium">Failed to load events</p><p class="text-xs mt-1" style="color:#aab4c8">Please try again later</p></div>';
-    }
+    var errHtml = renderEventsErrorBlock(typeof navigator !== 'undefined' && navigator.onLine === false);
+    ['upcoming-grid', 'past-grid'].forEach(function(id) {
+      var grid = document.getElementById(id);
+      if (grid) grid.innerHTML = errHtml;
+    });
   }
 }
 
@@ -202,13 +224,19 @@ function switchEvTab(which){
 
 // Click to open detail modal for events
 document.addEventListener('click', function(e) {
+  var retryBtn = e.target.closest('.retry-events-btn');
+  if (retryBtn) {
+    loadEventsPage();
+    return;
+  }
   var card = e.target.closest('.ev-card');
   if (!card) return;
   // If user clicked an external registration link or explicit detail page link, don't open modal
   if (e.target.closest('a')) return;
 
   var id = card.getAttribute('data-event-id');
-  var ev = (window.EVENTS_DATA || []).find(function(item) { return item.id === id; });
+  var ev = cachedPageEvents.find(function(item) { return String(item.id) === String(id); }) ||
+    (window.EVENTS_DATA || []).find(function(item) { return String(item.id) === String(id); });
   if (ev && window.DeptModal && typeof window.DeptModal.openEvent === 'function') {
     var modalData = {
       title: ev.title,

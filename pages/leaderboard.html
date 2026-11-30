@@ -86,8 +86,8 @@
     <div class="surface-card p-6 mb-8" style="border:1px solid var(--clr-border)">
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
         <div class="flex flex-wrap items-center gap-3">
-          <label for="year-filter" class="text-sm font-medium" style="color:var(--clr-text-secondary)">Filter by Year:</label>
-          <div class="flex gap-2" role="group" aria-label="Year filter">
+          <span id="year-filter-label" class="text-sm font-medium" style="color:var(--clr-text-secondary)">Filter by Year:</span>
+          <div class="flex flex-wrap gap-2" role="group" aria-labelledby="year-filter-label">
             <button class="filter-btn active px-4 py-2 rounded-xl text-sm font-medium" data-year="all" aria-pressed="true">All Years</button>
             <button class="filter-btn px-4 py-2 rounded-xl text-sm font-medium" data-year="I" aria-pressed="false">I Year</button>
             <button class="filter-btn px-4 py-2 rounded-xl text-sm font-medium" data-year="II" aria-pressed="false">II Year</button>

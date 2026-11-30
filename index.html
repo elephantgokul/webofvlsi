@@ -418,7 +418,7 @@
         </div>
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="homepage-events-grid">
           <!-- Dynamically loaded by events-manager.js -->
-          <div class="col-span-full text-center py-12" style="color:#aab4c8">
+          <div class="col-span-full text-center py-12" style="color:#475569">
             <i class="fa-solid fa-spinner fa-spin text-2xl mb-3" style="display:block"></i>
             <p class="text-sm">Loading events...</p>
           </div>
@@ -705,17 +705,69 @@
           });
         };
 
+        var homepageFetchedEvents = [];
+
+        function renderHomepageEventsError(grid, offline) {
+          var msg = offline
+            ? 'You appear to be offline. Live event updates could not be reached.'
+            : 'Unable to load upcoming events right now.';
+          grid.innerHTML = '<div class="col-span-full text-center py-10 px-4 rounded-2xl" style="background:#f8fafc;border:1px solid #e2e8f0;color:#475569">' +
+            '<i class="fa-solid fa-triangle-exclamation text-3xl mb-3" style="display:block;color:#dc2626"></i>' +
+            '<p class="text-sm font-semibold" style="color:#0b1b33">' + msg + '</p>' +
+            '<div class="mt-4 flex flex-wrap items-center justify-center gap-3">' +
+            '<button type="button" id="retry-homepage-events" class="btn-primary text-xs font-semibold text-white px-4 py-2.5 rounded-xl min-h-[44px]">Retry</button>' +
+            '<a href="pages/events.html" class="text-xs font-semibold underline px-3 py-2.5 min-h-[44px] inline-flex items-center" style="color:#1652c4">View Events Archive</a>' +
+            '</div></div>';
+        }
+
         // Load upcoming events on homepage
         async function loadHomepageEvents() {
           var grid = document.getElementById('homepage-events-grid');
           if (!grid || typeof EventsManager === 'undefined') return;
-          var fetchedEvents = [];
+          if (!grid.dataset.eventsBound) {
+            grid.dataset.eventsBound = '1';
+            grid.addEventListener('click', async function(e) {
+              var retryBtn = e.target.closest('#retry-homepage-events');
+              if (retryBtn) {
+                grid.innerHTML = '<div class="col-span-full text-center py-12" style="color:#475569"><i class="fa-solid fa-spinner fa-spin text-2xl mb-3" style="display:block"></i><p class="text-sm">Retrying...</p></div>';
+                loadHomepageEvents();
+                return;
+              }
+              var card = e.target.closest('.ev-card');
+              if (!card || e.target.closest('a')) return;
+              var id = card.getAttribute('data-event-id');
+              if (!id) return;
+              var ev = homepageFetchedEvents.find(function(item) { return String(item.id) === String(id); }) ||
+                (window.EVENTS_DATA || []).find(function(item) { return String(item.id) === String(id); });
+              if (!ev && typeof EventsManager.fetchEventById === 'function') {
+                try { ev = await EventsManager.fetchEventById(id); } catch (_) {}
+              }
+              if (ev && window.DeptModal && typeof window.DeptModal.openEvent === 'function') {
+                var modalData = {
+                  title: ev.title,
+                  badge: ev.event_type || 'Conducted by Department',
+                  date: ev.dateLabel || (ev.day + ' ' + ev.month + ' ' + ev.year),
+                  venue: ev.venue || 'VLSI Research Lab, Sri Shakthi Tech Park',
+                  coordinator: ev.coordinator || 'Department Faculty Coordinator',
+                  descriptionHtml: '<div class="space-y-3 text-xs leading-relaxed text-slate-600"><p>' + esc(ev.description || ev.desc || '') + '</p>' +
+                    ((ev.highlights && Array.isArray(ev.highlights)) ? ('<h4 class="font-bold text-slate-800 mt-4 mb-2">Key Highlights:</h4><ul class="list-disc pl-5 space-y-1">' + ev.highlights.map(function(h){ return '<li>' + esc(h) + '</li>'; }).join('') + '</ul>') : '') +
+                    ((ev.outcomes && Array.isArray(ev.outcomes)) ? ('<h4 class="font-bold text-slate-800 mt-4 mb-2">Learning Outcomes:</h4><ul class="list-disc pl-5 space-y-1">' + ev.outcomes.map(function(o){ return '<li>' + esc(o) + '</li>'; }).join('') + '</ul>') : '') +
+                    '</div>'
+                };
+                window.DeptModal.openEvent(modalData);
+              }
+            });
+          }
+
           try {
             var events = await EventsManager.fetchEvents({ upcoming: true });
-            fetchedEvents = Array.isArray(events) ? events : [];
-            var display = fetchedEvents.slice(0, 3);
-            if (display.length === 0) {
-              grid.innerHTML = '<div class="col-span-full text-center py-10" style="color:#aab4c8"><i class="fa-solid fa-calendar-check text-3xl mb-3" style="display:block"></i><p class="text-sm">No upcoming events scheduled</p><p class="text-xs mt-1">Event schedules are updated as dates are announced</p></div>';
+            homepageFetchedEvents = Array.isArray(events) ? events : [];
+            var status = typeof EventsManager.getLastFetchStatus === 'function' ? EventsManager.getLastFetchStatus() : {};
+            var display = homepageFetchedEvents.slice(0, 3);
+            if (display.length === 0 && (status.offline || status.supabaseError)) {
+              renderHomepageEventsError(grid, status.offline);
+            } else if (display.length === 0) {
+              grid.innerHTML = '<div class="col-span-full text-center py-10" style="color:#475569"><i class="fa-solid fa-calendar-check text-3xl mb-3" style="display:block;color:#1652c4"></i><p class="text-sm font-medium" style="color:#0b1b33">No upcoming events scheduled</p><p class="text-xs mt-1">Event schedules are updated as dates are announced. <a href="pages/events.html" class="underline font-semibold" style="color:#1652c4">Browse past events</a>.</p></div>';
             } else {
               grid.innerHTML = display.map(function (ev, i) {
                 return EventsManager.renderEventCard(ev, i);
@@ -724,33 +776,8 @@
             if (typeof AOS !== 'undefined') AOS.refreshHard();
           } catch (err) {
             console.warn('[Homepage] Events load error:', err);
-            grid.innerHTML = '<div class="col-span-full text-center py-10" style="color:#aab4c8"><p class="text-sm">Events will appear here once configured.</p></div>';
+            renderHomepageEventsError(grid, typeof navigator !== 'undefined' && navigator.onLine === false);
           }
-          grid.addEventListener('click', async function(e) {
-            var card = e.target.closest('.ev-card');
-            if (!card || e.target.closest('a')) return;
-            var id = card.getAttribute('data-event-id');
-            if (!id) return;
-            var ev = fetchedEvents.find(function(item) { return String(item.id) === String(id); }) ||
-              (window.EVENTS_DATA || []).find(function(item) { return String(item.id) === String(id); });
-            if (!ev && typeof EventsManager.fetchEventById === 'function') {
-              try { ev = await EventsManager.fetchEventById(id); } catch (_) {}
-            }
-            if (ev && window.DeptModal && typeof window.DeptModal.openEvent === 'function') {
-              var modalData = {
-                title: ev.title,
-                badge: ev.event_type || 'Conducted by Department',
-                date: ev.dateLabel || (ev.day + ' ' + ev.month + ' ' + ev.year),
-                venue: ev.venue || 'VLSI Research Lab, Sri Shakthi Tech Park',
-                coordinator: ev.coordinator || 'Department Faculty Coordinator',
-                descriptionHtml: '<div class="space-y-3 text-xs leading-relaxed text-slate-600"><p>' + esc(ev.description || ev.desc || '') + '</p>' +
-                  ((ev.highlights && Array.isArray(ev.highlights)) ? ('<h4 class="font-bold text-slate-800 mt-4 mb-2">Key Highlights:</h4><ul class="list-disc pl-5 space-y-1">' + ev.highlights.map(function(h){ return '<li>' + esc(h) + '</li>'; }).join('') + '</ul>') : '') +
-                  ((ev.outcomes && Array.isArray(ev.outcomes)) ? ('<h4 class="font-bold text-slate-800 mt-4 mb-2">Learning Outcomes:</h4><ul class="list-disc pl-5 space-y-1">' + ev.outcomes.map(function(o){ return '<li>' + esc(o) + '</li>'; }).join('') + '</ul>') : '') +
-                  '</div>'
-              };
-              window.DeptModal.openEvent(modalData);
-            }
-          });
         }
 
         // Populate news from site-data.js
