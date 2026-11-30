@@ -209,9 +209,16 @@ window.safeUrl = safeUrl;
 
 /* ---- Back to top button --------------------------------------------------- */
 (function backToTop() {
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const scrollTopFn = () => {
+    window.scrollTo({ top: 0, behavior: prefersReducedMotion.matches ? "auto" : "smooth" });
+  };
+  document.querySelectorAll(".footer-back-to-top").forEach((el) => {
+    el.addEventListener("click", scrollTopFn);
+  });
+
   const btn = document.getElementById("back-to-top");
   if (!btn) return;
-  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
   let bttTicking = false;
   function toggle() {
@@ -225,14 +232,7 @@ window.safeUrl = safeUrl;
   }
   btn.classList.toggle("is-visible", window.scrollY > 500);
   window.addEventListener("scroll", toggle, { passive: true });
-
-  const scrollTopFn = () => {
-    window.scrollTo({ top: 0, behavior: prefersReducedMotion.matches ? "auto" : "smooth" });
-  };
   btn.addEventListener("click", scrollTopFn);
-  document.querySelectorAll(".footer-back-to-top").forEach((el) => {
-    el.addEventListener("click", scrollTopFn);
-  });
 })();
 
 /* ---- Footer year ----------------------------------------------------------- */
