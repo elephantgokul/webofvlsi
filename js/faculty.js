@@ -153,7 +153,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         card.innerHTML = `
           <div class="h-44 flex items-center justify-center relative" style="background:${outerBg}">
             <div class="relative w-24 h-24 rounded-full overflow-hidden border-2 border-white shadow-md bg-white">
-              <img src="${escapeHtml(photoSrc)}" alt="${escapeHtml(fac.name)}" loading="lazy" decoding="async" class="w-full h-full object-cover" data-fallback="${escapeHtml(localFallback)}" onerror="if(this.dataset.fallback && this.src !== this.dataset.fallback){ this.src = this.dataset.fallback; } else { this.onerror=null; this.src='../assets/images/department_logo.png'; }">
+              <img src="${escapeHtml(photoSrc)}" alt="${escapeHtml(fac.name)}" loading="lazy" decoding="async" class="w-full h-full object-cover" data-fallback="${escapeHtml(localFallback)}" onerror="if(this.dataset.fallback && !this.dataset.tried && this.src !== this.dataset.fallback){ this.dataset.tried='1'; this.src = this.dataset.fallback; } else { this.onerror=null; this.src='../assets/images/department_logo.png'; }">
             </div>
             <span class="absolute top-3 right-3 px-2.5 py-1 rounded-lg text-[11px] font-mono font-medium" style="background:${badgeBg};color:${badgeColor}">${escapeHtml(designationLabel)}</span>
           </div>

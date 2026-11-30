@@ -63,7 +63,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
         const photoHtml = `
             <div class="relative w-40 h-40 rounded-full overflow-hidden mx-auto mb-4 border-4 border-blue-600 shadow-md bg-white">
-                <img src="${escapeHtml(photoSrc)}" alt="${escapeHtml(hod.name)}" class="w-full h-full object-cover" data-fallback="${escapeHtml(localFallback)}" onerror="if(this.dataset.fallback && this.src !== this.dataset.fallback){ this.src = this.dataset.fallback; } else { this.onerror=null; this.src='../assets/images/department_logo.png'; }">
+                <img src="${escapeHtml(photoSrc)}" alt="${escapeHtml(hod.name)}" class="w-full h-full object-cover" data-fallback="${escapeHtml(localFallback)}" onerror="if(this.dataset.fallback && !this.dataset.tried && this.src !== this.dataset.fallback){ this.dataset.tried='1'; this.src = this.dataset.fallback; } else { this.onerror=null; this.src='../assets/images/department_logo.png'; }">
             </div>
         `;
 
