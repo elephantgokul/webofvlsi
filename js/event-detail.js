@@ -40,7 +40,42 @@
   function addParticipation(root, label, value) {
     var row = add(root, element('div', 'ed-participation-row'));
     add(row, element('span', '', label));
-    add(row, element('strong', '', value === null || value === undefined ? 'Pending' : String(value)));
+    return add(row, element('strong', '', value === null || value === undefined ? 'Pending' : String(value)));
+  }
+
+  function renderStudentParticipantsPanel(detailsRoot, event, rows, error) {
+    var existing = document.getElementById('ed-student-participants-panel');
+    if (existing) existing.remove();
+
+    var ui = window.StudentAchievementsUI;
+    var section = element('section', 'ed-panel');
+    section.id = 'ed-student-participants-panel';
+    add(section, element('h2', '', 'Participating students & awardees'));
+
+    if (error) {
+      add(section, element('p', 'ed-empty-list', 'Unable to load student records right now.'));
+      add(detailsRoot, section);
+      return;
+    }
+
+    if (!Array.isArray(rows) || rows.length === 0) {
+      return;
+    }
+
+    if (event.id === 'nptel-certification-2026' && ui) {
+      var wrapper = add(section, element('div'));
+      wrapper.innerHTML = ui.renderNptelModalHtml(rows);
+      add(detailsRoot, section);
+      return;
+    }
+
+    var list = add(section, element('ul', 'ed-list'));
+    rows.forEach(function (r) {
+      var label = r.name || 'Student';
+      if (r.award_title) label += ' \u2014 ' + r.award_title;
+      add(list, element('li', '', label));
+    });
+    add(detailsRoot, section);
   }
 
   function validPhotos(event) {
@@ -139,13 +174,37 @@
     var participation = add(overview, element('section', 'ed-panel'));
     add(participation, element('h2', '', 'Participation'));
     var participationRows = add(participation, element('div', 'ed-participation'));
-    addParticipation(participationRows, 'Students', event.students);
+    var canFetchStudents = typeof window.fetchStudentAchievements === 'function' && Boolean(event.id);
+    var studentsCountEl = addParticipation(
+      participationRows,
+      'Students',
+      canFetchStudents ? 'Loading...' : event.students
+    );
     addParticipation(participationRows, 'Staff', event.staffLabel || event.staff);
 
     var details = add(root, element('div', 'ed-detail-sections'));
     renderList(details, 'Key highlights', event.highlights);
     renderList(details, 'Learning outcomes', event.outcomes);
     renderGallery(root, validPhotos(event));
+
+    if (canFetchStudents) {
+      window.fetchStudentAchievements(event.id).then(function (res) {
+        if (!document.body.contains(studentsCountEl)) return;
+        var rows = (res && Array.isArray(res.data)) ? res.data : [];
+        if (res && res.error) {
+          studentsCountEl.textContent = (event.students !== undefined && event.students !== null)
+            ? String(event.students)
+            : 'Unavailable';
+        } else if (rows.length > 0) {
+          studentsCountEl.textContent = String(rows.length);
+        } else {
+          studentsCountEl.textContent = (event.students !== undefined && event.students !== null)
+            ? String(event.students)
+            : '0';
+        }
+        renderStudentParticipantsPanel(details, event, rows, res ? res.error : null);
+      });
+    }
 
     var back = add(root, element('a', 'ec-back-link', '← Back to Events Conducted'));
     back.href = 'events-conducted.html';
