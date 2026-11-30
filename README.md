@@ -15,12 +15,12 @@ The website serves as the primary informational hub for the department, providin
 ## Technology Stack
 
 - Markup: Semantic HTML5 with light-theme styling and accessibility metadata
-- Styling: Tailwind CSS (CDN-delivered), custom CSS design tokens (`css/main.css`, `css/spatial.css`, `css/events-conducted.css`)
+- Styling: Compiled static Tailwind CSS (`css/tailwind.min.css`), custom CSS design tokens (`css/main.css`, `css/spatial.css`, `css/events-conducted.css`)
 - Scripting: Vanilla ECMAScript (no runtime framework dependencies)
 - Icons: Font Awesome 6
 - Animations: AOS (Animate on Scroll)
 - Backend: Supabase (PostgreSQL, Supabase Auth, Row-Level Security, Storage Buckets)
-- Caching: Service Worker (`sw.js`) with cache busting (`vlsi-v21`)
+- Caching: Service Worker (`sw.js`) with cache busting (`vlsi-v27`)
 - Hosting: Static web server / GitHub Pages
 
 ## Directory Structure
@@ -41,7 +41,7 @@ The website serves as the primary informational hub for the department, providin
 │   ├── spatial.css            # Spatial navigation and interaction styles
 │   └── events-conducted.css   # Archive styling for past event reports
 ├── data/                      # Client-side data stores
-│   ├── events-data.js         # Canonical unified event archive (22 events)
+│   ├── events-data.js         # Canonical unified event archive (21 events)
 │   ├── events-conducted.js    # Compatibility wrapper for activity reports
 │   ├── gallery-static.js      # Static gallery fallback
 │   └── site-data.js           # Static site configuration
