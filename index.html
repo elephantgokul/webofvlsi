@@ -698,13 +698,21 @@
   <!-- Homepage dynamic sections -->
   <script>
       (function () {
+        var esc = window.escapeHtml || function (v) {
+          return (v == null ? '' : String(v)).replace(/[&<>"']/g, function (c) {
+            return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+          });
+        };
+
         // Load upcoming events on homepage
         async function loadHomepageEvents() {
           var grid = document.getElementById('homepage-events-grid');
           if (!grid || typeof EventsManager === 'undefined') return;
+          var fetchedEvents = [];
           try {
             var events = await EventsManager.fetchEvents({ upcoming: true });
-            var display = events.slice(0, 3);
+            fetchedEvents = Array.isArray(events) ? events : [];
+            var display = fetchedEvents.slice(0, 3);
             if (display.length === 0) {
               grid.innerHTML = '<div class="col-span-full text-center py-10" style="color:#aab4c8"><i class="fa-solid fa-calendar-check text-3xl mb-3" style="display:block"></i><p class="text-sm">No upcoming events scheduled</p><p class="text-xs mt-1">Event schedules are updated as dates are announced</p></div>';
             } else {
@@ -717,21 +725,26 @@
             console.warn('[Homepage] Events load error:', err);
             grid.innerHTML = '<div class="col-span-full text-center py-10" style="color:#aab4c8"><p class="text-sm">Events will appear here once configured.</p></div>';
           }
-          grid.addEventListener('click', function(e) {
+          grid.addEventListener('click', async function(e) {
             var card = e.target.closest('.ev-card');
             if (!card || e.target.closest('a')) return;
             var id = card.getAttribute('data-event-id');
-            var ev = (window.EVENTS_DATA || []).find(function(item) { return item.id === id; });
+            if (!id) return;
+            var ev = fetchedEvents.find(function(item) { return String(item.id) === String(id); }) ||
+              (window.EVENTS_DATA || []).find(function(item) { return String(item.id) === String(id); });
+            if (!ev && typeof EventsManager.fetchEventById === 'function') {
+              try { ev = await EventsManager.fetchEventById(id); } catch (_) {}
+            }
             if (ev && window.DeptModal && typeof window.DeptModal.openEvent === 'function') {
               var modalData = {
                 title: ev.title,
                 badge: ev.event_type || 'Conducted by Department',
                 date: ev.dateLabel || (ev.day + ' ' + ev.month + ' ' + ev.year),
                 venue: ev.venue || 'VLSI Research Lab, Sri Shakthi Tech Park',
-                coordinator: 'Department Faculty Coordinator',
-                descriptionHtml: '<div class="space-y-3 text-xs leading-relaxed text-slate-600"><p>' + (ev.description || '') + '</p>' +
-                  ((ev.highlights && Array.isArray(ev.highlights)) ? ('<h4 class="font-bold text-slate-800 mt-4 mb-2">Key Highlights:</h4><ul class="list-disc pl-5 space-y-1">' + ev.highlights.map(function(h){ return '<li>' + h + '</li>'; }).join('') + '</ul>') : '') +
-                  ((ev.outcomes && Array.isArray(ev.outcomes)) ? ('<h4 class="font-bold text-slate-800 mt-4 mb-2">Learning Outcomes:</h4><ul class="list-disc pl-5 space-y-1">' + ev.outcomes.map(function(o){ return '<li>' + o + '</li>'; }).join('') + '</ul>') : '') +
+                coordinator: ev.coordinator || 'Department Faculty Coordinator',
+                descriptionHtml: '<div class="space-y-3 text-xs leading-relaxed text-slate-600"><p>' + esc(ev.description || ev.desc || '') + '</p>' +
+                  ((ev.highlights && Array.isArray(ev.highlights)) ? ('<h4 class="font-bold text-slate-800 mt-4 mb-2">Key Highlights:</h4><ul class="list-disc pl-5 space-y-1">' + ev.highlights.map(function(h){ return '<li>' + esc(h) + '</li>'; }).join('') + '</ul>') : '') +
+                  ((ev.outcomes && Array.isArray(ev.outcomes)) ? ('<h4 class="font-bold text-slate-800 mt-4 mb-2">Learning Outcomes:</h4><ul class="list-disc pl-5 space-y-1">' + ev.outcomes.map(function(o){ return '<li>' + esc(o) + '</li>'; }).join('') + '</ul>') : '') +
                   '</div>'
               };
               window.DeptModal.openEvent(modalData);
