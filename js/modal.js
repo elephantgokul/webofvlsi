@@ -353,6 +353,48 @@
     });
   }
 
+  function renderModalStudentBlock(eventId, rows, container, centresEl, data) {
+    if (!container) return;
+    var ui = window.StudentAchievementsUI;
+    if (!ui) return;
+
+    if (!Array.isArray(rows) || rows.length === 0) {
+      container.innerHTML = '<p class="text-xs text-slate-400 italic">No student achievement records available.</p>';
+      return;
+    }
+
+    if (eventId === 'nptel-certification-2026') {
+      container.innerHTML = ui.renderNptelModalHtml(rows);
+      if (centresEl) {
+        var centres = ui.getUniqueCentres(rows);
+        if (centres.length) {
+          centresEl.innerHTML = '<strong>Exam Centres:</strong> ' + ui.escapeHtml(centres.join('; ')) + ' (FN = Forenoon, AN = Afternoon)';
+        }
+      }
+      var descCentresEl = document.getElementById('dept-modal-nptel-centres-desc');
+      if (descCentresEl) {
+        var uniqueCentres = ui.getUniqueCentres(rows);
+        if (uniqueCentres.length) {
+          descCentresEl.innerHTML = uniqueCentres.map(ui.escapeHtml).join(' &bull; ') + ' (FN = Forenoon, AN = Afternoon)';
+        }
+      }
+      return;
+    }
+
+    var mode = (data && data.renderMode) || 'names';
+    var label = (data && data.participantsLabel) || '';
+    var prefixHtml = label
+      ? '<p class="font-semibold text-slate-800 mb-1">' + label + '</p>'
+      : '';
+    var suffixText = (data && data.participantsSuffix) ? (' ' + ui.escapeHtml(data.participantsSuffix)) : '';
+    var listHtml = ui.renderFooterListHtml(rows, mode);
+    if (mode === 'neuromorphic' || mode === 'ncc-camps-body') {
+      container.innerHTML = prefixHtml + '<div class="text-xs leading-relaxed text-slate-700">' + listHtml + '</div>';
+    } else {
+      container.innerHTML = prefixHtml + '<p class="text-[11px] text-slate-500">' + listHtml + suffixText + '</p>';
+    }
+  }
+
   /**
    * Open Achievement Detail Modal (Uncropped image, full untruncated text, winners list)
    */
@@ -364,6 +406,7 @@
     var imageSrc = data.image ? String(data.image) : '';
     var fullDescription = data.descriptionHtml || ('<p class="dept-modal-text">' + escapeHtml(data.description || '') + '</p>');
     var participantsHtml = data.participantsHtml || '';
+    var eventId = data.eventId ? String(data.eventId).trim() : '';
 
     var achImages = Array.isArray(data.images)
       ? data.images.filter(Boolean)
@@ -376,7 +419,7 @@
       var gridCols = achImages.length >= 3 ? 'grid-cols-1 md:grid-cols-3' : 'grid-cols-1 sm:grid-cols-2';
       imageBlock = [
         '<div class="dept-modal-achievement-media grid ' + gridCols + ' gap-3 p-2 bg-slate-50 rounded-xl">',
-        achImages.map(function(item) {
+        achImages.map(function (item) {
           var src = typeof item === 'string' ? item : (item && item.src ? item.src : '');
           var alt = typeof item === 'object' && item && item.alt ? item.alt : title;
           return '  <div class="overflow-hidden rounded-lg bg-slate-100 flex items-center justify-center p-1"><img src="' + escapeHtml(src) + '" alt="' + escapeHtml(alt) + '" class="dept-modal-achievement-img w-full h-full object-contain" style="max-height:380px;object-fit:contain;" onerror="this.parentNode.style.display=\'none\';"></div>';
@@ -391,6 +434,34 @@
       ].join('\n');
     }
 
+    var ui = window.StudentAchievementsUI;
+    var cachedRows = (eventId && typeof window.getCachedStudentAchievements === 'function')
+      ? window.getCachedStudentAchievements(eventId)
+      : null;
+
+    var initialParticipantsBody = participantsHtml;
+    var needsAsyncFetch = false;
+    if (eventId && typeof window.fetchStudentAchievements === 'function') {
+      if (Array.isArray(cachedRows)) {
+        initialParticipantsBody = '';
+      } else {
+        initialParticipantsBody = ui ? ui.LOADING_HTML : 'Loading student details...';
+        needsAsyncFetch = true;
+      }
+    }
+
+    var showParticipantsSection = Boolean(eventId || participantsHtml);
+    var examCentresHtml = '';
+    if (eventId === 'nptel-certification-2026') {
+      var initialCentres = (Array.isArray(cachedRows) && ui) ? ui.getUniqueCentres(cachedRows) : [];
+      var centresText = initialCentres.length
+        ? (escapeHtml(initialCentres.join('; ')) + ' (FN = Forenoon, AN = Afternoon)')
+        : (data.examCentres ? escapeHtml(data.examCentres) : 'Loading exam centres...');
+      examCentresHtml = '    <div class="dept-modal-meta-item"><i class="fa-solid fa-building-columns"></i> <span id="dept-modal-exam-centres"><strong>Exam Centres:</strong> ' + centresText + '</span></div>';
+    } else if (data.examCentres) {
+      examCentresHtml = '    <div class="dept-modal-meta-item"><i class="fa-solid fa-building-columns"></i> <span><strong>Exam Centres:</strong> ' + escapeHtml(data.examCentres) + '</span></div>';
+    }
+
     var bodyHtml = [
       imageBlock,
       '<div class="p-1">',
@@ -399,16 +470,16 @@
       '    <div class="dept-modal-meta-item"><i class="fa-solid fa-trophy"></i> <span><strong>Category:</strong> ' + category + '</span></div>',
       '    <div class="dept-modal-meta-item"><i class="fa-solid fa-calendar-day"></i> <span><strong>Date:</strong> ' + date + '</span></div>',
       venue ? ('    <div class="dept-modal-meta-item"><i class="fa-solid fa-location-dot"></i> <span><strong>Venue:</strong> ' + venue + '</span></div>') : '',
-      data.examCentres ? ('    <div class="dept-modal-meta-item"><i class="fa-solid fa-building-columns"></i> <span><strong>Exam Centres:</strong> ' + escapeHtml(data.examCentres) + '</span></div>') : '',
+      examCentresHtml,
       '  </div>',
       '  <div class="dept-modal-section mt-5">',
       '    <h3 class="dept-modal-section-title"><i class="fa-solid fa-align-left"></i> Full Description & Highlights</h3>',
       '    ' + fullDescription,
       '  </div>',
-      participantsHtml ? [
+      showParticipantsSection ? [
         '  <div class="dept-modal-section mt-5">',
         '    <h3 class="dept-modal-section-title"><i class="fa-solid fa-users"></i> Awardees & Participants</h3>',
-        '    ' + participantsHtml,
+        '    <div id="dept-modal-participants-body" class="text-xs leading-relaxed text-slate-600">' + initialParticipantsBody + '</div>',
         '  </div>'
       ].join('\n') : '',
       '</div>'
@@ -418,6 +489,25 @@
       badge: '<span class="dept-badge-pill"><i class="fa-solid fa-award mr-1.5"></i>' + category + '</span>',
       body: bodyHtml
     });
+
+    if (eventId && typeof window.fetchStudentAchievements === 'function') {
+      var containerEl = document.getElementById('dept-modal-participants-body');
+      var centresEl = document.getElementById('dept-modal-exam-centres');
+      if (Array.isArray(cachedRows)) {
+        renderModalStudentBlock(eventId, cachedRows, containerEl, centresEl, data);
+      } else if (needsAsyncFetch) {
+        window.fetchStudentAchievements(eventId).then(function (res) {
+          var liveContainer = document.getElementById('dept-modal-participants-body');
+          var liveCentres = document.getElementById('dept-modal-exam-centres');
+          if (!liveContainer) return;
+          if (res && res.error) {
+            liveContainer.innerHTML = ui ? ui.errorHtml('Unable to load student details right now.') : 'Unable to load student details.';
+            return;
+          }
+          renderModalStudentBlock(eventId, (res && res.data) || [], liveContainer, liveCentres, data);
+        });
+      }
+    }
   }
 
   /**

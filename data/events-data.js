@@ -164,13 +164,13 @@
     "duration": "One Day",
     "venue": "SIET Campus LH 46",
     "theme": "Silicon Debugging Challenge",
-    "description": "Organized by TECKTORS featuring 3 competitive rounds: Boolean Logic, Circuit Challenge, and Debugging Arena. Staff Coordinator: Mrs. Priscilla Sophia; Student Coordinator: Subiksha L.",
+    "description": "Organized by TECKTORS featuring 3 competitive rounds: Boolean Logic, Circuit Challenge, and Debugging Arena. Staff Coordinator: Mrs. Priscilla Sophia.",
     "highlights": [
       "Organized by the TECKTORS student club under department guidance.",
       "Round 1: Boolean Logic & Combinational Analysis.",
       "Round 2: Circuit Challenge & Timing Analysis.",
       "Round 3: Debugging Arena — real-time hardware fault isolation.",
-      "Staff Coordinator: Mrs. Priscilla Sophia; Student Coordinator: Subiksha L."
+      "Staff Coordinator: Mrs. Priscilla Sophia."
     ],
     "outcomes": [
       "Tested participants on deep hardware understanding, logic synthesis bugs, and silicon diagnostic techniques."
@@ -415,14 +415,13 @@
     "description": "Students from the Department of EE-VLSI Design and Technology, Sri Shakthi Institute of Engineering and Technology, cleared the NPTEL national certification examinations held on 25 October 2026 in TCAD and \"AI driven Perception, Learning and Mapping for Drones\", with several students earning Elite, Silver and Gold certificates.",
     "highlights": [
       "NPTEL national certification examinations cleared on 25 October 2026 across multiple Coimbatore centres.",
-      "AI driven Perception, Learning and Mapping for Drones: Elite + Gold (Varsha V R - 91%), Elite + Silver (Subhashini N - 87%), and 5 Elite honours.",
-      "TCAD: Mohamed Jaim successfully passed with 55%.",
-      "12 third-year VLSI Design and Technology students successfully certified."
+      "AI driven Perception, Learning and Mapping for Drones: multiple Elite + Gold, Elite + Silver, and Elite honours.",
+      "TCAD: National certification cleared by department candidates."
     ],
     "outcomes": [
       "Demonstrated outstanding technical proficiency in autonomous drone perception, computer vision algorithms, and TCAD semiconductor device physics."
     ],
-    "students": 12,
+    "students": null,
     "staff": 0,
     "photos": [
       {
@@ -435,7 +434,7 @@
       },
       {
         "src": "../assets/images/achievements/nptel-tcad-mohamed-jaim.jpeg",
-        "alt": "NPTEL TCAD Certification - Mohamed Jaim"
+        "alt": "NPTEL TCAD Certification Poster"
       }
     ],
     "gallery": [
@@ -489,19 +488,17 @@
     "duration": "One Day",
     "venue": "Adishia College of Engineering, Kerala (IEEE CAS)",
     "theme": "Brain-Inspired Neuromorphic Computing",
-    "description": "IEEE CAS sponsored workshop on neuromorphic computing and bio-inspired VLSI architectures. Varsha VR won 1st Place in Circuit Design, Monika M 2nd Place in Quiz, Sasmitha S P 3rd Place in Paper Presentation, and Subiksha L 3rd Place in Innovation Showcase.",
+    "description": "IEEE CAS sponsored workshop on neuromorphic computing and bio-inspired VLSI architectures, where department students earned podium finishes across Circuit Design, Quiz, Paper Presentation, and Innovation Showcase tracks.",
     "highlights": [
       "IEEE Circuits and Systems Society (CAS) outreach programme.",
-      "Varsha VR secured 1st Place in the Brain-Inspired Circuit Design Challenge.",
-      "Monika M won 2nd Place in the VLSI Technical Quiz.",
-      "Sasmitha S P won 3rd Place in Paper Presentation.",
-      "Subiksha L won 3rd Place in the Innovation Showcase.",
-      "Participation certificates earned by Sri Ram M R, Tharun M, Manova M, and Sanjeev G H."
+      "1st Place secured in the Brain-Inspired Circuit Design Challenge.",
+      "2nd Place in the VLSI Technical Quiz and 3rd Place in Paper Presentation and Innovation Showcase.",
+      "Participation certificates earned by department student attendees."
     ],
     "outcomes": [
       "Students showcased national-level competitive excellence in neuromorphic circuit architectures and spike-based computation."
     ],
-    "students": 8,
+    "students": null,
     "staff": 0,
     "photos": [
       {
@@ -510,7 +507,7 @@
       },
       {
         "src": "../assets/images/achievements/neuromorphic_varsha.jpg",
-        "alt": "Varsha VR at the Neuromorphic VLSI Outreach Workshop"
+        "alt": "Student awardee at the Neuromorphic VLSI Outreach Workshop"
       }
     ],
     "gallery": [
@@ -626,16 +623,15 @@
     "duration": "Two Days",
     "venue": "Coimbatore",
     "theme": "Applied AI & Hardware Acceleration",
-    "description": "Student team comprising Dharun Prasanna R, Jeevanandham B, and Sundaresh M received Special Mention for their innovative project 'Roleup' (Agentic AI for Career Growth and Development).",
+    "description": "Department student team received Special Mention distinction for their innovative project 'Roleup' (Agentic AI for Career Growth and Development).",
     "highlights": [
       "Two-day competitive hackathon focused on applied AI solutions.",
-      "Project 'Roleup' won Special Mention distinction.",
-      "Team members: Dharun Prasanna R, Jeevanandham B, Sundaresh M."
+      "Project 'Roleup' won Special Mention distinction."
     ],
     "outcomes": [
       "Demonstrated state-of-the-art capability in deploying agentic AI architectures for career growth."
     ],
-    "students": 3,
+    "students": null,
     "staff": 0,
     "photos": [
       {
@@ -699,9 +695,9 @@
     "duration": "Symposium",
     "venue": "IIT Madras",
     "theme": "RISC-V Microarchitecture",
-    "description": "Department student delegation including Subiksha L and Kavya M participated in advanced RISC-V architectural sessions and discussions at IIT Madras.",
+    "description": "Department student delegation participated in advanced RISC-V architectural sessions and discussions at IIT Madras.",
     "highlights": [
-      "Delegation including Subiksha L and Kavya M.",
+      "Department student delegation attended advanced RISC-V sessions.",
       "Technical engagement with IIT Madras processor design teams.",
       "Exploration of open-source RISC-V SoC customization."
     ],
