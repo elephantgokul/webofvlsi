@@ -37,7 +37,7 @@
     integrity="sha384-t1nt8BQoYMLFN5p42tRAtuAAFQaCQODekUVeKKZrEnEyp4H2R0RHFz0KWpmj7i8g" crossorigin="anonymous" />
 
   <!-- Tailwind CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/tailwind.min.css"/>
 
   <!-- AOS -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css"
@@ -51,40 +51,6 @@
   <link rel="stylesheet" href="css/main.css" />
   <link rel="stylesheet" href="css/spatial.css" />
   <script src="js/spatial.js" defer></script>
-
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            'ink-navy': '#0f172a',
-            'ink-light': '#1e293b',
-            'circuit-blue': '#1652c4',
-            'circuit-dark': '#0f3d99',
-            'signal-cyan': '#1652c4',
-            mist: '#f8fafc',
-            accent: '#1652c4',
-            surface: '#ffffff',
-            'surface-2': '#f8fafc',
-            default: '#5b6478',
-          },
-          fontFamily: {
-            display: ['"Inter"', 'sans-serif'],
-            body: ['"Inter"', 'sans-serif'],
-            mono: ['"Inter"', 'sans-serif'],
-          },
-          borderRadius: { 'lg': '16px', 'xl': '24px', '2xl': '32px', '3xl': '40px', '4xl': '48px', '5xl': '56px', 'full': '9999px' },
-          boxShadow: {
-            'sm': '0 1px 2px rgba(15, 23, 42, 0.05)',
-            DEFAULT: '0 1px 3px rgba(15, 23, 42, 0.08)',
-            'md': '0 4px 12px -2px rgba(15, 23, 42, 0.08)',
-            'lg': '0 10px 24px -6px rgba(15, 23, 42, 0.08)',
-            'xl': '0 20px 32px -8px rgba(15, 23, 42, 0.08)',
-          }
-        }
-      }
-    }
-  </script>
 </head>
 
 <body class="font-body antialiased text-ink-navy bg-white">
