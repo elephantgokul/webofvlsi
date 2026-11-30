@@ -90,7 +90,7 @@
     <div class="max-w-screen-xl mx-auto px-5 lg:px-8">
 
       <!-- Filter + search -->
-      <div class="flex flex-wrap items-center gap-3 mb-10" data-aos="fade-up">
+      <div id="news-controls" class="flex flex-wrap items-center gap-3 mb-10" data-aos="fade-up">
         <div class="relative flex-1" style="min-width:200px;max-width:320px">
           <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-xs" style="color:#5b6478"></i>
           <input type="search" id="news-search" placeholder="Search news…"
@@ -114,7 +114,14 @@
       <!-- News grid -->
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="news-grid"></div>
 
-      <p class="text-center mt-10 text-xs font-mono" id="news-empty" style="color:#5b6478;display:none">No news found.</p>
+      <div id="news-empty" class="surface-card rounded-2xl p-10 text-center max-w-lg mx-auto my-6 border" style="display:none;border-color:#e2e8f0">
+        <div class="w-12 h-12 rounded-2xl flex items-center justify-center mx-auto mb-4" style="background:#f0f4ff;color:#1652c4">
+          <i class="fa-solid fa-newspaper text-xl" aria-hidden="true"></i>
+        </div>
+        <h2 class="font-display font-bold text-lg mb-2" style="color:#0b1b33" id="news-empty-title">No updates yet</h2>
+        <p class="text-sm leading-relaxed" style="color:#5b6478" id="news-empty-desc">Department announcements, research milestones, and press updates will appear here once published.</p>
+        <button type="button" id="news-reset-filters" class="btn-primary mt-5 px-4 py-2.5 rounded-xl text-xs font-semibold text-white min-h-[44px]" style="display:none">Reset filters</button>
+      </div>
     </div>
   </section>
 </main>
@@ -157,7 +164,7 @@
       <div>
         <h2 class="font-display font-semibold text-sm text-slate-900 mb-4">Contact</h2>
         <ul class="space-y-3 text-xs">
-          <li class="flex items-start gap-2"><i class="fa-solid fa-location-dot mt-0.5" style="color:#1652c4"></i>Sri Shakthi Institute of Engineering and Technology, Coimbatore, Tamil Nadu</li>
+          <li class="flex items-start gap-2"><i class="fa-solid fa-location-dot mt-0.5" style="color:#1652c4"></i>Sri Shakthi Institute of Engineering and Technology, Sri Shakthi Nagar, L&amp;T By-Pass, Chinniyampalayam Post, Coimbatore - 641062, Tamil Nadu, India</li>
           <li class="flex items-center gap-2"><i class="fa-solid fa-envelope" style="color:#1652c4"></i>hodvlsi@siet.ac.in</li>
           <li class="flex items-center gap-2"><i class="fa-solid fa-phone" style="color:#1652c4"></i>+91 96295 61731</li>
           <li class="flex items-center gap-2"><i class="fa-solid fa-clock" style="color:#1652c4"></i>Mon–Sat, 9:00 AM – 4:30 PM</li>
@@ -179,19 +186,7 @@ document.addEventListener("DOMContentLoaded", function () { if (typeof AOS !== "
 
 var tagColors={Achievement:'#1652c4',Research:'#0b6e8c',Partnership:'#166444',Placements:'#6416c4',Awards:'#8c4516',Events:'#c41652'};
 
-var allNews=[
-  {tag:'Achievement',date:'2026-06-25',title:'VLSI Team Wins First Place at National Robotics Championship 2026',body:'A four-member team of final-year VLSI students secured the top position at the National Robotics Championship held in Chennai. Their autonomous navigation robot, designed using ROS and LiDAR, outperformed 48 teams from premier engineering institutions across India.',featured:true},
-  {tag:'Partnership', date:'2026-06-18',title:'Department Signs MoU with Nexora Semiconductors for VLSI Research Lab',body:'The department has formalised a partnership with Nexora Semiconductors to establish a dedicated VLSI Research Lab within the department. The collaboration includes access to Cadence EDA tools, internship pipelines, and joint research projects.'},
-  {tag:'Research',    date:'2026-06-10',title:'Faculty Paper Accepted at IEEE International Signal Processing Conference',body:'A research paper on low-power signal compression authored by Dr. [Name] has been accepted for presentation at a leading IEEE-sponsored international conference.'},
-  {tag:'Placements',  date:'2026-06-02',title:'12 Pre-Final Year Students Receive Early Placement Offers from Semiconductor Firms',body:'Twelve students from the third year received pre-placement offers from leading semiconductor and telecom companies during the department\'s mid-year recruitment drive.'},
-  {tag:'Awards',      date:'2026-05-28',title:'Department Receives Best Technical Department Award at Annual Institute Day',body:'The VLSI department was recognised as the Best Technical Department at SIET\'s annual institute day, based on placement rate, research output, and student achievement index.'},
-  {tag:'Research',    date:'2026-05-20',title:'DST-SERB Research Grant of ₹42 Lakhs Sanctioned for IoT Agriculture Project',body:'The Department of Science and Technology has sanctioned a ₹42 lakh research grant for an IoT-based precision agriculture project being led by Dr. [Name] from the department.'},
-  {tag:'Achievement', date:'2026-05-15',title:'Student Secures Global Rank 87 in LeetCode Weekly Contest',body:'A second-year VLSI student achieved a global rank of 87 among 30,000+ participants in LeetCode Weekly Contest #420, making it one of the highest individual rankings from the department.'},
-  {tag:'Partnership', date:'2026-05-08',title:'MoU Signed with Trident Embedded for Centre of Excellence',body:'SIET VLSI and Trident Embedded Systems signed an MoU to establish a Centre of Excellence in embedded systems within the department, featuring industry-sponsored hardware and mentorship.'},
-  {tag:'Events',      date:'2026-05-01',title:'ELECNOVA 2026 Registration Opens — National Technical Symposium',body:'Registration for the annual national symposium ELECNOVA 2026 is now open. Events include paper presentation, project expo, circuit debugging, hackathon, and robotics challenge.'},
-  {tag:'Awards',      date:'2026-04-22',title:'NBA Re-Accreditation Granted for Three-Year Cycle',body:'The department has successfully cleared the NBA re-accreditation review. The visiting committee commended the department\'s industry linkages, lab facilities, and faculty research output.'},
-  {tag:'Achievement', date:'2026-04-15',title:'Final Year Project Featured in IEEE Tamil Nadu Section Newsletter',body:'The smart grid fault detection project built by a group of final-year students was featured in the IEEE Tamil Nadu Section\'s quarterly newsletter as a student innovation highlight.'},
-];
+var allNews = [];
 
 var activeTag='all'; var searchQ='';
 
@@ -200,16 +195,45 @@ function fmtDate(iso){
 }
 
 function render(){
+  var controls = document.getElementById('news-controls');
+  var emptyBox = document.getElementById('news-empty');
+  var emptyTitle = document.getElementById('news-empty-title');
+  var emptyDesc = document.getElementById('news-empty-desc');
+  var resetBtn = document.getElementById('news-reset-filters');
+  var featEl = document.getElementById('featured-news');
+  var gridEl = document.getElementById('news-grid');
+
+  if (!allNews.length) {
+    if (controls) controls.style.display = 'none';
+    if (featEl) featEl.innerHTML = '';
+    if (gridEl) gridEl.innerHTML = '';
+    if (emptyTitle) emptyTitle.textContent = 'No updates yet';
+    if (emptyDesc) emptyDesc.textContent = 'Department announcements, research milestones, and updates will appear here once published.';
+    if (resetBtn) resetBtn.style.display = 'none';
+    if (emptyBox) emptyBox.style.display = 'block';
+    return;
+  }
+
+  if (controls) controls.style.display = 'flex';
   var list=allNews.filter(function(n){
     var tagOk=activeTag==='all'||n.tag===activeTag;
     var qOk=!searchQ||(n.title+n.body).toLowerCase().includes(searchQ);
     return tagOk&&qOk;
   });
 
-  document.getElementById('news-empty').style.display=list.length?'none':'block';
+  if (!list.length) {
+    if (featEl) featEl.innerHTML = '';
+    if (gridEl) gridEl.innerHTML = '';
+    if (emptyTitle) emptyTitle.textContent = 'No matching updates';
+    if (emptyDesc) emptyDesc.textContent = 'Try clearing your search query or choosing All categories.';
+    if (resetBtn) resetBtn.style.display = 'inline-flex';
+    if (emptyBox) emptyBox.style.display = 'block';
+    return;
+  }
+
+  if (emptyBox) emptyBox.style.display = 'none';
 
   // Featured (first item if no filter)
-  var featEl=document.getElementById('featured-news');
   if(activeTag==='all'&&!searchQ&&list[0]&&list[0].featured){
     var f=list[0]; var cc=tagColors[f.tag]||'#1652c4';
     featEl.innerHTML=[
@@ -235,7 +259,7 @@ function render(){
   } else { featEl.innerHTML=''; }
 
   // Grid
-  document.getElementById('news-grid').innerHTML=list.map(function(n,i){
+  gridEl.innerHTML=list.map(function(n,i){
     var cc=tagColors[n.tag]||'#1652c4';
     return [
       '<article class="news-card surface-card rounded-2xl overflow-hidden" data-aos="fade-up" data-aos-delay="'+(i%3*70)+'">',
@@ -265,6 +289,7 @@ document.querySelectorAll('.tag-btn').forEach(function(btn){
   });
 });
 document.getElementById('news-search').addEventListener('input',function(){ searchQ=this.value.toLowerCase(); render(); });
+document.getElementById('news-reset-filters')?.addEventListener('click',function(){ activeTag='all'; searchQ=''; var inp=document.getElementById('news-search'); if(inp) inp.value=''; document.querySelectorAll('.tag-btn').forEach(function(b,i){b.classList.toggle('active',i===0);b.style.background=i===0?'#1652c4':'';b.style.borderColor=i===0?'#1652c4':'#e2e8f0';b.style.color=i===0?'#fff':'#5b6478';}); render(); });
 </script>
 </body>
 </html>

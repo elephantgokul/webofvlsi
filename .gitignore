@@ -20,3 +20,21 @@ __pycache__/
 extract_magazine_photos.py
 verify_site.py
 check_all.py
+
+# Mobile QA audit report & generated audit/scratch scripts
+AUDIT_REPORT.md
+phase1_*.js
+verify_*.js
+apply_batch*.js
+finish_batch*.js
+final_*.js
+inspect_*.js
+inspect_*.py
+check_*.js
+check_*.py
+dump_*.py
+gen_*.py
+fix_*.js
+locate_*.js
+git_commit_batch.js
+local_dev_server.js
