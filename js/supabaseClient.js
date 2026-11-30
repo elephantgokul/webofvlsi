@@ -54,8 +54,8 @@
 
     var currentClient = getClient();
     if (!currentClient) {
-      console.warn('[SupabaseClient] Supabase SDK not initialized. Using local fallback.');
-      return fallback;
+      console.warn('[SupabaseClient] Supabase SDK not initialized. Returning empty students list.');
+      return fallback ? Object.assign({}, fallback, { students: [] }) : { students: [], faculty: [], hod: null };
     }
 
     try {
@@ -80,10 +80,8 @@
       var hodRes = results[2];
 
       var students = [];
-      if (!studentsRes.error && Array.isArray(studentsRes.data) && studentsRes.data.length > 0) {
+      if (!studentsRes.error && Array.isArray(studentsRes.data)) {
         students = studentsRes.data;
-      } else if (fallback && Array.isArray(fallback.students)) {
-        students = fallback.students;
       }
 
       var faculty = [];
@@ -126,7 +124,7 @@
       };
     } catch (err) {
       console.error('[SupabaseClient] Exception during fetchDepartmentData:', err.message || err);
-      return fallback;
+      return fallback ? Object.assign({}, fallback, { students: [] }) : { students: [], faculty: [], hod: null };
     }
   }
 

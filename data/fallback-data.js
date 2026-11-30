@@ -79,38 +79,6 @@
         image: "vasanthi.jpg",
         photoUrl: "vasanthi.jpg"
       }
-    ],
-    students: [
-      {
-        id: 1,
-        name: "Harini D",
-        programme: "B.E. EE (VDT)",
-        year: "III Year",
-        batch: "2024 - 2028",
-        achievementTitle: "Industrial Training & Workshop Certification in VLSI",
-        achievement: "Designed and implemented a High-Speed AMBA AXI4 Interconnect for SoC applications covering RTL design in Verilog HDL and complete ASIC physical design flow using Synopsys tools (VCS, Design Compiler, IC Compiler II, PrimeTime, and Verdi).\n\nCompleted technical trainings in VLSI Layout Design, Altera FPGA at Chip Craft, PCB design at Enthutech, and Verilog HDL at SM AI Mojo Tech.",
-        projectsOverview: "High-Speed AMBA AXI4 Interconnect for SoC; FPGA Implementation",
-        description: "High-Speed AMBA AXI4 Interconnect for SoC; FPGA Implementation",
-        image: "harini-d.jpg",
-        photoUrl: "harini-d.jpg",
-        linkedin: "",
-        github: ""
-      },
-      {
-        id: 2,
-        name: "Tharun M",
-        programme: "B.E. VLSI Design and Technology",
-        year: "III Year",
-        batch: "2024 - 2028",
-        achievementTitle: "Industrial Training, Internships & VLSI Projects",
-        achievement: "Completed VLSI Layout Design Internship, Verilog HDL & SystemVerilog Internship with RTL design exposure, PCB Design using KiCad, and Embedded Systems Internship with Arduino.\n\nDeveloped technical projects including: 16-bit RISC Processor, UART Controller, and 6T SRAM Cell.",
-        projectsOverview: "16-bit RISC Processor, UART Controller, 6T SRAM Cell",
-        description: "16-bit RISC Processor, UART Controller, 6T SRAM Cell",
-        image: "tharun-m.jpg",
-        photoUrl: "tharun-m.jpg",
-        linkedin: "https://www.linkedin.com/in/tharun-m-a88691413",
-        github: ""
-      }
     ]
   };
 
