@@ -161,6 +161,8 @@
         var poster = element('img', 'gallery-lightbox-poster');
         poster.src = item.preview;
         poster.alt = '';
+        poster.loading = 'lazy';
+        poster.decoding = 'async';
         playerFrame.appendChild(poster);
       }
       var playButton = element('button', 'gallery-lightbox-play', 'Play video');
@@ -172,6 +174,8 @@
         video.controls = true;
         video.playsInline = true;
         video.preload = 'none';
+        video.setAttribute('preload', 'none');
+        if (item.preview) video.poster = item.preview;
         video.setAttribute('aria-label', item.title);
         setMediaSource(item, video).then(function () {
           playerFrame.replaceChildren(video);
