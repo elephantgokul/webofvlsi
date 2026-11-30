@@ -117,6 +117,26 @@
         hod = fallback.hod;
       }
 
+      if (hod) {
+        var hodPhoto = hod.photoUrl || hod.photo_url || hod.image || '';
+        var hodInterests = Array.isArray(hod.researchInterests)
+          ? hod.researchInterests
+          : (Array.isArray(hod.research_interests) ? hod.research_interests : []);
+        hod = Object.assign({}, hod, {
+          image: hod.image || hodPhoto,
+          photoUrl: hodPhoto,
+          researchInterests: hodInterests
+        });
+      }
+
+      faculty = (faculty || []).map(function (fac) {
+        var fPhoto = fac.photoUrl || fac.photo_url || fac.image || '';
+        return Object.assign({}, fac, {
+          image: fac.image || fPhoto,
+          photoUrl: fPhoto
+        });
+      });
+
       return {
         students: students,
         faculty: faculty,

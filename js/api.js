@@ -131,11 +131,36 @@ async function revalidateSupabaseDataInBackground(cacheKey) {
     } catch (e) {}
 }
 
+function normalizeFacultyItem(row) {
+    const fac = row || {};
+    const photo = fac.photoUrl || fac.photo_url || fac.image || '';
+    return Object.assign({}, fac, {
+        image: fac.image || photo,
+        photoUrl: photo
+    });
+}
+
+function normalizeHodItem(row) {
+    if (!row) return row;
+    const photo = row.photoUrl || row.photo_url || row.image || '';
+    const interests = Array.isArray(row.researchInterests)
+        ? row.researchInterests
+        : (Array.isArray(row.research_interests) ? row.research_interests : []);
+    return Object.assign({}, row, {
+        image: row.image || photo,
+        photoUrl: photo,
+        researchInterests: interests
+    });
+}
+
 function withDefaultStudentFields(data) {
     const source = data || {};
     const studentsList = Array.isArray(source.students) ? source.students : [];
+    const facultyList = Array.isArray(source.faculty) ? source.faculty.map(normalizeFacultyItem) : source.faculty;
 
     return Object.assign({}, source, {
+        hod: normalizeHodItem(source.hod),
+        faculty: facultyList,
         students: studentsList.map(student => {
             const row = student || {};
             const name = String(row.name || '').trim();

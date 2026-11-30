@@ -49,17 +49,19 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
 
     function renderHODProfile(hod) {
-        const rawPhoto = hod.photoUrl || hod.image;
+        const rawPhoto = hod.photoUrl || hod.photo_url || hod.image || '';
+        const localFallback = rawPhoto
+            ? ('../assets/images/faculty/' + String(rawPhoto).split('/').pop())
+            : '../assets/images/department_logo.png';
         var photoSrc = '';
-        if (typeof resolveSupabaseImageUrl === 'function') {
+        if (rawPhoto && typeof resolveSupabaseImageUrl === 'function') {
             photoSrc = resolveSupabaseImageUrl(rawPhoto, 'faculty', rawPhoto);
-        } else if (typeof resolveAssetPath === 'function') {
+        } else if (rawPhoto && typeof resolveAssetPath === 'function') {
             photoSrc = resolveAssetPath(rawPhoto);
         } else {
-            photoSrc = '../assets/images/faculty/' + String(rawPhoto).split('/').pop();
+            photoSrc = localFallback;
         }
-
-        const localFallback = '../assets/images/faculty/' + String(rawPhoto).split('/').pop();
+        if (!photoSrc) photoSrc = localFallback;
 
         const photoHtml = `
             <div class="relative w-40 h-40 rounded-full overflow-hidden mx-auto mb-4 border-4 border-blue-600 shadow-md bg-white">
@@ -67,7 +69,10 @@ document.addEventListener('DOMContentLoaded', async () => {
             </div>
         `;
 
-        const researchTags = (hod.researchInterests || []).map(tag =>
+        const interestsList = Array.isArray(hod.researchInterests)
+            ? hod.researchInterests
+            : (Array.isArray(hod.research_interests) ? hod.research_interests : []);
+        const researchTags = interestsList.map(tag =>
             `<span class="dept-modal-tag">${escapeHtml(tag)}</span>`
         ).join(' ');
 

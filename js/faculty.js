@@ -122,17 +122,19 @@ document.addEventListener('DOMContentLoaded', async () => {
         var badgeColor = isProf ? '#fff' : (isAssoc ? '#0b1b33' : '#0a3320');
         var outerBg = isProf ? 'linear-gradient(145deg,#e8edf5,#d0daea)' : 'linear-gradient(145deg,#edf0f5,#d8dae8)';
 
-        var rawPhoto = fac.photoUrl || fac.image;
+        var rawPhoto = fac.photoUrl || fac.photo_url || fac.image || '';
+        var localFallback = rawPhoto
+          ? ('../assets/images/faculty/' + String(rawPhoto).split('/').pop())
+          : '../assets/images/department_logo.png';
         var photoSrc = '';
-        if (typeof resolveSupabaseImageUrl === 'function') {
+        if (rawPhoto && typeof resolveSupabaseImageUrl === 'function') {
             photoSrc = resolveSupabaseImageUrl(rawPhoto, 'faculty', rawPhoto);
-        } else if (typeof resolveAssetPath === 'function') {
+        } else if (rawPhoto && typeof resolveAssetPath === 'function') {
             photoSrc = resolveAssetPath(rawPhoto);
         } else {
-            photoSrc = '../assets/images/faculty/' + String(rawPhoto).split('/').pop();
+            photoSrc = localFallback;
         }
-
-        var localFallback = '../assets/images/faculty/' + String(rawPhoto).split('/').pop();
+        if (!photoSrc) photoSrc = localFallback;
         var designationLabel = (fac.designation || '').replace('Assistant Professor', 'Asst. Prof').replace('Associate Professor & Head', 'Assoc. Prof & Head');
         var specialization = fac.specialization || 'VLSI Design and Technology';
 

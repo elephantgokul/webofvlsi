@@ -166,14 +166,13 @@
     return prefix + (category || 'faculty') + '/' + filename;
   }
 
-  /**
-   * Open Faculty Member Detail Modal
-   */
-  function openFaculty(faculty) {
-    if (!faculty) return;
-    var primaryPhoto = faculty.photoUrl || faculty.image || '';
-    var fallbackPhoto = faculty.image || '';
-    var facultyBucket = (typeof window.SUPABASE_BUCKETS !== 'undefined' && window.SUPABASE_BUCKETS.faculty) ? window.SUPABASE_BUCKETS.faculty : 'faculty';
+  function resolveFacultyModalAvatar(record) {
+    var item = record || {};
+    var primaryPhoto = item.photoUrl || item.photo_url || item.image || '';
+    var fallbackPhoto = item.image || item.photo_url || item.photoUrl || '';
+    var facultyBucket = (typeof window.SUPABASE_BUCKETS !== 'undefined' && window.SUPABASE_BUCKETS.faculty)
+      ? window.SUPABASE_BUCKETS.faculty
+      : 'faculty';
     var photoSrc = resolveModalPhoto(primaryPhoto, facultyBucket, fallbackPhoto);
     var localFallback = (typeof window.getLocalAssetFallback === 'function')
       ? window.getLocalAssetFallback(fallbackPhoto, 'faculty')
@@ -181,6 +180,18 @@
     var isInsidePages = typeof window !== 'undefined' && window.location && window.location.pathname.replace(/\\/g, '/').includes('/pages/');
     var defaultAvatar = (isInsidePages ? '../' : '') + 'assets/images/department_logo.png';
     if (!photoSrc) photoSrc = localFallback || defaultAvatar;
+    return { photoSrc: photoSrc, localFallback: localFallback, defaultAvatar: defaultAvatar };
+  }
+
+  /**
+   * Open Faculty Member Detail Modal
+   */
+  function openFaculty(faculty) {
+    if (!faculty) return;
+    var avatar = resolveFacultyModalAvatar(faculty);
+    var photoSrc = avatar.photoSrc;
+    var localFallback = avatar.localFallback;
+    var defaultAvatar = avatar.defaultAvatar;
     var name = escapeHtml(faculty.name);
     var designation = escapeHtml(faculty.designation || 'Faculty Member');
     var qualification = escapeHtml(faculty.qualification || 'M.E.');
@@ -232,7 +243,7 @@
     var data = hod || (window.DEPT_FALLBACK_DATA ? window.DEPT_FALLBACK_DATA.hod : null);
     if (!data) return;
 
-    var photoSrc = resolveModalPhoto(data.photoUrl || data.image, 'faculty');
+    var avatar = resolveFacultyModalAvatar(data);
     var name = escapeHtml(data.name || 'Dr. P. Dhilipkumar');
     var designation = escapeHtml(data.designation || 'Associate Professor & Head');
     var qualification = escapeHtml(data.qualification || 'M.E., Ph.D.');
@@ -240,7 +251,9 @@
     var email = escapeHtml(data.contact || 'dhilipkumarece@siet.ac.in');
     var phone = escapeHtml(data.phone || '+91 96295 61731');
     var message = escapeHtml(data.message || 'Welcome to the Department of Electronics Engineering (VLSI Design and Technology) at Sri Shakthi Institute of Engineering and Technology.');
-    var interests = Array.isArray(data.researchInterests) ? data.researchInterests : ['VLSI Design', 'Embedded Systems', 'Semiconductor Design'];
+    var interests = Array.isArray(data.researchInterests)
+      ? data.researchInterests
+      : (Array.isArray(data.research_interests) ? data.research_interests : ['VLSI Design', 'Embedded Systems', 'Semiconductor Design']);
 
     var interestsHtml = interests.map(function (item) {
       return '<span class="dept-modal-tag">' + escapeHtml(item) + '</span>';
@@ -250,7 +263,7 @@
       '<div class="dept-modal-profile">',
       '  <div class="dept-modal-avatar-col">',
       '    <div class="dept-modal-avatar-wrapper">',
-      '      <img src="' + photoSrc + '" alt="' + name + '" class="dept-modal-avatar" onerror="this.onerror=null;this.src=\'../assets/images/department_logo.png\';">',
+      '      <img src="' + escapeHtml(avatar.photoSrc) + '" alt="' + name + '" class="dept-modal-avatar" data-fallback="' + escapeHtml(avatar.localFallback) + '" onerror="if(this.dataset.fallback && !this.dataset.tried && this.src !== this.dataset.fallback){ this.dataset.tried=\'1\'; this.src=this.dataset.fallback; } else { this.onerror=null; this.src=\'' + escapeHtml(avatar.defaultAvatar) + '\'; }">',
       '    </div>',
       '  </div>',
       '  <div class="dept-modal-info-col">',
