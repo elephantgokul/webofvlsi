@@ -10,6 +10,9 @@ function setupAOS() {
       easing: "cubic-bezier(0.2, 0, 0, 1)",
       once: true,
       offset: 40,
+      disable: function () {
+        return window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      }
     });
     AOS.refresh();
   }

@@ -31,6 +31,7 @@
   <script src="../js/event-detail.js" defer></script>
 </head>
 <body class="event-detail-page">
+<a href="#main-content" class="skip-link sr-only focus:not-sr-only">Skip to main content</a>
 <div id="scroll-progress" aria-hidden="true"></div>
 <header id="site-header">
   <div class="max-w-screen-xl mx-auto px-5 lg:px-8 flex items-center justify-between">
@@ -59,12 +60,12 @@
     <a href="../index.html#about">About</a><a href="hod.html">HOD</a><a href="faculty.html">Faculty</a><a href="students.html">Students</a><a href="events.html" aria-current="page">Events</a><a href="leaderboard.html">Leaderboard</a><a href="achievements.html">Achievements</a><a href="placements.html">Placements</a><a href="contact.html">Contact</a>
   </div></nav>
 </header>
-<main class="ed-main">
+<main id="main-content" class="ed-main">
   <div class="ec-wrap" id="event-detail" aria-live="polite" aria-busy="true"><h1 id="event-detail-title" class="sr-only">Event Details</h1></div>
 </main>
 <footer class="ec-footer"><div class="ec-wrap py-7 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs"><p>© <span id="current-year">2026</span> VLSI Department, SIET</p><a href="events-conducted.html">← Back to Events Conducted</a></div></footer>
 <button id="back-to-top" aria-label="Back to top"><i class="fa-solid fa-arrow-up text-sm" aria-hidden="true"></i></button>
-<dialog class="ed-lightbox" id="event-lightbox" aria-label="Event photo viewer">
+<dialog class="ed-lightbox" id="event-lightbox" aria-modal="true" aria-label="Event photo viewer">
   <div class="ed-lightbox-inner">
     <div class="ed-lightbox-bar"><p class="ed-lightbox-count" id="lightbox-count"></p><div class="ed-lightbox-actions">
       <button type="button" id="lightbox-fullscreen" aria-label="Toggle full-screen viewing" title="Toggle full-screen"><i class="fa-solid fa-expand" aria-hidden="true"></i></button>

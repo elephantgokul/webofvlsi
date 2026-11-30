@@ -30,27 +30,29 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // 4. Optional 3D tilt effect on hero cards (if any have data-tilt) — RAF throttled
-    document.querySelectorAll('.surface-card[data-tilt]').forEach(card => {
-        let tiltRaf = null;
-        card.addEventListener('mousemove', e => {
-            if (tiltRaf) return;
-            tiltRaf = requestAnimationFrame(() => {
-                tiltRaf = null;
-                const rect = card.getBoundingClientRect();
-                const centerX = rect.width / 2;
-                const centerY = rect.height / 2;
-                const rotateX = (((e.clientY - rect.top) - centerY) / centerY) * -6;
-                const rotateY = (((e.clientX - rect.left) - centerX) / centerX) * 6;
-                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.02)`;
-            });
-        }, { passive: true });
+    if (!window.matchMedia || !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.querySelectorAll('.surface-card[data-tilt]').forEach(card => {
+            let tiltRaf = null;
+            card.addEventListener('mousemove', e => {
+                if (tiltRaf) return;
+                tiltRaf = requestAnimationFrame(() => {
+                    tiltRaf = null;
+                    const rect = card.getBoundingClientRect();
+                    const centerX = rect.width / 2;
+                    const centerY = rect.height / 2;
+                    const rotateX = (((e.clientY - rect.top) - centerY) / centerY) * -6;
+                    const rotateY = (((e.clientX - rect.left) - centerX) / centerX) * 6;
+                    card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.02)`;
+                });
+            }, { passive: true });
 
-        card.addEventListener('mouseleave', () => {
-            if (tiltRaf) {
-                cancelAnimationFrame(tiltRaf);
-                tiltRaf = null;
-            }
-            card.style.transform = '';
+            card.addEventListener('mouseleave', () => {
+                if (tiltRaf) {
+                    cancelAnimationFrame(tiltRaf);
+                    tiltRaf = null;
+                }
+                card.style.transform = '';
+            });
         });
-    });
+    }
 });

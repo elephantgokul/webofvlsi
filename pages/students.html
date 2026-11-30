@@ -23,6 +23,7 @@
   <script src="../js/spatial.js" defer></script>
 </head>
 <body class="font-body antialiased light-page" style="color:#111827;background:#FFFFFF">
+<a href="#main-content" class="skip-link sr-only focus:not-sr-only">Skip to main content</a>
 
 <div id="scroll-progress" aria-hidden="true"></div>
 
@@ -65,7 +66,7 @@
   </nav>
 </header>
 
-<main>
+<main id="main-content">
   <!-- PAGE HERO -->
   <section class="relative flex items-end overflow-hidden" style="min-height:38vh;background:linear-gradient(135deg,#f0f7ff 0%,#e0f0fe 100%);border-bottom:1px solid #bfdbfe;padding:10rem 1.25rem 3.5rem">
     <div aria-hidden="true" style="position:absolute;inset:0;opacity:.11"><svg width="100%" height="100%"><defs><pattern id="ph" width="80" height="80" patternUnits="userSpaceOnUse"><path d="M0 40H80M40 0V80" stroke="#93c5fd" stroke-width="1" fill="none"/><circle cx="40" cy="40" r="2" fill="#93c5fd"/></pattern></defs><rect width="100%" height="100%" fill="url(#ph)"/></svg></div>
@@ -93,7 +94,7 @@
         <div class="flex items-center gap-3 w-full lg:w-auto">
           <div class="search-wrapper flex-1 lg:w-64">
             <i class="fa-solid fa-search search-icon"></i>
-            <input type="text" id="student-search" placeholder="Search students by name, year, or project..." class="search-input" autocomplete="off">
+            <input type="text" id="student-search" aria-label="Search students by name, year, or project" placeholder="Search students by name, year, or project..." class="search-input" autocomplete="off">
           </div>
           <span id="student-count" class="text-xs font-mono px-3 py-1.5 rounded-lg hidden sm:inline-flex" style="background:#f0f4ff;color:#1652c4;white-space:nowrap"></span>
           <div class="view-toggle">

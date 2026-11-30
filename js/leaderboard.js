@@ -243,16 +243,19 @@ async function initLeaderboard() {
 
     if (typeof AOS !== 'undefined') AOS.refreshHard();
 
-    if (allStudents.length > 0) {
-      setTimeout(function() {
-        if (typeof gsap !== 'undefined') {
-          gsap.from('.podium-place', {
-            y: 200, opacity: 0, duration: 1,
-            stagger: 0.15, ease: 'back.out(1.7)'
-          });
-        }
-        triggerConfetti();
-      }, 300);
+        if (allStudents.length > 0) {
+      var prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!prefersReducedMotion) {
+        setTimeout(function() {
+          if (typeof gsap !== 'undefined') {
+            gsap.from('.podium-place', {
+              y: 200, opacity: 0, duration: 1,
+              stagger: 0.15, ease: 'back.out(1.7)'
+            });
+          }
+          triggerConfetti();
+        }, 300);
+      }
     }
 
   } catch (err) {
