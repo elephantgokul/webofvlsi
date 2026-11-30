@@ -2,10 +2,28 @@
    SERVICE WORKER (sw.js) — Lightweight offline support & cache
    ========================================================================= */
 
-var CACHE_NAME = 'vlsi-v23';
+var CACHE_NAME = 'vlsi-v25';
+
+var PRECACHE_ASSETS = [
+  './css/tailwind.min.css',
+  './css/main.css',
+  './css/spatial.css',
+  './assets/images/department_logo.webp',
+  './assets/images/college_logo.webp',
+  './assets/images/department_logo.png',
+  './assets/images/college_logo.png'
+];
 
 self.addEventListener('install', function(e) {
-  self.skipWaiting();
+  e.waitUntil(
+    caches.open(CACHE_NAME).then(function(cache) {
+      return cache.addAll(PRECACHE_ASSETS);
+    }).catch(function() {
+      // Allow install even if an optional shell asset cannot be fetched immediately
+    }).then(function() {
+      return self.skipWaiting();
+    })
+  );
 });
 
 self.addEventListener('activate', function(e) {
