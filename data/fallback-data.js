@@ -89,12 +89,10 @@
         batch: "2024 - 2028",
         achievementTitle: "Lead Maintainer · VLSI Portal | Verilog RTL, Synopsys ASIC Flow & RTL-to-GDSII",
         achievement: [
-          "Training & Workshops:",
           "- Code to Chip: RTL-to-GDSII using Synopsys Tools (5-day workshop, VLSIMINDS, Bangalore)",
-          "- Semiconductor & Manufacturing workshops: IIT Tirupati (Sep 2026), IIT Madras (Apr 2025)",
-          "- VLSI Layout Design (Chip Crafts); PCB Design & Fabrication (Enthu-EdTech); Arduino GPIO (Embuzz)",
-          "- Attended SEMICON 2026; presented a project at the PCB LAB Tech Park inaugural event",
-          "- Co-authored an IEEE-format paper (16-bit MAC Unit ASIC flow)"
+          "- Semiconductor & Manufacturing workshop, IIT Tirupati (Sep 2026)",
+          "- Semiconductor & Manufacturing workshop, IIT Madras (Apr 2025)",
+          "- Attended SEMICON 2026"
         ].join("\n"),
         description: [
           "Role: Lead maintainer of the VLSI department website (Batch 2024-2028, expected graduation 2028).",
@@ -105,7 +103,9 @@
           "- RTL & Verification: Verilog HDL, FSM and datapath design, Synopsys VCS, SpyGlass (RTL lint / CDC), ModelSim",
           "- ASIC Implementation: Synopsys Design Compiler, IC Compiler II; synthesis, floorplanning, placement, CTS, routing",
           "- Design Analysis: STA (setup/hold, WNS/TNS), DRC/LVS, RTL-to-GDSII flow",
-          "- Other: Proteus, PCB design; HTML, CSS, JavaScript, React, Tailwind CSS, Node.js, MongoDB"
+          "- Other: Proteus, PCB design; HTML, CSS, JavaScript, React, Tailwind CSS, Node.js, MongoDB",
+          "",
+          "Training and publications: Completed training courses in VLSI Layout Design (Chip Crafts), PCB Design & Fabrication (Enthu-EdTech), and Arduino GPIO (Embuzz); co-authored an IEEE-format manuscript (16-bit MAC Unit ASIC flow, unpublished)."
         ].join("\n"),
         projectsOverview: [
           "16-bit MAC Unit, ECG Signal-Processing Accelerator (SKY130), Low-Power Pothole Detection Accelerator, Security-Aware NoC Router",

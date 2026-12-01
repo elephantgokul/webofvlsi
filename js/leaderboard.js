@@ -1,10 +1,10 @@
-// js/leaderboard.js — VLSI Student Leaderboard (Project-Based Scoring)
-// Uses scoring.js for point calculation
+// js/leaderboard.js — VLSI Student Leaderboard (Leaderboard v2)
+// Uses scoring.js for point calculation (unchanged scoring formulas & data loading)
 
 function escapeHtml(value) {
-    return (value == null ? '' : String(value)).replace(/[&<>"']/g, function (character) {
-        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[character];
-    });
+  return (value == null ? '' : String(value)).replace(/[&<>"']/g, function (character) {
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[character];
+  });
 }
 
 function getStudentDetailHref(student) {
@@ -26,7 +26,7 @@ function resolveStudentPhoto(student) {
   return primaryPhoto || fallbackPhoto;
 }
 
-function getPhotoHtml(student, size) {
+function getPhotoHtml(student, size, classPrefix) {
   var sz = size || 40;
   var src = resolveStudentPhoto(student);
   var initials = String(student.name || '?').split(' ').map(function(w) { return w[0]; }).join('').substring(0, 2).toUpperCase();
@@ -39,102 +39,145 @@ function getPhotoHtml(student, size) {
     localFallback = getLocalAssetFallback(student.image || '', 'students');
   }
 
-  return '<div class="leaderboard-avatar" style="width:' + sz + 'px;height:' + sz + 'px">' +
+  return '<div class="leaderboard-avatar' + (classPrefix ? ' ' + classPrefix : '') + '" style="width:' + sz + 'px;height:' + sz + 'px">' +
     fallbackDiv +
     '<img src="' + escapeHtml(src) + '" alt="' + escapeHtml(student.name) + '" ' +
-    'class="leaderboard-avatar-img" style="width:' + sz + 'px;height:' + sz + 'px" ' +
+    'class="leaderboard-avatar-img object-top" style="width:' + sz + 'px;height:' + sz + 'px" ' +
     'data-fallback="' + escapeHtml(localFallback) + '" ' +
     'onerror="if(this.dataset.fallback && !this.dataset.tried && this.src !== this.dataset.fallback){ this.dataset.tried=\'1\'; this.src = this.dataset.fallback; } else { this.style.display=\'none\'; }">' +
     '</div>';
 }
 
+function formatStudentYear(student) {
+  var raw = String((student && student.year) || '').trim();
+  if (raw) {
+    return raw.toLowerCase().indexOf('year') !== -1 ? raw : (raw + ' Year');
+  }
+  var token = String((student && student.yearToken) || '').trim().toUpperCase();
+  if (token === 'I' || token === 'II' || token === 'III' || token === 'IV') {
+    return token + ' Year';
+  }
+  return '';
+}
+
+function renderCollapsedCategories(projects) {
+  var list = Array.isArray(projects) ? projects : [];
+  if (!list.length) return '';
+
+  var unique = [];
+  var seen = {};
+  list.forEach(function(p) {
+    var key = String(p.category || p.categoryLabel || '').trim().toLowerCase();
+    if (!key || seen[key]) return;
+    seen[key] = true;
+    unique.push(p);
+  });
+
+  var maxVisible = 3;
+  var visible = unique.slice(0, maxVisible);
+  var remaining = unique.length - visible.length;
+
+  var chipsHtml = visible.map(function(p) {
+    var color = escapeHtml(p.categoryColor || '#1652c4');
+    return '<span class="lbv2-chip" style="background:' + color + '15;color:' + color + ';border:1px solid ' + color + '30">' +
+      escapeHtml(p.categoryLabel) + '</span>';
+  }).join('');
+
+  if (remaining > 0) {
+    chipsHtml += '<span class="lbv2-chip lbv2-chip--more">+' + remaining + ' more</span>';
+  }
+  return chipsHtml;
+}
+
 function renderPodium(top3) {
   var podium = document.getElementById('leaderboard-podium');
-  if (!podium || !top3.length) return;
+  if (!podium) return;
+
+  if (!Array.isArray(top3) || !top3.length) {
+    podium.innerHTML = '';
+    podium.classList.add('hidden');
+    return;
+  }
 
   var medals = ['🥇', '🥈', '🥉'];
-  var podiumColors = [
-    'linear-gradient(135deg, #fbbf24, #f59e0b)',
-    'linear-gradient(135deg, #94a3b8, #cbd5e1)',
-    'linear-gradient(135deg, #d97706, #b45309)'
-  ];
+  var rankLabels = ['1st', '2nd', '3rd'];
+  // Podium order: 2nd (left) | 1st (center tallest) | 3rd (right)
+  var displayOrder = top3.length === 3 ? [1, 0, 2] : (top3.length === 2 ? [1, 0] : [0]);
 
   var html = '';
-  top3.forEach(function(student, idx) {
+  displayOrder.forEach(function(idx) {
+    var student = top3[idx];
+    if (!student) return;
+    var placeNum = idx + 1;
     var scoring = student.scoring || {};
+    var projectCount = scoring.projectCount || 0;
     var detailHref = escapeHtml(getStudentDetailHref(student));
+    var projectsText = projectCount + (projectCount === 1 ? ' project' : ' projects');
 
     html += [
-      '<div class="podium-place podium-' + (idx + 1) + '">',
-        '<a href="' + detailHref + '" class="podium-card" style="text-decoration:none;color:inherit">',
-          '<div class="podium-medal">' + medals[idx] + '</div>',
-          '<div class="podium-photo">' + getPhotoHtml(student, 64) + '</div>',
-          '<div class="podium-name">' + escapeHtml(student.name) + '</div>',
-          '<div class="podium-score">' + student.totalPoints + ' pts</div>',
-          '<div class="podium-meta">',
-            '<span><i class="fa-solid fa-microchip"></i> ' + (scoring.projectCount || 0) + ' projects</span>',
-          '</div>',
+      '<div class="lbv2-podium-slot lbv2-podium-slot--' + placeNum + '">',
+        '<a href="' + detailHref + '" class="lbv2-podium-card">',
+          '<div class="lbv2-podium-medal" aria-hidden="true">' + medals[idx] + '</div>',
+          '<div class="lbv2-podium-photo">' + getPhotoHtml(student, 64) + '</div>',
+          '<div class="lbv2-podium-name" title="' + escapeHtml(student.name) + '">' + escapeHtml(student.name) + '</div>',
+          '<div class="lbv2-podium-points">' + student.totalPoints + ' pts</div>',
+          '<div class="lbv2-podium-projects"><i class="fa-solid fa-microchip" aria-hidden="true"></i><span>' + projectsText + '</span></div>',
         '</a>',
-        '<div class="podium-base" style="background:' + podiumColors[idx] + '"></div>',
+        '<div class="lbv2-podium-block" aria-hidden="true">' + rankLabels[idx] + '</div>',
       '</div>'
     ].join('');
   });
 
   podium.innerHTML = html;
+  podium.classList.remove('hidden');
 }
 
-function renderTable(students) {
-  var tbody = document.getElementById('leaderboard-body');
-  var empty = document.getElementById('leaderboard-empty');
-  if (!tbody) return;
+function renderRankList(students) {
+  var wrap = document.getElementById('leaderboard-list-wrap');
+  var listEl = document.getElementById('leaderboard-list');
+  if (!wrap || !listEl) return;
 
-  if (!students.length) {
-    tbody.innerHTML = '';
-    if (empty) empty.classList.remove('hidden');
+  if (!Array.isArray(students) || !students.length) {
+    listEl.innerHTML = '';
+    wrap.classList.add('hidden');
     return;
   }
-  if (empty) empty.classList.add('hidden');
 
-  var html = '';
-  students.forEach(function(student, idx) {
+  var html = students.map(function(student) {
     var scoring = student.scoring || {};
     var detailHref = escapeHtml(getStudentDetailHref(student));
+    var yearLabel = formatStudentYear(student);
+    var projectCount = scoring.projectCount || 0;
+    var projectsText = projectCount + (projectCount === 1 ? ' project' : ' projects');
+    var chipsHtml = renderCollapsedCategories(scoring.projects);
 
-    // Build category badges
-    var categoryBadges = '';
-    (scoring.projects || []).forEach(function(p) {
-      categoryBadges += '<span class="badge" style="background:' + escapeHtml(p.categoryColor) + '15;color:' + escapeHtml(p.categoryColor) + ';border:1px solid ' + escapeHtml(p.categoryColor) + '30;font-size:0.65rem;padding:2px 6px;margin:1px">' + escapeHtml(p.categoryLabel) + '</span>';
-    });
-
-    html += [
-      '<tr data-aos="fade-up" data-aos-delay="' + Math.min(idx * 20, 200) + '">',
-        '<td class="rank-col"><span class="rank-badge">#' + student.rank + '</span></td>',
-        '<td>',
-          '<a href="' + detailHref + '" class="leaderboard-student-link">',
-            getPhotoHtml(student, 36),
-            '<div>',
-              '<div class="font-medium" style="color:var(--clr-text-primary)">' + escapeHtml(student.name) + '</div>',
-            '</div>',
-          '</a>',
-        '</td>',
-        '<td class="hidden md:table-cell text-center">',
-          '<span class="font-mono font-semibold" style="color:var(--clr-accent)">' + (scoring.projectCount || 0) + '</span>',
-        '</td>',
-        '<td class="hidden lg:table-cell">',
-          '<div class="flex flex-wrap gap-0.5">' + categoryBadges + '</div>',
-        '</td>',
-        '<td class="text-center">',
-          '<div class="font-mono font-bold text-sm" style="color:var(--clr-text-primary)">' + student.totalPoints + '</div>',
-          '<div class="text-xs" style="color:var(--clr-text-muted)">pts</div>',
-        '</td>',
-      '</tr>'
+    return [
+      '<a href="' + detailHref + '" class="lbv2-card" role="listitem">',
+        '<div class="lbv2-rank">#' + student.rank + '</div>',
+        '<div class="lbv2-card-photo">' + getPhotoHtml(student, 44) + '</div>',
+        '<div class="lbv2-card-main">',
+          '<div class="lbv2-card-top">',
+            '<span class="lbv2-card-name" title="' + escapeHtml(student.name) + '">' + escapeHtml(student.name) + '</span>',
+            yearLabel ? '<span class="lbv2-year-tag">' + escapeHtml(yearLabel) + '</span>' : '',
+          '</div>',
+          chipsHtml ? '<div class="lbv2-chips">' + chipsHtml + '</div>' : '',
+        '</div>',
+        '<div class="lbv2-card-stats">',
+          '<div class="lbv2-card-points">' + student.totalPoints + ' pts</div>',
+          '<div class="lbv2-card-projects">' + projectsText + '</div>',
+        '</div>',
+      '</a>'
     ].join('');
-  });
+  }).join('');
 
-  tbody.innerHTML = html;
+  listEl.innerHTML = html;
+  wrap.classList.remove('hidden');
 }
 
 function triggerConfetti() {
+  var prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (prefersReducedMotion) return;
+
   var colors = ['#fbbf24', '#f59e0b', '#2fe6dd', '#1652c4', '#fff'];
   var wrapper = document.createElement('div');
   wrapper.setAttribute('aria-hidden', 'true');
@@ -156,119 +199,175 @@ function triggerConfetti() {
   setTimeout(function() { wrapper.remove(); }, 5800);
 }
 
-async function initLeaderboard() {
-  var podium = document.getElementById('leaderboard-podium');
-  var tbody = document.getElementById('leaderboard-body');
+var leaderboardState = {
+  allStudents: [],
+  rankedStudents: [],
+  currentYearFilter: 'all',
+  currentSearch: '',
+  controlsBound: false,
+  celebrated: false
+};
+
+function isRankedStudent(student) {
+  if (!student) return false;
+  if ((student.totalPoints || 0) > 0) return true;
+  var projectsMap = (typeof window !== 'undefined' && window.STUDENT_PROJECTS) ? window.STUDENT_PROJECTS : {};
+  var key = String(student.name || '').trim().toLowerCase();
+  return Array.isArray(projectsMap[key]) && projectsMap[key].length > 0;
+}
+
+function getYearToken(student) {
+  var text = String(student.year || student.yearToken || '').toUpperCase();
+  if (text.includes('IV')) return 'IV';
+  if (text.includes('III')) return 'III';
+  if (text.includes('II') && !text.includes('III')) return 'II';
+  if (/\bI\b/.test(text) || text === 'I') return 'I';
+  return 'UNKNOWN';
+}
+
+function applyLeaderboardFilters() {
+  var rankedStudents = leaderboardState.rankedStudents;
   var stats = document.getElementById('leaderboard-stats');
+  var emptyEl = document.getElementById('leaderboard-empty');
+  var emptyMsgEl = document.getElementById('leaderboard-empty-message');
+  var podium = document.getElementById('leaderboard-podium');
+  var wrap = document.getElementById('leaderboard-list-wrap');
+
+  var filtered = rankedStudents.filter(function(s) {
+    var yearMatch = leaderboardState.currentYearFilter === 'all' || getYearToken(s) === leaderboardState.currentYearFilter;
+    var q = leaderboardState.currentSearch.toLowerCase().trim();
+    var searchMatch = !q || (s.name && s.name.toLowerCase().includes(q));
+    return yearMatch && searchMatch;
+  });
+
+  var currentRank = 1;
+  filtered.forEach(function(s, i) {
+    if (i > 0 && s.totalPoints === filtered[i - 1].totalPoints &&
+        s.advancedProjectCount === filtered[i - 1].advancedProjectCount &&
+        s.projectCount === filtered[i - 1].projectCount) {
+      s.rank = filtered[i - 1].rank;
+    } else {
+      s.rank = currentRank;
+    }
+    currentRank = i + 2;
+  });
+
+  if (stats) {
+    stats.textContent = filtered.length + ' of ' + rankedStudents.length + ' ranked students' +
+      (leaderboardState.currentYearFilter !== 'all' ? ' · Year ' + leaderboardState.currentYearFilter : '') +
+      (leaderboardState.currentSearch ? ' · "' + leaderboardState.currentSearch + '"' : '');
+  }
+
+  if (!filtered.length) {
+    if (podium) {
+      podium.innerHTML = '';
+      podium.classList.add('hidden');
+    }
+    if (wrap) wrap.classList.add('hidden');
+    if (emptyMsgEl) {
+      emptyMsgEl.textContent = leaderboardState.currentSearch
+        ? 'No students match your search'
+        : 'No ranked students for this year yet';
+    }
+    if (emptyEl) emptyEl.classList.remove('hidden');
+    return;
+  }
+
+  if (emptyEl) emptyEl.classList.add('hidden');
+  renderPodium(filtered.slice(0, 3));
+  renderRankList(filtered.slice(3));
+}
+
+function bindLeaderboardControls() {
+  if (leaderboardState.controlsBound) return;
+  leaderboardState.controlsBound = true;
+
   var yearFilterBtns = document.querySelectorAll('.filter-btn[data-year]');
   var searchInput = document.getElementById('leaderboard-search');
+  var retryBtn = document.getElementById('leaderboard-retry');
 
-  if (!podium || !tbody) return;
+  yearFilterBtns.forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      yearFilterBtns.forEach(function(b) {
+        b.classList.remove('active');
+        b.setAttribute('aria-pressed', 'false');
+      });
+      btn.classList.add('active');
+      btn.setAttribute('aria-pressed', 'true');
+      leaderboardState.currentYearFilter = btn.dataset.year;
+      applyLeaderboardFilters();
+    });
+  });
+
+  var searchDebounce;
+  if (searchInput) {
+    searchInput.addEventListener('input', function() {
+      clearTimeout(searchDebounce);
+      searchDebounce = setTimeout(function() {
+        leaderboardState.currentSearch = searchInput.value.trim();
+        applyLeaderboardFilters();
+      }, 150);
+    });
+  }
+
+  if (retryBtn) {
+    retryBtn.addEventListener('click', function() {
+      initLeaderboard();
+    });
+  }
+}
+
+async function initLeaderboard() {
+  var podium = document.getElementById('leaderboard-podium');
+  var listEl = document.getElementById('leaderboard-list');
+  var loadingEl = document.getElementById('leaderboard-loading');
+  var errorEl = document.getElementById('leaderboard-error');
+  var emptyEl = document.getElementById('leaderboard-empty');
+  var wrapEl = document.getElementById('leaderboard-list-wrap');
+  var noteEl = document.getElementById('leaderboard-note');
+
+  if (!podium || !listEl) return;
+
+  bindLeaderboardControls();
+
+  if (loadingEl) loadingEl.classList.remove('hidden');
+  if (errorEl) errorEl.classList.add('hidden');
+  if (emptyEl) emptyEl.classList.add('hidden');
+  if (noteEl) noteEl.classList.add('hidden');
+  podium.classList.add('hidden');
+  if (wrapEl) wrapEl.classList.add('hidden');
 
   try {
     var data = await window.fetchDepartmentData();
     var rawStudents = data.students || [];
 
-    // Generate leaderboard with scores
-    var allStudents = window.generateLeaderboard(rawStudents);
-    var maxScore = allStudents.length > 0 ? allStudents[0].totalPoints : 0;
+    leaderboardState.allStudents = window.generateLeaderboard(rawStudents);
+    leaderboardState.rankedStudents = leaderboardState.allStudents.filter(isRankedStudent);
 
-    var currentYearFilter = 'all';
-    var currentSearch = '';
-
-    function getYearToken(student) {
-      var text = String(student.year || student.yearToken || '').toUpperCase();
-      if (text.includes('IV')) return 'IV';
-      if (text.includes('III')) return 'III';
-      if (text.includes('II') && !text.includes('III')) return 'II';
-      if (/\bI\b/.test(text) || text === 'I') return 'I';
-      return 'III';
-    }
-
-    function applyFilters() {
-      var filtered = allStudents.filter(function(s) {
-        var yearMatch = currentYearFilter === 'all' || getYearToken(s) === currentYearFilter;
-        var q = currentSearch.toLowerCase().trim();
-        var searchMatch = !q ||
-          (s.name && s.name.toLowerCase().includes(q)) ||
-          false;
-        return yearMatch && searchMatch;
-      });
-
-      // Re-rank filtered list
-      var currentRank = 1;
-      filtered.forEach(function(s, i) {
-        if (i > 0 && s.totalPoints === filtered[i - 1].totalPoints &&
-            s.advancedProjectCount === filtered[i - 1].advancedProjectCount &&
-            s.projectCount === filtered[i - 1].projectCount) {
-          s.rank = filtered[i - 1].rank;
-        } else {
-          s.rank = currentRank;
-        }
-        currentRank = i + 2;
-      });
-
-      var displayTop3 = filtered.slice(0, 3);
-      var displayRest = filtered.slice(3);
-
-      renderPodium(displayTop3);
-      renderTable(displayRest);
-
-      if (stats) {
-        stats.textContent = filtered.length + ' of ' + allStudents.length + ' students' +
-          (currentYearFilter !== 'all' ? ' · Year ' + currentYearFilter : '') +
-          (currentSearch ? ' · "' + currentSearch + '"' : '');
-      }
-    }
-
-    yearFilterBtns.forEach(function(btn) {
-      btn.addEventListener('click', function() {
-        yearFilterBtns.forEach(function(b) {
-          b.classList.remove('active');
-          b.setAttribute('aria-pressed', 'false');
-        });
-        btn.classList.add('active');
-        btn.setAttribute('aria-pressed', 'true');
-        currentYearFilter = btn.dataset.year;
-        applyFilters();
-      });
-    });
-
-    var searchDebounce;
-    if (searchInput) {
-      searchInput.addEventListener('input', function() {
-        clearTimeout(searchDebounce);
-        searchDebounce = setTimeout(function() {
-          currentSearch = searchInput.value.trim();
-          applyFilters();
-        }, 150);
-      });
-    }
-
-    applyFilters();
+    if (loadingEl) loadingEl.classList.add('hidden');
+    applyLeaderboardFilters();
+    if (noteEl) noteEl.classList.remove('hidden');
 
     if (typeof AOS !== 'undefined') AOS.refreshHard();
 
-        if (allStudents.length > 0) {
+    if (leaderboardState.rankedStudents.length > 0 && !leaderboardState.celebrated) {
+      leaderboardState.celebrated = true;
       var prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       if (!prefersReducedMotion) {
+        podium.classList.add('lbv2-animate');
         setTimeout(function() {
-          if (typeof gsap !== 'undefined') {
-            gsap.from('.podium-place', {
-              y: 200, opacity: 0, duration: 1,
-              stagger: 0.15, ease: 'back.out(1.7)'
-            });
-          }
           triggerConfetti();
-        }, 300);
+        }, 250);
       }
     }
-
   } catch (err) {
     console.error('[Leaderboard] Error:', err);
-    if (tbody) {
-      tbody.innerHTML = '<tr><td colspan="5" class="py-8 text-center" style="color:var(--clr-text-secondary)">Failed to load leaderboard data.</td></tr>';
-    }
+    if (loadingEl) loadingEl.classList.add('hidden');
+    podium.classList.add('hidden');
+    if (wrapEl) wrapEl.classList.add('hidden');
+    if (emptyEl) emptyEl.classList.add('hidden');
+    if (noteEl) noteEl.classList.add('hidden');
+    if (errorEl) errorEl.classList.remove('hidden');
   }
 }
 
