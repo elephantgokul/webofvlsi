@@ -33,7 +33,8 @@ document.addEventListener('DOMContentLoaded', async () => {
                 (student.name && student.name.toLowerCase().includes(q)) ||
                 (student.batch && student.batch.toLowerCase().includes(q)) ||
                 (student.achievementTitle && student.achievementTitle.toLowerCase().includes(q)) ||
-                (student.projectsOverview && student.projectsOverview.toLowerCase().includes(q));
+                (student.projectsOverview && student.projectsOverview.toLowerCase().includes(q)) ||
+                (student.description && student.description.toLowerCase().includes(q));
 
             return matchesFilter && matchesSearch;
         });

@@ -2,7 +2,7 @@
    SERVICE WORKER (sw.js) — Lightweight offline support & cache
    ========================================================================= */
 
-var CACHE_NAME = 'vlsi-v33';
+var CACHE_NAME = 'vlsi-v34';
 
 var PRECACHE_ASSETS = [
   './offline.html',
@@ -57,6 +57,7 @@ var PRECACHE_ASSETS = [
   './assets/images/faculty/priscillasophia.webp',
   './assets/images/faculty/renita.webp',
   './assets/images/faculty/vasanthi.webp',
+  './assets/images/students/gokul.jpg',
   './js/animations.js',
   './js/api.js',
   './js/calendar.js',

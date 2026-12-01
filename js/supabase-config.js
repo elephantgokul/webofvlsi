@@ -198,6 +198,14 @@
     }
     if (/^(?:[a-z][a-z0-9+.-]*:|\/\/)/i.test(raw)) return '';
 
+    // Respect explicit local repo paths before constructing remote bucket URLs
+    if (/^(?:\.\.?\/)?assets\//i.test(raw)) {
+      var isInsidePagesAsset = typeof window !== 'undefined' &&
+        window.location &&
+        window.location.pathname.replace(/\\/g, '/').includes('/pages/');
+      return (isInsidePagesAsset && raw.indexOf('assets/') === 0 ? '../' : '') + raw;
+    }
+
     if (isConfigured()) {
       var effectiveBucket = bucket;
       if (effectiveBucket === 'students') {

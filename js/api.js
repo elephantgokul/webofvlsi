@@ -30,7 +30,10 @@ async function fetchDepartmentData() {
         }
     } catch (e) {}
 
-    let data = Object.assign({}, getFallbackData(), { students: [] });
+    const fallbackInitial = getFallbackData();
+    let data = Object.assign({}, fallbackInitial, {
+        students: Array.isArray(fallbackInitial.students) ? fallbackInitial.students : []
+    });
     if (typeof window !== 'undefined' && window.supabaseClient) {
         try {
             const [studentsRes, facultyRes, hodRes] = await Promise.all([
@@ -40,9 +43,10 @@ async function fetchDepartmentData() {
             ]);
 
             var fallback = getFallbackData();
-            var studentsData = (studentsRes && !studentsRes.error && Array.isArray(studentsRes.data))
-                ? studentsRes.data
-                : [];
+            var studentsData = mergeStudentsWithFallback(
+                (studentsRes && !studentsRes.error) ? studentsRes.data : null,
+                fallback.students
+            );
 
             var facultyData = [];
             if (facultyRes && !facultyRes.error && Array.isArray(facultyRes.data) && facultyRes.data.length > 0) {
@@ -94,9 +98,10 @@ async function revalidateSupabaseDataInBackground(cacheKey) {
         ]);
 
         var fallback = getFallbackData();
-        var studentsData = (studentsRes && !studentsRes.error && Array.isArray(studentsRes.data))
-            ? studentsRes.data
-            : [];
+        var studentsData = mergeStudentsWithFallback(
+            (studentsRes && !studentsRes.error) ? studentsRes.data : null,
+            fallback.students
+        );
 
         var facultyData = [];
         if (facultyRes && !facultyRes.error && Array.isArray(facultyRes.data) && facultyRes.data.length > 0) {
@@ -219,13 +224,33 @@ function resolveAssetPath(src, bucket) {
     return value.indexOf('assets/') === 0 ? (isInsidePages ? '../' : '') + value : value;
 }
 
+function mergeStudentsWithFallback(remoteStudents, fallbackStudents) {
+    const fallbackList = Array.isArray(fallbackStudents) ? fallbackStudents : [];
+    if (!Array.isArray(remoteStudents) || remoteStudents.length === 0) {
+        return fallbackList.slice();
+    }
+    const merged = remoteStudents.slice();
+    const seen = new Set(
+        merged.map(s => String((s && s.name) || '').toLowerCase().trim()).filter(Boolean)
+    );
+    fallbackList.forEach(fb => {
+        const key = String((fb && fb.name) || '').toLowerCase().trim();
+        if (key && !seen.has(key)) {
+            seen.add(key);
+            merged.push(fb);
+        }
+    });
+    return merged;
+}
+
 /**
  * Fallback data used when the API is unreachable or returns invalid data.
  * This ensures the website always displays full content.
  */
 function getFallbackData() {
+    const ext = (typeof window !== 'undefined' && window.DEPT_FALLBACK_DATA) ? window.DEPT_FALLBACK_DATA : null;
     return {
-        hod: {
+        hod: (ext && ext.hod) ? ext.hod : {
             name: "Dr. P. Dhilipkumar",
             designation: "Associate Professor & Head",
             qualification: "M.E., Ph.D.",
@@ -235,12 +260,13 @@ function getFallbackData() {
             researchInterests: ["VLSI Design", "Embedded Systems", "Semiconductor Design"],
             photoUrl: "dhilipkumar.jpg"
         },
-        faculty: [
+        faculty: (ext && Array.isArray(ext.faculty) && ext.faculty.length > 0) ? ext.faculty : [
             { id: 1, name: "Dr. P. Dhilipkumar", designation: "Associate Professor & Head", qualification: "M.E., Ph.D.", specialization: "VLSI Design and Technology", email: "dhilipkumarece@siet.ac.in", orcid: "", image: "dhilipkumar.jpg", photoUrl: "dhilipkumar.jpg" },
             { id: 2, name: "Mrs. T. Renita Pearlin", designation: "Assistant Professor", qualification: "M.E.", specialization: "VLSI Design and Technology", email: "Trenitacdc@siet.ac.in", orcid: "", image: "renita.jpg", photoUrl: "renita.jpg" },
             { id: 3, name: "Mrs. Priscilla Sophia", designation: "Assistant Professor", qualification: "M.E.", specialization: "VLSI Design and Technology", email: null, orcid: "", image: "priscillasophia.jpg", photoUrl: "priscillasophia.jpg" },
             { id: 4, name: "Mrs. C. Prema", designation: "Assistant Professor", qualification: "M.E., Ph.D.", specialization: "VLSI Design and Technology", email: null, orcid: "", image: "prema.jpg", photoUrl: "prema.jpg" },
             { id: 5, name: "Mrs. Vasanthi", designation: "Assistant Professor", qualification: "M.E.", specialization: "VLSI Design and Technology", email: null, orcid: "", image: "vasanthi.jpg", photoUrl: "vasanthi.jpg" }
-        ]
+        ],
+        students: (ext && Array.isArray(ext.students)) ? ext.students : []
     };
 }

@@ -83,9 +83,10 @@
       { title: 'IoT & Embedded VLSI RTL Subsystems', category: 'hardware', bonuses: [], description: 'IoT and Embedded VLSI RTL Subsystems development.' }
     ],
     'gokul p': [
-      { title: 'AI Attendance Monitoring System', category: 'software', bonuses: ['working-demo', 'github'], description: 'Designed and deployed a web-based attendance management system with real-time tracking.' },
-      { title: 'Money Management System', category: 'software', bonuses: ['working-demo', 'github'], description: 'Web application for expense tracking, budget planning, and monthly financial reports.' },
-      { title: 'SIET VLSI Department Portal', category: 'software', bonuses: ['working-demo', 'github'], description: 'Built the VLSI Department website with student profiles, leaderboard, and gallery.' }
+      { title: '16-bit MAC Unit', category: 'rtl-to-gdsii', bonuses: ['simulation', 'documentation', 'publication'], description: 'ASIC team project: Verilog RTL for 16x16 multiplier, 32-bit accumulator and 4-state Moore FSM. Synopsys VCS, SpyGlass, Design Compiler, IC Compiler II RTL-to-GDSII flow; 1 GHz clock target, zero DRC/LVS violations. Co-authored an IEEE-format paper (academic flow).' },
+      { title: 'ECG Signal-Processing Accelerator (SKY130)', category: 'rtl-to-gdsii', bonuses: ['simulation'], description: 'Verilog RTL-to-GDSII flow on SKY130. Typical-corner setup WNS +2.731 ns, hold WNS +0.235 ns, TNS 0, zero DRC/LVS violations (academic flow).' },
+      { title: 'Low-Power Pothole Detection Accelerator', category: 'asic', bonuses: ['simulation'], description: 'Verilog RTL hardware accelerator, low-power design and ASIC flow (academic flow).' },
+      { title: 'Security-Aware NoC Router with Lightweight Error Detection', category: 'rtl-to-gdsii', bonuses: ['simulation'], description: 'Verilog RTL NoC router with lightweight error-detection logic, RTL-to-GDSII flow (academic flow).' }
     ],
 
     // ---- New 18 students ----

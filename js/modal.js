@@ -115,6 +115,9 @@
       if (options.footer) {
         footerElem.innerHTML = options.footer;
         footerElem.style.display = 'flex';
+        footerElem.querySelectorAll('.dept-modal-btn-close').forEach(function (closeEl) {
+          closeEl.addEventListener('click', closeModal);
+        });
       } else {
         footerElem.innerHTML = '<button type="button" class="dept-modal-btn-close">Close</button>';
         footerElem.style.display = 'flex';
@@ -573,13 +576,17 @@
     var achTitle = escapeHtml(student.achievementTitle || 'Achievements');
     var achievement = escapeHtml(student.achievement || 'To be updated');
     var projects = escapeHtml(student.projectsOverview || student.description || 'To be updated');
+    var summaryText = (student.description && student.projectsOverview && student.description !== student.projectsOverview)
+      ? escapeHtml(student.description)
+      : '';
     var linkedin = student.linkedin ? escapeHtml(student.linkedin) : '';
+    var detailHref = (isInsidePages ? '' : 'pages/') + 'student-detail.html?id=' + encodeURIComponent(student.id || student.name || '');
 
     var bodyHtml = [
       '<div class="dept-modal-profile">',
       '  <div class="dept-modal-avatar-col">',
       '    <div class="dept-modal-avatar-wrapper">',
-      '      <img src="' + escapeHtml(photoSrc) + '" alt="' + name + '" class="dept-modal-avatar object-top" data-fallback="' + escapeHtml(localFallback) + '" data-fb2="' + escapeHtml(avatar.secondFallback || defaultAvatar) + '" onerror="var s=(+this.dataset.step||0)+1;this.dataset.step=s;if(s===1&&this.dataset.fallback&&this.src!==this.dataset.fallback){this.src=this.dataset.fallback;}else if(s===2&&this.dataset.fb2&&this.src!==this.dataset.fb2){this.src=this.dataset.fb2;}else{this.onerror=null;this.src=\'' + escapeHtml(defaultAvatar) + '\';}">',
+      '      <img src="' + escapeHtml(photoSrc) + '" alt="' + name + '" class="dept-modal-avatar object-top" data-fallback="' + escapeHtml(localFallback) + '" data-fb2="' + escapeHtml(defaultAvatar) + '" onerror="var s=(+this.dataset.step||0)+1;this.dataset.step=s;if(s===1&&this.dataset.fallback&&this.src!==this.dataset.fallback){this.src=this.dataset.fallback;}else if(s===2&&this.dataset.fb2&&this.src!==this.dataset.fb2){this.src=this.dataset.fb2;}else{this.onerror=null;this.src=\'' + escapeHtml(defaultAvatar) + '\';}">',
       '    </div>',
       '  </div>',
       '  <div class="dept-modal-info-col">',
@@ -592,6 +599,12 @@
       '    </div>',
       '  </div>',
       '</div>',
+      summaryText ? [
+        '<div class="dept-modal-section">',
+        '  <h3 class="dept-modal-section-title"><i class="fa-solid fa-id-card"></i> Profile & Skills Summary</h3>',
+        '  <p class="dept-modal-text whitespace-pre-line">' + summaryText + '</p>',
+        '</div>'
+      ].join('\n') : '',
       '<div class="dept-modal-section">',
       '  <h3 class="dept-modal-section-title"><i class="fa-solid fa-trophy"></i> ' + achTitle + '</h3>',
       '  <p class="dept-modal-text whitespace-pre-line">' + achievement + '</p>',
@@ -600,15 +613,16 @@
       '  <h3 class="dept-modal-section-title"><i class="fa-solid fa-microchip"></i> Projects & Technical Portfolio</h3>',
       '  <p class="dept-modal-text whitespace-pre-line">' + projects + '</p>',
       '</div>'
-    ].join('\n');
+    ].filter(Boolean).join('\n');
 
     openModal({
       badge: '<span class="dept-badge-pill"><i class="fa-solid fa-user-graduate mr-1.5"></i>Student Profile</span>',
       body: bodyHtml,
       footer: [
-        linkedin ? ('<a href="' + linkedin + '" target="_blank" rel="noopener noreferrer" class="dept-modal-btn-primary"><i class="fa-brands fa-linkedin"></i> LinkedIn Profile</a>') : '',
+        '<a href="' + escapeHtml(detailHref) + '" class="dept-modal-btn-primary"><i class="fa-solid fa-arrow-up-right-from-square"></i> Full Profile</a>',
+        linkedin ? ('<a href="' + linkedin + '" target="_blank" rel="noopener noreferrer" class="dept-modal-btn-close"><i class="fa-brands fa-linkedin"></i> LinkedIn</a>') : '',
         '<button type="button" class="dept-modal-btn-close">Close</button>'
-      ].join('\n')
+      ].filter(Boolean).join('\n')
     });
   }
 
