@@ -117,77 +117,68 @@
     </nav>
   </header>
 
-  <main id="main-content" class="pt-20 pb-16 px-4 sm:px-6 lg:px-8">
-    <section class="max-w-7xl mx-auto" data-aos="fade-up">
-      <nav class="flex items-center gap-2 text-sm mb-8" aria-label="Breadcrumb" style="color:var(--clr-text-secondary)">
-        <a href="../index.html" class="hover:text-accent">Home</a>
-        <i class="fa-solid fa-chevron-right text-xs"></i>
-        <span class="text-primary font-medium" aria-current="page">Leaderboard</span>
-      </nav>
-      <header class="mb-10">
-        <h1 class="font-display text-4xl sm:text-5xl font-bold mb-3" style="color:var(--clr-text-primary)">VLSI Student
-          Leaderboard</h1>
-        <p class="text-lg max-w-2xl" style="color:var(--clr-text-secondary)">Ranking students by project-based scoring —
-          each project earns points based on its VLSI category, quality, and complexity</p>
-      </header>
+  <main id="main-content">
+    <section class="py-10 pb-6" data-aos="fade-up">
+      <div class="max-w-screen-xl mx-auto px-5 lg:px-8">
+        <nav class="flex items-center gap-2 text-xs font-mono mb-4" aria-label="Breadcrumb" style="color:var(--clr-text-secondary)">
+          <a href="../index.html" class="hover:text-blue-600 transition-colors">Home</a>
+          <i class="fa-solid fa-chevron-right text-[10px]" aria-hidden="true"></i>
+          <span style="color:#1652c4" aria-current="page">Leaderboard</span>
+        </nav>
+        <h1 class="font-display text-3xl md:text-5xl font-bold mb-3" style="color:var(--clr-text-primary)">VLSI Student Leaderboard</h1>
+        <p class="text-sm md:text-base max-w-2xl" style="color:var(--clr-text-secondary)">Ranking students by project-based scoring — each project earns points based on its VLSI category, quality, and complexity</p>
+      </div>
     </section>
 
-    <section class="max-w-7xl mx-auto lbv2-section">
-      <div class="surface-card lbv2-filter-card p-6 mb-8" style="border:1px solid var(--clr-border)">
-        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
-          <div class="flex flex-wrap items-center gap-3">
-            <span id="year-filter-label" class="text-sm font-medium" style="color:var(--clr-text-secondary)">Filter by
-              Year:</span>
-            <div class="flex flex-wrap gap-2" role="group" aria-labelledby="year-filter-label">
-              <button class="filter-btn active px-4 py-2 rounded-xl text-sm font-medium" data-year="all"
-                aria-pressed="true">All Years</button>
-              <button class="filter-btn px-4 py-2 rounded-xl text-sm font-medium" data-year="I" aria-pressed="false">I
-                Year</button>
-              <button class="filter-btn px-4 py-2 rounded-xl text-sm font-medium" data-year="II" aria-pressed="false">II
-                Year</button>
-              <button class="filter-btn px-4 py-2 rounded-xl text-sm font-medium" data-year="III"
-                aria-pressed="false">III Year</button>
-              <button class="filter-btn px-4 py-2 rounded-xl text-sm font-medium" data-year="IV" aria-pressed="false">IV
-                Year</button>
+    <section class="py-10 pb-16 lbv2-band">
+      <div class="max-w-screen-xl mx-auto px-5 lg:px-8 lbv2-section">
+        <div class="surface-card lbv2-filter-card p-6 mb-8">
+          <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 mb-6">
+            <div class="flex flex-wrap items-center gap-3">
+              <span id="year-filter-label" class="text-sm font-medium" style="color:var(--clr-text-secondary)">Filter by Year:</span>
+              <div class="flex flex-wrap gap-2" role="group" aria-labelledby="year-filter-label">
+                <button type="button" class="filter-btn active px-4 py-2 rounded-xl text-sm font-medium" data-year="all" aria-pressed="true">All Years</button>
+                <button type="button" class="filter-btn px-4 py-2 rounded-xl text-sm font-medium" data-year="I" aria-pressed="false">I Year</button>
+                <button type="button" class="filter-btn px-4 py-2 rounded-xl text-sm font-medium" data-year="II" aria-pressed="false">II Year</button>
+                <button type="button" class="filter-btn px-4 py-2 rounded-xl text-sm font-medium" data-year="III" aria-pressed="false">III Year</button>
+                <button type="button" class="filter-btn px-4 py-2 rounded-xl text-sm font-medium" data-year="IV" aria-pressed="false">IV Year</button>
+              </div>
+            </div>
+            <div class="search-wrapper w-full lg:w-64">
+              <i class="fa-solid fa-magnifying-glass search-icon" aria-hidden="true"></i>
+              <input type="search" id="leaderboard-search" placeholder="Search by name..." class="search-input" aria-label="Search students by name" autocomplete="off" />
             </div>
           </div>
-          <div class="relative max-w-xs w-full">
-            <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2"
-              style="color:var(--clr-text-muted)"></i>
-            <input type="search" id="leaderboard-search" placeholder="Search by name..."
-              class="search-input w-full pl-10 pr-4 py-2.5 rounded-xl text-sm" aria-label="Search students by name"
-              style="background:var(--clr-surface);border:1px solid var(--clr-border);color:var(--clr-text-primary)">
-          </div>
+          <div class="text-center text-sm lbv2-stats" id="leaderboard-stats"></div>
         </div>
-        <div class="text-center text-sm lbv2-stats" style="color:var(--clr-text-muted)" id="leaderboard-stats"></div>
+
+        <div id="leaderboard-loading" class="lbv2-state" role="status" aria-live="polite">
+          <i class="fa-solid fa-circle-notch fa-spin text-2xl mb-2" style="color:var(--clr-accent)" aria-hidden="true"></i>
+          <p class="font-medium">Loading...</p>
+        </div>
+
+        <div id="leaderboard-error" class="lbv2-state hidden" role="alert">
+          <i class="fa-solid fa-triangle-exclamation text-2xl mb-2" style="color:#dc2626" aria-hidden="true"></i>
+          <p class="font-medium mb-3">Failed to load leaderboard data.</p>
+          <button type="button" id="leaderboard-retry" class="btn-primary px-4 py-2 rounded-xl text-sm font-semibold min-h-[44px]">Retry</button>
+        </div>
+
+        <div id="leaderboard-podium" class="lbv2-podium hidden" role="region" aria-label="Top 3 podium"></div>
+
+        <div id="leaderboard-list-wrap" class="lbv2-list-wrap hidden">
+          <div id="leaderboard-list" class="lbv2-list" role="list" aria-label="Ranked students"></div>
+        </div>
+
+        <div id="leaderboard-empty" class="lbv2-state hidden" role="status" aria-live="polite">
+          <i class="fa-solid fa-trophy text-2xl mb-2" style="color:var(--clr-text-muted)" aria-hidden="true"></i>
+          <p id="leaderboard-empty-message" class="font-medium">No students found</p>
+          <button type="button" id="leaderboard-clear-filters" class="btn-secondary mt-3 px-4 py-2 text-sm font-medium min-h-[44px]">Clear filters</button>
+        </div>
+
+        <p id="leaderboard-note" class="lbv2-note hidden">Students appear here once their projects and achievements are added.</p>
       </div>
-
-      <div id="leaderboard-loading" class="lbv2-state" role="status" aria-live="polite">
-        <i class="fa-solid fa-circle-notch fa-spin text-2xl mb-2" style="color:var(--clr-accent)"></i>
-        <p class="font-medium">Loading...</p>
-      </div>
-
-      <div id="leaderboard-error" class="lbv2-state hidden" role="alert">
-        <i class="fa-solid fa-triangle-exclamation text-2xl mb-2" style="color:#dc2626"></i>
-        <p class="font-medium mb-3">Failed to load leaderboard data.</p>
-        <button type="button" id="leaderboard-retry"
-          class="btn-primary px-4 py-2 rounded-xl text-sm font-semibold min-h-[44px]">Retry</button>
-      </div>
-
-      <div id="leaderboard-podium" class="lbv2-podium hidden" role="region" aria-label="Top 3 podium"></div>
-
-      <div id="leaderboard-list-wrap" class="lbv2-list-wrap hidden">
-        <div id="leaderboard-list" class="lbv2-list" role="list" aria-label="Ranked students"></div>
-      </div>
-
-    <div id="leaderboard-empty" class="lbv2-state hidden" role="status" aria-live="polite">
-      <i class="fa-solid fa-trophy text-3xl mb-2" style="color:var(--clr-text-muted)"></i>
-      <p id="leaderboard-empty-message" class="font-medium">No students match your search</p>
-    </div>
-
-    <p id="leaderboard-note" class="lbv2-note hidden">Students appear here once their projects and achievements are added.</p>
-  </section>
-</main>
+    </section>
+  </main>
 
   <footer style="background:#f8fafc;border-top:1px solid #e2e8f0;color:#5b6478">
     <div class="max-w-screen-xl mx-auto px-5 lg:px-8 py-24">
