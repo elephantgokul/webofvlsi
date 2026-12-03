@@ -5,15 +5,15 @@
   <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
   <meta name="description" content="Academic calendar, examination dates, workshop schedules, and semester timeline for the SIET VLSI Department."/>
   <link rel="canonical" href="https://elephantgokul.github.io/webofvlsi/pages/calendar.html"/>
-  <meta property="og:title" content="Calendar — VLSI | SIET"/>
+  <meta property="og:title" content="Calendar - VLSI | SIET"/>
   <meta property="og:description" content="Academic calendar, examination dates, workshop schedules, and semester timeline for the SIET VLSI Department."/>
   <meta property="og:type" content="website"/>
   <meta property="og:url" content="https://elephantgokul.github.io/webofvlsi/pages/calendar.html"/>
   <meta property="og:image" content="https://elephantgokul.github.io/webofvlsi/assets/images/department_logo.png"/>
   <meta name="twitter:card" content="summary"/>
-  <meta name="twitter:title" content="Calendar — VLSI | SIET"/>
+  <meta name="twitter:title" content="Calendar - VLSI | SIET"/>
   <meta name="twitter:description" content="Academic calendar, examination dates, workshop schedules, and semester timeline for the SIET VLSI Department."/>
-  <title>Calendar — VLSI | SIET</title>
+  <title>Calendar - VLSI | SIET</title>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
@@ -81,7 +81,7 @@
     </nav>
     <header class="mb-10">
       <h1 class="font-display text-4xl sm:text-5xl font-bold mb-3" style="color:var(--clr-text-primary)">Academic Calendar</h1>
-      <p class="text-lg max-w-2xl" style="color:var(--clr-text-secondary)">Upcoming events, workshops, symposiums, and important academic dates</p>
+      <p class="text-lg max-w-2xl" style="color:var(--clr-text-secondary)">Department events, workshops, symposiums, and recorded activity dates</p>
     </header>
   </section>
 
@@ -93,7 +93,7 @@
           <select id="calendar-view" class="search-input py-2 px-4 rounded-xl text-sm" style="background:var(--clr-surface);border:1px solid var(--clr-border);color:var(--clr-text-primary);min-width:180px">
             <option value="month">Month View</option>
             <option value="list">List View</option>
-            <option value="upcoming">Upcoming Only</option>
+            <option id="cal-opt-upcoming" value="upcoming" hidden>Upcoming Only</option>
           </select>
         </div>
         <div class="flex items-center gap-3">
@@ -167,6 +167,7 @@
 <script src="../js/main.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0" integrity="sha384-gnyZit14c5lnGcarmA166QQjjJXpucw25ogZXuwH3HxxY904zHkBqmxVpelsPorb" crossorigin="anonymous" defer></script>
 <script src="../js/supabase-config.js" defer></script>
+<script src="../data/events-data.js" defer></script>
 <script src="../js/events-manager.js" defer></script>
 <script src="../js/api.js" defer></script>
 <script src="../js/calendar.js" defer></script>

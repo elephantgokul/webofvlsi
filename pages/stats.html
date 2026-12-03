@@ -5,15 +5,15 @@
   <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
   <meta name="description" content="Academic metrics, laboratory capacity, placement statistics, and departmental achievements at SIET VLSI."/>
   <link rel="canonical" href="https://elephantgokul.github.io/webofvlsi/pages/stats.html"/>
-  <meta property="og:title" content="Statistics — VLSI | SIET"/>
+  <meta property="og:title" content="Statistics | VLSI | SIET"/>
   <meta property="og:description" content="Academic metrics, laboratory capacity, placement statistics, and departmental achievements at SIET VLSI."/>
   <meta property="og:type" content="website"/>
   <meta property="og:url" content="https://elephantgokul.github.io/webofvlsi/pages/stats.html"/>
   <meta property="og:image" content="https://elephantgokul.github.io/webofvlsi/assets/images/department_logo.png"/>
   <meta name="twitter:card" content="summary"/>
-  <meta name="twitter:title" content="Statistics — VLSI | SIET"/>
+  <meta name="twitter:title" content="Statistics | VLSI | SIET"/>
   <meta name="twitter:description" content="Academic metrics, laboratory capacity, placement statistics, and departmental achievements at SIET VLSI."/>
-  <title>Statistics — VLSI | SIET</title>
+  <title>Statistics | VLSI | SIET</title>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
@@ -108,13 +108,13 @@
     </div>
 
     <div class="surface-card p-6 mt-8" data-aos="fade-up" data-aos-delay="300" style="border:1px solid var(--clr-border)">
-      <h2 class="font-display text-xl font-semibold mb-4" style="color:var(--clr-text-primary)">Data Source & Methodology</h2>
+      <h2 class="font-display text-xl font-semibold mb-4" style="color:var(--clr-text-primary)">Data Source &amp; Methodology</h2>
       <div class="prose max-w-none text-sm space-y-2" style="color:var(--clr-text-secondary)">
-        <p>All metrics are computed in real-time from the department's live student and faculty database via the Google Apps Script API.</p>
+        <p>All metrics are computed directly from the department's live Supabase dataset (with static fallback data when offline).</p>
         <ul class="list-disc pl-6 space-y-1">
-          <li><strong>Student counts:</strong> Direct enumeration from API response</li>
+          <li><strong>Student counts:</strong> Direct enumeration from fetched department records</li>
           <li><strong>Achievement parsing:</strong> Keyword frequency analysis on achievement text (same algorithm as Leaderboard)</li>
-          <li><strong>Technology mentions:</strong> Case-insensitive pattern matching for 50+ VLSI tools, languages, and methodologies</li>
+          <li><strong>Technology mentions:</strong> Case-insensitive pattern matching for tracked VLSI tools, HDLs, and methodologies</li>
           <li><strong>Year distribution:</strong> Normalized from student year tokens (I/II/III/IV)</li>
           <li><strong>Profile completeness:</strong> Percentage of students with LinkedIn/GitHub URLs in their records</li>
         </ul>

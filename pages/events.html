@@ -3,17 +3,17 @@
 <head>
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: blob: https://jwtynencyqwiybsspiih.supabase.co; connect-src 'self' https://jwtynencyqwiybsspiih.supabase.co wss://jwtynencyqwiybsspiih.supabase.co https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; media-src 'self' blob: https://jwtynencyqwiybsspiih.supabase.co; frame-src 'self' https://maps.google.com https://www.google.com; object-src 'none'; base-uri 'self'; form-action 'self';">
   <meta charset="UTF-8"/>
-  <meta name="description" content="Upcoming and past departmental workshops, hackathons, technical symposiums, and EDA training events at SIET VLSI."/>
+  <meta name="description" content="Workshops, hackathons, technical training, and past events organized by the SIET VLSI Department."/>
   <link rel="canonical" href="https://elephantgokul.github.io/webofvlsi/pages/events.html"/>
-  <meta property="og:title" content="Events — VLSI | SIET"/>
-  <meta property="og:description" content="Upcoming and past departmental workshops, hackathons, technical symposiums, and EDA training events at SIET VLSI."/>
+  <meta property="og:title" content="Events - VLSI | SIET"/>
+  <meta property="og:description" content="Workshops, hackathons, technical training, and past events organized by the SIET VLSI Department."/>
   <meta property="og:type" content="website"/>
   <meta property="og:url" content="https://elephantgokul.github.io/webofvlsi/pages/events.html"/>
   <meta property="og:image" content="https://elephantgokul.github.io/webofvlsi/assets/images/department_logo.png"/>
   <meta name="twitter:card" content="summary"/>
-  <meta name="twitter:title" content="Events — VLSI | SIET"/>
-  <meta name="twitter:description" content="Upcoming and past departmental workshops, hackathons, technical symposiums, and EDA training events at SIET VLSI."/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-  <title>Events — VLSI | SIET</title>
+  <meta name="twitter:title" content="Events - VLSI | SIET"/>
+  <meta name="twitter:description" content="Workshops, hackathons, technical training, and past events organized by the SIET VLSI Department."/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Events - VLSI | SIET</title>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
@@ -88,13 +88,13 @@
     <div class="max-w-screen-xl mx-auto w-full relative z-10">
       <nav aria-label="Breadcrumb" class="mb-4"><ol class="flex items-center gap-2 text-xs font-mono" style="color:#5b6478"><li><a href="../index.html" onmouseover="this.style.color='#2fe6dd'" onmouseout="this.style.color=''">Home</a></li><li><i class="fa-solid fa-chevron-right text-[10px]"></i></li><li style="color:#1652c4">Events</li></ol></nav>
       <h1 class="font-display font-bold text-3xl md:text-5xl" style="color:#0b1b33">Events</h1>
-      <p class="mt-2 text-sm md:text-base" style="color:#5b6478">Symposiums, expert talks, competitions, and department celebrations</p>
+      <p class="mt-2 text-sm md:text-base" style="color:#5b6478">Workshops, EDA tool training, hackathons, and technical sessions conducted by the department</p>
       <a href="events-conducted.html" class="mt-5 inline-flex items-center gap-2 text-sm font-semibold transition-all" style="color:#1652c4">Explore Events Conducted <i class="fa-solid fa-arrow-right text-xs" aria-hidden="true"></i></a>
     </div>
   </section>
 
-  <!-- Tab bar -->
-  <div class="sticky z-40 bg-white" style="top:60px;border-bottom:1px solid #e2e8f0">
+  <!-- Tab bar (hidden when SITE_CONFIG.SHOW_UPCOMING_EVENTS is false) -->
+  <div id="events-tabs-bar" class="sticky z-40 bg-white" hidden style="top:60px;border-bottom:1px solid #e2e8f0">
     <div class="max-w-screen-xl mx-auto px-5 lg:px-8 flex gap-0">
       <button class="ev-tab active px-6 py-4 text-sm font-semibold" id="tab-upcoming" onclick="switchEvTab('upcoming')">
         <i class="fa-solid fa-calendar-plus mr-2"></i>Upcoming
@@ -107,8 +107,8 @@
     </div>
   </div>
 
-  <!-- Upcoming events -->
-  <section id="panel-upcoming" class="py-24 bg-white">
+  <!-- Upcoming events (shown only when SITE_CONFIG.SHOW_UPCOMING_EVENTS is true) -->
+  <section id="panel-upcoming" class="py-24 bg-white" hidden style="display:none">
     <div class="max-w-screen-xl mx-auto px-5 lg:px-8">
       <h2 class="sr-only">Upcoming Events</h2>
       <!-- Legend -->
@@ -120,7 +120,6 @@
         <span class="flex items-center gap-2 text-xs font-mono" style="color:#5b6478"><span class="cat-dot" style="background:#c41652"></span>Cultural</span>
       </div>
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="upcoming-grid">
-        <!-- Loading state -->
         <div class="col-span-full events-loading">
           <i class="fa-solid fa-spinner fa-spin text-3xl mb-3"></i>
           <p class="text-sm">Loading upcoming events...</p>
@@ -130,9 +129,15 @@
   </section>
 
   <!-- Past events -->
-  <section id="panel-past" class="py-24 bg-white" style="display:none">
+  <section id="panel-past" class="py-20 bg-white">
     <div class="max-w-screen-xl mx-auto px-5 lg:px-8">
-      <h2 class="sr-only">Past Events</h2>
+      <div id="past-section-header" class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-8">
+        <div>
+          <h2 class="font-display font-bold text-2xl md:text-3xl" style="color:#0b1b33">Past Events</h2>
+          <p class="mt-1 text-xs md:text-sm" style="color:#5b6478">Select a card for a quick summary or open Details for the full activity page and photographs.</p>
+        </div>
+        <span id="past-count-pill" class="inline-flex items-center self-start sm:self-auto px-3 py-1 rounded-lg text-xs font-mono" style="background:#f1f5f9;color:#334155">Loading...</span>
+      </div>
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="past-grid">
         <div class="col-span-full events-loading">
           <i class="fa-solid fa-spinner fa-spin text-3xl mb-3"></i>
@@ -196,21 +201,76 @@
 </footer>
 <button id="back-to-top" aria-label="Back to top"><i class="fa-solid fa-arrow-up text-sm"></i></button>
 
+<script src="../js/main.js"></script>
+<script src="../data/events-data.js"></script>
+<script src="../js/events-manager.js"></script>
+<script src="../js/modal.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js" integrity="sha384-n1AULnKdMJlK1oQCLNDL9qZsDgXtH6jRYFCpBtWFc+a9Yve0KSoMn575rk755NJZ" crossorigin="anonymous" defer></script>
-<script src="../js/main.js" defer></script>
-<script src="../data/events-data.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0" integrity="sha384-gnyZit14c5lnGcarmA166QQjjJXpucw25ogZXuwH3HxxY904zHkBqmxVpelsPorb" crossorigin="anonymous" defer></script>
 <script src="../js/supabase-config.js" defer></script>
-<script src="../js/events-manager.js" defer></script>
-<script src="../js/modal.js" defer></script>
 <script>
-document.addEventListener("DOMContentLoaded", function () { if (typeof AOS !== "undefined") AOS.init({duration:400,once:true,offset:40,easing:"cubic-bezier(0.2,0,0,1)"}); });
-
 var cachedPageEvents = [];
+
+function renderPastList(list, status) {
+  var pastGrid = document.getElementById('past-grid');
+  if (!pastGrid || typeof EventsManager === 'undefined') return;
+  if (list.length === 0 && status && (status.offline || status.supabaseError)) {
+    pastGrid.innerHTML = renderEventsErrorBlock(status.offline);
+  } else if (list.length === 0) {
+    pastGrid.innerHTML = '<div class="col-span-full events-empty" style="color:#475569"><i class="fa-solid fa-calendar-xmark text-4xl mb-3"></i><p class="text-sm font-medium" style="color:#0b1b33">No past events recorded</p></div>';
+  } else {
+    pastGrid.innerHTML = list.map(function(ev, i) {
+      return EventsManager.renderEventCard(ev, i);
+    }).join('');
+  }
+  var badgePast = document.getElementById('badge-past');
+  if (badgePast) badgePast.textContent = list.length;
+  var pastCountPill = document.getElementById('past-count-pill');
+  if (pastCountPill) pastCountPill.textContent = list.length + (list.length === 1 ? ' event' : ' events');
+}
+
+function renderInitialStaticEvents() {
+  syncUpcomingVisibility();
+  if (typeof EventsManager === 'undefined' || typeof EventsManager.getFallbackEvents !== 'function') return;
+  var staticPast = EventsManager.getFallbackEvents({ upcoming: false }).filter(function(e) {
+    return !e.event_type || e.event_type === 'Conducted by Department';
+  });
+  cachedPageEvents = staticPast.slice();
+  renderPastList(staticPast, null);
+}
+
+function showUpcomingEnabled() {
+  return !!(window.SITE_CONFIG && window.SITE_CONFIG.SHOW_UPCOMING_EVENTS === true);
+}
+
+function syncUpcomingVisibility() {
+  var enabled = showUpcomingEnabled();
+  var tabsBar = document.getElementById('events-tabs-bar');
+  var panelUp = document.getElementById('panel-upcoming');
+  var panelPast = document.getElementById('panel-past');
+  var pastHeader = document.getElementById('past-section-header');
+
+  if (tabsBar) {
+    tabsBar.hidden = !enabled;
+  }
+  if (panelUp) {
+    panelUp.hidden = !enabled;
+    panelUp.style.display = enabled ? 'block' : 'none';
+  }
+  if (panelPast) {
+    panelPast.style.display = enabled ? 'none' : 'block';
+  }
+  if (pastHeader) {
+    pastHeader.hidden = enabled;
+  }
+  if (enabled) {
+    switchEvTab('upcoming');
+  }
+}
 
 function renderEventsErrorBlock(offline) {
   var msg = offline
-    ? 'You appear to be offline — live updates could not be reached'
+    ? 'You appear to be offline - live updates could not be reached'
     : 'Failed to load live events';
   return '<div class="col-span-full events-error" style="color:#475569">' +
     '<i class="fa-solid fa-triangle-exclamation text-3xl mb-3" style="color:#dc2626"></i>' +
@@ -222,58 +282,58 @@ function renderEventsErrorBlock(offline) {
 
 // Load events from shared data source / Supabase
 async function loadEventsPage() {
+  var enabled = showUpcomingEnabled();
+  syncUpcomingVisibility();
   try {
-    var upcoming = await EventsManager.fetchEvents({ upcoming: true });
-    var upStatus = typeof EventsManager.getLastFetchStatus === 'function' ? EventsManager.getLastFetchStatus() : {};
+    var upcoming = enabled ? await EventsManager.fetchEvents({ upcoming: true }) : [];
+    var upStatus = enabled && typeof EventsManager.getLastFetchStatus === 'function' ? EventsManager.getLastFetchStatus() : {};
     var past = await EventsManager.fetchEvents({ upcoming: false });
     var pastStatus = typeof EventsManager.getLastFetchStatus === 'function' ? EventsManager.getLastFetchStatus() : {};
     cachedPageEvents = upcoming.concat(past);
 
-    // Render upcoming
-    var upGrid = document.getElementById('upcoming-grid');
-    if (upcoming.length === 0 && (upStatus.offline || upStatus.supabaseError)) {
-      upGrid.innerHTML = renderEventsErrorBlock(upStatus.offline);
-    } else if (upcoming.length === 0) {
-      upGrid.innerHTML = '<div class="col-span-full events-empty" style="color:#475569"><i class="fa-solid fa-calendar-xmark text-4xl mb-3"></i><p class="text-sm font-medium" style="color:#0b1b33">No upcoming events</p><p class="text-xs mt-1">Check back later for new events!</p></div>';
-    } else {
-      upGrid.innerHTML = upcoming.map(function(ev, i) {
-        return EventsManager.renderEventCard(ev, i);
-      }).join('');
+    if (enabled) {
+      var upGrid = document.getElementById('upcoming-grid');
+      if (upGrid) {
+        if (upcoming.length === 0 && (upStatus.offline || upStatus.supabaseError)) {
+          upGrid.innerHTML = renderEventsErrorBlock(upStatus.offline);
+        } else if (upcoming.length === 0) {
+          upGrid.innerHTML = '<div class="col-span-full events-empty" style="color:#475569"><i class="fa-solid fa-calendar-xmark text-4xl mb-3"></i><p class="text-sm font-medium" style="color:#0b1b33">No upcoming events</p><p class="text-xs mt-1">Check back later for new events!</p></div>';
+        } else {
+          upGrid.innerHTML = upcoming.map(function(ev, i) {
+            return EventsManager.renderEventCard(ev, i);
+          }).join('');
+        }
+      }
+      var badgeUpcoming = document.getElementById('badge-upcoming');
+      if (badgeUpcoming) badgeUpcoming.textContent = upcoming.length;
     }
-    var badgeUpcoming = document.getElementById('badge-upcoming');
-    if (badgeUpcoming) badgeUpcoming.textContent = upcoming.length;
 
     // Render past
-    var pastGrid = document.getElementById('past-grid');
-    if (past.length === 0 && (pastStatus.offline || pastStatus.supabaseError)) {
-      pastGrid.innerHTML = renderEventsErrorBlock(pastStatus.offline);
-    } else if (past.length === 0) {
-      pastGrid.innerHTML = '<div class="col-span-full events-empty" style="color:#475569"><i class="fa-solid fa-calendar-xmark text-4xl mb-3"></i><p class="text-sm font-medium" style="color:#0b1b33">No past events</p></div>';
-    } else {
-      pastGrid.innerHTML = past.map(function(ev, i) {
-        return EventsManager.renderEventCard(ev, i);
-      }).join('');
-    }
-    var badgePast = document.getElementById('badge-past');
-    if (badgePast) badgePast.textContent = past.length;
+    renderPastList(past, pastStatus);
 
     if (typeof AOS !== 'undefined') AOS.refreshHard();
   } catch (err) {
     console.error('[Events Page] Error loading events:', err);
-    var errHtml = renderEventsErrorBlock(typeof navigator !== 'undefined' && navigator.onLine === false);
-    ['upcoming-grid', 'past-grid'].forEach(function(id) {
-      var grid = document.getElementById(id);
-      if (grid) grid.innerHTML = errHtml;
-    });
+    if (cachedPageEvents.length === 0) {
+      var errHtml = renderEventsErrorBlock(typeof navigator !== 'undefined' && navigator.onLine === false);
+      var targetIds = enabled ? ['upcoming-grid', 'past-grid'] : ['past-grid'];
+      targetIds.forEach(function(id) {
+        var grid = document.getElementById(id);
+        if (grid) grid.innerHTML = errHtml;
+      });
+    }
   }
 }
 
 function switchEvTab(which){
   ['upcoming','past'].forEach(function(t){
-    document.getElementById('panel-'+t).style.display = (t===which)?'block':'none';
+    var panel = document.getElementById('panel-'+t);
     var btn = document.getElementById('tab-'+t);
-    if(t===which){ btn.classList.add('active'); btn.style.color=''; }
-    else          { btn.classList.remove('active'); btn.style.color='#5b6478'; }
+    if (panel) panel.style.display = (t===which)?'block':'none';
+    if (btn) {
+      if(t===which){ btn.classList.add('active'); btn.style.color=''; }
+      else          { btn.classList.remove('active'); btn.style.color='#5b6478'; }
+    }
   });
 }
 
@@ -289,26 +349,32 @@ document.addEventListener('click', function(e) {
   // If user clicked an external registration link or explicit detail page link, don't open modal
   if (e.target.closest('a')) return;
 
+  var esc = window.escapeHtml || function(v) { return String(v == null ? '' : v); };
   var id = card.getAttribute('data-event-id');
   var ev = cachedPageEvents.find(function(item) { return String(item.id) === String(id); }) ||
     (window.EVENTS_DATA || []).find(function(item) { return String(item.id) === String(id); });
   if (ev && window.DeptModal && typeof window.DeptModal.openEvent === 'function') {
     var modalData = {
-      title: ev.title,
+      title: String(ev.title || '').replace(/\s*\u2014\s*/g, ' - '),
       badge: ev.event_type || 'Conducted by Department',
       date: ev.dateLabel || (ev.day + ' ' + ev.month + ' ' + ev.year),
       venue: ev.venue || 'VLSI Research Lab, Sri Shakthi Tech Park',
       coordinator: 'Department Faculty Coordinator',
-      descriptionHtml: '<div class="space-y-3 text-xs leading-relaxed text-slate-600"><p>' + (ev.description || '') + '</p>' +
-        ((ev.highlights && Array.isArray(ev.highlights)) ? ('<h3 class="font-bold text-slate-800 mt-4 mb-2">Key Highlights:</h3><ul class="list-disc pl-5 space-y-1">' + ev.highlights.map(function(h){ return '<li>' + h + '</li>'; }).join('') + '</ul>') : '') +
-        ((ev.outcomes && Array.isArray(ev.outcomes)) ? ('<h3 class="font-bold text-slate-800 mt-4 mb-2">Learning Outcomes:</h3><ul class="list-disc pl-5 space-y-1">' + ev.outcomes.map(function(o){ return '<li>' + o + '</li>'; }).join('') + '</ul>') : '') +
+      detailHref: ev.id ? ('event-detail.html?id=' + encodeURIComponent(ev.id)) : '',
+      descriptionHtml: '<div class="space-y-3 text-xs leading-relaxed text-slate-600"><p>' + esc(ev.description || ev.desc || '') + '</p>' +
+        ((ev.highlights && Array.isArray(ev.highlights)) ? ('<h3 class="font-bold text-slate-800 mt-4 mb-2">Key Highlights:</h3><ul class="list-disc pl-5 space-y-1">' + ev.highlights.map(function(h){ return '<li>' + esc(h) + '</li>'; }).join('') + '</ul>') : '') +
+        ((ev.outcomes && Array.isArray(ev.outcomes)) ? ('<h3 class="font-bold text-slate-800 mt-4 mb-2">Learning Outcomes:</h3><ul class="list-disc pl-5 space-y-1">' + ev.outcomes.map(function(o){ return '<li>' + esc(o) + '</li>'; }).join('') + '</ul>') : '') +
         '</div>'
     };
     window.DeptModal.openEvent(modalData);
   }
 });
 
-document.addEventListener("DOMContentLoaded", function () { loadEventsPage(); });
+renderInitialStaticEvents();
+document.addEventListener("DOMContentLoaded", function () {
+  if (typeof AOS !== "undefined") AOS.init({duration:400,once:true,offset:40,easing:"cubic-bezier(0.2,0,0,1)"});
+  loadEventsPage();
+});
 </script>
 </body>
 </html>

@@ -5,15 +5,15 @@
   <meta charset="UTF-8"/>
   <meta name="description" content="Official circulars, examination schedules, workshop invitations, and student notices for the SIET VLSI Department."/>
   <link rel="canonical" href="https://elephantgokul.github.io/webofvlsi/pages/notices.html"/>
-  <meta property="og:title" content="Notice Board — VLSI | SIET"/>
+  <meta property="og:title" content="Notice Board | VLSI - SIET"/>
   <meta property="og:description" content="Official circulars, examination schedules, workshop invitations, and student notices for the SIET VLSI Department."/>
   <meta property="og:type" content="website"/>
   <meta property="og:url" content="https://elephantgokul.github.io/webofvlsi/pages/notices.html"/>
   <meta property="og:image" content="https://elephantgokul.github.io/webofvlsi/assets/images/department_logo.png"/>
   <meta name="twitter:card" content="summary"/>
-  <meta name="twitter:title" content="Notice Board — VLSI | SIET"/>
+  <meta name="twitter:title" content="Notice Board | VLSI - SIET"/>
   <meta name="twitter:description" content="Official circulars, examination schedules, workshop invitations, and student notices for the SIET VLSI Department."/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-  <title>Notice Board — VLSI | SIET</title>
+  <title>Notice Board | VLSI - SIET</title>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
@@ -208,20 +208,8 @@ document.addEventListener("DOMContentLoaded", function () { if (typeof AOS !== "
 var catColors={exam:'#1652c4',academic:'#0b6e8c',placement:'#166444',event:'#8c4516',scholarship:'#6416c4',general:'#5b6478'};
 var catLabels={exam:'Examinations',academic:'Academic',placement:'Placements',event:'Events',scholarship:'Scholarships',general:'General'};
 
-var notices=[
-  {id:1, date:'2026-06-28',cat:'exam',     isNew:true,  title:'Semester End Examination Timetable Released — July 2026',     body:'The timetable for Semester IV, VI, and VIII end examinations has been published. Students must collect their hall tickets from the department office by July 10.', attach:true},
-  {id:2, date:'2026-06-27',cat:'placement',isNew:true,  title:'Internship Registration Open for Pre-Final Year Students',     body:'Students of III year (V semester) can register for summer internships through the placement portal. Last date: July 5. Minimum CGPA 6.5 required.',attach:false},
-  {id:3, date:'2026-06-25',cat:'event',    isNew:true,  title:'ELECNOVA 2026 — Registration Now Open for All Events',        body:'Register for paper presentation, project expo, circuit debugging, and coding contest before July 8. Team events: 2–4 members. Individual events: solo.', attach:false},
-  {id:4, date:'2026-06-24',cat:'academic', isNew:true,  title:'Lab Manual Submission Deadline Extended to July 5',            body:'The deadline for submission of completed lab manuals for III and V semester subjects has been extended to July 5. Late submissions will attract a mark deduction.', attach:false},
-  {id:5, date:'2026-06-22',cat:'scholarship',isNew:false,title:'Tamil Nadu Merit Scholarship — Application Window Open',     body:'Students with CGPA ≥ 8.0 can apply for the Tamil Nadu Government Merit Scholarship for AY 2026-27. Application forms available at the department office.', attach:true},
-  {id:6, date:'2026-06-20',cat:'general',  isNew:false, title:'Guest Lecture Venue Changed — RF & Wireless Systems Talk',     body:'The guest lecture by Mr. [Name], Ericsson India, scheduled for June 25 has been shifted from Seminar Hall 2 to the Main Auditorium due to high registrations.',attach:false},
-  {id:7, date:'2026-06-18',cat:'academic', isNew:false, title:'Revised Academic Calendar for AY 2026-27 Released',            body:'The revised academic calendar including semester dates, exam schedules, holidays, and event windows has been uploaded to the resources section.',attach:true},
-  {id:8, date:'2026-06-15',cat:'placement',isNew:false, title:'Campus Drive — Nexora Semiconductors on July 15',             body:'Nexora Semiconductors will conduct an on-campus recruitment drive on July 15 for VLSI final year students. Eligible: CGPA ≥ 6.5, no active backlogs. Register by July 8.',attach:false},
-  {id:9, date:'2026-06-12',cat:'exam',     isNew:false, title:'Arrear Examination Schedule — May/June 2026',                  body:'Students with arrear papers must register through the examination portal before June 20. Examination fee must be paid at the accounts section.',attach:true},
-  {id:10,date:'2026-06-10',cat:'event',    isNew:false, title:'IEEE Student Branch — Technical Quiz Competition',             body:'IEEE Student Branch, SIET VLSI is organising an inter-college technical quiz on June 28. Teams of 3. Registration fee: ₹150 per team. Cash prize: ₹5000.',attach:false},
-  {id:11,date:'2026-06-08',cat:'scholarship',isNew:false,title:'AICTE Pragati Scholarship for Girl Students',                body:'Girl students of III and V semester can apply for the AICTE Pragati Scholarship. Family income must be below ₹8L per annum. Documents required at department office.',attach:true},
-  {id:12,date:'2026-06-05',cat:'general',  isNew:false, title:'Anti-Ragging Committee — Zero Tolerance Policy Reminder',     body:'All students are reminded that any form of ragging on or off campus is punishable under the UGC Anti-Ragging Regulations. Report incidents: 1800-180-5522.',attach:false},
-];
+<!-- TODO(Gokul): Add verified department circulars here or connect an official notices data source when active notices are published. -->
+var notices=[];
 
 var filtered=notices;
 
@@ -237,14 +225,22 @@ function isNewNotice(dateStr){
 
 function renderNotices(list){
   var el=document.getElementById('notices-list');
-  document.getElementById('no-results').style.display=list.length?'none':'block';
+  var noRes=document.getElementById('no-results');
+  if(!notices.length){
+    noRes.style.display='none';
+    el.innerHTML='<div class="p-8 text-center"><p class="font-display font-semibold text-base mb-2" style="color:#0b1b33">No active notices published yet</p><p class="text-xs leading-relaxed mb-4" style="color:#5b6478">Department circulars and academic notices will appear here once issued by the VLSI department office. For urgent queries, contact <a href="mailto:hodvlsi@siet.ac.in" style="color:#1652c4;font-weight:600">hodvlsi@siet.ac.in</a>.</p><div class="flex flex-wrap justify-center gap-3"><a href="events.html" class="inline-flex items-center gap-1.5 text-xs font-semibold px-4 py-2.5 rounded-xl border" style="border-color:#e2e8f0;color:#1652c4">View Past Events</a><a href="calendar.html" class="inline-flex items-center gap-1.5 text-xs font-semibold px-4 py-2.5 rounded-xl border" style="border-color:#e2e8f0;color:#5b6478">Academic Calendar</a></div></div>';
+    document.getElementById('stat-total').textContent='0';
+    document.getElementById('stat-new').textContent='0';
+    return;
+  }
+  noRes.style.display=list.length?'none':'block';
   if(!list.length){el.innerHTML='';return;}
   el.innerHTML=list.map(function(n,i){
     var cc=catColors[n.cat]||'#5b6478';
     var cl=catLabels[n.cat]||n.cat;
     var isNew=isNewNotice(n.date);
     return [
-      '<div class="notice-item px-6 py-5 flex gap-4 items-start '+(i<list.length-1?'border-b':'')+'\" style="border-color:#e2e8f0">',
+      '<div class="notice-item px-6 py-5 flex gap-4 items-start '+(i<list.length-1?'border-b':'')+'" style="border-color:#e2e8f0">',
         '<div class="flex-shrink-0 mt-0.5">',
           isNew?'<span class="new-badge inline-block w-2.5 h-2.5 rounded-full" style="background:#2fe6dd;box-shadow:0 0 0 3px rgba(47,230,221,.2)"></span>'
               :'<span class="inline-block w-2.5 h-2.5 rounded-full" style="background:#e2e8f0"></span>',

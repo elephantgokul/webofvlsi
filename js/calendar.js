@@ -1,5 +1,5 @@
-// js/calendar.js — Supabase-backed Calendar with fallback
-// Replaces hardcoded EVENTS array with database-driven data
+// js/calendar.js - Supabase-backed Calendar using department event archive fallback
+// Replaces hardcoded placeholder array with verified department records
 
 var EVENTS = []; // Will be populated from Supabase or fallback
 
@@ -169,9 +169,9 @@ function renderListView(currentDate) {
       var isPast = end < today;
       var typeColor = TYPE_COLORS[e.type] || 'var(--clr-accent)';
       var typeIcon = TYPE_ICONS[e.type] || 'fa-calendar-days';
-      var eventHref = safeExternalUrl(e.link);
+      var eventHref = safeCalendarHref(e.link);
       return [
-        '<article class="surface-card p-4 hover:shadow-lg transition-shadow" style="border:1px solid var(--clr-border);' + (isPast ? 'opacity:0.6' : '') + '" data-aos="fade-up" data-aos-delay="' + (idx * 50) + '">',
+        '<article class="surface-card p-4 hover:shadow-lg transition-shadow" style="border:1px solid var(--clr-border);' + (isPast ? 'opacity:0.78' : '') + '" data-aos="fade-up" data-aos-delay="' + (idx * 50) + '">',
           '<div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">',
             '<div class="flex items-start gap-4">',
               '<div class="flex-shrink-0 w-14 h-14 rounded-xl flex items-center justify-center text-xl" style="background:' + typeColor + ';color:white">',
@@ -190,7 +190,7 @@ function renderListView(currentDate) {
                 '</div>',
               '</div>',
             '</div>',
-            (eventHref ? '<a href="' + escapeHtml(eventHref) + '" target="_blank" rel="noopener noreferrer" class="btn-secondary flex-shrink-0" style="white-space:nowrap">Details</a>' : '<span class="btn-secondary flex-shrink-0" style="white-space:nowrap;opacity:.5">Details</span>'),
+            (eventHref ? '<a href="' + escapeHtml(eventHref) + '" class="btn-secondary flex-shrink-0" style="white-space:nowrap">Details</a>' : '<span class="btn-secondary flex-shrink-0" style="white-space:nowrap;opacity:.5">Details</span>'),
           '</div>',
         '</article>'
       ].join('');
@@ -226,32 +226,43 @@ async function loadCalendarEvents() {
     console.warn('[Calendar] Supabase fetch failed, using fallback:', err);
   }
 
-  // Fallback to hardcoded events
-  EVENTS = [
-    { id: 1, title: 'VLSI Design Workshop', date: '2025-02-15', endDate: '2025-02-17', type: 'workshop', desc: '3-day hands-on workshop on Analog Layout Design using Cadence Virtuoso', location: 'VLSI Lab 1', link: '#' },
-    { id: 2, title: 'Elecnova 2025 Symposium', date: '2025-03-10', endDate: '2025-03-11', type: 'symposium', desc: 'Annual technical symposium with paper presentations, project expo & industry talks', location: 'Main Auditorium', link: '#' },
-    { id: 3, title: 'Synopsys Tool Training', date: '2025-01-20', endDate: '2025-01-22', type: 'workshop', desc: 'IC Compiler II & PrimeTime training by Synopsys engineers', location: 'Computer Center', link: '#' },
-    { id: 4, title: 'IEEE VLSI Conference', date: '2025-04-05', endDate: '2025-04-07', type: 'symposium', desc: 'International conference on VLSI Design & Test', location: 'Hyderabad', link: '#' },
-    { id: 5, title: 'Mid-Semester Exams', date: '2025-02-24', endDate: '2025-03-01', type: 'academic', desc: 'Theory examinations for all VLSI courses', location: 'Exam Halls', link: '#' },
-    { id: 6, title: 'FPGA Hackathon', date: '2025-03-22', endDate: '2025-03-23', type: 'hackathon', desc: '24-hour FPGA design challenge with Xilinx/AMD support', location: 'VLSI Lab 2', link: '#' },
-    { id: 7, title: 'Industry Expert Lecture', date: '2025-02-08', type: 'lecture', desc: 'Talk on "Advanced Node Challenges" by TSMC engineer', location: 'Seminar Hall', link: '#' },
-    { id: 8, title: 'Cultural Fest - Tarang', date: '2025-03-28', endDate: '2025-03-30', type: 'cultural', desc: 'Annual cultural festival with competitions, performances & food', location: 'Campus Grounds', link: '#' },
-    { id: 9, title: 'End-Semester Exams', date: '2025-05-12', endDate: '2025-05-20', type: 'academic', desc: 'Final theory & practical examinations', location: 'Exam Halls', link: '#' },
-    { id: 10, title: 'Summer Internship Drive', date: '2025-04-15', endDate: '2025-04-30', type: 'career', desc: 'Campus placements & internship interviews for VLSI companies', location: 'Placement Cell', link: '#' },
-    { id: 11, title: 'Research Paper Writing Workshop', date: '2025-01-25', type: 'workshop', desc: 'How to write & publish IEEE transactions papers', location: 'Library Seminar Room', link: '#' },
-    { id: 12, title: 'Alumni Meet 2025', date: '2025-12-20', type: 'alumni', desc: 'Annual alumni gathering & networking event', location: 'Alumni Center', link: '#' }
-  ];
+  // Fall back to real department archive events (with exact dates)
+  var archive = (typeof window !== 'undefined' && Array.isArray(window.EVENTS_DATA)) ? window.EVENTS_DATA : [];
+  EVENTS = archive
+    .filter(function(e) { return e && e.has_exact_date !== false && e.event_date; })
+    .map(function(e) {
+      return {
+        id: e.id,
+        title: String(e.title || '').replace(/\s*\u2014\s*/g, ' - '),
+        date: e.event_date,
+        endDate: e.end_date || null,
+        type: e.cat || e.category || 'event',
+        desc: String(e.description || e.desc || '').replace(/\s*\u2014\s*/g, ' - '),
+        location: e.venue || '',
+        link: 'event-detail.html?id=' + encodeURIComponent(e.id)
+      };
+    });
 }
 
 async function initCalendar() {
   var monthView = document.getElementById('calendar-month');
   var listView = document.getElementById('calendar-list');
   var viewSelect = document.getElementById('calendar-view');
+  var optUpcoming = document.getElementById('cal-opt-upcoming');
   var prevBtn = document.getElementById('cal-prev');
   var nextBtn = document.getElementById('cal-next');
   var todayBtn = document.getElementById('cal-today');
 
   if (!monthView || !listView) return;
+
+  var showUpcoming = !(window.SITE_CONFIG && window.SITE_CONFIG.SHOW_UPCOMING_EVENTS === false);
+  if (optUpcoming) {
+    optUpcoming.hidden = !showUpcoming;
+    optUpcoming.disabled = !showUpcoming;
+  }
+  if (!showUpcoming && viewSelect && viewSelect.value === 'upcoming') {
+    viewSelect.value = 'list';
+  }
 
   // Show loading state
   listView.innerHTML = '<div class="surface-card p-12 text-center" style="border:1px solid var(--clr-border)"><i class="fa-solid fa-spinner fa-spin text-3xl mb-3" style="color:var(--clr-text-muted)"></i><p style="color:var(--clr-text-secondary)">Loading events...</p></div>';
@@ -289,6 +300,13 @@ async function initCalendar() {
 }
 
 document.addEventListener('DOMContentLoaded', initCalendar);
+
+function safeCalendarHref(value) {
+  var raw = String(value || '').trim();
+  if (!raw || raw === '#' || /[\u0000-\u001f\u007f]/.test(raw)) return '';
+  if (/^event-detail\.html\?/i.test(raw)) return raw;
+  return safeExternalUrl(raw);
+}
 
 function safeExternalUrl(value) {
   var raw = String(value || '').trim();

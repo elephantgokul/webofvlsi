@@ -7,15 +7,15 @@
   <meta name="description" content="Event highlights, participant statistics, photographs, and outcomes from SIET VLSI Department activities."/>
   <meta name="theme-color" content="#ffffff"/>
   <link rel="canonical" href="https://elephantgokul.github.io/webofvlsi/pages/event-detail.html"/>
-  <meta property="og:title" content="Event Details — VLSI | SIET"/>
+  <meta property="og:title" content="Event Details - VLSI | SIET"/>
   <meta property="og:description" content="Event highlights, participant statistics, photographs, and outcomes from SIET VLSI Department activities."/>
   <meta property="og:type" content="website"/>
   <meta property="og:url" content="https://elephantgokul.github.io/webofvlsi/pages/event-detail.html"/>
   <meta property="og:image" content="https://elephantgokul.github.io/webofvlsi/assets/images/department_logo.png"/>
   <meta name="twitter:card" content="summary"/>
-  <meta name="twitter:title" content="Event Details — VLSI | SIET"/>
+  <meta name="twitter:title" content="Event Details - VLSI | SIET"/>
   <meta name="twitter:description" content="Event highlights, participant statistics, photographs, and outcomes from SIET VLSI Department activities."/>
-  <title>Event Details — VLSI | SIET</title>
+  <title>Event Details - VLSI | SIET</title>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
@@ -31,6 +31,8 @@
   <script src="../js/spatial.js" defer></script>
   <script src="../data/events-data.js" defer></script>
   <script src="../data/events-conducted.js" defer></script>
+  <script src="../js/events-manager.js" defer></script>
+  <script src="../js/main.js" defer></script>
   <script src="../js/event-detail.js" defer></script>
   <link rel="manifest" href="../manifest.json"/>
   <meta name="mobile-web-app-capable" content="yes"/>
@@ -62,14 +64,31 @@
       <i class="fa-solid fa-bars text-lg" aria-hidden="true"></i><i class="fa-solid fa-xmark text-lg hidden" aria-hidden="true"></i>
     </button>
   </div>
-  <nav id="mobile-menu" aria-label="Mobile navigation"><div class="max-w-screen-xl mx-auto px-5 pt-3 pb-5 flex flex-col gap-1" style="background:rgba(255,255,255,.98);backdrop-filter:blur(20px);border-top:1px solid #e2e8f0;box-shadow:0 12px 24px -6px rgba(10,10,10,.08)">
-    <a href="../index.html#about">About</a><a href="hod.html">HOD</a><a href="faculty.html">Faculty</a><a href="students.html">Students</a><a href="events.html" aria-current="page">Events</a><a href="leaderboard.html">Leaderboard</a><a href="achievements.html">Achievements</a><a href="placements.html">Placements</a><a href="contact.html">Contact</a>
-  </div></nav>
+  <nav id="mobile-menu" aria-label="Mobile navigation">
+    <div class="max-w-screen-xl mx-auto px-5 pt-3 pb-5 flex flex-col gap-1" style="background:rgba(255,255,255,.98);backdrop-filter:blur(20px);border-top:1px solid #e2e8f0;box-shadow:0 12px 24px -6px rgba(10,10,10,.08)">
+      <a href="../index.html#about" class="px-4 py-3 text-sm font-medium text-slate-700 hover:text-blue-600 rounded-xl hover:bg-blue-50 transition-all">About</a>
+      <a href="hod.html" class="px-4 py-3 text-sm font-medium text-slate-700 hover:text-blue-600 rounded-xl hover:bg-blue-50 transition-all">HOD</a>
+      <a href="faculty.html" class="px-4 py-3 text-sm font-medium text-slate-700 hover:text-blue-600 rounded-xl hover:bg-blue-50 transition-all">Faculty</a>
+      <a href="students.html" class="px-4 py-3 text-sm font-medium text-slate-700 hover:text-blue-600 rounded-xl hover:bg-blue-50 transition-all">Students</a>
+      <a href="events.html" class="px-4 py-3 text-sm font-medium text-slate-700 hover:text-blue-600 rounded-xl hover:bg-blue-50 transition-all" style="color:#1652c4" aria-current="page">Events</a>
+      <a href="leaderboard.html" class="px-4 py-3 text-sm font-medium text-slate-700 hover:text-blue-600 rounded-xl hover:bg-blue-50 transition-all">Leaderboard</a>
+      <a href="achievements.html" class="px-4 py-3 text-sm font-medium text-slate-700 hover:text-blue-600 rounded-xl hover:bg-blue-50 transition-all">Achievements</a>
+      <a href="placements.html" class="px-4 py-3 text-sm font-medium text-slate-700 hover:text-blue-600 rounded-xl hover:bg-blue-50 transition-all">Placements</a>
+      <a href="contact.html" class="px-4 py-3 text-sm font-medium text-slate-700 hover:text-blue-600 rounded-xl hover:bg-blue-50 transition-all">Contact</a>
+      <a href="resources.html" class="mt-2 btn-primary text-sm font-semibold text-white px-4 py-3 rounded-xl text-center">Resources &amp; Downloads</a>
+    </div>
+  </nav>
 </header>
 <main id="main-content" class="ed-main">
-  <div class="ec-wrap" id="event-detail" aria-live="polite" aria-busy="true"><h1 id="event-detail-title" class="sr-only">Event Details</h1></div>
+  <div class="ec-wrap" id="event-detail" aria-live="polite" aria-busy="true">
+    <h1 id="event-detail-title" class="sr-only">Event Details</h1>
+    <div class="text-center py-12" style="color:#5b6478">
+      <i class="fa-solid fa-spinner fa-spin text-2xl mb-3" style="display:block;color:#1652c4" aria-hidden="true"></i>
+      <p class="text-sm">Loading event details...</p>
+    </div>
+  </div>
 </main>
-<footer class="ec-footer"><div class="ec-wrap py-7 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs"><p>© <span id="current-year">2026</span> VLSI Department, SIET</p><a href="events-conducted.html">← Back to Events Conducted</a></div></footer>
+<footer class="ec-footer"><div class="ec-wrap py-7 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs"><p>© <span id="current-year">2026</span> VLSI Department, SIET</p><a href="events.html">← Back to Events</a></div></footer>
 <button id="back-to-top" aria-label="Back to top"><i class="fa-solid fa-arrow-up text-sm" aria-hidden="true"></i></button>
 <dialog class="ed-lightbox" id="event-lightbox" aria-modal="true" aria-label="Event photo viewer">
   <div class="ed-lightbox-inner">
@@ -81,6 +100,5 @@
     <p class="ed-lightbox-caption" id="lightbox-caption"></p>
   </div>
 </dialog>
-<script src="../js/main.js" defer></script>
 </body>
 </html>

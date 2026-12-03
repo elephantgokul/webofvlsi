@@ -1,4 +1,4 @@
-// js/scoring.js — Project-Based Points & Leaderboard Scoring Engine
+// js/scoring.js - Project-Based Points & Leaderboard Scoring Engine
 // Department of VLSI Design and Technology, SIET
 // This file contains structured project data, category definitions,
 // and scoring logic for the VLSI Student Leaderboard.

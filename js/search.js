@@ -1,5 +1,5 @@
 /* =========================================================
-   SEARCH.JS — Site-wide search overlay
+   SEARCH.JS - Site-wide search overlay
    Triggered by Ctrl+K / Cmd+K or the search button
    ========================================================= */
 

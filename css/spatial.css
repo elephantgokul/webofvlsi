@@ -1,4 +1,4 @@
-/* spatial.css - Spatial UI Design System — WHITE THEME (Performance Optimized) */
+/* spatial.css - Spatial UI Design System - WHITE THEME (Performance Optimized) */
 :root {
   --font-sans: 'Inter', system-ui, sans-serif;
   --bg-color: #ffffff;
@@ -79,7 +79,7 @@ small, .text-xs, .text-sm {
   background-color: transparent !important;
 }
 
-/* Ambient Background — Disabled radial color washes */
+/* Ambient Background - Disabled radial color washes */
 .ambient-bg {
   display: none !important;
 }

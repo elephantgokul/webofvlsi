@@ -1,4 +1,4 @@
-// js/student-achievements-api.js — Runtime Supabase fetch & cache layer for student_achievements
+// js/student-achievements-api.js - Runtime Supabase fetch & cache layer for student_achievements
 // Department of VLSI Design and Technology, SIET
 // Uses existing window.supabaseClient (public anon key, SELECT only).
 

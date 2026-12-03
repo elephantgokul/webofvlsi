@@ -1,5 +1,5 @@
 /* =========================================================================
-   ANIMATIONS.JS — AOS scroll-reveal, GSAP hero sequence, readout counters
+   ANIMATIONS.JS - AOS scroll-reveal, GSAP hero sequence, readout counters
    ========================================================================= */
 
 /* ---- AOS: scroll-reveal for content sections below the hero ------------- */

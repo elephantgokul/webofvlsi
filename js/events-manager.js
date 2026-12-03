@@ -1,12 +1,16 @@
-// js/events-manager.js — Supabase-backed Event Management System
+// js/events-manager.js - Supabase-backed Event Management System
 // Department of VLSI Design and Technology, SIET
-// Vanilla JS — loaded via plain <script> tag
+// Vanilla JS - loaded via plain <script> tag
 
 (function (window) {
   'use strict';
 
+  window.SITE_CONFIG = Object.assign({
+    SHOW_UPCOMING_EVENTS: false
+  }, window.SITE_CONFIG || {});
+
   /* =========================================================================
-     1. EVENT DATA LAYER — Fetch events from Supabase
+     1. EVENT DATA LAYER - Fetch events from Supabase
      ========================================================================= */
 
   /**
@@ -28,6 +32,31 @@
       supabaseError: lastFetchStatus.supabaseError,
       usedFallback: lastFetchStatus.usedFallback
     };
+  }
+
+  function withTimeout(promise, ms, label) {
+    return new Promise(function (resolve, reject) {
+      var settled = false;
+      var timer = setTimeout(function () {
+        if (!settled) {
+          settled = true;
+          reject(new Error((label || 'Request') + ' timed out after ' + ms + 'ms'));
+        }
+      }, ms);
+      Promise.resolve(promise).then(function (val) {
+        if (!settled) {
+          settled = true;
+          clearTimeout(timer);
+          resolve(val);
+        }
+      }).catch(function (err) {
+        if (!settled) {
+          settled = true;
+          clearTimeout(timer);
+          reject(err);
+        }
+      });
+    });
   }
 
   async function fetchEvents(options) {
@@ -52,7 +81,7 @@
 
         query = query.order('event_date', { ascending: true });
 
-        var result = await query;
+        var result = await withTimeout(query, 4000, 'Supabase events query');
         if (result.error) {
           lastFetchStatus.supabaseError = result.error.message || 'Supabase query failed';
           console.warn('[Events] Supabase query error:', result.error.message);
@@ -154,7 +183,7 @@
     var client = window.supabaseClient;
     if (client && typeof window.isSupabaseConfigured === 'function' && window.isSupabaseConfigured()) {
       try {
-        var result = await client.from('events').select('*').eq('id', id).single();
+        var result = await withTimeout(client.from('events').select('*').eq('id', id).single(), 4000, 'Supabase event lookup');
         if (result.error) throw result.error;
         return normalizeSupabaseEvent(result.data);
       } catch (err) {
@@ -172,26 +201,33 @@
     if (!row) return null;
     var eventDate = new Date(row.event_date);
     var months = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
+    var hasValidDate = !isNaN(eventDate.getTime());
+    var dayStr = hasValidDate ? String(eventDate.getDate()).padStart(2, '0') : '--';
+    var monthStr = hasValidDate ? months[eventDate.getMonth()] : 'TBA';
+    var yearStr = hasValidDate ? String(eventDate.getFullYear()) : '';
 
     return {
       id: row.id,
       title: row.title || '',
       category: row.category || 'event',
+      event_type: row.event_type || 'Conducted by Department',
       event_date: row.event_date,
+      dateLabel: row.date_label || row.dateLabel || (hasValidDate ? (dayStr + '.' + String(eventDate.getMonth() + 1).padStart(2, '0') + '.' + yearStr) : ''),
       event_time: row.event_time || '',
       end_date: row.end_date || null,
       venue: row.venue || '',
       description: row.description || '',
       poster_url: row.poster_url || '',
+      photos: row.poster_url ? [{ src: row.poster_url, alt: (row.title || 'Event') + ' poster' }] : [],
       registration_url: row.registration_url || '',
       registration_deadline: row.registration_deadline || null,
       status: row.status || 'draft',
       created_at: row.created_at,
       updated_at: row.updated_at,
       // Formatted fields for display
-      day: String(eventDate.getDate()).padStart(2, '0'),
-      month: months[eventDate.getMonth()],
-      year: String(eventDate.getFullYear()),
+      day: dayStr,
+      month: monthStr,
+      year: yearStr,
       // Legacy compat fields
       cat: row.category || 'event',
       desc: row.description || '',
@@ -330,27 +366,29 @@
       ].join('');
     }
 
+    var rawPoster = ev.poster_url || (Array.isArray(ev.photos) && ev.photos[0] && ev.photos[0].src) || '';
+    var normalizedPoster = normalizeRelativeAsset(rawPoster);
     var posterHtml = '';
-    var posterSrc = safeHttpUrl(ev.poster_url, true);
+    var posterSrc = safeHttpUrl(normalizedPoster, true);
     if (posterSrc) {
       posterHtml = '<div class="mb-3 rounded-xl overflow-hidden border border-slate-100" style="max-height:160px">' +
-        '<img src="' + escapeHtml(posterSrc) + '" alt="' + escapeHtml(ev.title) + ' poster" class="w-full object-cover" style="max-height:160px" onerror="this.parentNode.style.display=\'none\'">' +
+        '<img src="' + escapeHtml(posterSrc) + '" alt="' + escapeHtml(stripEmDash(ev.title)) + ' poster" class="w-full object-cover" loading="lazy" decoding="async" style="max-height:160px" onerror="this.parentNode.style.display=\'none\'">' +
         '</div>';
     }
 
     var dateLabelHtml = ev.dateLabel
-      ? '<span><i class="fa-solid fa-calendar mr-1" style="color:#1652c4"></i>' + escapeHtml(ev.dateLabel) + '</span>'
+      ? '<span><i class="fa-solid fa-calendar mr-1" style="color:#1652c4"></i>' + escapeHtml(stripEmDash(ev.dateLabel)) + '</span>'
       : '';
 
     var detailsButton = '';
     if (ev.id) {
       var inPagesDir = typeof window !== 'undefined' && window.location && /\/pages\//i.test(window.location.pathname || '');
       var detailHref = (inPagesDir ? 'event-detail.html' : 'pages/event-detail.html') + '?id=' + encodeURIComponent(ev.id);
-      detailsButton = '<a href="' + detailHref + '" class="text-xs font-semibold hover:underline inline-flex items-center gap-1" style="color:#1652c4">Details <i class="fa-solid fa-arrow-right text-[10px]"></i></a>';
+      detailsButton = '<a href="' + detailHref + '" class="text-xs font-semibold hover:underline inline-flex items-center gap-1 min-h-[44px] px-1" style="color:#1652c4">Details <i class="fa-solid fa-arrow-right text-[10px]"></i></a>';
     }
 
     return [
-      '<article class="ev-card surface-card rounded-2xl overflow-hidden flex flex-col justify-between border border-slate-100 shadow-sm interactive-detail-card cursor-pointer" data-event-id="' + escapeHtml(ev.id) + '" role="button" tabindex="0" aria-label="View details of ' + escapeHtml(ev.title) + '" data-aos="fade-up" data-aos-delay="' + ((index || 0) % 3 * 70) + '">',
+      '<article class="ev-card surface-card rounded-2xl overflow-hidden flex flex-col justify-between border border-slate-100 shadow-sm interactive-detail-card cursor-pointer" data-event-id="' + escapeHtml(ev.id) + '" role="button" tabindex="0" aria-label="View details of ' + escapeHtml(stripEmDash(ev.title)) + '" data-aos="fade-up" data-aos-delay="' + ((index || 0) % 3 * 70) + '">',
       '<div class="flex items-stretch flex-1">',
       dateBoxHtml,
       '<div class="p-5 flex-1 min-w-0 flex flex-col justify-between">',
@@ -360,13 +398,13 @@
       '<span class="text-[10px] font-mono uppercase tracking-wide font-semibold" style="color:' + c + '">' + escapeHtml(ev.cat || ev.category) + '</span>',
       typeBadge,
       '</div>',
-      '<h3 class="font-display font-semibold text-sm leading-snug mb-2" style="color:#0b1b33">' + escapeHtml(ev.title) + '</h3>',
+      '<h3 class="font-display font-semibold text-sm leading-snug mb-2" style="color:#0b1b33">' + escapeHtml(stripEmDash(ev.title)) + '</h3>',
       posterHtml,
-      '<p class="text-xs leading-relaxed mb-3" style="color:#5b6478">' + escapeHtml(descText) + '</p>',
+      '<p class="text-xs leading-relaxed mb-3" style="color:#5b6478">' + escapeHtml(stripEmDash(descText)) + '</p>',
       '</div>',
       '<div>',
       '<div class="flex flex-wrap gap-3 mb-3 text-xs" style="color:#64748b">',
-      '<span><i class="fa-solid fa-location-dot mr-1" style="color:#1652c4"></i>' + escapeHtml(ev.venue) + '</span>',
+      '<span><i class="fa-solid fa-location-dot mr-1" style="color:#1652c4"></i>' + escapeHtml(stripEmDash(ev.venue || 'SIET Campus')) + '</span>',
       dateLabelHtml,
       '</div>',
       '<div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-100">',
@@ -383,6 +421,23 @@
   /* =========================================================================
      4. UTILITY
      ========================================================================= */
+
+  function stripEmDash(value) {
+    return String(value == null ? '' : value).replace(/\s*\u2014\s*/g, ' - ');
+  }
+
+  function normalizeRelativeAsset(value) {
+    var raw = String(value || '').trim();
+    if (!raw || /^(?:https?:|data:|blob:|\/\/)/i.test(raw)) return raw;
+    var inPagesDir = typeof window !== 'undefined' && window.location && /\/pages\//i.test((window.location.pathname || '').replace(/\\/g, '/'));
+    if (!inPagesDir && raw.indexOf('../assets/') === 0) {
+      return raw.slice(3);
+    }
+    if (inPagesDir && raw.indexOf('assets/') === 0) {
+      return '../' + raw;
+    }
+    return raw;
+  }
 
   function escapeHtml(value) {
     return (value == null ? '' : String(value)).replace(/[&<>"']/g, function (character) {

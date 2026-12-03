@@ -1,5 +1,5 @@
 /* =========================================================================
-   SLIDERS.JS — Safe empty-state helpers for optional list containers
+   SLIDERS.JS - Safe empty-state helpers for optional list containers
    (Recruiters strip and fabricated testimonials removed.)
    ========================================================================= */
 
@@ -13,7 +13,7 @@
 
   var evEl = $("#events-container");
   if (evEl) {
-    renderEmptyState(evEl, "No upcoming updates yet.");
+    renderEmptyState(evEl, "No recent updates yet.");
   }
 
   var notEl = $("#notices-container");

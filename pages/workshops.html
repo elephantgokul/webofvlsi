@@ -5,15 +5,15 @@
   <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
   <meta name="description" content="Hands-on technical workshops covering Cadence, Synopsys, FPGA design, and semiconductor fabrication at SIET VLSI."/>
   <link rel="canonical" href="https://elephantgokul.github.io/webofvlsi/pages/workshops.html"/>
-  <meta property="og:title" content="Workshops — VLSI | SIET"/>
+  <meta property="og:title" content="Workshops | VLSI - SIET"/>
   <meta property="og:description" content="Hands-on technical workshops covering Cadence, Synopsys, FPGA design, and semiconductor fabrication at SIET VLSI."/>
   <meta property="og:type" content="website"/>
   <meta property="og:url" content="https://elephantgokul.github.io/webofvlsi/pages/workshops.html"/>
   <meta property="og:image" content="https://elephantgokul.github.io/webofvlsi/assets/images/department_logo.png"/>
   <meta name="twitter:card" content="summary"/>
-  <meta name="twitter:title" content="Workshops — VLSI | SIET"/>
+  <meta name="twitter:title" content="Workshops | VLSI - SIET"/>
   <meta name="twitter:description" content="Hands-on technical workshops covering Cadence, Synopsys, FPGA design, and semiconductor fabrication at SIET VLSI."/>
-  <title>Workshops — VLSI | SIET</title>
+  <title>Workshops | VLSI - SIET</title>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
@@ -87,19 +87,19 @@
     <div aria-hidden="true" style="position:absolute;inset:0;opacity:.11"><svg width="100%" height="100%"><defs><pattern id="ph" width="80" height="80" patternUnits="userSpaceOnUse"><path d="M0 40H80M40 0V80" stroke="#93c5fd" stroke-width="1" fill="none"/><circle cx="40" cy="40" r="2" fill="#93c5fd"/></pattern></defs><rect width="100%" height="100%" fill="url(#ph)"/></svg></div>
     <div class="max-w-screen-xl mx-auto w-full relative z-10">
       <nav aria-label="Breadcrumb" class="mb-4"><ol class="flex items-center gap-2 text-xs font-mono" style="color:#5b6478"><li><a href="../index.html" onmouseover="this.style.color='#2fe6dd'" onmouseout="this.style.color=''">Home</a></li><li><i class="fa-solid fa-chevron-right text-[10px]"></i></li><li style="color:#1652c4">Workshops</li></ol></nav>
-      <h1 class="font-display font-bold text-3xl md:text-5xl" style="color:#0b1b33">Workshops &amp; FDPs</h1>
-      <p class="mt-2 text-sm md:text-base" style="color:#5b6478">Hands-on learning beyond the classroom — industry experts, real tools, real skills</p>
+      <h1 class="font-display font-bold text-3xl md:text-5xl" style="color:#0b1b33">Workshops &amp; Technical Training</h1>
+      <p class="mt-2 text-sm md:text-base" style="color:#5b6478">Verified Cadence, Synopsys, FPGA workshops and hackathons conducted by the SIET VLSI department.</p>
     </div>
   </section>
 
   <!-- Stats strip -->
-  <div class="py-24 bg-mist" style="border-bottom:1px solid #e2e8f0">
+  <!-- TODO(Gokul): Add verified guest speaker directories or separate FDP records here if conducted outside the archived events dataset. -->
+  <div class="py-16 bg-mist" style="border-bottom:1px solid #e2e8f0">
     <div class="max-w-screen-xl mx-auto px-5 lg:px-8">
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-5 text-center">
-        <div><p class="font-display font-bold text-3xl" style="color:#1652c4">42</p><p class="text-xs font-mono uppercase tracking-widest mt-1" style="color:#5b6478">Workshops Conducted</p></div>
-        <div><p class="font-display font-bold text-3xl" style="color:#1652c4">3500+</p><p class="text-xs font-mono uppercase tracking-widest mt-1" style="color:#5b6478">Participants</p></div>
-        <div><p class="font-display font-bold text-3xl" style="color:#1652c4">60+</p><p class="text-xs font-mono uppercase tracking-widest mt-1" style="color:#5b6478">Industry Speakers</p></div>
-        <div><p class="font-display font-bold text-3xl" style="color:#1652c4">12</p><p class="text-xs font-mono uppercase tracking-widest mt-1" style="color:#5b6478">FDPs Organised</p></div>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-5 text-center">
+        <div><p class="font-display font-bold text-3xl" style="color:#1652c4" id="ws-stat-total">0</p><p class="text-xs font-mono uppercase tracking-widest mt-1" style="color:#5b6478">Conducted Sessions Archived</p></div>
+        <div><p class="font-display font-bold text-3xl" style="color:#1652c4" id="ws-stat-workshops">0</p><p class="text-xs font-mono uppercase tracking-widest mt-1" style="color:#5b6478">Workshops &amp; EDA Training</p></div>
+        <div><p class="font-display font-bold text-3xl" style="color:#1652c4" id="ws-stat-hackathons">0</p><p class="text-xs font-mono uppercase tracking-widest mt-1" style="color:#5b6478">Hackathons &amp; Tech Events</p></div>
       </div>
     </div>
   </div>
@@ -108,11 +108,11 @@
   <section class="py-24 bg-white">
     <div class="max-w-screen-xl mx-auto px-5 lg:px-8">
       <div class="flex flex-wrap gap-2.5 mb-10" data-aos="fade-up">
-        <button class="type-btn active px-4 py-2 rounded-xl text-sm font-medium border" style="border-color:#1652c4" data-type="all">All</button>
-        <button class="type-btn px-4 py-2 rounded-xl text-sm font-medium border" style="border-color:#e2e8f0;color:#5b6478" data-type="workshop">Workshop</button>
-        <button class="type-btn px-4 py-2 rounded-xl text-sm font-medium border" style="border-color:#e2e8f0;color:#5b6478" data-type="fdp">FDP</button>
-        <button class="type-btn px-4 py-2 rounded-xl text-sm font-medium border" style="border-color:#e2e8f0;color:#5b6478" data-type="bootcamp">Bootcamp</button>
-        <button class="type-btn px-4 py-2 rounded-xl text-sm font-medium border" style="border-color:#e2e8f0;color:#5b6478" data-type="seminar">Seminar</button>
+        <button class="type-btn active px-4 py-2 rounded-xl text-sm font-medium border min-h-[44px]" style="border-color:#1652c4" data-type="all">All Conducted</button>
+        <button class="type-btn px-4 py-2 rounded-xl text-sm font-medium border min-h-[44px]" style="border-color:#e2e8f0;color:#5b6478" data-type="workshops">Workshops</button>
+        <button class="type-btn px-4 py-2 rounded-xl text-sm font-medium border min-h-[44px]" style="border-color:#e2e8f0;color:#5b6478" data-type="technical-training">EDA Training</button>
+        <button class="type-btn px-4 py-2 rounded-xl text-sm font-medium border min-h-[44px]" style="border-color:#e2e8f0;color:#5b6478" data-type="hackathons">Hackathons</button>
+        <button class="type-btn px-4 py-2 rounded-xl text-sm font-medium border min-h-[44px]" style="border-color:#e2e8f0;color:#5b6478" data-type="technical-events">Technical Events</button>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="ws-grid">
@@ -160,13 +160,13 @@
           <p class="font-semibold text-xs mt-0.5" style="color:#0b1b33" id="wsm-dur"></p>
         </div>
       </div>
-      <!-- Speaker -->
+      <!-- Organiser / Theme -->
       <div class="flex gap-4 items-start rounded-2xl p-5" style="background:#f4f7fb">
         <div class="w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0" style="background:linear-gradient(135deg,#1652c4,#2fe6dd)">
-          <i class="fa-solid fa-microphone text-white text-sm"></i>
+          <i class="fa-solid fa-layer-group text-white text-sm"></i>
         </div>
         <div>
-          <p class="text-xs font-mono mb-0.5" style="color:#5b6478">Resource Person</p>
+          <p class="text-xs font-mono mb-0.5" style="color:#5b6478">Focus Track</p>
           <p class="font-display font-semibold text-sm" style="color:#0b1b33" id="wsm-speaker"></p>
           <p class="text-xs mt-0.5" style="color:#5b6478" id="wsm-speakerorg"></p>
         </div>
@@ -175,13 +175,13 @@
       <p class="text-sm leading-relaxed" style="color:#5b6478" id="wsm-desc"></p>
       <!-- Topics -->
       <div>
-        <p class="text-xs font-mono uppercase tracking-wide mb-3" style="color:#0b1b33">Topics Covered</p>
+        <p class="text-xs font-mono uppercase tracking-wide mb-3" style="color:#0b1b33">Highlights</p>
         <div class="flex flex-wrap gap-2" id="wsm-topics"></div>
       </div>
       <!-- Actions -->
       <div class="flex flex-wrap gap-3 pt-2" style="border-top:1px solid #e2e8f0">
-        <a href="resources.html" class="btn-primary flex items-center gap-2 rounded-xl text-sm font-semibold text-white"><i class="fa-solid fa-file-pdf text-xs"></i> Resources & Manuals</a>
-        <a href="gallery.html" class="flex items-center gap-2 rounded-xl text-sm font-semibold border transition-all" style="padding:.6rem 1.2rem;border-color:#e2e8f0;color:#5b6478" onmouseover="this.style.background='#f4f7fb'" onmouseout="this.style.background=''"><i class="fa-solid fa-images text-xs"></i> Photo Gallery</a>
+        <a id="wsm-detail-link" href="events.html" class="btn-primary flex items-center gap-2 rounded-xl text-sm font-semibold text-white min-h-[44px]"><i class="fa-solid fa-file-lines text-xs"></i> Full Event Page</a>
+        <a href="gallery.html" class="flex items-center gap-2 rounded-xl text-sm font-semibold border transition-all min-h-[44px]" style="padding:.6rem 1.2rem;border-color:#e2e8f0;color:#5b6478" onmouseover="this.style.background='#f4f7fb'" onmouseout="this.style.background=''"><i class="fa-solid fa-images text-xs"></i> Photo Gallery</a>
       </div>
     </div>
   </div>
@@ -241,93 +241,143 @@
 <button id="back-to-top" aria-label="Back to top"><i class="fa-solid fa-arrow-up text-sm"></i></button>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js" integrity="sha384-n1AULnKdMJlK1oQCLNDL9qZsDgXtH6jRYFCpBtWFc+a9Yve0KSoMn575rk755NJZ" crossorigin="anonymous" defer></script>
+<script src="../data/events-data.js" defer></script>
 <script src="../js/main.js" defer></script>
 <script>
-document.addEventListener("DOMContentLoaded", function () { if (typeof AOS !== "undefined") AOS.init({duration:480,once:true,offset:60}); });
+document.addEventListener("DOMContentLoaded", function () {
+  if (typeof AOS !== "undefined") AOS.init({duration:480,once:true,offset:60});
 
-var wsData = [
-  { type:"workshop", accent:"#1652c4", title:"PCB Design & Fabrication Workshop", date:"March 14–15, 2026", venue:"Electronics Lab 3", count:"85 students", dur:"2 Days", speaker:"Mr. [Speaker Name]", speakerorg:"Senior Engineer, Bosch India", desc:"End-to-end PCB design workshop covering schematic capture, layout design, DRC, and actual board fabrication using the department's PCB milling machine. Students took home a self-designed board.", topics:["KiCad / EasyEDA","Schematic Capture","PCB Layout & Routing","DRC & Gerber Export","Board Fabrication"] },
-  { type:"bootcamp", accent:"#0b6e8c", title:"IoT Bootcamp — Build & Deploy", date:"Feb 8–10, 2026", venue:"IoT Lab", count:"60 students", dur:"3 Days", speaker:"Ms. [Speaker Name]", speakerorg:"IoT Architect, Tata Consultancy Services", desc:"Intensive 3-day bootcamp where students built a complete IoT system — from sensor node programming to AWS cloud dashboard. Every student deployed a live dashboard by Day 3.", topics:["ESP32 Programming","MQTT Protocol","AWS IoT Core","Node-RED Flows","Real-time Dashboard"] },
-  { type:"fdp",      accent:"#6416c4", title:"FDP on VLSI Design using Cadence", date:"Jan 5–9, 2026", venue:"VLSI Lab", count:"28 faculty", dur:"5 Days", speaker:"Dr. [Speaker Name]", speakerorg:"Professor, IIT Madras", desc:"Faculty Development Programme on full-custom VLSI design using Cadence Virtuoso. Covered CMOS circuit design, schematic simulation, layout, DRC/LVS, and post-layout simulation.", topics:["Cadence Virtuoso","CMOS Circuit Design","Spectre Simulation","Layout & DRC","Post-layout Analysis"] },
-  { type:"seminar",  accent:"#166444", title:"Industry Talk — 5G Architecture & Beyond", date:"Dec 18, 2025", venue:"Main Auditorium", count:"220 students", dur:"Half Day", speaker:"Mr. [Speaker Name]", speakerorg:"Principal Engineer, Ericsson India", desc:"Expert seminar on 5G NR architecture, beamforming, massive MIMO, and the path toward 6G. Interactive Q&A session with live demo of 5G signal measurement equipment.", topics:["5G NR Architecture","Massive MIMO","Beamforming","Network Slicing","6G Roadmap"] },
-  { type:"workshop", accent:"#8c4516", title:"Embedded Systems Workshop — RTOS", date:"Nov 22–23, 2025", venue:"Embedded Lab", count:"75 students", dur:"2 Days", speaker:"Mr. [Speaker Name]", speakerorg:"Embedded Lead, Tata Elxsi", desc:"Hands-on workshop on real-time operating systems using FreeRTOS on STM32. Students implemented task scheduling, inter-task communication, and a mini motor control application.", topics:["FreeRTOS Basics","Task Scheduling","Semaphores & Queues","ISR Handling","Motor Control Demo"] },
-  { type:"workshop", accent:"#0b3366", title:"Signal Processing with MATLAB", date:"Oct 10–11, 2025", venue:"Signals Lab", count:"90 students", dur:"2 Days", speaker:"Dr. [Speaker Name]", speakerorg:"Research Scientist, TI India", desc:"MATLAB-based workshop covering discrete signal processing, FIR/IIR filter design, FFT analysis, and real-time audio processing. Students designed and tested custom digital filters.", topics:["Discrete Signals","FIR Filter Design","IIR Filters","FFT & STFT","Audio DSP Project"] },
-  { type:"fdp",      accent:"#c41652", title:"FDP on AI/ML for VLSI Applications", date:"Sep 15–19, 2025", venue:"Computer Lab", count:"32 faculty", dur:"5 Days", speaker:"Dr. [Speaker Name]", speakerorg:"Assistant Professor, NIT Trichy", desc:"Faculty programme on applying machine learning to VLSI domains — fault detection in circuits, predictive maintenance for embedded systems, and neural networks for signal classification.", topics:["Python for ML","scikit-learn","TensorFlow Basics","Circuit Fault Detection","Signal Classification"] },
-  { type:"bootcamp", accent:"#1652c4", title:"FPGA Bootcamp — Verilog to Bitstream", date:"Aug 20–22, 2025", venue:"Digital Lab", count:"50 students", dur:"3 Days", speaker:"Mr. [Speaker Name]", speakerorg:"RTL Engineer, Intel India", desc:"Three-day intensive from Verilog HDL basics to deploying working designs on Xilinx Artix-7 FPGA. Students built a working UART transceiver and 7-segment display controller.", topics:["Verilog HDL","Xilinx Vivado","RTL Simulation","Constraints & Timing","FPGA Deployment"] },
-  { type:"seminar",  accent:"#0b6644", title:"Research Methods in VLSI — IEEE Workshop", date:"Jul 5, 2025", venue:"Seminar Hall 1", count:"180 students", dur:"Full Day", speaker:"Prof. [Speaker Name]", speakerorg:"IEEE Senior Member, Anna University", desc:"IEEE-sponsored workshop on technical paper writing, research methodology, IEEE Xplore usage, and submitting papers to conferences. Focused on final-year project documentation.", topics:["Research Methodology","IEEE Paper Format","Literature Review","Citation Tools","Conference Submission"] },
-];
+  var esc = function (s) {
+    return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/\u2014/g,' - ');
+  };
 
-var modal = document.getElementById('ws-modal');
-var activeData = wsData;
+  var accents = {
+    'workshops': '#1652c4',
+    'technical-training': '#6416c4',
+    'hackathons': '#0b6e8c',
+    'technical-events': '#166444',
+    'value-added-courses': '#8c4516'
+  };
+  var labels = {
+    'workshops': 'WORKSHOP',
+    'technical-training': 'EDA TRAINING',
+    'hackathons': 'HACKATHON',
+    'technical-events': 'TECHNICAL EVENT',
+    'value-added-courses': 'VALUE ADDED'
+  };
 
-function buildGrid(data){
-  var g = document.getElementById('ws-grid');
-  g.innerHTML = data.map(function(w,i){
-    var typeColors = {workshop:'#1652c4',fdp:'#6416c4',bootcamp:'#0b6e8c',seminar:'#166444'};
-    var tc = typeColors[w.type]||'#1652c4';
-    return [
-      '<article class="ws-card surface-card rounded-2xl overflow-hidden" data-index="'+i+'" data-type="'+w.type+'" ',
-          'role="button" tabindex="0" aria-label="View '+w.title+'" ',
-          'data-aos="fade-up" data-aos-delay="'+(i%3*70)+'" ',
-          'onclick="openWs('+i+')" onkeydown="if(event.key===\'Enter\')openWs('+i+')">',
-        '<div class="h-36 flex items-end relative" style="background:linear-gradient(145deg,'+w.accent+'dd,'+w.accent+');padding:1.25rem">',
-          '<div aria-hidden="true" style="position:absolute;inset:0;opacity:.13"><svg width="100%" height="100%"><defs><pattern id="wg'+i+'" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M0 20H40M20 0V40" stroke="#93c5fd" stroke-width=".8" fill="none"/></pattern></defs><rect width="100%" height="100%" fill="url(#wg'+i+')"/></svg></div>',
-          '<div class="relative z-10 flex-1">',
-            '<span class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-mono mb-2" style="background:rgba(255,255,255,.18);color:rgba(255,255,255,.9)">'+w.type.toUpperCase()+'</span>',
-            '<p class="font-display font-bold text-white text-sm leading-snug">'+w.title+'</p>',
-          '</div>',
-        '</div>',
-        '<div class="p-5">',
-          '<div class="flex flex-wrap gap-3 mb-4" style="font-size:.75rem;color:#5b6478">',
-            '<span><i class="fa-solid fa-calendar-days mr-1" style="color:#1652c4"></i>'+w.date+'</span>',
-            '<span><i class="fa-solid fa-location-dot mr-1" style="color:#1652c4"></i>'+w.venue+'</span>',
-          '</div>',
-          '<p class="text-xs leading-relaxed mb-4" style="color:#5b6478">'+w.desc.substring(0,100)+'…</p>',
-          '<div class="flex items-center justify-between pt-3" style="border-top:1px solid #e2e8f0">',
-            '<div class="flex flex-wrap gap-1.5">',
-              w.topics.slice(0,2).map(function(t){ return '<span style="font-size:.65rem;font-family:\'JetBrains Mono\',monospace;background:#f0f4ff;color:#1652c4;padding:.2rem .55rem;border-radius:.4rem">'+t+'</span>'; }).join(''),
-            '</div>',
-            '<span style="font-size:.75rem;font-weight:600;color:#1652c4;display:flex;align-items:center;gap:.3rem">View <i class="fa-solid fa-arrow-right" style="font-size:.6rem"></i></span>',
-          '</div>',
-        '</div>',
-      '</article>'
-    ].join('');
-  }).join('');
-}
-buildGrid(wsData);
-
-function openWs(i){
-  var w = activeData[i];
-  document.getElementById('wsm-title').textContent = w.title;
-  document.getElementById('wsm-type').textContent = w.type.toUpperCase();
-  document.getElementById('wsm-date').textContent = w.date;
-  document.getElementById('wsm-venue').textContent = w.venue;
-  document.getElementById('wsm-count').textContent = w.count;
-  document.getElementById('wsm-dur').textContent = w.dur;
-  document.getElementById('wsm-speaker').textContent = w.speaker;
-  document.getElementById('wsm-speakerorg').textContent = w.speakerorg;
-  document.getElementById('wsm-desc').textContent = w.desc;
-  document.getElementById('wsm-hero').style.background = 'linear-gradient(145deg,'+w.accent+'dd,'+w.accent+')';
-  document.getElementById('wsm-topics').innerHTML = w.topics.map(function(t){
-    return '<span style="font-size:.75rem;font-family:\'JetBrains Mono\',monospace;background:#f0f4ff;color:#1652c4;padding:.3rem .7rem;border-radius:.5rem">'+t+'</span>';
-  }).join('');
-  modal.classList.add('is-open');
-  document.body.style.overflow='hidden';
-}
-function closeWs(){ modal.classList.remove('is-open'); document.body.style.overflow=''; }
-
-document.getElementById('wsm-close').onclick = closeWs;
-document.getElementById('ws-modal-bg').onclick = closeWs;
-document.addEventListener('keydown',function(e){ if(e.key==='Escape') closeWs(); });
-
-document.querySelectorAll('.type-btn').forEach(function(btn){
-  btn.addEventListener('click',function(){
-    document.querySelectorAll('.type-btn').forEach(function(b){ b.classList.remove('active'); b.style.borderColor='#e2e8f0'; b.style.color='#5b6478'; });
-    btn.classList.add('active');
-    var t = btn.dataset.type;
-    activeData = t==='all' ? wsData : wsData.filter(function(w){ return w.type===t; });
-    buildGrid(activeData);
+  var conducted = (window.EVENTS_CONDUCTED || []).slice();
+  var wsData = conducted.map(function (ev) {
+    var cat = ev.category || 'workshops';
+    return {
+      id: ev.id,
+      type: cat,
+      typeLabel: labels[cat] || String(ev.cat || 'SESSION').toUpperCase(),
+      accent: accents[cat] || '#1652c4',
+      title: esc(ev.title),
+      date: esc(ev.dateLabel || ev.event_date || ''),
+      venue: esc(ev.venue || 'SIET Campus'),
+      count: ev.students ? (ev.students + ' participants') : 'Department Cohort',
+      dur: esc(ev.duration || 'Session'),
+      speaker: esc(ev.theme || 'VLSI Design & Technology'),
+      speakerorg: esc(ev.event_type || 'Conducted by Department'),
+      desc: esc(ev.description || ''),
+      topics: (Array.isArray(ev.highlights) ? ev.highlights : []).map(esc)
+    };
   });
+
+  var totalEl = document.getElementById('ws-stat-total');
+  var wsEl = document.getElementById('ws-stat-workshops');
+  var hackEl = document.getElementById('ws-stat-hackathons');
+  if (totalEl) totalEl.textContent = String(wsData.length);
+  if (wsEl) wsEl.textContent = String(wsData.filter(function (w) { return w.type === 'workshops' || w.type === 'technical-training' || w.type === 'value-added-courses'; }).length);
+  if (hackEl) hackEl.textContent = String(wsData.filter(function (w) { return w.type === 'hackathons' || w.type === 'technical-events'; }).length);
+
+  var modal = document.getElementById('ws-modal');
+  var activeData = wsData;
+
+  function buildGrid(data) {
+    var g = document.getElementById('ws-grid');
+    if (!data.length) {
+      g.innerHTML = '<div class="md:col-span-2 lg:col-span-3 surface-card rounded-2xl p-8 text-center text-sm" style="color:#5b6478">No conducted sessions found in this category.</div>';
+      return;
+    }
+    g.innerHTML = data.map(function (w, i) {
+      return [
+        '<article class="ws-card surface-card rounded-2xl overflow-hidden flex flex-col" data-index="' + i + '" data-type="' + w.type + '" ',
+          'role="button" tabindex="0" aria-label="View ' + w.title + '" ',
+          'data-aos="fade-up" data-aos-delay="' + (i % 3 * 70) + '">',
+          '<div class="h-36 flex items-end relative" style="background:linear-gradient(145deg,' + w.accent + 'dd,' + w.accent + ');padding:1.25rem">',
+            '<div aria-hidden="true" style="position:absolute;inset:0;opacity:.13"><svg width="100%" height="100%"><defs><pattern id="wg' + i + '" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M0 20H40M20 0V40" stroke="#93c5fd" stroke-width=".8" fill="none"/></pattern></defs><rect width="100%" height="100%" fill="url(#wg' + i + ')"/></svg></div>',
+            '<div class="relative z-10 flex-1">',
+              '<span class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-mono mb-2" style="background:rgba(255,255,255,.18);color:rgba(255,255,255,.9)">' + w.typeLabel + '</span>',
+              '<p class="font-display font-bold text-white text-sm leading-snug">' + w.title + '</p>',
+            '</div>',
+          '</div>',
+          '<div class="p-5 flex-1 flex flex-col justify-between">',
+            '<div>',
+              '<div class="flex flex-wrap gap-3 mb-3" style="font-size:.75rem;color:#5b6478">',
+                '<span><i class="fa-solid fa-calendar-days mr-1" style="color:#1652c4"></i>' + w.date + '</span>',
+                '<span><i class="fa-solid fa-location-dot mr-1" style="color:#1652c4"></i>' + w.venue + '</span>',
+              '</div>',
+              '<p class="text-xs leading-relaxed mb-4" style="color:#5b6478">' + w.desc.substring(0, 120) + (w.desc.length > 120 ? '...' : '') + '</p>',
+            '</div>',
+            '<div class="flex items-center justify-between pt-3" style="border-top:1px solid #e2e8f0">',
+              '<a href="event-detail.html?id=' + encodeURIComponent(w.id) + '" onclick="event.stopPropagation()" class="inline-flex items-center gap-1 min-h-[44px]" style="font-size:.75rem;font-weight:600;color:#1652c4">Full Report <i class="fa-solid fa-arrow-up-right-from-square" style="font-size:.6rem"></i></a>',
+              '<span class="inline-flex items-center gap-1" style="font-size:.75rem;font-weight:600;color:#5b6478">Summary <i class="fa-solid fa-expand" style="font-size:.65rem"></i></span>',
+            '</div>',
+          '</div>',
+        '</article>'
+      ].join('');
+    }).join('');
+
+    g.querySelectorAll('.ws-card').forEach(function (card) {
+      var idx = parseInt(card.getAttribute('data-index'), 10);
+      card.addEventListener('click', function () { openWs(idx); });
+      card.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openWs(idx); } });
+    });
+  }
+
+  function openWs(i) {
+    var w = activeData[i];
+    if (!w) return;
+    document.getElementById('wsm-title').textContent = w.title;
+    document.getElementById('wsm-type').textContent = w.typeLabel;
+    document.getElementById('wsm-date').textContent = w.date;
+    document.getElementById('wsm-venue').textContent = w.venue;
+    document.getElementById('wsm-count').textContent = w.count;
+    document.getElementById('wsm-dur').textContent = w.dur;
+    document.getElementById('wsm-speaker').textContent = w.speaker;
+    document.getElementById('wsm-speakerorg').textContent = w.speakerorg;
+    document.getElementById('wsm-desc').textContent = w.desc;
+    document.getElementById('wsm-hero').style.background = 'linear-gradient(145deg,' + w.accent + 'dd,' + w.accent + ')';
+    var detailLink = document.getElementById('wsm-detail-link');
+    if (detailLink) detailLink.href = 'event-detail.html?id=' + encodeURIComponent(w.id);
+    document.getElementById('wsm-topics').innerHTML = w.topics.map(function (t) {
+      return '<span style="font-size:.75rem;background:#f0f4ff;color:#1652c4;padding:.35rem .75rem;border-radius:.5rem">' + t + '</span>';
+    }).join('');
+    modal.classList.add('is-open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeWs() { modal.classList.remove('is-open'); document.body.style.overflow = ''; }
+
+  document.getElementById('wsm-close').onclick = closeWs;
+  document.getElementById('ws-modal-bg').onclick = closeWs;
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeWs(); });
+
+  document.querySelectorAll('.type-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      document.querySelectorAll('.type-btn').forEach(function (b) { b.classList.remove('active'); b.style.borderColor = '#e2e8f0'; b.style.color = '#5b6478'; });
+      btn.classList.add('active');
+      btn.style.borderColor = '#1652c4';
+      btn.style.color = '';
+      var t = btn.dataset.type;
+      activeData = t === 'all' ? wsData : wsData.filter(function (w) { return w.type === t; });
+      buildGrid(activeData);
+    });
+  });
+
+  buildGrid(activeData);
 });
 </script>
 </body>

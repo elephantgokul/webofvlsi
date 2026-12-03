@@ -359,9 +359,19 @@
       '</div>'
     ].join('\n');
 
+    var footerButtons = [];
+    if (eventData.detailHref) {
+      var safeDetail = window.safeUrl ? window.safeUrl(eventData.detailHref, true) : String(eventData.detailHref);
+      if (safeDetail) {
+        footerButtons.push('<a href="' + escapeHtml(safeDetail) + '" class="dept-modal-btn-primary"><i class="fa-solid fa-arrow-up-right-from-square"></i> Full Event Page</a>');
+      }
+    }
+    footerButtons.push('<button type="button" class="dept-modal-btn-close">Close</button>');
+
     openModal({
       badge: '<span class="dept-badge-pill"><i class="fa-solid fa-calendar-check mr-1.5"></i>' + badge + '</span>',
-      body: bodyHtml
+      body: bodyHtml,
+      footer: footerButtons.join('\n')
     });
   }
 

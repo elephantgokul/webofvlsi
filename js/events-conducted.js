@@ -108,7 +108,7 @@
 
     var visual = node('div', 'ec-visual');
     var photo = Array.isArray(event.photos) ? event.photos.find(function (item) {
-      return item && /^\.\.\/assets\/images\/events\/[a-z0-9-]+\/[a-z0-9._-]+\.(?:avif|jpe?g|png|webp)$/i.test(item.src || '') &&
+      return item && /^\.\.\/assets\/images\/(?:events\/[a-z0-9-]+\/|achievements\/)[a-z0-9._-]+\.(?:avif|jpe?g|png|webp)$/i.test(item.src || '') &&
         typeof item.alt === 'string' && item.alt.trim();
     }) : null;
     if (photo) {

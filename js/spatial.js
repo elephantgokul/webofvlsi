@@ -29,7 +29,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }, { passive: true });
     }
 
-    // 4. Optional 3D tilt effect on hero cards (if any have data-tilt) — RAF throttled
+    // 4. Optional 3D tilt effect on hero cards (if any have data-tilt) - RAF throttled
     if (!window.matchMedia || !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         document.querySelectorAll('.surface-card[data-tilt]').forEach(card => {
             let tiltRaf = null;

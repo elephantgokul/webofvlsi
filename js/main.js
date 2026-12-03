@@ -1,8 +1,13 @@
 /* =========================================================================
-   MAIN.JS — core interactions (no build step, no ES modules: this file is
+   MAIN.JS - core interactions (no build step, no ES modules: this file is
    loaded with a plain <script defer> tag so the site works by just opening
    index.html, with no local server required)
    ========================================================================= */
+
+/* ---- Global Feature Flags ---------------------------------------------- */
+window.SITE_CONFIG = Object.assign({
+  SHOW_UPCOMING_EVENTS: false
+}, window.SITE_CONFIG || {});
 
 /* ---- Utility: escapeHtml ------------------------------------------------ */
 function escapeHtml(value) {

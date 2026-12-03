@@ -137,7 +137,7 @@
       "Timing analysis and sign-off verification in the ASIC implementation flow."
     ],
     "outcomes": [
-      "Students gained practical exposure to back-end VLSI design, bridging theoretical layout principles with industry tools."
+      "Students gained practical exposure to back-end VLSI design, bridging theoretical layout principles with ASIC design flows."
     ],
     "students": 60,
     "staff": 5,
@@ -169,7 +169,7 @@
       "Organized by the TECKTORS student club under department guidance.",
       "Round 1: Boolean Logic & Combinational Analysis.",
       "Round 2: Circuit Challenge & Timing Analysis.",
-      "Round 3: Debugging Arena — real-time hardware fault isolation.",
+      "Round 3: Debugging Arena - real-time hardware fault isolation.",
       "Staff Coordinator: Mrs. Priscilla Sophia."
     ],
     "outcomes": [
@@ -538,7 +538,7 @@
       "Interface between quantum architecture and silicon quantum dot processors."
     ],
     "outcomes": [
-      "Students gained early exposure to cutting-edge quantum hardware paradigms and quantum algorithm implementation."
+      "Students gained early exposure to emerging quantum computing concepts and simulator-based quantum algorithms."
     ],
     "students": 12,
     "staff": 0,
@@ -559,15 +559,15 @@
     "academicYear": "2026–2027",
     "duration": "Three Days",
     "venue": "Yashobhoomi (IICC), New Delhi",
-    "theme": "Global Semiconductor Ecosystem",
-    "description": "India's premier semiconductor conference and expo, bringing together global industry leaders, foundries, EDA vendors, and policymakers to accelerate India's semiconductor mission.",
+    "theme": "Semiconductor Manufacturing & Design Ecosystem",
+    "description": "National semiconductor exhibition and conference bringing together foundries, EDA vendors, researchers, and students around India's semiconductor ecosystem.",
     "highlights": [
-      "Attended premier national semiconductor conference in New Delhi.",
-      "Interactions with global semiconductor equipment and EDA executives.",
-      "Deep insights into India Semiconductor Mission (ISM) initiatives and foundry roadmaps."
+      "Attended national semiconductor exhibition in New Delhi.",
+      "Interactions with semiconductor equipment and EDA exhibition teams.",
+      "Exposure to India Semiconductor Mission (ISM) programs and foundry tracks."
     ],
     "outcomes": [
-      "Gained profound industry perspective on silicon manufacturing, OSAT facilities, and emerging VLSI career trajectories."
+      "Gained practical awareness of semiconductor fabrication workflows, OSAT facilities, and career paths in VLSI."
     ],
     "students": 10,
     "staff": 0,
@@ -629,7 +629,7 @@
       "Project 'Roleup' won Special Mention distinction."
     ],
     "outcomes": [
-      "Demonstrated state-of-the-art capability in deploying agentic AI architectures for career growth."
+      "Demonstrated practical capability in building agentic AI tools for career growth."
     ],
     "students": null,
     "staff": 0,

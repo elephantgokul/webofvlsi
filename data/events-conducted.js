@@ -120,7 +120,7 @@
         'Interaction with an industry expert on VLSI career opportunities and skill development.'
       ],
       outcomes: [
-        'Students gained practical insights into VLSI design and semiconductor technologies, with exposure to industry-relevant EDA tools and design methodologies. The session helped bridge academic concepts with real-world VLSI applications and motivated students to develop industry-ready skills.'
+        'Students gained practical insights into VLSI design and semiconductor technologies, with exposure to EDA tools and design methodologies. The session connected coursework with physical design practice and prepared students for core VLSI toolchains.'
       ],
       students: 60,
       staff: 5,
