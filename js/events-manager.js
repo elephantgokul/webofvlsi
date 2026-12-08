@@ -448,11 +448,15 @@
   function safeHttpUrl(value, allowRelative) {
     var raw = String(value || '').trim();
     if (!raw || /[\u0000-\u001f\u007f]/.test(raw)) return '';
-    if (!allowRelative && !/^https?:\/\//i.test(raw)) return '';
+    // Allow local relative asset paths on both file:// and HTTP origins without scheme checks failing on file:.
+    var hasExplicitScheme = /^(?:[a-z][a-z0-9+.-]*:|\/\/)/i.test(raw);
+    if (!hasExplicitScheme) {
+      return allowRelative ? raw : '';
+    }
+    if (!/^https?:\/\//i.test(raw)) return '';
     try {
-      var parsed = new URL(raw, window.location.href);
-      if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') return '';
-      return parsed.href;
+      var parsed = new URL(raw);
+      return (parsed.protocol === 'http:' || parsed.protocol === 'https:') ? parsed.href : '';
     } catch (error) {
       return '';
     }

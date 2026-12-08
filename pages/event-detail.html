@@ -33,6 +33,8 @@
   <script src="../data/events-conducted.js" defer></script>
   <script src="../js/events-manager.js" defer></script>
   <script src="../js/main.js" defer></script>
+  <script src="../data/site-data.js" defer></script>
+  <script src="../js/search.js" defer></script>
   <script src="../js/event-detail.js" defer></script>
   <link rel="manifest" href="../manifest.json"/>
   <meta name="mobile-web-app-capable" content="yes"/>
@@ -96,7 +98,7 @@
       <button type="button" id="lightbox-fullscreen" aria-label="Toggle full-screen viewing" title="Toggle full-screen"><i class="fa-solid fa-expand" aria-hidden="true"></i></button>
       <button type="button" id="lightbox-close" aria-label="Close photo viewer" title="Close"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
     </div></div>
-    <div class="ed-lightbox-stage"><button type="button" class="ed-lightbox-nav" id="lightbox-previous" aria-label="Previous photo"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button><img id="lightbox-image" alt=""/><button type="button" class="ed-lightbox-nav" id="lightbox-next" aria-label="Next photo"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button></div>
+    <div class="ed-lightbox-stage"><button type="button" class="ed-lightbox-nav" id="lightbox-previous" aria-label="Previous photo"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button><img id="lightbox-image" alt="" hidden/><button type="button" class="ed-lightbox-nav" id="lightbox-next" aria-label="Next photo"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button></div>
     <p class="ed-lightbox-caption" id="lightbox-caption"></p>
   </div>
 </dialog>

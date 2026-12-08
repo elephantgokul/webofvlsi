@@ -7,7 +7,7 @@ function setupAOS() {
   if (typeof AOS !== "undefined") {
     AOS.init({
       duration: 400,
-      easing: "cubic-bezier(0.2, 0, 0, 1)",
+      easing: "ease-out-cubic",
       once: true,
       offset: 40,
       disable: function () {

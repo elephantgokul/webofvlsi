@@ -662,8 +662,12 @@ body.menu-open {
   background: var(--circuit-blue-dark);
 }
 
-/* AOS Subtle Entrance: 12px fade-up, 400ms, one easing curve, once only */
-[data-aos]:not(.aos-animate) {
+/* AOS Subtle Entrance: keep uninitialized/dynamic elements visible until AOS binds */
+[data-aos]:not(.aos-init):not(.aos-animate) {
+  opacity: 1 !important;
+  transform: none !important;
+}
+[data-aos].aos-init:not(.aos-animate) {
   opacity: 0 !important;
   transform: translate3d(0, 12px, 0) !important;
   transition-property: transform, opacity !important;
@@ -694,7 +698,7 @@ body.menu-open {
     scroll-behavior: auto !important;
   }
   [data-aos],
-  [data-aos]:not(.aos-animate),
+  [data-aos].aos-init:not(.aos-animate),
   [data-aos].aos-animate {
     opacity: 1 !important;
     transform: none !important;
@@ -3950,4 +3954,79 @@ body.light-page .lbv2-section a.lbv2-card:active .lbv2-card-projects {
 
 [hidden] {
   display: none !important;
+}
+
+/* Missing Tailwind utilities not emitted in static tailwind.min.css (BUG-11) */
+.px-1 {
+  padding-left: 0.25rem;
+  padding-right: 0.25rem;
+}
+
+.py-14 {
+  padding-top: 3.5rem;
+  padding-bottom: 3.5rem;
+}
+
+.my-6 {
+  margin-top: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.underline {
+  text-decoration-line: underline;
+  text-underline-offset: 2px;
+}
+
+.self-start {
+  align-self: flex-start;
+}
+
+.bg-bg {
+  background-color: var(--clr-bg);
+}
+
+.text-primary {
+  color: var(--clr-text-primary);
+}
+
+.prose p + p {
+  margin-top: 0.85em;
+}
+
+.prose a {
+  color: var(--clr-accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+@media (min-width: 640px) {
+  .sm\:self-auto {
+    align-self: auto;
+  }
+
+  .sm\:grid-cols-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 768px) {
+  .md\:items-center {
+    align-items: center;
+  }
+
+  .md\:justify-between {
+    justify-content: space-between;
+  }
+}
+
+@media (min-width: 1024px) {
+  .lg\:justify-between {
+    justify-content: space-between;
+  }
 }

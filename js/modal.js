@@ -182,10 +182,7 @@
     var baseName = raw ? raw.split('?')[0].split('#')[0].split('/').pop() : '';
     var stem = baseName.replace(/\.[a-z0-9]+$/i, '').toLowerCase();
     var localWebp = (LOCAL_FACULTY_WEBP.indexOf(stem) !== -1) ? (prefix + 'assets/images/faculty/' + stem + '.webp') : '';
-    var facultyBucket = (typeof window.SUPABASE_BUCKETS !== 'undefined' && window.SUPABASE_BUCKETS.faculty)
-      ? window.SUPABASE_BUCKETS.faculty
-      : 'faculty';
-    var supaSrc = resolveModalPhoto(primaryPhoto, facultyBucket, fallbackPhoto);
+    var supaSrc = resolveModalPhoto(primaryPhoto, 'faculty', fallbackPhoto);
     var localFallback = (typeof window.getLocalAssetFallback === 'function')
       ? window.getLocalAssetFallback(fallbackPhoto, 'faculty')
       : (baseName ? (prefix + 'assets/images/faculty/' + baseName) : '');
@@ -270,7 +267,7 @@
     var message = escapeHtml(data.message || 'Welcome to the Department of Electronics Engineering (VLSI Design and Technology) at Sri Shakthi Institute of Engineering and Technology.');
     var interests = Array.isArray(data.researchInterests)
       ? data.researchInterests
-      : (Array.isArray(data.research_interests) ? data.research_interests : ['VLSI Design', 'Embedded Systems', 'Semiconductor Design']);
+      : (Array.isArray(data.research_interests) ? data.research_interests : ['VLSI Design', 'Embedded Systems', 'Signal Processing']);
 
     var interestsHtml = interests.map(function (item) {
       return '<span class="dept-modal-tag">' + escapeHtml(item) + '</span>';
@@ -575,8 +572,7 @@
     var batch = escapeHtml(student.batch || '2024 - 2028');
     var primaryPhoto = student.photoUrl || student.image || '';
     var fallbackPhoto = student.image || '';
-    var studentBucket = (typeof window.SUPABASE_BUCKETS !== 'undefined' && window.SUPABASE_BUCKETS.students) ? window.SUPABASE_BUCKETS.students : 'photo';
-    var photoSrc = resolveModalPhoto(primaryPhoto, studentBucket, fallbackPhoto);
+    var photoSrc = resolveModalPhoto(primaryPhoto, 'students', fallbackPhoto);
     var localFallback = (typeof window.getLocalAssetFallback === 'function')
       ? window.getLocalAssetFallback(fallbackPhoto, 'students')
       : '';

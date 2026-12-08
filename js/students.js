@@ -1,4 +1,6 @@
-const SHOW_ONLY_STUDENTS_WITH_PHOTO = true;
+const SHOW_ONLY_STUDENTS_WITH_PHOTO = typeof window.SHOW_ONLY_STUDENTS_WITH_PHOTO === 'boolean'
+    ? window.SHOW_ONLY_STUDENTS_WITH_PHOTO
+    : true;
 
 function hasRealPhoto(student) {
     if (typeof window !== 'undefined' && typeof window.hasRealStudentPhoto === 'function') {
@@ -131,7 +133,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             const primaryPhoto = student.photoUrl || student.image;
             const fallbackPhoto = student.image || '';
             const photoSrc = typeof resolveSupabaseImageUrl === 'function'
-                ? resolveSupabaseImageUrl(primaryPhoto, (typeof SUPABASE_BUCKETS !== 'undefined' ? SUPABASE_BUCKETS.students : 'photo'), fallbackPhoto)
+                ? resolveSupabaseImageUrl(primaryPhoto, 'students', fallbackPhoto)
                 : resolveAssetPath(primaryPhoto || fallbackPhoto);
 
             const photoFallback = `<div class="w-16 h-16 rounded-full flex items-center justify-center" style="background:${colors.bg}"><i class="fa-solid fa-user-graduate text-white text-xl"></i></div>`;

@@ -278,17 +278,44 @@ window.safeUrl = safeUrl;
 })();
 
 /* ---- AOS & Animation Safety Net ----------------------------------------- */
-window.addEventListener("load", function () {
-  if (typeof AOS === "undefined") {
+(function initAosSafetyNet() {
+  function revealVisibleAos() {
+    var viewportH = window.innerHeight || document.documentElement.clientHeight || 800;
     document.querySelectorAll("[data-aos]").forEach(function (el) {
-      el.removeAttribute("data-aos");
-      el.style.opacity = "1";
-      el.style.transform = "none";
+      if (el.classList.contains("aos-animate")) return;
+      var rect = el.getBoundingClientRect();
+      if (rect.width === 0 && rect.height === 0) return;
+      if (rect.top < viewportH * 1.05 && rect.bottom > 0) {
+        el.classList.add("aos-animate");
+      }
     });
-  } else {
-    try { AOS.refresh(); } catch (e) {}
   }
-});
+
+  function ensureAosFallback() {
+    if (typeof AOS === "undefined") {
+      document.querySelectorAll("[data-aos]").forEach(function (el) {
+        el.removeAttribute("data-aos");
+        el.style.opacity = "1";
+        el.style.transform = "none";
+      });
+      return;
+    }
+    try { AOS.refresh(); } catch (e) {}
+    revealVisibleAos();
+  }
+
+  window.addEventListener("DOMContentLoaded", function () {
+    window.setTimeout(function () {
+      if (typeof AOS === "undefined") {
+        ensureAosFallback();
+      } else {
+        revealVisibleAos();
+      }
+    }, 350);
+  });
+
+  window.addEventListener("load", ensureAosFallback);
+})();
 
 /* ---- Deferred, visibility-aware hero video ------------------------------- */
 (function heroVideoAutoplay() {

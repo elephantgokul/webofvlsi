@@ -14,7 +14,7 @@
       message: "Welcome to the Department of Electronics Engineering (VLSI Design and Technology) at Sri Shakthi Institute of Engineering and Technology. Established in 2024, our department is committed to building strong fundamentals in digital electronics, semiconductor devices, VLSI architecture, RTL design, verification, and physical design.",
       contact: "dhilipkumarece@siet.ac.in",
       phone: "+91 96295 61731",
-      researchInterests: ["VLSI Design", "Embedded Systems", "Semiconductor Design"],
+      researchInterests: ["VLSI Design", "Embedded Systems", "Signal Processing"],
       photoUrl: "dhilipkumar.jpg",
       image: "dhilipkumar.jpg"
     },
@@ -45,7 +45,7 @@
       },
       {
         id: 3,
-        name: "Mrs. Priscilla Sophia",
+        name: "Mrs. P. Priscillasophia",
         designation: "Assistant Professor",
         qualification: "M.E.",
         department: "EE – VLSI Design and Technology",
@@ -69,7 +69,7 @@
       },
       {
         id: 5,
-        name: "Mrs. Vasanthi",
+        name: "Mrs. R. Vasanthi",
         designation: "Assistant Professor",
         qualification: "M.E.",
         department: "EE – VLSI Design and Technology",

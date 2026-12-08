@@ -1,3 +1,11 @@
+var escapeHtml = (typeof window !== 'undefined' && typeof window.escapeHtml === 'function')
+  ? window.escapeHtml
+  : function (value) {
+      return (value == null ? '' : String(value)).replace(/[&<>"']/g, function (c) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+      });
+    };
+
 const TECH_PATTERNS = {
   'Synopsys': /synopsys/gi,
   'Cadence': /cadence/gi,
@@ -62,8 +70,6 @@ function computeMetrics(data) {
   var internshipCount = 0;
   var workshopCount = 0;
   var projectCount = 0;
-  var companiesSet = new Set();
-  var toolsSet = new Set();
   var linkedinCount = 0;
   var githubCount = 0;
   var yearCounts = { I: 0, II: 0, III: 0, IV: 0 };
@@ -87,8 +93,10 @@ function computeMetrics(data) {
     matches = ach.match(/workshop|training/gi);
     if (matches) workshopCount += matches.length;
 
-    matches = ach.match(/project/gi);
-    if (matches) projectCount += matches.length;
+    var hasScoring = typeof window.computeStudentScore === 'function';
+    var computed = hasScoring ? window.computeStudentScore(s) : computeLeaderboardScore(ach, s);
+    var textProjects = (ach.match(/project/gi) || []).length;
+    projectCount += (hasScoring && computed.projectCount > 0) ? computed.projectCount : textProjects;
 
     Object.entries(TECH_PATTERNS).forEach(function(_ref) {
       var name = _ref[0], regex = _ref[1];
@@ -96,8 +104,7 @@ function computeMetrics(data) {
       if (m) techFreq[name] += m.length;
     });
 
-    var computed = computeLeaderboardScore(ach, s);
-    totalScore += computed.score;
+    totalScore += hasScoring ? computed.totalPoints : computed.score;
   });
 
   var sortedTech = Object.entries(techFreq)
@@ -156,15 +163,16 @@ function normalizeYear(token) {
   return t;
 }
 
-function animateCounter(el, target, duration) {
+function animateCounter(el, target, duration, suffix) {
   var start = 0;
   var startTime = null;
+  var tail = suffix || '';
   function step(timestamp) {
     if (!startTime) startTime = timestamp;
     var progress = Math.min((timestamp - startTime) / duration, 1);
     var eased = 1 - Math.pow(1 - progress, 3);
     var current = Math.round(start + (target - start) * eased);
-    el.textContent = current.toLocaleString();
+    el.textContent = current.toLocaleString() + tail;
     if (progress < 1) requestAnimationFrame(step);
   }
   requestAnimationFrame(step);
@@ -186,9 +194,10 @@ function renderCounters(metrics) {
   ];
 
   container.innerHTML = counters.map(function(c) {
+    var iconCls = /^(?:fa-solid|fa-regular|fa-brands)\b/.test(c.icon) ? c.icon : ('fa-solid ' + c.icon);
     return [
       '<div class="stat-card" data-aos="zoom-in" data-aos-delay="100">',
-        '<div class="stat-icon mb-3" style="color:' + c.color + '"><i class="fa-solid ' + c.icon + ' text-3xl"></i></div>',
+        '<div class="stat-icon mb-3" style="color:' + c.color + '"><i class="' + iconCls + ' text-3xl" aria-hidden="true"></i></div>',
         '<div class="stat-value" data-target="' + c.value + '" style="color:' + c.color + '">0</div>',
         '<div class="stat-label">' + c.label + '</div>',
       '</div>'
@@ -196,9 +205,10 @@ function renderCounters(metrics) {
   }).join('');
 
   container.querySelectorAll('.stat-value').forEach(function(el) {
-    var target = el.dataset.target;
-    var num = parseInt(target.replace(/,/g, '').replace('%', ''), 10);
-    animateCounter(el, num, 1500);
+    var target = el.dataset.target || '';
+    var suffix = target.indexOf('%') !== -1 ? '%' : '';
+    var num = parseInt(target.replace(/,/g, '').replace('%', ''), 10) || 0;
+    animateCounter(el, num, 1500, suffix);
   });
 }
 

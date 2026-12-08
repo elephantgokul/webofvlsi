@@ -148,6 +148,8 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js" integrity="sha384-n1AULnKdMJlK1oQCLNDL9qZsDgXtH6jRYFCpBtWFc+a9Yve0KSoMn575rk755NJZ" crossorigin="anonymous" defer></script>
 <script src="../js/main.js" defer></script>
+<script src="../data/site-data.js" defer></script>
+<script src="../js/search.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0" integrity="sha384-gnyZit14c5lnGcarmA166QQjjJXpucw25ogZXuwH3HxxY904zHkBqmxVpelsPorb" crossorigin="anonymous" defer></script>
 <script src="../data/fallback-data.js" defer></script>
 <script src="../js/supabase-config.js" defer></script>
@@ -156,24 +158,7 @@
 <script src="../js/modal.js" defer></script>
 <script src="../js/faculty.js" defer></script>
 <script>
-document.addEventListener("DOMContentLoaded", function () { if (typeof AOS !== "undefined") AOS.init({duration:400,once:true,offset:40,easing:"cubic-bezier(0.2,0,0,1)"}); });
-
-// Faculty search functionality
-document.getElementById('faculty-search')?.addEventListener('input', function() {
-    const q = this.value.toLowerCase();
-    document.querySelectorAll('.faculty-item').forEach(item => {
-        const text = item.textContent.toLowerCase();
-        const matchesSearch = !q || text.includes(q);
-        const isFiltered = item.style.display === 'none' && !item.dataset.searchHidden;
-        if (matchesSearch) {
-            item.dataset.searchHidden = '';
-            if (!isFiltered) item.style.display = '';
-        } else {
-            item.dataset.searchHidden = 'true';
-            item.style.display = 'none';
-        }
-    });
-});
+document.addEventListener("DOMContentLoaded", function () { if (typeof AOS !== "undefined") AOS.init({duration:400,once:true,offset:40,easing:"ease-out-cubic"}); });
 </script>
 </body>
 </html>

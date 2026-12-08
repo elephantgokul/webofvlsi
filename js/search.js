@@ -3,17 +3,41 @@
    Triggered by Ctrl+K / Cmd+K or the search button
    ========================================================= */
 
-var siteIndex = [
-  { title:"About",        url:"index.html#about",        keywords:"about department history vision mission" },
-  { title:"HOD",           url:"pages/hod.html",          keywords:"hod head department message professor" },
-  { title:"Faculty",       url:"pages/faculty.html",      keywords:"faculty staff professor lecturer teaching" },
-  { title:"Students",      url:"pages/students.html",     keywords:"students batch list achievements projects year" },
-  { title:"Achievements",  url:"pages/achievements.html", keywords:"achievements hackathon coding paper prize nba naac patent research grant" },
-  { title:"Placements",    url:"pages/placements.html",   keywords:"placement package company salary job" },
-  { title:"Contact",       url:"pages/contact.html",      keywords:"contact email phone address map" }
+var FALLBACK_SITE_INDEX = [
+  { title: "Home", url: "index.html", keywords: "home landing hero department overview vlsi siet" },
+  { title: "About Department", url: "index.html#about", keywords: "about vision mission vlsi design embedded systems signal processing" },
+  { title: "HOD", url: "pages/hod.html", keywords: "hod head department message dhilipkumar professor" },
+  { title: "Faculty", url: "pages/faculty.html", keywords: "faculty professors teachers staff specialization" },
+  { title: "Students", url: "pages/students.html", keywords: "students batch list directory profiles year" },
+  { title: "Laboratories", url: "pages/labs.html", keywords: "labs laboratories cadence vivado fpga eda hardware" },
+  { title: "Research", url: "pages/research.html", keywords: "research vlsi embedded systems signal processing publications" },
+  { title: "Events", url: "pages/events.html", keywords: "events symposium technical upcoming past" },
+  { title: "Events Conducted", url: "pages/events-conducted.html", keywords: "events conducted iic archive guest lecture training" },
+  { title: "Workshops", url: "pages/workshops.html", keywords: "workshops competitions guest lectures bootcamp" },
+  { title: "Leaderboard", url: "pages/leaderboard.html", keywords: "leaderboard ranking achievements score top students" },
+  { title: "Statistics", url: "pages/stats.html", keywords: "statistics metrics analytics charts data skills" },
+  { title: "Calendar", url: "pages/calendar.html", keywords: "calendar academic schedule events dates" },
+  { title: "Gallery", url: "pages/gallery.html", keywords: "gallery photos videos images lab campus" },
+  { title: "Achievements", url: "pages/achievements.html", keywords: "achievements hackathon paper prize nba naac patent grant" },
+  { title: "Placements", url: "pages/placements.html", keywords: "placements package company salary job recruiters" },
+  { title: "Alumni", url: "pages/alumni.html", keywords: "alumni graduates network mentoring" },
+  { title: "News", url: "pages/news.html", keywords: "news updates announcements highlights" },
+  { title: "Notices", url: "pages/notices.html", keywords: "notices circulars announcements exams" },
+  { title: "Resources & Downloads", url: "pages/resources.html", keywords: "resources downloads syllabus manual notes" },
+  { title: "Privacy Policy", url: "pages/privacy.html", keywords: "privacy policy data usage consent" },
+  { title: "Contact", url: "pages/contact.html", keywords: "contact email phone address map" }
 ];
 
 (function initSearch(){
+  var siteIndex = (Array.isArray(window.SITE_INDEX) && window.SITE_INDEX.length)
+    ? window.SITE_INDEX
+    : FALLBACK_SITE_INDEX;
+  var inPagesDir = window.location.pathname.replace(/\\/g, "/").includes("/pages/");
+  var base = inPagesDir ? "../" : "";
+  function resolveRoute(url) {
+    var clean = String(url || "").replace(/^(?:\.\.\/)+/, "");
+    return base + clean;
+  }
   /* Inject overlay HTML */
   var overlay = document.createElement("div");
   overlay.id  = "search-overlay";
@@ -25,8 +49,8 @@ var siteIndex = [
     '<div id="search-box">',
       '<div style="display:flex;align-items:center;gap:.75rem;padding:1rem 1.25rem;border-bottom:1px solid #e2e8f0">',
         '<i class="fa-solid fa-magnifying-glass" style="color:#5b6478;font-size:.9rem;flex-shrink:0"></i>',
-        '<input id="search-input" type="search" placeholder="Search pages, labs, placements…" autocomplete="off" spellcheck="false"/>',
-        '<button id="search-close" aria-label="Close search">',
+        '<input id="search-input" type="search" placeholder="Search pages, labs, placements…" aria-label="Search pages, labs, placements" autocomplete="off" spellcheck="false"/>',
+        '<button id="search-close" type="button" aria-label="Close search">',
           '<span style="font-size:.65rem;font-family:\'JetBrains Mono\',monospace;padding:.2rem .5rem;border:1px solid #e2e8f0;border-radius:.4rem;color:#5b6478">ESC</span>',
         '</button>',
       '</div>',
@@ -43,10 +67,10 @@ var siteIndex = [
   /* Inject search trigger button into header */
   var srchBtn = document.createElement("button");
   srchBtn.id  = "search-trigger";
+  srchBtn.type = "button";
   srchBtn.setAttribute("aria-label","Open search");
   srchBtn.setAttribute("title","Search  Ctrl+K");
-  srchBtn.innerHTML = '<i class="fa-solid fa-magnifying-glass" style="font-size:.85rem"></i>';
-  var header = document.querySelector("#site-header .max-w-screen-xl > div.hidden, #site-header .max-w-screen-xl");
+  srchBtn.innerHTML = '<i class="fa-solid fa-magnifying-glass" style="font-size:.85rem" aria-hidden="true"></i>';
   var refBtn  = document.getElementById("menu-toggle");
   if(refBtn && refBtn.parentNode){
     refBtn.parentNode.insertBefore(srchBtn, refBtn);
@@ -68,10 +92,10 @@ var siteIndex = [
     ".sr-item-title{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:.85rem;color:#0b1b33}",
     ".sr-item-url{font-family:'JetBrains Mono',monospace;font-size:.7rem;color:#5b6478;margin-top:.1rem}",
     ".sr-empty{padding:2rem;text-align:center;font-family:'JetBrains Mono',monospace;font-size:.8rem;color:#5b6478}",
-    "#search-trigger{width:2.75rem;height:2.75rem;border-radius:.75rem;border:none;background:rgba(255,255,255,.14);color:rgba(255,255,255,.88);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .25s;margin-right:.25rem}",
-    "#search-trigger:hover{background:rgba(255,255,255,.22);color:#fff}",
-    "#site-header.is-scrolled #search-trigger{background:rgba(11,27,51,.07);color:#5b6478}",
-    "#site-header.is-scrolled #search-trigger:hover{background:#1652c4;color:#fff}",
+    "#search-trigger{width:2.75rem;height:2.75rem;border-radius:.75rem;border:1px solid rgba(15,23,42,.08);background:rgba(15,23,42,.06);color:#334155;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:all .2s;flex-shrink:0}",
+    "@media (max-width:1023px){#search-trigger{margin-left:auto;margin-right:.35rem}}",
+    "#search-trigger:hover,#site-header.is-scrolled #search-trigger:hover{background:#1652c4;color:#fff;border-color:#1652c4}",
+    "#site-header.is-scrolled #search-trigger{background:rgba(11,27,51,.07);color:#334155}",
     "#search-close{background:none;border:none;cursor:pointer;min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:0}",
   ].join("");
   document.head.appendChild(style);
@@ -85,8 +109,8 @@ var siteIndex = [
   function render(q){
     var res = document.getElementById("search-results");
     var matches = q.trim()===""
-      ? siteIndex.slice(0,8)
-      : siteIndex.filter(function(item){ return (item.title+" "+item.keywords).toLowerCase().includes(q.toLowerCase()); });
+      ? siteIndex.slice()
+      : siteIndex.filter(function(item){ return (item.title+" "+(item.description||"")+" "+item.keywords).toLowerCase().includes(q.toLowerCase()); });
 
     if(!matches.length){
       var empty = document.createElement("p");
@@ -97,14 +121,14 @@ var siteIndex = [
       return;
     }
 
-    var base = location.pathname.includes("/pages/") ? "../" : "";
     var fragment = document.createDocumentFragment();
     matches.forEach(function(item,i){
       var link = document.createElement("a");
       link.className = "sr-item";
-      link.href = base + item.url;
+      link.href = resolveRoute(item.url);
       link.tabIndex = -1;
       link.dataset.idx = String(i);
+      link.addEventListener("click", close);
       var iconBox = document.createElement("div");
       iconBox.className = "sr-item-icon";
       var icon = document.createElement("i");

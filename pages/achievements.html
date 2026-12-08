@@ -293,10 +293,10 @@
           <div id="ach-lost-silicon-card" class="ach-card surface-card rounded-2xl overflow-hidden border border-slate-200/80 shadow-sm flex flex-col justify-between interactive-detail-card cursor-pointer" role="button" tabindex="0" aria-haspopup="dialog" aria-label="View THE LOST SILICON event details" data-aos="fade-up" data-aos-delay="120">
             <div class="p-7">
               <div class="flex items-start gap-5 mb-5">
-                <picture class="w-20 h-20 flex-shrink-0 block"><source srcset="../assets/images/faculty/priscillasophia.webp" type="image/webp"><img src="../assets/images/faculty/priscillasophia.jpg" alt="Mrs. Priscilla Sophia" width="1728" height="2368" loading="lazy" class="w-20 h-20 rounded-2xl object-cover object-top border border-slate-200 flex-shrink-0 shadow-sm" onerror="this.style.display='none'" decoding="async"></picture>
+                <picture class="w-20 h-20 flex-shrink-0 block"><source srcset="../assets/images/faculty/priscillasophia.webp" type="image/webp"><img src="../assets/images/faculty/priscillasophia.jpg" alt="Mrs. P. Priscillasophia" width="1728" height="2368" loading="lazy" class="w-20 h-20 rounded-2xl object-cover object-top border border-slate-200 flex-shrink-0 shadow-sm" onerror="this.style.display='none'" decoding="async"></picture>
                 <div>
                   <span class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-mono font-semibold text-blue-700 bg-blue-50 border border-blue-100 mb-1.5">Event Coordination</span>
-                  <h3 class="font-display font-bold text-lg text-slate-900">Mrs. Priscilla Sophia</h3>
+                  <h3 class="font-display font-bold text-lg text-slate-900">Mrs. P. Priscillasophia</h3>
                   <p class="text-xs font-medium text-slate-600">Staff Coordinator, THE LOST SILICON</p>
                 </div>
               </div>
@@ -403,7 +403,7 @@
           </div>
 
           <!-- 3. The Lost Silicon -->
-          <div class="ach-card surface-card rounded-2xl overflow-hidden border border-slate-200/80 shadow-sm flex flex-col justify-between interactive-detail-card cursor-pointer" data-event-id="the-lost-silicon" data-render-mode="names" data-footer-suffix="(Staff Coordinator: Mrs. Priscilla Sophia)" role="button" tabindex="0" aria-haspopup="dialog" data-category="technical" data-gallery="../assets/images/achievements/lost_silicon.jpg,../assets/images/achievements/lost-silicon-quiz.jpeg" data-aos="fade-up" data-aos-delay="100">
+          <div class="ach-card surface-card rounded-2xl overflow-hidden border border-slate-200/80 shadow-sm flex flex-col justify-between interactive-detail-card cursor-pointer" data-event-id="the-lost-silicon" data-render-mode="names" data-footer-suffix="(Staff Coordinator: Mrs. P. Priscillasophia)" role="button" tabindex="0" aria-haspopup="dialog" data-category="technical" data-gallery="../assets/images/achievements/lost_silicon.jpg,../assets/images/achievements/lost-silicon-quiz.jpeg" data-aos="fade-up" data-aos-delay="100">
             <div>
               <div class="h-48 overflow-hidden bg-slate-100 relative">
                 <div class="grid grid-cols-2 h-full w-full gap-0.5">
@@ -426,7 +426,7 @@
             </div>
             <div class="px-6 pb-5 pt-3 border-t border-slate-100 text-xs text-slate-600"><span class="view-details-hint float-right"><i class="fa-solid fa-arrow-up-right-from-square"></i> Details</span>
               <p class="font-semibold text-slate-800 mb-1"><i class="fa-solid fa-user-check text-blue-600 mr-1.5"></i>Student Coordinator:</p>
-              <p class="text-[11px] text-slate-500"><span data-student-list="the-lost-silicon" data-render-mode="names">Loading student details...</span> (Staff Coordinator: Mrs. Priscilla Sophia)</p>
+              <p class="text-[11px] text-slate-500"><span data-student-list="the-lost-silicon" data-render-mode="names">Loading student details...</span> (Staff Coordinator: Mrs. P. Priscillasophia)</p>
             </div>
           </div>
 
@@ -778,6 +778,8 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js" integrity="sha384-n1AULnKdMJlK1oQCLNDL9qZsDgXtH6jRYFCpBtWFc+a9Yve0KSoMn575rk755NJZ" crossorigin="anonymous" defer></script>
 <script src="../js/main.js" defer></script>
+<script src="../data/site-data.js" defer></script>
+<script src="../js/search.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0" integrity="sha384-gnyZit14c5lnGcarmA166QQjjJXpucw25ogZXuwH3HxxY904zHkBqmxVpelsPorb" crossorigin="anonymous" defer></script>
 <script src="../data/fallback-data.js" defer></script>
 <script src="../js/supabase-config.js" defer></script>
@@ -853,7 +855,8 @@ async function loadAchFaculty() {
             list = window.DEPT_FALLBACK_DATA.faculty || [];
         }
         container.innerHTML = '';
-        list.forEach(function (fac, idx) {
+        var sortedList = (typeof window.sortFacultyList === 'function') ? window.sortFacultyList(list) : list;
+        sortedList.forEach(function (fac, idx) {
             if (typeof window.createFacultyCardElement === 'function') {
                 container.appendChild(window.createFacultyCardElement(fac, idx));
             }
@@ -936,12 +939,12 @@ document.addEventListener('DOMContentLoaded', function () {
             badge: 'TECKTORS Event Coordination',
             date: '12 March 2026',
             venue: 'SIET Campus LH 46',
-            coordinator: 'Mrs. Priscilla Sophia, Assistant Professor',
+            coordinator: 'Mrs. P. Priscillasophia, Assistant Professor',
             gallery: [
                 '../assets/images/achievements/lost_silicon.jpg',
                 '../assets/images/achievements/lost-silicon-quiz.jpeg'
             ],
-            descriptionHtml: '<div class="space-y-3 text-xs leading-relaxed text-slate-600"><p>Staff Coordinator Mrs. Priscilla Sophia organized and directed the department technical competition <strong>THE LOST SILICON</strong> on 12 March 2026 in SIET Campus LH 46.</p><p>The competition tested technical competence across 3 structured competitive rounds:</p><ul class="list-disc pl-5 space-y-1"><li><strong>Round 1: Boolean Logic & Fundamentals:</strong> Timed multiple-choice evaluations covering semiconductor basics, logic gates, and transistor operation.</li><li><strong>Round 2: Circuit Challenge:</strong> Schematic analysis, timing analysis, and state diagram formulation.</li><li><strong>Round 3: Debugging Arena:</strong> Hands-on silicon and Verilog RTL fault isolation and hardware debugging under tight time constraints.</li></ul></div>'
+            descriptionHtml: '<div class="space-y-3 text-xs leading-relaxed text-slate-600"><p>Staff Coordinator Mrs. P. Priscillasophia organized and directed the department technical competition <strong>THE LOST SILICON</strong> on 12 March 2026 in SIET Campus LH 46.</p><p>The competition tested technical competence across 3 structured competitive rounds:</p><ul class="list-disc pl-5 space-y-1"><li><strong>Round 1: Boolean Logic & Fundamentals:</strong> Timed multiple-choice evaluations covering semiconductor basics, logic gates, and transistor operation.</li><li><strong>Round 2: Circuit Challenge:</strong> Schematic analysis, timing analysis, and state diagram formulation.</li><li><strong>Round 3: Debugging Arena:</strong> Hands-on silicon and Verilog RTL fault isolation and hardware debugging under tight time constraints.</li></ul></div>'
         };
         lostSiliconCard.addEventListener('click', function () {
             if (window.DeptModal) window.DeptModal.openEvent(lostSiliconData);

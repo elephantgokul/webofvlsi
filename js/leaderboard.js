@@ -17,8 +17,7 @@ function resolveStudentPhoto(student) {
   var primary = student.photoUrl || student.image || '';
   var fallback = student.image || '';
   if (typeof resolveSupabaseImageUrl === 'function') {
-    var bucket = (typeof SUPABASE_BUCKETS !== 'undefined' && SUPABASE_BUCKETS.students) ? SUPABASE_BUCKETS.students : 'photo';
-    return resolveSupabaseImageUrl(primary, bucket, fallback);
+    return resolveSupabaseImageUrl(primary, 'students', fallback);
   }
   if (typeof getLocalAssetFallback === 'function') {
     return getLocalAssetFallback(fallback, 'students');

@@ -84,31 +84,11 @@
         students = studentsRes.data;
       }
 
-      var faculty = [];
-      if (!facultyRes.error && Array.isArray(facultyRes.data) && facultyRes.data.length > 0) {
-        // Deduplicate faculty from DB by name or email
-        var dbFaculty = deduplicate(facultyRes.data, function (f) {
-          return (f.name || f.email || '').toLowerCase().trim();
-        });
-
-        // Ensure all 5 standard faculty members are present
-        if (fallback && Array.isArray(fallback.faculty)) {
-          var existingNames = new Set(dbFaculty.map(function (f) {
-            return (f.name || '').toLowerCase().trim();
-          }));
-
-          fallback.faculty.forEach(function (fallbackMember) {
-            var normName = (fallbackMember.name || '').toLowerCase().trim();
-            if (!existingNames.has(normName)) {
-              dbFaculty.push(fallbackMember);
-              existingNames.add(normName);
-            }
-          });
-        }
-        faculty = dbFaculty;
-      } else if (fallback && Array.isArray(fallback.faculty)) {
-        faculty = fallback.faculty;
-      }
+      var remoteFaculty = (!facultyRes.error && Array.isArray(facultyRes.data)) ? facultyRes.data : [];
+      var fallbackFaculty = (fallback && Array.isArray(fallback.faculty)) ? fallback.faculty : [];
+      var faculty = (typeof window.mergeCanonicalFacultyList === 'function')
+        ? window.mergeCanonicalFacultyList(remoteFaculty, fallbackFaculty)
+        : (remoteFaculty.length ? remoteFaculty : fallbackFaculty);
 
       var hod = null;
       if (!hodRes.error && Array.isArray(hodRes.data) && hodRes.data.length > 0) {
@@ -123,15 +103,17 @@
           ? hod.researchInterests
           : (Array.isArray(hod.research_interests) ? hod.research_interests : []);
         hod = Object.assign({}, hod, {
+          name: typeof window.normalizeFacultyName === 'function' ? window.normalizeFacultyName(hod.name) : hod.name,
           image: hod.image || hodPhoto,
           photoUrl: hodPhoto,
-          researchInterests: hodInterests
+          researchInterests: typeof window.normalizeHodInterests === 'function' ? window.normalizeHodInterests(hodInterests) : hodInterests
         });
       }
 
       faculty = (faculty || []).map(function (fac) {
         var fPhoto = fac.photoUrl || fac.photo_url || fac.image || '';
         return Object.assign({}, fac, {
+          name: typeof window.normalizeFacultyName === 'function' ? window.normalizeFacultyName(fac.name) : fac.name,
           image: fac.image || fPhoto,
           photoUrl: fPhoto
         });

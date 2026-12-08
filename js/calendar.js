@@ -118,7 +118,12 @@ function renderMonthView(currentDate) {
       html.push('<div class="mt-1 space-y-1 max-h-[70px] overflow-y-auto">');
       events.slice(0, 3).forEach(function(e) {
         var color = TYPE_COLORS[e.type] || 'var(--clr-accent)';
-        html.push('<div class="text-xs px-1.5 py-0.5 rounded truncate cursor-pointer hover:opacity-80" style="background:' + color + ';color:white;font-size:0.65rem" title="' + escapeHtml(e.title) + '">' + escapeHtml(e.title) + '</div>');
+        var pillHref = safeCalendarHref(e.link);
+        if (pillHref) {
+          html.push('<a href="' + escapeHtml(pillHref) + '" class="block text-xs px-1.5 py-0.5 rounded truncate hover:opacity-80" style="background:' + color + ';color:white;font-size:0.65rem" title="' + escapeHtml(e.title) + '">' + escapeHtml(e.title) + '</a>');
+        } else {
+          html.push('<div class="text-xs px-1.5 py-0.5 rounded truncate" style="background:' + color + ';color:white;font-size:0.65rem" title="' + escapeHtml(e.title) + '">' + escapeHtml(e.title) + '</div>');
+        }
       });
       if (events.length > 3) {
         html.push('<div class="text-xs text-center" style="color:var(--clr-text-muted)">+' + (events.length - 3) + ' more</div>');
@@ -199,49 +204,43 @@ function renderListView(currentDate) {
   container.innerHTML = html;
 }
 
+function mapCalendarEvent(e) {
+  var detailHref = e && e.id ? ('event-detail.html?id=' + encodeURIComponent(e.id)) : '#';
+  return {
+    id: e.id,
+    title: String(e.title || '').replace(/\s*\u2014\s*/g, ' - '),
+    date: e.event_date,
+    endDate: e.end_date || null,
+    type: e.category || e.cat || 'event',
+    desc: String(e.description || e.desc || '').replace(/\s*\u2014\s*/g, ' - '),
+    location: e.venue || '',
+    link: e.registration_url || detailHref
+  };
+}
+
 /**
  * Load events from Supabase via EventsManager, falling back to hardcoded data
  */
 async function loadCalendarEvents() {
+  var rawEvents = [];
   try {
     if (typeof EventsManager !== 'undefined' && typeof EventsManager.fetchEvents === 'function') {
       var dbEvents = await EventsManager.fetchEvents({ status: 'published' });
-      if (dbEvents && dbEvents.length > 0) {
-        EVENTS = dbEvents.map(function(e) {
-          return {
-            id: e.id,
-            title: e.title,
-            date: e.event_date,
-            endDate: e.end_date || null,
-            type: e.category || e.cat || 'event',
-            desc: e.description || e.desc || '',
-            location: e.venue || '',
-            link: e.registration_url || '#'
-          };
-        });
-        return;
+      if (Array.isArray(dbEvents) && dbEvents.length > 0) {
+        rawEvents = dbEvents;
       }
     }
   } catch (err) {
     console.warn('[Calendar] Supabase fetch failed, using fallback:', err);
   }
 
-  // Fall back to real department archive events (with exact dates)
-  var archive = (typeof window !== 'undefined' && Array.isArray(window.EVENTS_DATA)) ? window.EVENTS_DATA : [];
-  EVENTS = archive
+  if (!rawEvents.length && typeof window !== 'undefined' && Array.isArray(window.EVENTS_DATA)) {
+    rawEvents = window.EVENTS_DATA;
+  }
+
+  EVENTS = rawEvents
     .filter(function(e) { return e && e.has_exact_date !== false && e.event_date; })
-    .map(function(e) {
-      return {
-        id: e.id,
-        title: String(e.title || '').replace(/\s*\u2014\s*/g, ' - '),
-        date: e.event_date,
-        endDate: e.end_date || null,
-        type: e.cat || e.category || 'event',
-        desc: String(e.description || e.desc || '').replace(/\s*\u2014\s*/g, ' - '),
-        location: e.venue || '',
-        link: 'event-detail.html?id=' + encodeURIComponent(e.id)
-      };
-    });
+    .map(mapCalendarEvent);
 }
 
 async function initCalendar() {

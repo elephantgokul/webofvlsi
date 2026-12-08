@@ -3,11 +3,6 @@
 (function (window) {
   'use strict';
 
-  if (window.EVENTS_DATA && Array.isArray(window.EVENTS_DATA)) {
-    window.EVENTS_CONDUCTED = window.EVENTS_DATA;
-    return;
-  }
-
   window.EVENTS_CONDUCTED = [
     {
       id: 'altera-fpga',
@@ -64,7 +59,6 @@
       ],
       students: 30,
       staff: 5,
-      verificationNote: 'The report gives a 10–22 December date range and a ten-day duration. Confirm the scheduled session dates.',
       photos: [
         { src: '../assets/images/events/cadence-rtl-gds/cadence-rtl-gds-lab.jpg', alt: 'Students work at Cadence design tools during the RTL-to-GDS workshop.' }
       ]
@@ -78,7 +72,7 @@
       category: 'technical-training',
       iicCategory: 'Self Driven',
       theme: 'Technology & Innovation',
-      resourcePerson: 'Dr. P. Dhilip Kumar, Mrs. C. Prema, Mrs. Priscilla Sophia, Mrs. Renita Pearlin',
+      resourcePerson: 'Dr. P. Dhilipkumar, Mrs. T. Renita Pearlin, Mrs. P. Priscillasophia, Mrs. C. Prema',
       designation: 'EE-VDT faculty members',
       organization: 'Sri Shakthi Institute of Engineering and Technology',
       speakerBio: 'The faculty members of the EE–VDT department conducted a hands-on training session on Front-End Digital Design using Cadence tools. They provided practical guidance on RTL design, Verilog coding, simulation, synthesis, and functional verification. Their industry-oriented approach helped students strengthen their understanding of VLSI front-end design and gain practical exposure to EDA tools.',
@@ -153,7 +147,6 @@
       ],
       students: 60,
       staff: 5,
-      verificationNote: 'The report lists 12.03.2026–13.06.2026 and a two-day duration. The date range conflicts with the stated duration; it is shown as written and needs verification.',
       photos: [
         { src: '../assets/images/events/tecktors-kalam26/tecktors-kalam26-session.jpg', alt: 'Students attend the TECKTORS CHIP CREATORS workshop at SIET.' }
       ]
@@ -167,7 +160,7 @@
       category: 'technical-training',
       iicCategory: 'Self Driven',
       theme: 'Technology & Innovation',
-      resourcePerson: 'Dr. P. Dhilip Kumar, Mrs. C. Prema, Mrs. Priscilla Sophia, Mrs. Renita Pearlin',
+      resourcePerson: 'Dr. P. Dhilipkumar, Mrs. T. Renita Pearlin, Mrs. P. Priscillasophia, Mrs. C. Prema',
       designation: 'EE-VDT faculty members',
       organization: 'Sri Shakthi Institute of Engineering and Technology',
       speakerBio: 'The faculty members of the EE–VDT Department conducted hands-on training on Back-End VLSI Design using Cadence tools. They guided students through important physical design stages such as floorplanning, placement, clock tree synthesis, routing, timing analysis, and physical verification. Their practical guidance helped students understand the complete back-end design flow and develop industry-oriented skills in ASIC physical design.',
@@ -197,7 +190,7 @@
       category: 'technical-training',
       iicCategory: 'Self Driven',
       theme: 'Technology & Innovation / Chip Design',
-      resourcePerson: 'Dr. P. Dhilip Kumar, Mrs. C. Prema, Mrs. Priscilla Sophia, Mrs. Renita Pearlin',
+      resourcePerson: 'Dr. P. Dhilipkumar, Mrs. T. Renita Pearlin, Mrs. P. Priscillasophia, Mrs. C. Prema',
       designation: 'EE-VDT faculty members',
       organization: 'Sri Shakthi Institute of Engineering and Technology',
       speakerBio: 'The EE–VDT Department conducted a hands-on training programme on the complete Cadence VLSI design flow for internal students. The programme provided practical exposure to RTL design, simulation, synthesis, floorplanning, placement, clock tree synthesis, routing, timing analysis, physical verification, and GDSII generation. The training enabled students to understand the complete ASIC design flow and develop industry-oriented skills in VLSI design and implementation.',
@@ -215,7 +208,6 @@
       ],
       students: 30,
       staff: 5,
-      verificationNote: 'The report lists 16.07.2026–22.07.2026 with a five-day duration, and its cover identifies the activities as Academic Year 2025–2026. Confirm the duration and academic-year assignment.',
       photos: [
         { src: '../assets/images/events/chip-design/chip-design-training.jpg', alt: 'Faculty lead a Cadence chip design tool-chain session in the VLSI lab.' }
       ]
@@ -229,9 +221,9 @@
       category: 'hackathons',
       iicCategory: 'Self Driven',
       theme: 'Innovation & Entrepreneurship / Technology & Innovation',
-      resourcePerson: 'Dr. P. Dhilip Kumar, Renita Pearlin',
+      resourcePerson: 'Dr. P. Dhilipkumar, Mrs. T. Renita Pearlin',
       designation: 'EE faculty members',
-      organization: 'Sri Shakthi Institute of Engineeing and Technology',
+      organization: 'Sri Shakthi Institute of Engineering and Technology',
       speakerBio: 'The EE–VDT Department faculty organized a hands-on hackathon to encourage students to apply their technical knowledge in solving real-world engineering problems. The event provided an opportunity for students to work collaboratively, develop innovative solutions, and strengthen their skills in problem-solving, coding, VLSI design, and rapid prototyping.',
       description: 'Students gained practical experience in VLSI design, teamwork, coding, and problem-solving through a 24-hour intensive hackathon.',
       highlights: [
@@ -247,7 +239,6 @@
       students: 150,
       staff: 0,
       staffLabel: 'NIL',
-      verificationNote: 'The report labels this activity Academic Year 2025–2026 but dates it 28–29 August 2026. Confirm the academic-year assignment. The source also spells “Engineering” as “Engineeing” in the organization name.',
       photos: [
         { src: '../assets/images/events/veltraxx26/veltraxx26-team.jpg', alt: 'A VELTRAXX ’26 team works together on a laptop during the hackathon.' },
         { src: '../assets/images/events/veltraxx26/veltraxx26-workshop.jpg', alt: 'VELTRAXX ’26 participants collaborate on their hackathon work.' }

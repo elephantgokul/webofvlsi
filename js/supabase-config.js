@@ -11,18 +11,88 @@
   var SUPABASE_URL = "https://jwtynencyqwiybsspiih.supabase.co";
   var SUPABASE_ANON_KEY = "sb_publishable_kAvMvNusvtNF0W0VZe9Uhw_h15G05As";
 
-  /* =========================================================================
-     2. PUBLIC STORAGE BUCKET NAMES
-     ========================================================================= */
+  /* 2. PUBLIC STORAGE BUCKET & FOLDER NAMES */
   var SUPABASE_BUCKETS = {
-    faculty: "faculty",           // Faculty and HOD photos
-    students: "photo",            // Student profile photos in bucket 'photo', folder 'students'
-    gallery: "gallery",           // Campus, lab, and event gallery images
-    alumni: "alumni",             // Alumni portraits
-    achievements: "achievements", // Achievement badge/trophy photos
-    events: "events",             // Event posters and banners
-    notices: "notices"            // Notice attachments and images
+    faculty: "photo",             // Bucket 'photo', folder 'faculty/'
+    students: "photo",            // Bucket 'photo', folder 'sttudents/' (intentional typo)
+    photo: "photo",
+    gallery: "gallery",
+    alumni: "alumni",
+    achievements: "achievements",
+    events: "events",
+    notices: "notices"
   };
+
+  var PHOTO_FOLDER_PREFIXES = {
+    faculty: "faculty/",
+    students: "sttudents/"
+  };
+
+  var SHOW_ONLY_STUDENTS_WITH_PHOTO = true;
+
+  var CANONICAL_FACULTY_NAMES = {
+    'dr. p. dhilipkumar': 'Dr. P. Dhilipkumar',
+    'dr. p. dhilip kumar': 'Dr. P. Dhilipkumar',
+    'mrs. t. renita pearlin': 'Mrs. T. Renita Pearlin',
+    'mrs. renita pearlin': 'Mrs. T. Renita Pearlin',
+    'mrs. p. priscillasophia': 'Mrs. P. Priscillasophia',
+    'mrs. priscillasophia': 'Mrs. P. Priscillasophia',
+    'mrs. priscilla sophia': 'Mrs. P. Priscillasophia',
+    'mrs. p. priscilla sophia': 'Mrs. P. Priscillasophia',
+    'mrs. c. prema': 'Mrs. C. Prema',
+    'mrs. r. vasanthi': 'Mrs. R. Vasanthi',
+    'mrs. vasanthi': 'Mrs. R. Vasanthi'
+  };
+
+  var CANONICAL_FACULTY_ORDER = {
+    'dr. p. dhilipkumar': 1,
+    'mrs. t. renita pearlin': 2,
+    'mrs. p. priscillasophia': 3,
+    'mrs. c. prema': 4,
+    'mrs. r. vasanthi': 5
+  };
+
+  function normalizeFacultyName(name) {
+    var key = String(name || '').toLowerCase().trim();
+    return CANONICAL_FACULTY_NAMES[key] || String(name || '').trim();
+  }
+
+  function sortFacultyList(list) {
+    return (Array.isArray(list) ? list.slice() : []).sort(function (a, b) {
+      var orderA = CANONICAL_FACULTY_ORDER[normalizeFacultyName(a && a.name).toLowerCase()] || 99;
+      var orderB = CANONICAL_FACULTY_ORDER[normalizeFacultyName(b && b.name).toLowerCase()] || 99;
+      return orderA - orderB;
+    });
+  }
+
+  function normalizeHodInterests(interests) {
+    return (Array.isArray(interests) ? interests : []).map(function (item) {
+      return String(item || '').trim().toLowerCase() === 'semiconductor design'
+        ? 'Signal Processing'
+        : item;
+    });
+  }
+
+  function mergeCanonicalFacultyList(primaryList, fallbackList) {
+    var seen = Object.create(null);
+    var merged = [];
+    function appendList(list) {
+      if (!Array.isArray(list)) return;
+      list.forEach(function (member) {
+        if (!member || typeof member !== 'object') return;
+        var canonicalName = normalizeFacultyName(member.name);
+        var key = (canonicalName || String(member.email || '')).toLowerCase().trim();
+        if (!key || seen[key]) return;
+        seen[key] = true;
+        merged.push(canonicalName && canonicalName !== member.name
+          ? Object.assign({}, member, { name: canonicalName })
+          : member);
+      });
+    }
+    appendList(primaryList);
+    appendList(fallbackList);
+    return sortFacultyList(merged);
+  }
 
   /* =========================================================================
      3. CLIENT INITIALIZATION
@@ -71,8 +141,8 @@
   function getSupabasePublicUrl(bucket, filePath) {
     if (!bucket || !filePath) return '';
     var targetBucket = bucket;
-    if (targetBucket === 'students' && SUPABASE_BUCKETS && SUPABASE_BUCKETS.students) {
-      targetBucket = SUPABASE_BUCKETS.students;
+    if ((targetBucket === 'students' || targetBucket === 'faculty') && SUPABASE_BUCKETS[targetBucket]) {
+      targetBucket = SUPABASE_BUCKETS[targetBucket];
     }
     var allowedBucket = Object.keys(SUPABASE_BUCKETS).some(function (key) {
       return SUPABASE_BUCKETS[key] === targetBucket || key === targetBucket;
@@ -181,17 +251,36 @@
     var raw = String(pathOrFilename || fallbackLocalPath || '').trim();
     if (!raw) return '';
 
-    // Direct match: if already an absolute https URL pointing to our own Supabase storage host, return unchanged
-    var supabaseStoragePrefix = (SUPABASE_URL || '').replace(/\/+$/, '') + '/storage/v1/object/public/';
-    if (typeof raw === 'string' && raw.indexOf(supabaseStoragePrefix) === 0) {
-      return raw;
+    var SUPABASE_HOST = '';
+    try { SUPABASE_HOST = new URL(SUPABASE_URL).hostname; } catch (e) {}
+
+    function normalizeSupabasePublicPhotoUrl(parsedUrl) {
+      if (!parsedUrl || (SUPABASE_HOST && parsedUrl.hostname !== SUPABASE_HOST)) {
+        return parsedUrl ? parsedUrl.href : '';
+      }
+      var publicPrefix = '/storage/v1/object/public/';
+      var p = parsedUrl.pathname || '';
+      if (p.indexOf(publicPrefix) !== 0) return parsedUrl.href;
+      var rest = p.slice(publicPrefix.length);
+      if (rest.indexOf('photo/students/') === 0) {
+        rest = 'photo/' + PHOTO_FOLDER_PREFIXES.students + rest.slice('photo/students/'.length);
+      } else if (rest.indexOf('students/') === 0) {
+        rest = 'photo/' + PHOTO_FOLDER_PREFIXES.students + rest.slice('students/'.length);
+      } else if (rest.indexOf('faculty/') === 0) {
+        rest = 'photo/' + PHOTO_FOLDER_PREFIXES.faculty + rest.slice('faculty/'.length);
+      } else if (bucket === 'students' && rest.indexOf('photo/') === 0 && rest.indexOf('photo/' + PHOTO_FOLDER_PREFIXES.students) !== 0 && rest.indexOf('photo/faculty/') !== 0) {
+        rest = 'photo/' + PHOTO_FOLDER_PREFIXES.students + rest.slice('photo/'.length);
+      }
+      parsedUrl.pathname = publicPrefix + rest;
+      return parsedUrl.href;
     }
 
     // Accept only web URLs; data:, javascript:, and protocol-relative URLs are not image sources.
     if (/^https?:\/\//i.test(raw)) {
       try {
         var parsedUrl = new URL(raw);
-        return parsedUrl.protocol === 'http:' || parsedUrl.protocol === 'https:' ? parsedUrl.href : '';
+        if (parsedUrl.protocol !== 'http:' && parsedUrl.protocol !== 'https:') return '';
+        return normalizeSupabasePublicPhotoUrl(parsedUrl);
       } catch (error) {
         return '';
       }
@@ -207,14 +296,10 @@
     }
 
     if (isConfigured()) {
-      var effectiveBucket = bucket;
-      if (effectiveBucket === 'students') {
-        effectiveBucket = (SUPABASE_BUCKETS && SUPABASE_BUCKETS.students) ? SUPABASE_BUCKETS.students : 'photo';
-      }
-      var filePath = raw;
-      if ((effectiveBucket === 'photo' || bucket === 'students') && !filePath.startsWith('students/')) {
-        filePath = 'students/' + filePath;
-      }
+      var effectiveBucket = (bucket === 'faculty' || bucket === 'students')
+        ? (SUPABASE_BUCKETS[bucket] || 'photo')
+        : bucket;
+      var filePath = normalizePhotoStoragePath(raw, bucket, effectiveBucket);
       return getSupabasePublicUrl(effectiveBucket, filePath);
     }
 
@@ -233,16 +318,47 @@
     return raw;
   }
 
+  function normalizePhotoStoragePath(rawPath, roleOrBucket, effectiveBucket) {
+    var clean = String(rawPath || '').replace(/\\/g, '/').replace(/^\/+/, '');
+    if (roleOrBucket === 'faculty' || clean.indexOf(PHOTO_FOLDER_PREFIXES.faculty) === 0) {
+      return clean.indexOf(PHOTO_FOLDER_PREFIXES.faculty) === 0 ? clean : (PHOTO_FOLDER_PREFIXES.faculty + clean);
+    }
+    if (effectiveBucket === 'photo' || roleOrBucket === 'students') {
+      if (clean.indexOf(PHOTO_FOLDER_PREFIXES.students) === 0) return clean;
+      if (clean.indexOf('students/') === 0) return PHOTO_FOLDER_PREFIXES.students + clean.slice('students/'.length);
+      return PHOTO_FOLDER_PREFIXES.students + clean;
+    }
+    return clean;
+  }
+
   function getLocalAssetFallback(pathOrFilename, bucket) {
     var raw = String(pathOrFilename || '').trim();
     if (!raw) return '';
-    if (/^(?:https?:\/\/|[a-z][a-z0-9+.-]*:|\/\/)/i.test(raw)) return '';
-    var filename = raw.split('/').pop();
+    var sourcePath = raw;
+    if (/^https?:\/\//i.test(raw)) {
+      try {
+        var supaHost = new URL(SUPABASE_URL).hostname;
+        var parsedFallbackUrl = new URL(raw);
+        if (parsedFallbackUrl.hostname === supaHost &&
+            parsedFallbackUrl.pathname.indexOf('/storage/v1/object/public/') === 0) {
+          sourcePath = parsedFallbackUrl.pathname.split('/storage/v1/object/public/')[1] || '';
+        } else {
+          return '';
+        }
+      } catch (e) {
+        return '';
+      }
+    } else if (/^(?:[a-z][a-z0-9+.-]*:|\/\/)/i.test(raw)) {
+      return '';
+    }
+    var filename = sourcePath.split('?')[0].split('#')[0].split('/').pop();
+    if (!filename) return '';
     var isInsidePagesFolder = typeof window !== 'undefined' &&
       window.location &&
       window.location.pathname.replace(/\\/g, '/').includes('/pages/');
     var prefix = isInsidePagesFolder ? '../assets/images/' : 'assets/images/';
-    var folder = (bucket === 'faculty') ? 'faculty/' : ((bucket === 'students' || bucket === 'photo') ? 'students/' : '');
+    var isFaculty = bucket === 'faculty' || sourcePath.indexOf('faculty/') !== -1;
+    var folder = isFaculty ? 'faculty/' : ((bucket === 'students' || bucket === 'photo') ? 'students/' : '');
     return prefix + folder + filename;
   }
 
@@ -254,6 +370,12 @@
   window.SUPABASE_BUCKETS = SUPABASE_BUCKETS;
   window.supabaseClient = supabaseClient;
   window.isSupabaseConfigured = isConfigured;
+  window.SHOW_ONLY_STUDENTS_WITH_PHOTO = SHOW_ONLY_STUDENTS_WITH_PHOTO;
+  window.FACULTY_SORT_ORDER = CANONICAL_FACULTY_ORDER;
+  window.normalizeFacultyName = normalizeFacultyName;
+  window.sortFacultyList = sortFacultyList;
+  window.mergeCanonicalFacultyList = mergeCanonicalFacultyList;
+  window.normalizeHodInterests = normalizeHodInterests;
   window.getSupabasePublicUrl = getSupabasePublicUrl;
   window.listSupabaseBucketFiles = listSupabaseBucketFiles;
   window.resolveSupabaseImageUrl = resolveSupabaseImageUrl;

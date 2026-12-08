@@ -71,7 +71,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         const primaryPhoto = student.photoUrl || student.image;
         const fallbackPhoto = student.image || '';
         const photoSrc = typeof resolveSupabaseImageUrl === 'function'
-            ? resolveSupabaseImageUrl(primaryPhoto, (typeof SUPABASE_BUCKETS !== 'undefined' ? SUPABASE_BUCKETS.students : 'photo'), fallbackPhoto)
+            ? resolveSupabaseImageUrl(primaryPhoto, 'students', fallbackPhoto)
             : resolveAssetPath(primaryPhoto || fallbackPhoto);
 
         const localFallback = typeof getLocalAssetFallback === 'function'

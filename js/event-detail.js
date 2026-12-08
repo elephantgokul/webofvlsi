@@ -284,13 +284,6 @@
     add(heading, element('h1', 'ed-title', safeTitle));
     add(heading, element('p', 'ed-intro', event.description || event.desc || 'An event summary and outcomes will be added from the activity report.'));
 
-    if (event.verificationNote) {
-      var alert = add(heading, element('p', 'ed-alert'));
-      var alertIcon = add(alert, element('i', 'fa-solid fa-triangle-exclamation'));
-      alertIcon.setAttribute('aria-hidden', 'true');
-      alert.appendChild(document.createTextNode(' ' + cleanText(event.verificationNote)));
-    }
-
     var overview = add(root, element('section', 'ed-overview'));
     var factsPanel = add(overview, element('section', 'ed-panel'));
     add(factsPanel, element('h2', '', 'Event information'));
@@ -377,6 +370,7 @@
     window.clearTimeout(transitionTimer);
     transitionTimer = window.setTimeout(function () {
       var photo = currentPhotos[currentPhotoIndex];
+      image.hidden = false;
       image.src = photo.src;
       image.alt = photo.alt;
       document.getElementById('lightbox-count').textContent = (currentPhotoIndex + 1) + ' / ' + currentPhotos.length;
@@ -408,6 +402,13 @@
     dialog.addEventListener('click', function (event) {
       if (event.target === dialog) dialog.close();
     });
+    dialog.addEventListener('close', function () {
+      var image = document.getElementById('lightbox-image');
+      if (image) {
+        image.hidden = true;
+        image.removeAttribute('src');
+      }
+    });
     document.getElementById('lightbox-fullscreen').addEventListener('click', function () {
       if (document.fullscreenElement === dialog) {
         document.exitFullscreen();
@@ -435,11 +436,6 @@
     var staticList = buildStaticEventList();
 
     if (!requestedId) {
-      console.error('[EventDetail] Event not found: missing event ID in URL query parameters', {
-        search: window.location.search,
-        hash: window.location.hash,
-        availableIds: staticList.map(function (e) { return e.id; })
-      });
       renderNotFound();
       return;
     }
@@ -461,7 +457,7 @@
         selectedEvent = findEventInList(allEvents, requestedId);
       }
     } catch (err) {
-      console.error('[EventDetail] Failed async event lookup:', {
+      console.warn('[EventDetail] Failed async event lookup:', {
         requestedId: requestedId,
         error: err && err.message ? err.message : err
       });
@@ -472,7 +468,7 @@
       return;
     }
 
-    console.error('[EventDetail] Event not found:', {
+    console.warn('[EventDetail] Event not found:', {
       requestedId: requestedId,
       search: window.location.search,
       hash: window.location.hash,

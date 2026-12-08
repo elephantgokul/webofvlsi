@@ -48,27 +48,10 @@ async function fetchDepartmentData() {
                 fallback.students
             );
 
-            var facultyData = [];
-            if (facultyRes && !facultyRes.error && Array.isArray(facultyRes.data) && facultyRes.data.length > 0) {
-                var seen = new Set();
-                facultyRes.data.forEach(function (f) {
-                    var key = (f.name || '').toLowerCase().trim();
-                    if (!seen.has(key)) {
-                        seen.add(key);
-                        facultyData.push(f);
-                    }
-                });
-                // Ensure missing faculty members from fallback are appended so all 5 are present
-                fallback.faculty.forEach(function (fb) {
-                    var fbKey = (fb.name || '').toLowerCase().trim();
-                    if (!seen.has(fbKey)) {
-                        seen.add(fbKey);
-                        facultyData.push(fb);
-                    }
-                });
-            } else {
-                facultyData = fallback.faculty;
-            }
+            var remoteFaculty = (facultyRes && !facultyRes.error && Array.isArray(facultyRes.data)) ? facultyRes.data : [];
+            var facultyData = (typeof window.mergeCanonicalFacultyList === 'function')
+                ? window.mergeCanonicalFacultyList(remoteFaculty, fallback.faculty)
+                : (remoteFaculty.length ? remoteFaculty : fallback.faculty);
 
             var hodData = (hodRes && !hodRes.error && Array.isArray(hodRes.data) && hodRes.data.length > 0)
                 ? hodRes.data[0]
@@ -103,26 +86,10 @@ async function revalidateSupabaseDataInBackground(cacheKey) {
             fallback.students
         );
 
-        var facultyData = [];
-        if (facultyRes && !facultyRes.error && Array.isArray(facultyRes.data) && facultyRes.data.length > 0) {
-            var seen = new Set();
-            facultyRes.data.forEach(function (f) {
-                var key = (f.name || '').toLowerCase().trim();
-                if (!seen.has(key)) {
-                    seen.add(key);
-                    facultyData.push(f);
-                }
-            });
-            fallback.faculty.forEach(function (fb) {
-                var fbKey = (fb.name || '').toLowerCase().trim();
-                if (!seen.has(fbKey)) {
-                    seen.add(fbKey);
-                    facultyData.push(fb);
-                }
-            });
-        } else {
-            facultyData = fallback.faculty;
-        }
+        var remoteFaculty = (facultyRes && !facultyRes.error && Array.isArray(facultyRes.data)) ? facultyRes.data : [];
+        var facultyData = (typeof window.mergeCanonicalFacultyList === 'function')
+            ? window.mergeCanonicalFacultyList(remoteFaculty, fallback.faculty)
+            : (remoteFaculty.length ? remoteFaculty : fallback.faculty);
 
         var hodData = (hodRes && !hodRes.error && Array.isArray(hodRes.data) && hodRes.data.length > 0)
             ? hodRes.data[0]
@@ -139,7 +106,11 @@ async function revalidateSupabaseDataInBackground(cacheKey) {
 function normalizeFacultyItem(row) {
     const fac = row || {};
     const photo = fac.photoUrl || fac.photo_url || fac.image || '';
+    const normName = (typeof window.normalizeFacultyName === 'function')
+        ? window.normalizeFacultyName(fac.name)
+        : String(fac.name || '').trim();
     return Object.assign({}, fac, {
+        name: normName,
         image: fac.image || photo,
         photoUrl: photo
     });
@@ -148,10 +119,17 @@ function normalizeFacultyItem(row) {
 function normalizeHodItem(row) {
     if (!row) return row;
     const photo = row.photoUrl || row.photo_url || row.image || '';
-    const interests = Array.isArray(row.researchInterests)
+    const rawInterests = Array.isArray(row.researchInterests)
         ? row.researchInterests
         : (Array.isArray(row.research_interests) ? row.research_interests : []);
+    const interests = (typeof window.normalizeHodInterests === 'function')
+        ? window.normalizeHodInterests(rawInterests)
+        : rawInterests;
+    const normName = (typeof window.normalizeFacultyName === 'function')
+        ? window.normalizeFacultyName(row.name)
+        : String(row.name || '').trim();
     return Object.assign({}, row, {
+        name: normName,
         image: row.image || photo,
         photoUrl: photo,
         researchInterests: interests
@@ -240,7 +218,7 @@ if (typeof window !== 'undefined') {
  */
 function resolveAssetPath(src, bucket) {
     if (typeof window.resolveSupabaseImageUrl === 'function') {
-        return window.resolveSupabaseImageUrl(src, bucket || (typeof SUPABASE_BUCKETS !== 'undefined' ? SUPABASE_BUCKETS.faculty : 'faculty'), src);
+        return window.resolveSupabaseImageUrl(src, bucket || 'faculty', src);
     }
     const value = String(src || '').trim();
     if (!value || /[\u0000-\u001f\u007f]/.test(value)) return '';
@@ -289,15 +267,15 @@ function getFallbackData() {
             message: "Welcome to the Department of Electronics Engineering (VLSI Design and Technology) at Sri Shakthi Institute of Engineering and Technology. Established in 2024, our department is committed to building strong fundamentals in digital electronics, semiconductor devices, VLSI architecture, RTL design, verification, and physical design.",
             contact: "dhilipkumarece@siet.ac.in",
             phone: "+91 96295 61731",
-            researchInterests: ["VLSI Design", "Embedded Systems", "Semiconductor Design"],
+            researchInterests: ["VLSI Design", "Embedded Systems", "Signal Processing"],
             photoUrl: "dhilipkumar.jpg"
         },
         faculty: (ext && Array.isArray(ext.faculty) && ext.faculty.length > 0) ? ext.faculty : [
             { id: 1, name: "Dr. P. Dhilipkumar", designation: "Associate Professor & Head", qualification: "M.E., Ph.D.", specialization: "VLSI Design and Technology", email: "dhilipkumarece@siet.ac.in", orcid: "", image: "dhilipkumar.jpg", photoUrl: "dhilipkumar.jpg" },
             { id: 2, name: "Mrs. T. Renita Pearlin", designation: "Assistant Professor", qualification: "M.E.", specialization: "VLSI Design and Technology", email: "Trenitacdc@siet.ac.in", orcid: "", image: "renita.jpg", photoUrl: "renita.jpg" },
-            { id: 3, name: "Mrs. Priscilla Sophia", designation: "Assistant Professor", qualification: "M.E.", specialization: "VLSI Design and Technology", email: null, orcid: "", image: "priscillasophia.jpg", photoUrl: "priscillasophia.jpg" },
+            { id: 3, name: "Mrs. P. Priscillasophia", designation: "Assistant Professor", qualification: "M.E.", specialization: "VLSI Design and Technology", email: null, orcid: "", image: "priscillasophia.jpg", photoUrl: "priscillasophia.jpg" },
             { id: 4, name: "Mrs. C. Prema", designation: "Assistant Professor", qualification: "M.E., Ph.D.", specialization: "VLSI Design and Technology", email: null, orcid: "", image: "prema.jpg", photoUrl: "prema.jpg" },
-            { id: 5, name: "Mrs. Vasanthi", designation: "Assistant Professor", qualification: "M.E.", specialization: "VLSI Design and Technology", email: null, orcid: "", image: "vasanthi.jpg", photoUrl: "vasanthi.jpg" }
+            { id: 5, name: "Mrs. R. Vasanthi", designation: "Assistant Professor", qualification: "M.E.", specialization: "VLSI Design and Technology", email: null, orcid: "", image: "vasanthi.jpg", photoUrl: "vasanthi.jpg" }
         ],
         students: (ext && Array.isArray(ext.students)) ? ext.students : []
     };

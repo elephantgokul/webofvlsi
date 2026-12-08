@@ -148,8 +148,15 @@
     if (event.duration) append(body, node('p', 'ec-duration', event.duration));
 
     var footer = append(body, node('div', 'ec-card-foot'));
-    var staffCount = event.staffLabel || String(event.staff);
-    append(footer, node('span', 'ec-participants', event.students + ' students · ' + staffCount + ' staff'));
+    var participantParts = [];
+    if (Number.isFinite(event.students)) {
+      participantParts.push(event.students + ' students');
+    }
+    var staffCount = event.staffLabel || (Number.isFinite(event.staff) ? String(event.staff) : '');
+    if (staffCount) {
+      participantParts.push(staffCount + ' staff');
+    }
+    append(footer, node('span', 'ec-participants', participantParts.length ? participantParts.join(' · ') : 'Participation recorded'));
     var link = node('a', 'ec-detail-link', 'View details');
     link.href = 'event-detail.html?event=' + encodeURIComponent(event.id);
     link.setAttribute('aria-label', 'View details for ' + event.title);

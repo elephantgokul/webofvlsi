@@ -201,10 +201,12 @@
 </footer>
 <button id="back-to-top" aria-label="Back to top"><i class="fa-solid fa-arrow-up text-sm"></i></button>
 
-<script src="../js/main.js"></script>
-<script src="../data/events-data.js"></script>
-<script src="../js/events-manager.js"></script>
-<script src="../js/modal.js"></script>
+<script src="../js/main.js" defer></script>
+<script src="../data/site-data.js" defer></script>
+<script src="../js/search.js" defer></script>
+<script src="../data/events-data.js" defer></script>
+<script src="../js/events-manager.js" defer></script>
+<script src="../js/modal.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js" integrity="sha384-n1AULnKdMJlK1oQCLNDL9qZsDgXtH6jRYFCpBtWFc+a9Yve0KSoMn575rk755NJZ" crossorigin="anonymous" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0" integrity="sha384-gnyZit14c5lnGcarmA166QQjjJXpucw25ogZXuwH3HxxY904zHkBqmxVpelsPorb" crossorigin="anonymous" defer></script>
 <script src="../js/supabase-config.js" defer></script>
@@ -370,9 +372,9 @@ document.addEventListener('click', function(e) {
   }
 });
 
-renderInitialStaticEvents();
 document.addEventListener("DOMContentLoaded", function () {
-  if (typeof AOS !== "undefined") AOS.init({duration:400,once:true,offset:40,easing:"cubic-bezier(0.2,0,0,1)"});
+  renderInitialStaticEvents();
+  if (typeof AOS !== "undefined") AOS.init({duration:400,once:true,offset:40,easing:"ease-out-cubic"});
   loadEventsPage();
 });
 </script>
