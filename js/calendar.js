@@ -91,7 +91,7 @@ function renderMonthView(currentDate) {
   var html = [
     '<div class="surface-card overflow-hidden" style="border:1px solid var(--clr-border)">',
       '<div class="p-4 border-b border-default flex items-center justify-between" style="border-color:var(--clr-border)">',
-        '<h2 class="font-display text-xl font-semibold" style="color:var(--clr-text-primary)">' + escapeHtml(monthName) + '</h2>',
+        '<h2 class="font-display text-xl font-semibold" style="color:var(--clr-text-primary)">' + window.escapeHtml(monthName) + '</h2>',
       '</div>',
       '<div class="grid grid-cols-7 p-2 border-b border-default" style="border-color:var(--clr-border)">',
         ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(function(d) {
@@ -120,9 +120,9 @@ function renderMonthView(currentDate) {
         var color = TYPE_COLORS[e.type] || 'var(--clr-accent)';
         var pillHref = safeCalendarHref(e.link);
         if (pillHref) {
-          html.push('<a href="' + escapeHtml(pillHref) + '" class="block text-xs px-1.5 py-0.5 rounded truncate hover:opacity-80" style="background:' + color + ';color:white;font-size:0.65rem" title="' + escapeHtml(e.title) + '">' + escapeHtml(e.title) + '</a>');
+          html.push('<a href="' + window.escapeHtml(pillHref) + '" class="block text-xs px-1.5 py-0.5 rounded truncate hover:opacity-80" style="background:' + color + ';color:white;font-size:0.65rem" title="' + window.escapeHtml(e.title) + '">' + window.escapeHtml(e.title) + '</a>');
         } else {
-          html.push('<div class="text-xs px-1.5 py-0.5 rounded truncate" style="background:' + color + ';color:white;font-size:0.65rem" title="' + escapeHtml(e.title) + '">' + escapeHtml(e.title) + '</div>');
+          html.push('<div class="text-xs px-1.5 py-0.5 rounded truncate" style="background:' + color + ';color:white;font-size:0.65rem" title="' + window.escapeHtml(e.title) + '">' + window.escapeHtml(e.title) + '</div>');
         }
       });
       if (events.length > 3) {
@@ -184,18 +184,18 @@ function renderListView(currentDate) {
               '</div>',
               '<div>',
                 '<div class="flex items-center gap-2 mb-1">',
-                  '<h3 class="font-display font-semibold" style="color:var(--clr-text-primary)">' + escapeHtml(e.title) + '</h3>',
-                  '<span class="badge badge-primary text-xs">' + escapeHtml(e.type) + '</span>',
+                  '<h3 class="font-display font-semibold" style="color:var(--clr-text-primary)">' + window.escapeHtml(e.title) + '</h3>',
+                  '<span class="badge badge-primary text-xs">' + window.escapeHtml(e.type) + '</span>',
                   (isPast ? '<span class="badge badge-cyan text-xs">Past</span>' : ''),
                 '</div>',
-                '<p class="text-sm" style="color:var(--clr-text-secondary)">' + escapeHtml(e.desc) + '</p>',
+                '<p class="text-sm" style="color:var(--clr-text-secondary)">' + window.escapeHtml(e.desc) + '</p>',
                 '<div class="flex flex-wrap items-center gap-4 mt-2 text-sm" style="color:var(--clr-text-muted)">',
                   '<span><i class="fa-solid fa-calendar mr-1"></i>' + formatDate(start) + (isMultiDay ? ' - ' + formatDate(end) : '') + '</span>',
-                  '<span><i class="fa-solid fa-location-dot mr-1"></i>' + escapeHtml(e.location) + '</span>',
+                  '<span><i class="fa-solid fa-location-dot mr-1"></i>' + window.escapeHtml(e.location) + '</span>',
                 '</div>',
               '</div>',
             '</div>',
-            (eventHref ? '<a href="' + escapeHtml(eventHref) + '" class="btn-secondary flex-shrink-0" style="white-space:nowrap">Details</a>' : '<span class="btn-secondary flex-shrink-0" style="white-space:nowrap;opacity:.5">Details</span>'),
+            (eventHref ? '<a href="' + window.escapeHtml(eventHref) + '" class="btn-secondary flex-shrink-0" style="white-space:nowrap">Details</a>' : '<span class="btn-secondary flex-shrink-0" style="white-space:nowrap;opacity:.5">Details</span>'),
           '</div>',
         '</article>'
       ].join('');
@@ -231,7 +231,9 @@ async function loadCalendarEvents() {
       }
     }
   } catch (err) {
-    console.warn('[Calendar] Supabase fetch failed, using fallback:', err);
+    if (typeof window.isExpectedOfflineError !== 'function' || !window.isExpectedOfflineError(err)) {
+      console.error('[Calendar] Unexpected events fetch error:', err);
+    }
   }
 
   if (!rawEvents.length && typeof window !== 'undefined' && Array.isArray(window.EVENTS_DATA)) {
@@ -317,9 +319,3 @@ function safeExternalUrl(value) {
     return '';
   }
 }
-
-function escapeHtml(value) {
-    return (value == null ? '' : String(value)).replace(/[&<>"']/g, function (character) {
-      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[character];
-    });
-  }

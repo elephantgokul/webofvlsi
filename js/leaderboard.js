@@ -1,11 +1,5 @@
 // VLSI student leaderboard: top-3 podium + ranked cards list.
 
-function escapeHtml(value) {
-  return (value == null ? '' : String(value)).replace(/[&<>"']/g, function (ch) {
-    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch];
-  });
-}
-
 function getStudentDetailHref(student) {
   var identifier = student.id || student.name || '';
   var url = new URL('student-detail.html', window.location.href);
@@ -36,7 +30,7 @@ function getPhotoHtml(student, size) {
   var sz = size || 44;
   var initials = getInitials(student.name);
   var src = resolveStudentPhoto(student);
-  var fallbackDiv = '<div class="leaderboard-avatar-fallback" style="width:' + sz + 'px;height:' + sz + 'px;font-size:' + Math.round(sz * 0.36) + 'px">' + escapeHtml(initials) + '</div>';
+  var fallbackDiv = '<div class="leaderboard-avatar-fallback" style="width:' + sz + 'px;height:' + sz + 'px;font-size:' + Math.round(sz * 0.36) + 'px">' + window.escapeHtml(initials) + '</div>';
 
   if (!src) return '<div class="leaderboard-avatar" style="width:' + sz + 'px;height:' + sz + 'px">' + fallbackDiv + '</div>';
 
@@ -47,9 +41,9 @@ function getPhotoHtml(student, size) {
 
   return '<div class="leaderboard-avatar" style="width:' + sz + 'px;height:' + sz + 'px">' +
     fallbackDiv +
-    '<img src="' + escapeHtml(src) + '" alt="' + escapeHtml(student.name) + '" ' +
+    '<img src="' + window.escapeHtml(src) + '" alt="' + window.escapeHtml(student.name) + '" ' +
     'class="leaderboard-avatar-img object-top" style="width:' + sz + 'px;height:' + sz + 'px" ' +
-    'data-fallback="' + escapeHtml(localFallback) + '" ' +
+    'data-fallback="' + window.escapeHtml(localFallback) + '" ' +
     'onerror="if(this.dataset.fallback&&!this.dataset.tried&&this.src!==this.dataset.fallback){this.dataset.tried=\'1\';this.src=this.dataset.fallback;}else{this.style.display=\'none\';}">' +
     '</div>';
 }
@@ -111,11 +105,11 @@ function renderSkillTags(projects) {
 
   var html = visible.map(function (item) {
     var cls = item.isSmall ? 'lbv2-chip lbv2-chip--small' : 'lbv2-chip';
-    return '<span class="' + cls + '" title="' + escapeHtml(item.label) + '">' + escapeHtml(item.label) + '</span>';
+    return '<span class="' + cls + '" title="' + window.escapeHtml(item.label) + '">' + window.escapeHtml(item.label) + '</span>';
   }).join('');
 
   if (remaining > 0) {
-    html += '<span class="lbv2-chip lbv2-chip--more" title="' + escapeHtml(fullList) + '">+' + remaining + '</span>';
+    html += '<span class="lbv2-chip lbv2-chip--more" title="' + window.escapeHtml(fullList) + '">+' + remaining + '</span>';
   }
   return html;
 }
@@ -124,14 +118,14 @@ function renderPodiumSlot(student, placeNum) {
   var rankLabels = { 1: '1st', 2: '2nd', 3: '3rd' };
   var scoring = student.scoring || {};
   var projectsText = formatProjectCount(scoring.projectCount);
-  var detailHref = escapeHtml(getStudentDetailHref(student));
+  var detailHref = window.escapeHtml(getStudentDetailHref(student));
 
   return [
     '<div class="lbv2-podium-slot lbv2-podium-slot--' + placeNum + '">',
       '<a href="' + detailHref + '" class="lbv2-podium-card">',
         '<div class="lbv2-podium-medal">' + getMedalSvg(placeNum) + '</div>',
         '<div class="lbv2-podium-photo">' + getPhotoHtml(student, 64) + '</div>',
-        '<div class="lbv2-podium-name" title="' + escapeHtml(student.name) + '">' + escapeHtml(student.name) + '</div>',
+        '<div class="lbv2-podium-name" title="' + window.escapeHtml(student.name) + '">' + window.escapeHtml(student.name) + '</div>',
         '<div class="lbv2-podium-points">' + student.totalPoints + ' pts</div>',
         '<div class="lbv2-podium-projects"><i class="fa-solid fa-microchip" aria-hidden="true"></i><span>' + projectsText + '</span></div>',
       '</a>',
@@ -145,7 +139,7 @@ function renderPodium(top3) {
   if (!podium) return;
 
   if (!Array.isArray(top3) || !top3.length) {
-    podium.innerHTML = '';
+    podium.replaceChildren();
     podium.classList.add('hidden');
     return;
   }
@@ -162,7 +156,7 @@ function renderPodium(top3) {
 
 function renderStudentRow(student) {
   var scoring = student.scoring || {};
-  var detailHref = escapeHtml(getStudentDetailHref(student));
+  var detailHref = window.escapeHtml(getStudentDetailHref(student));
   var yearLabel = formatStudentYear(student);
   var projectsText = formatProjectCount(scoring.projectCount);
   var chipsHtml = renderSkillTags(scoring.projects);
@@ -173,8 +167,8 @@ function renderStudentRow(student) {
       '<div class="lbv2-card-photo">' + getPhotoHtml(student, 44) + '</div>',
       '<div class="lbv2-card-main">',
         '<div class="lbv2-card-top">',
-          '<span class="lbv2-card-name" title="' + escapeHtml(student.name) + '">' + escapeHtml(student.name) + '</span>',
-          yearLabel ? '<span class="lbv2-year-tag">' + escapeHtml(yearLabel) + '</span>' : '',
+          '<span class="lbv2-card-name" title="' + window.escapeHtml(student.name) + '">' + window.escapeHtml(student.name) + '</span>',
+          yearLabel ? '<span class="lbv2-year-tag">' + window.escapeHtml(yearLabel) + '</span>' : '',
         '</div>',
         '<div class="lbv2-chips">' + chipsHtml + '</div>',
       '</div>',
@@ -192,7 +186,7 @@ function renderRankList(students) {
   if (!wrap || !listEl) return;
 
   if (!Array.isArray(students) || !students.length) {
-    listEl.innerHTML = '';
+    listEl.replaceChildren();
     wrap.classList.add('hidden');
     return;
   }
@@ -321,7 +315,7 @@ function applyLeaderboardFilters() {
 
   if (!filtered.length) {
     if (podium) {
-      podium.innerHTML = '';
+      podium.replaceChildren();
       podium.classList.add('hidden');
     }
     if (wrap) wrap.classList.add('hidden');

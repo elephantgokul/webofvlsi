@@ -8,7 +8,10 @@
 
   function renderEmptyState(el, message) {
     if (!el) return;
-    el.innerHTML = '<div style="padding:1.5rem;text-align:center;color:#5b6478;font-size:.85rem">' + message + '</div>';
+    var box = document.createElement("div");
+    box.setAttribute("style", "padding:1.5rem;text-align:center;color:#5b6478;font-size:.85rem");
+    box.textContent = message;
+    el.replaceChildren(box);
   }
 
   var evEl = $("#events-container");

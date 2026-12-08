@@ -84,7 +84,9 @@
         var result = await withTimeout(query, 4000, 'Supabase events query');
         if (result.error) {
           lastFetchStatus.supabaseError = result.error.message || 'Supabase query failed';
-          console.warn('[Events] Supabase query error:', result.error.message);
+          if (typeof window.isExpectedOfflineError !== 'function' || !window.isExpectedOfflineError(result.error)) {
+            console.error('[Events] Supabase query error:', result.error.message);
+          }
         } else if (result.data && result.data.length > 0) {
           supabaseEvents = (result.data || []).map(normalizeSupabaseEvent);
 
@@ -104,7 +106,9 @@
         }
       } catch (err) {
         lastFetchStatus.supabaseError = (err && err.message) ? err.message : 'Network error';
-        console.warn('[Events] Supabase fetch failed, using fallback data:', err);
+        if (typeof window.isExpectedOfflineError !== 'function' || !window.isExpectedOfflineError(err)) {
+          console.error('[Events] Unexpected fetch error:', err);
+        }
       }
     }
 
@@ -187,7 +191,9 @@
         if (result.error) throw result.error;
         return normalizeSupabaseEvent(result.data);
       } catch (err) {
-        console.warn('[Events] Failed to fetch event by ID:', err);
+        if (typeof window.isExpectedOfflineError !== 'function' || !window.isExpectedOfflineError(err)) {
+          console.error('[Events] Failed to fetch event by ID:', err);
+        }
         return null;
       }
     }
@@ -440,9 +446,7 @@
   }
 
   function escapeHtml(value) {
-    return (value == null ? '' : String(value)).replace(/[&<>"']/g, function (character) {
-      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[character];
-    });
+    return window.escapeHtml(value);
   }
 
   function safeHttpUrl(value, allowRelative) {

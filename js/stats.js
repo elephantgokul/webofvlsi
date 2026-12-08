@@ -1,11 +1,3 @@
-var escapeHtml = (typeof window !== 'undefined' && typeof window.escapeHtml === 'function')
-  ? window.escapeHtml
-  : function (value) {
-      return (value == null ? '' : String(value)).replace(/[&<>"']/g, function (c) {
-        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
-      });
-    };
-
 const TECH_PATTERNS = {
   'Synopsys': /synopsys/gi,
   'Cadence': /cadence/gi,
@@ -195,11 +187,12 @@ function renderCounters(metrics) {
 
   container.innerHTML = counters.map(function(c) {
     var iconCls = /^(?:fa-solid|fa-regular|fa-brands)\b/.test(c.icon) ? c.icon : ('fa-solid ' + c.icon);
+    var safeColor = window.escapeHtml(c.color);
     return [
       '<div class="stat-card" data-aos="zoom-in" data-aos-delay="100">',
-        '<div class="stat-icon mb-3" style="color:' + c.color + '"><i class="' + iconCls + ' text-3xl" aria-hidden="true"></i></div>',
-        '<div class="stat-value" data-target="' + c.value + '" style="color:' + c.color + '">0</div>',
-        '<div class="stat-label">' + c.label + '</div>',
+        '<div class="stat-icon mb-3" style="color:' + safeColor + '"><i class="' + window.escapeHtml(iconCls) + ' text-3xl" aria-hidden="true"></i></div>',
+        '<div class="stat-value" data-target="' + window.escapeHtml(c.value) + '" style="color:' + safeColor + '">0</div>',
+        '<div class="stat-label">' + window.escapeHtml(c.label) + '</div>',
       '</div>'
     ].join('');
   }).join('');
@@ -224,8 +217,8 @@ function renderTechBars(metrics) {
     var pct = Math.round((count / maxVal) * 100);
     return [
       '<div class="bar-row" data-aos="fade-right" data-aos-delay="' + (idx * 80) + '">',
-        '<span class="bar-label">' + escapeHtml(name) + '</span>',
-        '<div class="bar-track" role="progressbar" aria-valuenow="' + count + '" aria-valuemin="0" aria-valuemax="' + maxVal + '" aria-label="' + escapeHtml(name) + ': ' + count + ' mentions">',
+        '<span class="bar-label">' + window.escapeHtml(name) + '</span>',
+        '<div class="bar-track" role="progressbar" aria-valuenow="' + count + '" aria-valuemin="0" aria-valuemax="' + maxVal + '" aria-label="' + window.escapeHtml(name) + ': ' + count + ' mentions">',
           '<div class="bar-fill" style="width:0%" data-width="' + pct + '%"></div>',
         '</div>',
         '<span class="bar-value">' + count + '</span>',
@@ -277,11 +270,11 @@ function renderDonutChart(metrics) {
     var dashArray = pct * circumference;
     var dashOffset = -(cumulativePct * circumference);
 
-    segmentsHtml += '<circle class="donut-segment" cx="140" cy="140" r="' + radius + '" stroke-width="' + strokeWidth + '" stroke="' + colors[year] + '" fill="none" stroke-dasharray="' + dashArray + ' ' + circumference + '" stroke-dashoffset="' + dashOffset + '" transform="rotate(-90 140 140)" style="transition: stroke-dashoffset 1.2s cubic-bezier(.25,.8,.25,1);" data-aos="fade-in" data-aos-delay="' + (idx * 150) + '"></circle>';
+    segmentsHtml += '<circle class="donut-segment" cx="140" cy="140" r="' + radius + '" stroke-width="' + strokeWidth + '" stroke="' + window.escapeHtml(colors[year]) + '" fill="none" stroke-dasharray="' + dashArray + ' ' + circumference + '" stroke-dashoffset="' + dashOffset + '" transform="rotate(-90 140 140)" style="transition: stroke-dashoffset 1.2s cubic-bezier(.25,.8,.25,1);" data-aos="fade-in" data-aos-delay="' + (idx * 150) + '"></circle>';
 
     cumulativePct += pct;
 
-    legendHtml += '<div class="donut-legend-item"><span class="donut-legend-color" style="background:' + colors[year] + '"></span><span>' + yearLabels[year] + ': ' + count + ' (' + Math.round(pct * 100) + '%)</span></div>';
+    legendHtml += '<div class="donut-legend-item"><span class="donut-legend-color" style="background:' + window.escapeHtml(colors[year]) + '"></span><span>' + window.escapeHtml(yearLabels[year]) + ': ' + count + ' (' + Math.round(pct * 100) + '%)</span></div>';
   });
 
   svg.innerHTML = [
@@ -319,7 +312,7 @@ function renderWordCloud(metrics) {
     var ratio = freq / maxFreq;
     var size = minSize + (maxSize - minSize) * ratio;
     var opacity = 0.5 + 0.5 * ratio;
-    return '<span class="word-cloud-item" style="font-size:' + size + 'rem;opacity:' + opacity + '" data-aos="zoom-in" data-aos-delay="' + (idx * 20) + '">' + escapeHtml(name) + '</span>';
+    return '<span class="word-cloud-item" style="font-size:' + size + 'rem;opacity:' + opacity + '" data-aos="zoom-in" data-aos-delay="' + (idx * 20) + '">' + window.escapeHtml(name) + '</span>';
   }).join('');
 }
 

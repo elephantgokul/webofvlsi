@@ -194,7 +194,7 @@
             });
           });
       } catch (clientErr) {
-        console.warn('[Supabase] Client list failed, trying direct REST API:', clientErr);
+        // Expected when CDN client cannot reach storage; fall through to direct REST API.
       }
     }
 
@@ -231,9 +231,17 @@
           });
         });
     } catch (restErr) {
-      console.warn('[Supabase] REST list failed for bucket "' + bucket + '":', restErr);
+      if (!isExpectedOfflineError(restErr)) {
+        console.error('[Supabase] REST list failed for bucket "' + bucket + '":', restErr);
+      }
       return [];
     }
+  }
+
+  function isExpectedOfflineError(err) {
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) return true;
+    var msg = err && err.message ? String(err.message) : String(err || '');
+    return /failed to fetch|networkerror|network error|load failed|timed out|timeout|abort|offline/i.test(msg);
   }
 
   /**
@@ -370,6 +378,7 @@
   window.SUPABASE_BUCKETS = SUPABASE_BUCKETS;
   window.supabaseClient = supabaseClient;
   window.isSupabaseConfigured = isConfigured;
+  window.isExpectedOfflineError = isExpectedOfflineError;
   window.SHOW_ONLY_STUDENTS_WITH_PHOTO = SHOW_ONLY_STUDENTS_WITH_PHOTO;
   window.FACULTY_SORT_ORDER = CANONICAL_FACULTY_ORDER;
   window.normalizeFacultyName = normalizeFacultyName;

@@ -1,6 +1,7 @@
 // js/hod.js - HOD profile renderer with Resilient Supabase loading & Detail Modal
 
 document.addEventListener('DOMContentLoaded', async () => {
+    var escapeHtml = window.escapeHtml;
     const profileContainer = document.getElementById('hod-profile');
     if (!profileContainer) return;
 
@@ -185,12 +186,6 @@ document.addEventListener('DOMContentLoaded', async () => {
         if (typeof AOS !== 'undefined') {
             AOS.refreshHard();
         }
-    }
-
-    function escapeHtml(value) {
-        return (value == null ? '' : String(value)).replace(/[&<>"']/g, function (c) {
-            return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
-        });
     }
 
     loadData();

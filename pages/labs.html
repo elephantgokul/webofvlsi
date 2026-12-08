@@ -240,98 +240,123 @@
 <script src="../data/site-data.js" defer></script>
 <script src="../js/search.js" defer></script>
 <script>
-document.addEventListener("DOMContentLoaded", function () { if (typeof AOS !== "undefined") AOS.init({duration:480,once:true,offset:60}); });
+document.addEventListener("DOMContentLoaded", function () {
+  if (typeof AOS !== "undefined") AOS.init({duration:480,once:true,offset:60});
+  var esc = window.escapeHtml;
 
-var labsData = [
-  {
-    no:"TRACK 01", name:"VLSI Research Lab (RTL to GDSII)",
-    icon:"fa-draw-polygon", accent:"#1652c4",
-    desc:"Located at Sri Shakthi Tech Park and used for department Cadence and Synopsys training workshops covering CMOS design, RTL simulation, synthesis, floorplanning, placement, and routing.",
-    equipment:["Cadence Virtuoso / Genus / Innovus sessions hosted here","Synopsys Front-End Design workshop venue","Full workstation hardware specifications pending confirmation"],
-    software:["Cadence Virtuoso","Cadence Genus & Innovus","Synopsys EDA Tools"],
-    faculty:"Pending department confirmation",
-    capacity:"Verified in Sri Shakthi Tech Park workshop records"
-  },
-  {
-    no:"TRACK 02", name:"FPGA & Digital Design Prototyping",
-    icon:"fa-microchip", accent:"#0b6e8c",
-    desc:"Hands-on digital design and hardware prototyping environment used in department Altera FPGA workshops and Verilog HDL student projects.",
-    equipment:["Altera FPGA boards used during department workshops","Detailed board inventory & quantity pending confirmation"],
-    software:["Altera Quartus / FPGA Flow","Verilog HDL","Testbench Simulation"],
-    faculty:"Pending department confirmation",
-    capacity:"Confirmed through conducted Altera FPGA workshops"
-  },
-  {
-    no:"TRACK 03", name:"Circuit, Embedded & Student Project Space",
-    icon:"fa-wave-square", accent:"#166444",
-    desc:"Coursework and prototype debugging environment supporting digital logic, signals, microcontroller interfacing, and hackathon team builds such as VELTRAXX '26.",
-    equipment:["Coursework lab equipment list pending confirmation from faculty coordinators"],
-    software:["Verilog HDL","C / Embedded Firmware","SPICE & Digital Simulation"],
-    faculty:"Pending department confirmation",
-    capacity:"Pending department confirmation"
+  var labsData = [
+    {
+      no:"TRACK 01", name:"VLSI Research Lab (RTL to GDSII)",
+      icon:"fa-draw-polygon", accent:"#1652c4",
+      desc:"Located at Sri Shakthi Tech Park and used for department Cadence and Synopsys training workshops covering CMOS design, RTL simulation, synthesis, floorplanning, placement, and routing.",
+      equipment:["Cadence Virtuoso / Genus / Innovus sessions hosted here","Synopsys Front-End Design workshop venue","Full workstation hardware specifications pending confirmation"],
+      software:["Cadence Virtuoso","Cadence Genus & Innovus","Synopsys EDA Tools"],
+      faculty:"Pending department confirmation",
+      capacity:"Verified in Sri Shakthi Tech Park workshop records"
+    },
+    {
+      no:"TRACK 02", name:"FPGA & Digital Design Prototyping",
+      icon:"fa-microchip", accent:"#0b6e8c",
+      desc:"Hands-on digital design and hardware prototyping environment used in department Altera FPGA workshops and Verilog HDL student projects.",
+      equipment:["Altera FPGA boards used during department workshops","Detailed board inventory & quantity pending confirmation"],
+      software:["Altera Quartus / FPGA Flow","Verilog HDL","Testbench Simulation"],
+      faculty:"Pending department confirmation",
+      capacity:"Confirmed through conducted Altera FPGA workshops"
+    },
+    {
+      no:"TRACK 03", name:"Circuit, Embedded & Student Project Space",
+      icon:"fa-wave-square", accent:"#166444",
+      desc:"Coursework and prototype debugging environment supporting digital logic, signals, microcontroller interfacing, and hackathon team builds such as VELTRAXX '26.",
+      equipment:["Coursework lab equipment list pending confirmation from faculty coordinators"],
+      software:["Verilog HDL","C / Embedded Firmware","SPICE & Digital Simulation"],
+      faculty:"Pending department confirmation",
+      capacity:"Pending department confirmation"
+    }
+  ];
+
+  // Build lab cards
+  var grid = document.getElementById('labs-grid');
+  grid.innerHTML = labsData.map(function(lab, i){
+    var safeAccent = esc(lab.accent);
+    return [
+      '<article class="lab-card surface-card rounded-2xl overflow-hidden" data-index="'+i+'" ',
+        'data-aos="fade-up" data-aos-delay="'+(i%4*60)+'" ',
+        'tabindex="0" role="button" aria-label="View '+esc(lab.name)+' details">',
+        '<div class="h-32 flex items-center justify-center relative" style="background:linear-gradient(135deg,'+safeAccent+','+safeAccent+'dd)">',
+          '<div aria-hidden="true" style="position:absolute;inset:0;opacity:.15"><svg width="100%" height="100%"><defs><pattern id="lg'+i+'" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M0 20H40M20 0V40" stroke="#93c5fd" stroke-width=".8" fill="none"/></pattern></defs><rect width="100%" height="100%" fill="url(#lg'+i+')"/></svg></div>',
+          '<i class="fa-solid '+esc(lab.icon)+' text-4xl text-white relative z-10" style="opacity:.9"></i>',
+          '<span class="absolute top-3 left-3 font-mono text-xs" style="color:rgba(255,255,255,.92)">'+esc(lab.no)+'</span>',
+        '</div>',
+        '<div class="p-5">',
+          '<h3 class="font-display font-semibold text-sm mb-2" style="color:#0b1b33">'+esc(lab.name)+'</h3>',
+          '<p class="text-xs leading-relaxed mb-4" style="color:#5b6478">'+esc(lab.desc.substring(0,100))+'…</p>',
+          '<div class="flex flex-wrap gap-1.5 mb-4">',
+            lab.software.slice(0,3).map(function(s){ return '<span class="px-2 py-0.5 rounded-md text-[10px] font-mono" style="background:#f0f4ff;color:#1652c4">'+esc(s)+'</span>'; }).join(''),
+          '</div>',
+          '<div class="flex items-center justify-between pt-3" style="border-top:1px solid #e2e8f0">',
+            '<span class="text-xs font-mono" style="color:#5b6478">'+esc(lab.capacity)+'</span>',
+            '<span class="flex items-center gap-1 text-xs font-semibold" style="color:#1652c4">Details <i class="fa-solid fa-arrow-right" style="font-size:.65rem"></i></span>',
+          '</div>',
+        '</div>',
+      '</article>'
+    ].join('');
+  }).join('');
+
+  // Modal logic
+  var modal = document.getElementById('lab-modal');
+  var modalHero = document.getElementById('modal-hero');
+
+  function openModal(idx){
+    var lab = labsData[idx];
+    if (!lab) return;
+    document.getElementById('modal-lab-no').textContent = lab.no;
+    document.getElementById('modal-title').textContent = lab.name;
+    document.getElementById('modal-desc').textContent = lab.desc;
+    document.getElementById('modal-faculty').textContent = lab.faculty;
+    document.getElementById('modal-capacity').textContent = lab.capacity;
+    modalHero.style.background = 'linear-gradient(135deg,'+lab.accent+','+lab.accent+'cc)';
+
+    var eqEl = document.getElementById('modal-equipment');
+    eqEl.replaceChildren.apply(eqEl, lab.equipment.map(function(item){
+      var li = document.createElement('li');
+      li.className = 'flex gap-2 items-start text-xs';
+      li.style.color = '#5b6478';
+      var dot = document.createElement('i');
+      dot.className = 'fa-solid fa-circle-dot mt-0.5';
+      dot.setAttribute('style', 'color:#2fe6dd;font-size:.55rem;flex-shrink:0');
+      li.appendChild(dot);
+      li.appendChild(document.createTextNode(item));
+      return li;
+    }));
+
+    var swEl = document.getElementById('modal-software');
+    swEl.replaceChildren.apply(swEl, lab.software.map(function(tool){
+      var li = document.createElement('li');
+      li.className = 'flex gap-2 items-center';
+      var badge = document.createElement('span');
+      badge.className = 'px-2.5 py-1 rounded-lg text-xs font-mono';
+      badge.setAttribute('style', 'background:#f0f4ff;color:#1652c4');
+      badge.textContent = tool;
+      li.appendChild(badge);
+      return li;
+    }));
+
+    modal.classList.add('is-open');
+    document.body.style.overflow='hidden';
   }
-];
+  function closeModal(){
+    modal.classList.remove('is-open');
+    document.body.style.overflow='';
+  }
 
-// Build lab cards
-var grid = document.getElementById('labs-grid');
-grid.innerHTML = labsData.map(function(lab, i){
-  return [
-    '<article class="lab-card surface-card rounded-2xl overflow-hidden" data-index="'+i+'" ',
-      'data-aos="fade-up" data-aos-delay="'+(i%4*60)+'" ',
-      'tabindex="0" role="button" aria-label="View '+lab.name+' details">',
-      '<div class="h-32 flex items-center justify-center relative" style="background:linear-gradient(135deg,'+lab.accent+','+lab.accent+'dd)">',
-        '<div aria-hidden="true" style="position:absolute;inset:0;opacity:.15"><svg width="100%" height="100%"><defs><pattern id="lg'+i+'" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M0 20H40M20 0V40" stroke="#93c5fd" stroke-width=".8" fill="none"/></pattern></defs><rect width="100%" height="100%" fill="url(#lg'+i+')"/></svg></div>',
-        '<i class="fa-solid '+lab.icon+' text-4xl text-white relative z-10" style="opacity:.9"></i>',
-        '<span class="absolute top-3 left-3 font-mono text-xs" style="color:rgba(255,255,255,.92)">'+lab.no+'</span>',
-      '</div>',
-      '<div class="p-5">',
-        '<h3 class="font-display font-semibold text-sm mb-2" style="color:#0b1b33">'+lab.name+'</h3>',
-        '<p class="text-xs leading-relaxed mb-4" style="color:#5b6478">'+lab.desc.substring(0,100)+'…</p>',
-        '<div class="flex flex-wrap gap-1.5 mb-4">',
-          lab.software.slice(0,3).map(function(s){ return '<span class="px-2 py-0.5 rounded-md text-[10px] font-mono" style="background:#f0f4ff;color:#1652c4">'+s+'</span>'; }).join(''),
-        '</div>',
-        '<div class="flex items-center justify-between pt-3" style="border-top:1px solid #e2e8f0">',
-          '<span class="text-xs font-mono" style="color:#5b6478">'+lab.capacity+'</span>',
-          '<span class="flex items-center gap-1 text-xs font-semibold" style="color:#1652c4">Details <i class="fa-solid fa-arrow-right" style="font-size:.65rem"></i></span>',
-        '</div>',
-      '</div>',
-    '</article>'
-  ].join('');
-}).join('');
-
-// Modal logic
-var modal = document.getElementById('lab-modal');
-var modalHero = document.getElementById('modal-hero');
-
-function openModal(idx){
-  var lab = labsData[idx];
-  document.getElementById('modal-lab-no').textContent = lab.no;
-  document.getElementById('modal-title').textContent = lab.name;
-  document.getElementById('modal-desc').textContent = lab.desc;
-  document.getElementById('modal-faculty').textContent = lab.faculty;
-  document.getElementById('modal-capacity').textContent = lab.capacity;
-  modalHero.style.background = 'linear-gradient(135deg,'+lab.accent+','+lab.accent+'cc)';
-  document.getElementById('modal-equipment').innerHTML = lab.equipment.map(function(e){
-    return '<li class="flex gap-2 items-start text-xs" style="color:#5b6478"><i class="fa-solid fa-circle-dot mt-0.5" style="color:#2fe6dd;font-size:.55rem;flex-shrink:0"></i>'+e+'</li>';
-  }).join('');
-  document.getElementById('modal-software').innerHTML = lab.software.map(function(s){
-    return '<li class="flex gap-2 items-center"><span class="px-2.5 py-1 rounded-lg text-xs font-mono" style="background:#f0f4ff;color:#1652c4">'+s+'</span></li>';
-  }).join('');
-  modal.classList.add('is-open');
-  document.body.style.overflow='hidden';
-}
-function closeModal(){
-  modal.classList.remove('is-open');
-  document.body.style.overflow='';
-}
-
-document.querySelectorAll('.lab-card').forEach(function(card){
-  card.addEventListener('click', function(){ openModal(parseInt(this.dataset.index)); });
-  card.addEventListener('keydown', function(e){ if(e.key==='Enter'||e.key===' ') openModal(parseInt(this.dataset.index)); });
+  document.querySelectorAll('.lab-card').forEach(function(card){
+    card.addEventListener('click', function(){ openModal(parseInt(this.dataset.index, 10)); });
+    card.addEventListener('keydown', function(e){ if(e.key==='Enter'||e.key===' ') openModal(parseInt(this.dataset.index, 10)); });
+  });
+  document.getElementById('modal-close').addEventListener('click', closeModal);
+  document.getElementById('lab-modal-backdrop').addEventListener('click', closeModal);
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape') closeModal(); });
 });
-document.getElementById('modal-close').addEventListener('click', closeModal);
-document.getElementById('lab-modal-backdrop').addEventListener('click', closeModal);
-document.addEventListener('keydown', function(e){ if(e.key==='Escape') closeModal(); });
 </script>
 </body>
 </html>

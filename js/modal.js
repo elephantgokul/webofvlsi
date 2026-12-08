@@ -9,10 +9,7 @@
   var lastFocusedElement = null;
 
   function escapeHtml(str) {
-    if (str == null) return '';
-    return String(str).replace(/[&<>"']/g, function (c) {
-      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
-    });
+    return window.escapeHtml(str);
   }
 
   function getModal() {
@@ -102,7 +99,7 @@
         badgeElem.innerHTML = options.badge;
         badgeElem.style.display = 'inline-flex';
       } else {
-        badgeElem.innerHTML = '';
+        badgeElem.replaceChildren();
         badgeElem.style.display = 'none';
       }
     }
@@ -435,7 +432,7 @@
     var mode = (data && data.renderMode) || 'names';
     var label = (data && data.participantsLabel) || '';
     var prefixHtml = label
-      ? '<p class="font-semibold text-slate-800 mb-1">' + label + '</p>'
+      ? '<p class="font-semibold text-slate-800 mb-1">' + escapeHtml(label) + '</p>'
       : '';
     var suffixText = (data && data.participantsSuffix) ? (' ' + ui.escapeHtml(data.participantsSuffix)) : '';
     var listHtml = ui.renderFooterListHtml(rows, mode);
@@ -585,7 +582,10 @@
     var summaryText = (student.description && student.projectsOverview && student.description !== student.projectsOverview)
       ? escapeHtml(student.description)
       : '';
-    var linkedin = student.linkedin ? escapeHtml(student.linkedin) : '';
+    var safeLinkedIn = (student.linkedin && typeof window.safeUrl === 'function')
+      ? window.safeUrl(student.linkedin, false)
+      : '';
+    var linkedin = safeLinkedIn ? escapeHtml(safeLinkedIn) : '';
     var detailHref = (isInsidePages ? '' : 'pages/') + 'student-detail.html?id=' + encodeURIComponent(student.id || student.name || '');
 
     var bodyHtml = [

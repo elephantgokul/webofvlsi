@@ -205,85 +205,88 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0" integrity="sha384-gnyZit14c5lnGcarmA166QQjjJXpucw25ogZXuwH3HxxY904zHkBqmxVpelsPorb" crossorigin="anonymous" defer></script>
 <script src="../js/supabase-config.js" defer></script>
 <script>
-document.addEventListener("DOMContentLoaded", function () { if (typeof AOS !== "undefined") AOS.init({duration:480,once:true,offset:60}); });
+document.addEventListener("DOMContentLoaded", function () {
+  if (typeof AOS !== "undefined") AOS.init({duration:480,once:true,offset:60});
+  var esc = window.escapeHtml;
 
-var catColors={exam:'#1652c4',academic:'#0b6e8c',placement:'#166444',event:'#8c4516',scholarship:'#6416c4',general:'#5b6478'};
-var catLabels={exam:'Examinations',academic:'Academic',placement:'Placements',event:'Events',scholarship:'Scholarships',general:'General'};
+  var catColors={exam:'#1652c4',academic:'#0b6e8c',placement:'#166444',event:'#8c4516',scholarship:'#6416c4',general:'#5b6478'};
+  var catLabels={exam:'Examinations',academic:'Academic',placement:'Placements',event:'Events',scholarship:'Scholarships',general:'General'};
 
-<!-- TODO(Gokul): Add verified department circulars here or connect an official notices data source when active notices are published. -->
-var notices=[];
+  <!-- TODO(Gokul): Add verified department circulars here or connect an official notices data source when active notices are published. -->
+  var notices=[];
 
-var filtered=notices;
+  var filtered=notices;
 
-function fmtDate(iso){
-  var d=new Date(iso);
-  return d.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
-}
-
-function isNewNotice(dateStr){
-  var diff=(new Date()-new Date(dateStr))/(1000*60*60*24);
-  return diff<=7;
-}
-
-function renderNotices(list){
-  var el=document.getElementById('notices-list');
-  var noRes=document.getElementById('no-results');
-  if(!notices.length){
-    noRes.style.display='none';
-    el.innerHTML='<div class="p-8 text-center"><p class="font-display font-semibold text-base mb-2" style="color:#0b1b33">No active notices published yet</p><p class="text-xs leading-relaxed mb-4" style="color:#5b6478">Department circulars and academic notices will appear here once issued by the VLSI department office. For urgent queries, contact <a href="mailto:hodvlsi@siet.ac.in" style="color:#1652c4;font-weight:600">hodvlsi@siet.ac.in</a>.</p><div class="flex flex-wrap justify-center gap-3"><a href="events.html" class="inline-flex items-center gap-1.5 text-xs font-semibold px-4 py-2.5 rounded-xl border" style="border-color:#e2e8f0;color:#1652c4">View Past Events</a><a href="calendar.html" class="inline-flex items-center gap-1.5 text-xs font-semibold px-4 py-2.5 rounded-xl border" style="border-color:#e2e8f0;color:#5b6478">Academic Calendar</a></div></div>';
-    document.getElementById('stat-total').textContent='0';
-    document.getElementById('stat-new').textContent='0';
-    return;
+  function fmtDate(iso){
+    var d=new Date(iso);
+    return d.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
   }
-  noRes.style.display=list.length?'none':'block';
-  if(!list.length){el.innerHTML='';return;}
-  el.innerHTML=list.map(function(n,i){
-    var cc=catColors[n.cat]||'#5b6478';
-    var cl=catLabels[n.cat]||n.cat;
-    var isNew=isNewNotice(n.date);
-    return [
-      '<div class="notice-item px-6 py-5 flex gap-4 items-start '+(i<list.length-1?'border-b':'')+'" style="border-color:#e2e8f0">',
-        '<div class="flex-shrink-0 mt-0.5">',
-          isNew?'<span class="new-badge inline-block w-2.5 h-2.5 rounded-full" style="background:#2fe6dd;box-shadow:0 0 0 3px rgba(47,230,221,.2)"></span>'
-              :'<span class="inline-block w-2.5 h-2.5 rounded-full" style="background:#e2e8f0"></span>',
-        '</div>',
-        '<div class="flex-1 min-w-0">',
-          '<div class="flex flex-wrap items-center gap-2 mb-1.5">',
-            isNew?'<span class="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full" style="background:#2fe6dd;color:#0b1b33">NEW</span>':'',
-            '<span class="text-[10px] font-mono px-2 py-0.5 rounded-full" style="background:'+cc+'20;color:'+cc+'">'+cl+'</span>',
-            '<span class="text-xs font-mono" style="color:#5b6478">'+fmtDate(n.date)+'</span>',
+
+  function isNewNotice(dateStr){
+    var diff=(new Date()-new Date(dateStr))/(1000*60*60*24);
+    return diff<=7;
+  }
+
+  function renderNotices(list){
+    var el=document.getElementById('notices-list');
+    var noRes=document.getElementById('no-results');
+    if(!notices.length){
+      noRes.style.display='none';
+      el.innerHTML='<div class="p-8 text-center"><p class="font-display font-semibold text-base mb-2" style="color:#0b1b33">No active notices published yet</p><p class="text-xs leading-relaxed mb-4" style="color:#5b6478">Department circulars and academic notices will appear here once issued by the VLSI department office. For urgent queries, contact <a href="mailto:hodvlsi@siet.ac.in" style="color:#1652c4;font-weight:600">hodvlsi@siet.ac.in</a>.</p><div class="flex flex-wrap justify-center gap-3"><a href="events.html" class="inline-flex items-center gap-1.5 text-xs font-semibold px-4 py-2.5 rounded-xl border" style="border-color:#e2e8f0;color:#1652c4">View Past Events</a><a href="calendar.html" class="inline-flex items-center gap-1.5 text-xs font-semibold px-4 py-2.5 rounded-xl border" style="border-color:#e2e8f0;color:#5b6478">Academic Calendar</a></div></div>';
+      document.getElementById('stat-total').textContent='0';
+      document.getElementById('stat-new').textContent='0';
+      return;
+    }
+    noRes.style.display=list.length?'none':'block';
+    if(!list.length){el.replaceChildren();return;}
+    el.innerHTML=list.map(function(n,i){
+      var cc=esc(catColors[n.cat]||'#5b6478');
+      var cl=esc(catLabels[n.cat]||n.cat);
+      var isNew=isNewNotice(n.date);
+      return [
+        '<div class="notice-item px-6 py-5 flex gap-4 items-start '+(i<list.length-1?'border-b':'')+'" style="border-color:#e2e8f0">',
+          '<div class="flex-shrink-0 mt-0.5">',
+            isNew?'<span class="new-badge inline-block w-2.5 h-2.5 rounded-full" style="background:#2fe6dd;box-shadow:0 0 0 3px rgba(47,230,221,.2)"></span>'
+                :'<span class="inline-block w-2.5 h-2.5 rounded-full" style="background:#e2e8f0"></span>',
           '</div>',
-          '<h2 class="font-display font-semibold text-sm leading-snug mb-1.5" style="color:#0b1b33">'+n.title+'</h2>',
-          '<p class="text-xs leading-relaxed" style="color:#5b6478">'+n.body+'</p>',
-          n.attach?'<a href="resources.html" class="mt-2 inline-flex items-center gap-1.5 text-xs font-semibold" style="color:#1652c4"><i class="fa-solid fa-paperclip text-[10px]"></i>View Attachment</a>':'',
-        '</div>',
-      '</div>'
-    ].join('');
-  }).join('');
+          '<div class="flex-1 min-w-0">',
+            '<div class="flex flex-wrap items-center gap-2 mb-1.5">',
+              isNew?'<span class="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full" style="background:#2fe6dd;color:#0b1b33">NEW</span>':'',
+              '<span class="text-[10px] font-mono px-2 py-0.5 rounded-full" style="background:'+cc+'20;color:'+cc+'">'+cl+'</span>',
+              '<span class="text-xs font-mono" style="color:#5b6478">'+esc(fmtDate(n.date))+'</span>',
+            '</div>',
+            '<h2 class="font-display font-semibold text-sm leading-snug mb-1.5" style="color:#0b1b33">'+esc(n.title)+'</h2>',
+            '<p class="text-xs leading-relaxed" style="color:#5b6478">'+esc(n.body)+'</p>',
+            n.attach?'<a href="resources.html" class="mt-2 inline-flex items-center gap-1.5 text-xs font-semibold" style="color:#1652c4"><i class="fa-solid fa-paperclip text-[10px]"></i>View Attachment</a>':'',
+          '</div>',
+        '</div>'
+      ].join('');
+    }).join('');
 
-  document.getElementById('stat-total').textContent=notices.length;
-  document.getElementById('stat-new').textContent=notices.filter(function(n){return isNewNotice(n.date);}).length;
-}
-renderNotices(notices);
+    document.getElementById('stat-total').textContent=notices.length;
+    document.getElementById('stat-new').textContent=notices.filter(function(n){return isNewNotice(n.date);}).length;
+  }
+  renderNotices(notices);
 
-// Category filter
-document.querySelectorAll('.cat-btn').forEach(function(btn){
-  btn.addEventListener('click',function(){
-    document.querySelectorAll('.cat-btn').forEach(function(b){
-      b.classList.remove('active'); b.style.background=''; b.style.borderColor='#e2e8f0'; b.style.color='#5b6478';
+  // Category filter
+  document.querySelectorAll('.cat-btn').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      document.querySelectorAll('.cat-btn').forEach(function(b){
+        b.classList.remove('active'); b.style.background=''; b.style.borderColor='#e2e8f0'; b.style.color='#5b6478';
+      });
+      btn.classList.add('active'); btn.style.background='#1652c4'; btn.style.borderColor='#1652c4'; btn.style.color='#fff';
+      var cat=btn.dataset.cat;
+      filtered=cat==='all'?notices:notices.filter(function(n){return n.cat===cat;});
+      renderNotices(filtered);
     });
-    btn.classList.add('active'); btn.style.background='#1652c4'; btn.style.borderColor='#1652c4'; btn.style.color='#fff';
-    var cat=btn.dataset.cat;
-    filtered=cat==='all'?notices:notices.filter(function(n){return n.cat===cat;});
-    renderNotices(filtered);
   });
-});
 
-// Search
-document.getElementById('notice-search').addEventListener('input',function(){
-  var q=this.value.toLowerCase();
-  var base=filtered.length?filtered:notices;
-  renderNotices(q?base.filter(function(n){return (n.title+n.body).toLowerCase().includes(q);}):filtered);
+  // Search
+  document.getElementById('notice-search').addEventListener('input',function(){
+    var q=this.value.toLowerCase();
+    var base=filtered.length?filtered:notices;
+    renderNotices(q?base.filter(function(n){return (n.title+n.body).toLowerCase().includes(q);}):filtered);
+  });
 });
 </script>
 </body>

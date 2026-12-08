@@ -1004,10 +1004,33 @@ document.addEventListener('DOMContentLoaded', function () {
             var descElem = card.querySelector('p.text-xs.leading-relaxed');
             var footerElem = card.querySelector('.px-6.pb-5');
 
+            function serializeSafeInlineHtml(node) {
+                var out = '';
+                node.childNodes.forEach(function (child) {
+                    if (child.nodeType === 3) {
+                        out += window.escapeHtml(child.nodeValue);
+                    } else if (child.nodeType === 1) {
+                        var tag = child.tagName.toLowerCase();
+                        if (tag === 'span' && child.classList.contains('view-details-hint')) return;
+                        if (tag === 'strong' || tag === 'b' || tag === 'em') {
+                            out += '<' + tag + '>' + serializeSafeInlineHtml(child) + '</' + tag + '>';
+                        } else if (tag === 'br') {
+                            out += '<br>';
+                        } else if (tag === 'p') {
+                            var cls = window.escapeHtml(child.className || '');
+                            out += '<p' + (cls ? ' class="' + cls + '"' : '') + '>' + serializeSafeInlineHtml(child) + '</p>';
+                        } else {
+                            out += serializeSafeInlineHtml(child);
+                        }
+                    }
+                });
+                return out;
+            }
+
             var customFullDesc = card.getAttribute('data-full-desc');
             var descHtml = customFullDesc
-              ? ('<div class="text-xs leading-relaxed text-slate-700 whitespace-pre-line">' + escapeHtml(customFullDesc) + '</div>')
-              : (descElem ? ('<div class="text-xs leading-relaxed text-slate-700 whitespace-pre-line">' + descElem.innerHTML + '</div>') : '');
+              ? ('<div class="text-xs leading-relaxed text-slate-700 whitespace-pre-line">' + window.escapeHtml(customFullDesc) + '</div>')
+              : (descElem ? ('<div class="text-xs leading-relaxed text-slate-700 whitespace-pre-line">' + serializeSafeInlineHtml(descElem) + '</div>') : '');
 
             var customGallery = card.getAttribute('data-gallery');
             var galleryArr = customGallery ? customGallery.split(',').map(function(s){ return s.trim(); }).filter(Boolean) : null;
@@ -1019,7 +1042,7 @@ document.addEventListener('DOMContentLoaded', function () {
             var achData = {
                 eventId: eventId,
                 renderMode: renderMode,
-                participantsLabel: footerTitleEl ? footerTitleEl.innerHTML : '',
+                participantsLabel: footerTitleEl ? footerTitleEl.textContent.trim() : '',
                 participantsSuffix: footerSuffix,
                 title: titleElem ? titleElem.textContent.trim() : 'Achievement Details',
                 category: catElem ? catElem.textContent.trim() : 'Department Achievement',
@@ -1027,7 +1050,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 image: imgElem ? imgElem.src : '',
                 gallery: galleryArr,
                 descriptionHtml: descHtml,
-                participantsHtml: (!eventId && footerElem) ? ('<div class="text-xs leading-relaxed text-slate-600">' + footerElem.innerHTML + '</div>') : ''
+                participantsHtml: (!eventId && footerElem) ? ('<div class="text-xs leading-relaxed text-slate-600">' + serializeSafeInlineHtml(footerElem) + '</div>') : ''
             };
 
             if (window.DeptModal) {

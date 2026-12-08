@@ -16,9 +16,7 @@
   }
 
   function escapeHtml(value) {
-    return (value == null ? '' : String(value)).replace(/[&<>"']/g, function (ch) {
-      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch];
-    });
+    return window.escapeHtml(value);
   }
 
   function normalizeRow(row) {
@@ -84,7 +82,9 @@
         cacheByEvent[id] = rows;
         return { data: rows, error: null };
       } catch (err) {
-        console.warn('[StudentAchievementsAPI] Failed to fetch "' + id + '":', err && err.message ? err.message : err);
+        if (typeof window.isExpectedOfflineError !== 'function' || !window.isExpectedOfflineError(err)) {
+          console.error('[StudentAchievementsAPI] Failed to fetch "' + id + '":', err && err.message ? err.message : err);
+        }
         return { data: [], error: err instanceof Error ? err : new Error(String(err)) };
       } finally {
         delete pendingByEvent[id];
@@ -156,7 +156,9 @@
 
       return { dataByEvent: result, error: null };
     } catch (err) {
-      console.warn('[StudentAchievementsAPI] Batch fetch failed:', err && err.message ? err.message : err);
+      if (typeof window.isExpectedOfflineError !== 'function' || !window.isExpectedOfflineError(err)) {
+        console.error('[StudentAchievementsAPI] Batch fetch failed:', err && err.message ? err.message : err);
+      }
       return { dataByEvent: result, error: err instanceof Error ? err : new Error(String(err)) };
     }
   }

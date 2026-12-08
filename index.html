@@ -652,11 +652,7 @@
   <!-- Homepage dynamic sections -->
   <script>
       (function () {
-        var esc = window.escapeHtml || function (v) {
-          return (v == null ? '' : String(v)).replace(/[&<>"']/g, function (c) {
-            return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
-          });
-        };
+        var esc = window.escapeHtml;
 
         var homepageFetchedEvents = [];
 
@@ -728,7 +724,9 @@
             }
             if (typeof AOS !== 'undefined') AOS.refreshHard();
           } catch (err) {
-            console.warn('[Homepage] Events load error:', err);
+            if (typeof window.isExpectedOfflineError !== 'function' || !window.isExpectedOfflineError(err)) {
+              console.error('[Homepage] Events load error:', err);
+            }
             renderHomepageEventsError(grid, typeof navigator !== 'undefined' && navigator.onLine === false);
           }
         }

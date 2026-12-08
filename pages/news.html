@@ -184,114 +184,113 @@
 <script src="../data/site-data.js" defer></script>
 <script src="../js/search.js" defer></script>
 <script>
-document.addEventListener("DOMContentLoaded", function () { if (typeof AOS !== "undefined") AOS.init({duration:480,once:true,offset:60}); });
+document.addEventListener("DOMContentLoaded", function () {
+  if (typeof AOS !== "undefined") AOS.init({duration:480,once:true,offset:60});
+  var esc = window.escapeHtml;
 
-var tagColors={Achievement:'#1652c4',Research:'#0b6e8c',Partnership:'#166444',Placements:'#6416c4',Awards:'#8c4516',Events:'#c41652'};
+  var tagColors={Achievement:'#1652c4',Research:'#0b6e8c',Partnership:'#166444',Placements:'#6416c4',Awards:'#8c4516',Events:'#c41652'};
+  var allNews = [];
+  var activeTag='all'; var searchQ='';
 
-var allNews = [];
-
-var activeTag='all'; var searchQ='';
-
-function fmtDate(iso){
-  return new Date(iso).toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'});
-}
-
-function render(){
-  var controls = document.getElementById('news-controls');
-  var emptyBox = document.getElementById('news-empty');
-  var emptyTitle = document.getElementById('news-empty-title');
-  var emptyDesc = document.getElementById('news-empty-desc');
-  var resetBtn = document.getElementById('news-reset-filters');
-  var featEl = document.getElementById('featured-news');
-  var gridEl = document.getElementById('news-grid');
-
-  if (!allNews.length) {
-    if (controls) controls.style.display = 'none';
-    if (featEl) featEl.innerHTML = '';
-    if (gridEl) gridEl.innerHTML = '';
-    if (emptyTitle) emptyTitle.textContent = 'No updates yet';
-    if (emptyDesc) emptyDesc.textContent = 'Department announcements, research milestones, and updates will appear here once published.';
-    if (resetBtn) resetBtn.style.display = 'none';
-    if (emptyBox) emptyBox.style.display = 'block';
-    return;
+  function fmtDate(iso){
+    return new Date(iso).toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'});
   }
 
-  if (controls) controls.style.display = 'flex';
-  var list=allNews.filter(function(n){
-    var tagOk=activeTag==='all'||n.tag===activeTag;
-    var qOk=!searchQ||(n.title+n.body).toLowerCase().includes(searchQ);
-    return tagOk&&qOk;
-  });
+  function render(){
+    var controls = document.getElementById('news-controls');
+    var emptyBox = document.getElementById('news-empty');
+    var emptyTitle = document.getElementById('news-empty-title');
+    var emptyDesc = document.getElementById('news-empty-desc');
+    var resetBtn = document.getElementById('news-reset-filters');
+    var featEl = document.getElementById('featured-news');
+    var gridEl = document.getElementById('news-grid');
 
-  if (!list.length) {
-    if (featEl) featEl.innerHTML = '';
-    if (gridEl) gridEl.innerHTML = '';
-    if (emptyTitle) emptyTitle.textContent = 'No matching updates';
-    if (emptyDesc) emptyDesc.textContent = 'Try clearing your search query or choosing All categories.';
-    if (resetBtn) resetBtn.style.display = 'inline-flex';
-    if (emptyBox) emptyBox.style.display = 'block';
-    return;
-  }
+    if (!allNews.length) {
+      if (controls) controls.style.display = 'none';
+      if (featEl) featEl.replaceChildren();
+      if (gridEl) gridEl.replaceChildren();
+      if (emptyTitle) emptyTitle.textContent = 'No updates yet';
+      if (emptyDesc) emptyDesc.textContent = 'Department announcements, research milestones, and updates will appear here once published.';
+      if (resetBtn) resetBtn.style.display = 'none';
+      if (emptyBox) emptyBox.style.display = 'block';
+      return;
+    }
 
-  if (emptyBox) emptyBox.style.display = 'none';
+    if (controls) controls.style.display = 'flex';
+    var list=allNews.filter(function(n){
+      var tagOk=activeTag==='all'||n.tag===activeTag;
+      var qOk=!searchQ||(n.title+n.body).toLowerCase().includes(searchQ);
+      return tagOk&&qOk;
+    });
 
-  // Featured (first item if no filter)
-  if(activeTag==='all'&&!searchQ&&list[0]&&list[0].featured){
-    var f=list[0]; var cc=tagColors[f.tag]||'#1652c4';
-    featEl.innerHTML=[
-      '<div class="news-card surface-card rounded-3xl overflow-hidden" data-aos="fade-up">',
-        '<div class="grid grid-cols-1 md:grid-cols-2">',
-          '<div class="h-52 md:h-auto flex items-center justify-center relative" style="background:linear-gradient(145deg,'+cc+'dd,'+cc+');min-height:200px">',
-            '<div aria-hidden="true" style="position:absolute;inset:0;opacity:.15"><svg width="100%" height="100%"><defs><pattern id="fn" width="50" height="50" patternUnits="userSpaceOnUse"><path d="M0 25H50M25 0V50" stroke="#93c5fd" stroke-width=".8" fill="none"/></pattern></defs><rect width="100%" height="100%" fill="url(#fn)"/></svg></div>',
-            '<i class="fa-solid fa-newspaper text-6xl relative z-10" style="color:rgba(255,255,255,.25)"></i>',
-          '</div>',
-          '<div class="p-8">',
-            '<div class="flex items-center gap-2 mb-3">',
-              '<span class="text-xs font-mono px-2.5 py-1 rounded-full text-white" style="background:'+cc+'">'+f.tag+'</span>',
-              '<span class="text-xs font-mono" style="color:#5b6478">'+fmtDate(f.date)+'</span>',
-              '<span class="text-xs font-mono px-2 py-0.5 rounded-full" style="background:#2fe6dd;color:#0b1b33">FEATURED</span>',
+    if (!list.length) {
+      if (featEl) featEl.replaceChildren();
+      if (gridEl) gridEl.replaceChildren();
+      if (emptyTitle) emptyTitle.textContent = 'No matching updates';
+      if (emptyDesc) emptyDesc.textContent = 'Try clearing your search query or choosing All categories.';
+      if (resetBtn) resetBtn.style.display = 'inline-flex';
+      if (emptyBox) emptyBox.style.display = 'block';
+      return;
+    }
+
+    if (emptyBox) emptyBox.style.display = 'none';
+
+    if(activeTag==='all'&&!searchQ&&list[0]&&list[0].featured){
+      var f=list[0]; var cc=esc(tagColors[f.tag]||'#1652c4');
+      featEl.innerHTML=[
+        '<div class="news-card surface-card rounded-3xl overflow-hidden" data-aos="fade-up">',
+          '<div class="grid grid-cols-1 md:grid-cols-2">',
+            '<div class="h-52 md:h-auto flex items-center justify-center relative" style="background:linear-gradient(145deg,'+cc+'dd,'+cc+');min-height:200px">',
+              '<div aria-hidden="true" style="position:absolute;inset:0;opacity:.15"><svg width="100%" height="100%"><defs><pattern id="fn" width="50" height="50" patternUnits="userSpaceOnUse"><path d="M0 25H50M25 0V50" stroke="#93c5fd" stroke-width=".8" fill="none"/></pattern></defs><rect width="100%" height="100%" fill="url(#fn)"/></svg></div>',
+              '<i class="fa-solid fa-newspaper text-6xl relative z-10" style="color:rgba(255,255,255,.25)"></i>',
             '</div>',
-            '<h2 class="font-display font-bold text-xl leading-snug mb-3" style="color:#0b1b33">'+f.title+'</h2>',
-            '<p class="text-sm leading-relaxed" style="color:#5b6478">'+f.body+'</p>',
+            '<div class="p-8">',
+              '<div class="flex items-center gap-2 mb-3">',
+                '<span class="text-xs font-mono px-2.5 py-1 rounded-full text-white" style="background:'+cc+'">'+esc(f.tag)+'</span>',
+                '<span class="text-xs font-mono" style="color:#5b6478">'+esc(fmtDate(f.date))+'</span>',
+                '<span class="text-xs font-mono px-2 py-0.5 rounded-full" style="background:#2fe6dd;color:#0b1b33">FEATURED</span>',
+              '</div>',
+              '<h2 class="font-display font-bold text-xl leading-snug mb-3" style="color:#0b1b33">'+esc(f.title)+'</h2>',
+              '<p class="text-sm leading-relaxed" style="color:#5b6478">'+esc(f.body)+'</p>',
+            '</div>',
           '</div>',
-        '</div>',
-      '</div>'
-    ].join('');
-    list=list.slice(1);
-  } else { featEl.innerHTML=''; }
+        '</div>'
+      ].join('');
+      list=list.slice(1);
+    } else { featEl.replaceChildren(); }
 
-  // Grid
-  gridEl.innerHTML=list.map(function(n,i){
-    var cc=tagColors[n.tag]||'#1652c4';
-    return [
-      '<article class="news-card surface-card rounded-2xl overflow-hidden" data-aos="fade-up" data-aos-delay="'+(i%3*70)+'">',
-        '<div class="h-28 flex items-center justify-center relative" style="background:linear-gradient(145deg,'+cc+'cc,'+cc+')">',
-          '<div aria-hidden="true" style="position:absolute;inset:0;opacity:.13"><svg width="100%" height="100%"><defs><pattern id="ng'+i+'" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M0 20H40M20 0V40" stroke="#93c5fd" stroke-width=".7" fill="none"/></pattern></defs><rect width="100%" height="100%" fill="url(#ng'+i+')"/></svg></div>',
-          '<i class="fa-solid fa-newspaper text-3xl relative z-10" style="color:rgba(255,255,255,.25)"></i>',
-        '</div>',
-        '<div class="p-5">',
-          '<div class="flex items-center gap-2 mb-2.5">',
-            '<span class="text-[10px] font-mono px-2 py-0.5 rounded-full text-white" style="background:'+cc+'">'+n.tag+'</span>',
-            '<span class="text-[10px] font-mono" style="color:#5b6478">'+fmtDate(n.date)+'</span>',
+    gridEl.innerHTML=list.map(function(n,i){
+      var cc=esc(tagColors[n.tag]||'#1652c4');
+      return [
+        '<article class="news-card surface-card rounded-2xl overflow-hidden" data-aos="fade-up" data-aos-delay="'+(i%3*70)+'">',
+          '<div class="h-28 flex items-center justify-center relative" style="background:linear-gradient(145deg,'+cc+'cc,'+cc+')">',
+            '<div aria-hidden="true" style="position:absolute;inset:0;opacity:.13"><svg width="100%" height="100%"><defs><pattern id="ng'+i+'" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M0 20H40M20 0V40" stroke="#93c5fd" stroke-width=".7" fill="none"/></pattern></defs><rect width="100%" height="100%" fill="url(#ng'+i+')"/></svg></div>',
+            '<i class="fa-solid fa-newspaper text-3xl relative z-10" style="color:rgba(255,255,255,.25)"></i>',
           '</div>',
-          '<h3 class="font-display font-semibold text-sm leading-snug mb-2" style="color:#0b1b33">'+n.title+'</h3>',
-          '<p class="text-xs leading-relaxed" style="color:#5b6478">'+n.body.substring(0,110)+'…</p>',
-        '</div>',
-      '</article>'
-    ].join('');
-  }).join('');
-}
-render();
+          '<div class="p-5">',
+            '<div class="flex items-center gap-2 mb-2.5">',
+              '<span class="text-[10px] font-mono px-2 py-0.5 rounded-full text-white" style="background:'+cc+'">'+esc(n.tag)+'</span>',
+              '<span class="text-[10px] font-mono" style="color:#5b6478">'+esc(fmtDate(n.date))+'</span>',
+            '</div>',
+            '<h3 class="font-display font-semibold text-sm leading-snug mb-2" style="color:#0b1b33">'+esc(n.title)+'</h3>',
+            '<p class="text-xs leading-relaxed" style="color:#5b6478">'+esc(String(n.body||'').substring(0,110))+'…</p>',
+          '</div>',
+        '</article>'
+      ].join('');
+    }).join('');
+  }
+  render();
 
-document.querySelectorAll('.tag-btn').forEach(function(btn){
-  btn.addEventListener('click',function(){
-    document.querySelectorAll('.tag-btn').forEach(function(b){b.classList.remove('active');b.style.background='';b.style.borderColor='#e2e8f0';b.style.color='#5b6478';});
-    btn.classList.add('active'); btn.style.background='#1652c4'; btn.style.borderColor='#1652c4'; btn.style.color='#fff';
-    activeTag=btn.dataset.tag; render();
+  document.querySelectorAll('.tag-btn').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      document.querySelectorAll('.tag-btn').forEach(function(b){b.classList.remove('active');b.style.background='';b.style.borderColor='#e2e8f0';b.style.color='#5b6478';});
+      btn.classList.add('active'); btn.style.background='#1652c4'; btn.style.borderColor='#1652c4'; btn.style.color='#fff';
+      activeTag=btn.dataset.tag; render();
+    });
   });
+  document.getElementById('news-search').addEventListener('input',function(){ searchQ=this.value.toLowerCase(); render(); });
+  document.getElementById('news-reset-filters')?.addEventListener('click',function(){ activeTag='all'; searchQ=''; var inp=document.getElementById('news-search'); if(inp) inp.value=''; document.querySelectorAll('.tag-btn').forEach(function(b,i){b.classList.toggle('active',i===0);b.style.background=i===0?'#1652c4':'';b.style.borderColor=i===0?'#1652c4':'#e2e8f0';b.style.color=i===0?'#fff':'#5b6478';}); render(); });
 });
-document.getElementById('news-search').addEventListener('input',function(){ searchQ=this.value.toLowerCase(); render(); });
-document.getElementById('news-reset-filters')?.addEventListener('click',function(){ activeTag='all'; searchQ=''; var inp=document.getElementById('news-search'); if(inp) inp.value=''; document.querySelectorAll('.tag-btn').forEach(function(b,i){b.classList.toggle('active',i===0);b.style.background=i===0?'#1652c4':'';b.style.borderColor=i===0?'#1652c4':'#e2e8f0';b.style.color=i===0?'#fff':'#5b6478';}); render(); });
 </script>
 </body>
 </html>

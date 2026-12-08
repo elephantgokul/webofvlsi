@@ -351,7 +351,7 @@ document.addEventListener('click', function(e) {
   // If user clicked an external registration link or explicit detail page link, don't open modal
   if (e.target.closest('a')) return;
 
-  var esc = window.escapeHtml || function(v) { return String(v == null ? '' : v); };
+  var esc = window.escapeHtml;
   var id = card.getAttribute('data-event-id');
   var ev = cachedPageEvents.find(function(item) { return String(item.id) === String(id); }) ||
     (window.EVENTS_DATA || []).find(function(item) { return String(item.id) === String(id); });

@@ -253,7 +253,7 @@ document.addEventListener("DOMContentLoaded", function () {
     return String(s || '').replace(/\s*\u2014\s*/g, ' - ');
   };
   var esc = function (s) {
-    return cleanText(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    return window.escapeHtml(cleanText(s));
   };
 
   var accents = {

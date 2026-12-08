@@ -1,13 +1,8 @@
 // js/faculty.js - Faculty Directory with Resilient Loading, Deduplication & Detail Modal
 
-function escapeHtml(value) {
-    return (value == null ? '' : String(value)).replace(/[&<>"']/g, function (c) {
-        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
-    });
-}
-
 // Shared reusable function to render a faculty card (used by faculty.html and achievements.html)
 function createFacultyCardElement(fac, index) {
+    var escapeHtml = window.escapeHtml;
     var isProf = fac.designation && fac.designation.toLowerCase().includes('head');
     var isAssoc = fac.designation && fac.designation.toLowerCase().includes('associate');
     var badgeBg = isProf ? '#1652c4' : (isAssoc ? '#7eb6ff' : '#2fe6a0');
@@ -177,7 +172,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         if (isRendering) return;
         isRendering = true;
 
-        grid.innerHTML = '';
+        grid.replaceChildren();
 
         const sorted = (typeof window.sortFacultyList === 'function')
             ? window.sortFacultyList(list)

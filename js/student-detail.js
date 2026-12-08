@@ -248,9 +248,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
 
     function escapeHtml(value) {
-    return (value == null ? '' : String(value)).replace(/[&<>"']/g, function (character) {
-        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[character];
-    });
+        return window.escapeHtml(value);
     }
 
     function renderProjectScoring(student) {
@@ -297,7 +295,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             if (counts.ncc) items.push('NCC (+5)');
             achievementSummary = `
                 <div class="flex items-center justify-between text-xs" style="padding:0.5rem 0;color:var(--clr-text-secondary)">
-                    <span><i class="fa-solid fa-trophy mr-1" style="color:#d97706"></i> Achievement Points: ${items.join(', ')}</span>
+                    <span><i class="fa-solid fa-trophy mr-1" style="color:#d97706"></i> Achievement Points: ${items.map(escapeHtml).join(', ')}</span>
                     <span class="font-mono font-semibold" style="color:var(--clr-accent)">+${scoring.achievementPoints}</span>
                 </div>
             `;

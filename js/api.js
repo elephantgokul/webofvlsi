@@ -64,7 +64,9 @@ async function fetchDepartmentData() {
             };
             storeDepartmentCache(cacheKey, data);
         } catch (e) {
-            console.warn("Supabase fetch failed, using fallback:", e);
+            if (typeof window.isExpectedOfflineError !== 'function' || !window.isExpectedOfflineError(e)) {
+                console.error('[API] Unexpected Supabase error:', e);
+            }
         }
     }
 

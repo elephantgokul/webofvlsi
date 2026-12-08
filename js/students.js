@@ -64,10 +64,15 @@ document.addEventListener('DOMContentLoaded', async () => {
             ? 'Student profiles will be added soon.'
             : 'No students found matching your criteria.';
         const icon = isNoPhotosAtAll ? 'fa-users' : 'fa-user-slash';
-        grid.innerHTML = `<div class="col-span-full text-center py-16">
-            <i class="fa-solid ${icon} text-4xl text-gray-300 mb-3"></i>
-            <p class="text-gray-500 font-medium">${message}</p>
-        </div>`;
+        const wrap = document.createElement('div');
+        wrap.className = 'col-span-full text-center py-16';
+        const iconEl = document.createElement('i');
+        iconEl.className = 'fa-solid ' + icon + ' text-4xl text-gray-300 mb-3';
+        const msgEl = document.createElement('p');
+        msgEl.className = 'text-gray-500 font-medium';
+        msgEl.textContent = message;
+        wrap.append(iconEl, msgEl);
+        grid.replaceChildren(wrap);
     }
 
     function updateVisibleCount() {
@@ -116,7 +121,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     function renderCardView(students) {
         grid.className = 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6';
-        grid.innerHTML = '';
+        grid.replaceChildren();
 
         const yearColors = {
             'IV': { bg: 'linear-gradient(135deg,#1652c4,#2fe6dd)', badge: '#1652c4', text: '#fff' },
@@ -412,9 +417,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
 
     function escapeHtml(value) {
-    return (value == null ? '' : String(value)).replace(/[&<>"']/g, function (character) {
-        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[character];
-    });
+        return window.escapeHtml(value);
     }
 
     function generateSkeletons(count) {
