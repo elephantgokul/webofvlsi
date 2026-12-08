@@ -202,6 +202,38 @@ function getStudentYearToken(year) {
     return "UNKNOWN";
 }
 
+function isValidStudentPhotoValue(val) {
+    if (typeof val !== 'string') return false;
+    const trimmed = val.trim();
+    if (!trimmed) return false;
+    const lower = trimmed.toLowerCase();
+    if (lower === 'null' || lower === 'undefined' || lower === 'none' || lower === 'n/a' || lower === '-') {
+        return false;
+    }
+    if (/(?:^|\/)(?:default[-_]?avatar|placeholder|no[-_]?photo|avatar[-_]?placeholder|blank|empty|unknown)\.(?:png|jpe?g|webp|svg|gif)(?:\?|#|$)/i.test(lower)) {
+        return false;
+    }
+    if (lower.indexOf('department_logo') !== -1 || lower.indexOf('college_logo') !== -1) {
+        return false;
+    }
+    return true;
+}
+
+function hasRealStudentPhoto(student) {
+    if (!student || typeof student !== 'object') return false;
+    const candidates = [student.photoUrl, student.photo_url, student.image, student.photo, student.avatar];
+    for (let i = 0; i < candidates.length; i++) {
+        if (isValidStudentPhotoValue(candidates[i])) {
+            return true;
+        }
+    }
+    return false;
+}
+
+if (typeof window !== 'undefined') {
+    window.hasRealStudentPhoto = hasRealStudentPhoto;
+}
+
 
 /**
  * Helper to resolve asset paths for images (supporting both Supabase & local assets)

@@ -6,7 +6,10 @@ document.addEventListener('DOMContentLoaded', async () => {
     const studentId = params.get('id');
 
     if (!studentId) {
-        root.innerHTML = '<div class="surface-card rounded-2xl p-8 text-center text-red-500">Student ID is required in URL.</div>';
+        root.innerHTML = `<div class="surface-card rounded-2xl p-8 text-center">
+            <p class="text-red-500 font-medium mb-4">Student ID is missing from the link.</p>
+            <a href="students.html" class="btn-primary inline-flex items-center gap-2 text-sm font-semibold text-white rounded-xl px-5 py-2.5"><i class="fa-solid fa-arrow-left text-xs"></i> Back to Students</a>
+        </div>`;
         return;
     }
 
@@ -26,7 +29,27 @@ document.addEventListener('DOMContentLoaded', async () => {
             .some(value => String(value).trim().toLowerCase() === qId));
 
         if (!student) {
-            root.innerHTML = '<div class="surface-card rounded-2xl p-8 text-center text-gray-500">Student not found.</div>';
+            root.innerHTML = `<div class="surface-card rounded-2xl p-8 text-center">
+                <p class="text-gray-600 font-medium mb-4">Student profile not found.</p>
+                <a href="students.html" class="btn-primary inline-flex items-center gap-2 text-sm font-semibold text-white rounded-xl px-5 py-2.5"><i class="fa-solid fa-arrow-left text-xs"></i> Back to Students</a>
+            </div>`;
+            return;
+        }
+
+        const onlyWithPhoto = typeof window.SHOW_ONLY_STUDENTS_WITH_PHOTO === 'boolean'
+            ? window.SHOW_ONLY_STUDENTS_WITH_PHOTO
+            : true;
+        const hasPhoto = typeof window.hasRealStudentPhoto === 'function'
+            ? window.hasRealStudentPhoto(student)
+            : Boolean((student.photoUrl || student.image || '').trim());
+
+        if (onlyWithPhoto && !hasPhoto) {
+            root.innerHTML = `<div class="surface-card rounded-2xl p-8 text-center">
+                <i class="fa-solid fa-user-clock text-3xl mb-3" style="color:#1652c4"></i>
+                <h2 class="font-display font-semibold text-lg mb-2" style="color:#0b1b33">Profile not yet displayed</h2>
+                <p class="text-sm mb-5" style="color:#5b6478">This student's profile is not currently displayed in the public directory because a profile photo has not been added yet.</p>
+                <a href="students.html" class="btn-primary inline-flex items-center gap-2 text-sm font-semibold text-white rounded-xl px-5 py-2.5"><i class="fa-solid fa-arrow-left text-xs"></i> Back to Students</a>
+            </div>`;
             return;
         }
 

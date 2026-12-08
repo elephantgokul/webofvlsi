@@ -1,8 +1,31 @@
+const SHOW_ONLY_STUDENTS_WITH_PHOTO = true;
+
+function hasRealPhoto(student) {
+    if (typeof window !== 'undefined' && typeof window.hasRealStudentPhoto === 'function') {
+        return window.hasRealStudentPhoto(student);
+    }
+    if (!student || typeof student !== 'object') return false;
+    const raw = student.photoUrl || student.photo_url || student.image || student.photo || student.avatar;
+    if (typeof raw !== 'string') return false;
+    const trimmed = raw.trim();
+    if (!trimmed) return false;
+    const lower = trimmed.toLowerCase();
+    if (lower === 'null' || lower === 'undefined' || lower === 'none' || lower === 'n/a') return false;
+    if (/(?:^|\/)(?:default[-_]?avatar|placeholder|no[-_]?photo|avatar[-_]?placeholder|blank|empty|unknown)\.(?:png|jpe?g|webp|svg|gif)(?:\?|#|$)/i.test(lower)) return false;
+    return true;
+}
+
+if (typeof window !== 'undefined') {
+    window.SHOW_ONLY_STUDENTS_WITH_PHOTO = SHOW_ONLY_STUDENTS_WITH_PHOTO;
+    window.hasRealPhoto = hasRealPhoto;
+}
+
 document.addEventListener('DOMContentLoaded', async () => {
     const grid = document.getElementById('students-grid');
     if (!grid) return;
 
     let allStudents = [];
+    const brokenPhotoKeys = new Set();
     let currentFilter = 'ALL';
     let currentSearch = '';
     let currentView = 'card'; // 'card' or 'table'
@@ -12,7 +35,10 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     try {
         const data = await fetchDepartmentData();
-        allStudents = (data.students || []).map(normalizeStudent);
+        const normalizedStudents = (data.students || []).map(normalizeStudent);
+        allStudents = SHOW_ONLY_STUDENTS_WITH_PHOTO
+            ? normalizedStudents.filter(hasRealPhoto)
+            : normalizedStudents;
         render();
         setupFilters();
         setupSearch();
@@ -25,9 +51,36 @@ document.addEventListener('DOMContentLoaded', async () => {
         </div>`;
     }
 
+    function getActiveStudentsPool() {
+        if (!SHOW_ONLY_STUDENTS_WITH_PHOTO) return allStudents;
+        return allStudents.filter(s => !brokenPhotoKeys.has(getStudentIdentifier(s).toLowerCase()));
+    }
+
+    function showEmptyMessage(isNoPhotosAtAll) {
+        grid.className = 'grid grid-cols-1';
+        const message = isNoPhotosAtAll
+            ? 'Student profiles will be added soon.'
+            : 'No students found matching your criteria.';
+        const icon = isNoPhotosAtAll ? 'fa-users' : 'fa-user-slash';
+        grid.innerHTML = `<div class="col-span-full text-center py-16">
+            <i class="fa-solid ${icon} text-4xl text-gray-300 mb-3"></i>
+            <p class="text-gray-500 font-medium">${message}</p>
+        </div>`;
+    }
+
+    function updateVisibleCount() {
+        const countBadge = document.getElementById('student-count');
+        if (!countBadge) return;
+        const visibleCount = currentView === 'card'
+            ? grid.querySelectorAll('.student-item').length
+            : grid.querySelectorAll('tbody tr').length;
+        countBadge.textContent = `Showing ${visibleCount} student${visibleCount === 1 ? '' : 's'}`;
+    }
+
     function render() {
-        const filtered = allStudents.filter(student => {
-            const matchesFilter = currentFilter === 'ALL' || student.yearToken === currentFilter;
+        const pool = getActiveStudentsPool();
+        const filtered = pool.filter(student => {
+            const matchesFilter = String(currentFilter).toUpperCase() === 'ALL' || student.yearToken === currentFilter;
             const q = currentSearch.toLowerCase().trim();
             const matchesSearch = !q ||
                 (student.name && student.name.toLowerCase().includes(q)) ||
@@ -39,17 +92,15 @@ document.addEventListener('DOMContentLoaded', async () => {
             return matchesFilter && matchesSearch;
         });
 
-        // Update count badge
-        const countBadge = document.getElementById('student-count');
-        if (countBadge) {
-            countBadge.textContent = `${filtered.length} Student${filtered.length === 1 ? '' : 's'}`;
+        if (pool.length === 0) {
+            showEmptyMessage(true);
+            updateVisibleCount();
+            return;
         }
 
         if (filtered.length === 0) {
-            grid.innerHTML = `<div class="col-span-full text-center py-16">
-                <i class="fa-solid fa-user-slash text-4xl text-gray-300 mb-3"></i>
-                <p class="text-gray-500 font-medium">No students found matching your criteria.</p>
-            </div>`;
+            showEmptyMessage(false);
+            updateVisibleCount();
             return;
         }
 
@@ -58,6 +109,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         } else {
             renderTableView(filtered);
         }
+        updateVisibleCount();
     }
 
     function renderCardView(students) {
@@ -111,9 +163,10 @@ document.addEventListener('DOMContentLoaded', async () => {
                 ? getLocalAssetFallback(fallbackPhoto, 'students')
                 : resolveAssetPath(fallbackPhoto);
 
+            const fallbackPlaceholderHtml = SHOW_ONLY_STUDENTS_WITH_PHOTO ? '' : photoFallback;
             const photoHtml = photoSrc
-                ? `<div class="relative w-16 h-16 rounded-full">${photoFallback}<img src="${escapeHtml(photoSrc)}" alt="${escapeHtml(student.name)}" loading="lazy" decoding="async" class="absolute inset-0 w-16 h-16 rounded-full object-cover shadow-lg border-2 border-white bg-white" data-fallback="${escapeHtml(localFallback)}" onerror="if(this.dataset.fallback && !this.dataset.tried && this.src !== this.dataset.fallback){ this.dataset.tried='1'; this.src = this.dataset.fallback; } else { this.style.display='none'; }"></div>`
-                : photoFallback;
+                ? `<div class="relative w-16 h-16 rounded-full">${fallbackPlaceholderHtml}<img data-src="${escapeHtml(photoSrc)}" alt="${escapeHtml(student.name)}" loading="lazy" decoding="async" class="student-photo-img absolute inset-0 w-16 h-16 rounded-full object-cover shadow-lg border-2 border-white bg-white" data-fallback="${escapeHtml(localFallback)}"></div>`
+                : fallbackPlaceholderHtml;
 
             // Compute points if scoring.js is loaded
             let pointsBadgeHtml = '';
@@ -177,6 +230,29 @@ document.addEventListener('DOMContentLoaded', async () => {
                     triggerStudentModal(e);
                 }
             });
+
+            const imgEl = card.querySelector('.student-photo-img');
+            if (imgEl) {
+                imgEl.addEventListener('error', function () {
+                    const fb = this.dataset.fallback;
+                    if (fb && !this.dataset.tried && this.src !== fb) {
+                        this.dataset.tried = '1';
+                        this.src = fb;
+                        return;
+                    }
+                    if (SHOW_ONLY_STUDENTS_WITH_PHOTO) {
+                        brokenPhotoKeys.add(getStudentIdentifier(student).toLowerCase());
+                        if (card.parentNode) card.remove();
+                        if (grid.querySelectorAll('.student-item').length === 0) {
+                            showEmptyMessage(getActiveStudentsPool().length === 0);
+                        }
+                        updateVisibleCount();
+                    } else {
+                        this.style.display = 'none';
+                    }
+                });
+                imgEl.src = imgEl.dataset.src || '';
+            }
 
             fragment.appendChild(card);
         });

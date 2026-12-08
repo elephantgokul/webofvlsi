@@ -99,12 +99,12 @@
         </div>
 
         <!-- Search + View Toggle -->
-        <div class="flex items-center gap-3 w-full lg:w-auto">
+        <div class="flex flex-wrap items-center gap-3 w-full lg:w-auto">
           <div class="search-wrapper flex-1 lg:w-64">
             <i class="fa-solid fa-search search-icon"></i>
             <input type="text" id="student-search" aria-label="Search students by name, year, or project" placeholder="Search students by name, year, or project..." class="search-input" autocomplete="off">
           </div>
-          <span id="student-count" class="text-xs font-mono px-3 py-1.5 rounded-lg hidden sm:inline-flex" style="background:#f0f4ff;color:#1652c4;white-space:nowrap"></span>
+          <span id="student-count" class="text-xs font-mono px-3 py-1.5 rounded-lg inline-flex" style="background:#f0f4ff;color:#1652c4;white-space:nowrap"></span>
           <div class="view-toggle">
             <button id="view-card" class="view-toggle-btn active" title="Card View"><i class="fa-solid fa-grip"></i> Cards</button>
             <button id="view-table" class="view-toggle-btn" title="Table View"><i class="fa-solid fa-table-list"></i> Table</button>
