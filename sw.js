@@ -2,7 +2,7 @@
    SERVICE WORKER (sw.js) - Lightweight offline support & cache
    ========================================================================= */
 
-var CACHE_NAME = 'vlsi-v41';
+var CACHE_NAME = 'vlsi-v42';
 
 var PRECACHE_ASSETS = [
   './offline.html',
@@ -80,7 +80,6 @@ var PRECACHE_ASSETS = [
   './js/student-detail.js',
   './js/students.js',
   './js/supabase-config.js',
-  './js/supabaseClient.js',
   './data/events-conducted.js',
   './data/events-data.js',
   './data/fallback-data.js',
