@@ -1014,6 +1014,8 @@ document.addEventListener('DOMContentLoaded', function () {
                         if (tag === 'span' && child.classList.contains('view-details-hint')) return;
                         if (tag === 'strong' || tag === 'b' || tag === 'em') {
                             out += '<' + tag + '>' + serializeSafeInlineHtml(child) + '</' + tag + '>';
+                        } else if (tag === 'i' && /^fa-(?:solid|regular|brands)\s+[a-z0-9\s.:_-]+$/i.test(child.className || '')) {
+                            out += '<i class="' + window.escapeHtml(child.className) + '" aria-hidden="true"></i>';
                         } else if (tag === 'br') {
                             out += '<br>';
                         } else if (tag === 'p') {

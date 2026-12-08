@@ -652,7 +652,9 @@
   <!-- Homepage dynamic sections -->
   <script>
       (function () {
-        var esc = window.escapeHtml;
+        function esc(v) {
+          return window.escapeHtml(v);
+        }
 
         var homepageFetchedEvents = [];
 

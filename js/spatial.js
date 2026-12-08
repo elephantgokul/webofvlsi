@@ -1,4 +1,13 @@
 // spatial.js - Spatial UI Interactive Logic (Performance Optimized)
+// Fallback guard if main.js failed to load before interactive renderers run
+if (typeof window !== 'undefined' && typeof window.escapeHtml !== 'function') {
+    window.escapeHtml = function (value) {
+        var el = document.createElement('div');
+        el.textContent = value == null ? '' : String(value);
+        return el.innerHTML.replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    };
+}
+
 document.addEventListener('DOMContentLoaded', () => {
     // 1. Add ambient background (clean hardware-accelerated gradient)
     if (!document.querySelector('.ambient-bg')) {
