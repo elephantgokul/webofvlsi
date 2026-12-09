@@ -7,6 +7,7 @@
 
   var modalId = 'dept-unified-modal';
   var lastFocusedElement = null;
+  var modalTrap = null;
 
   function escapeHtml(str) {
     return window.escapeHtml(str);
@@ -59,29 +60,40 @@
       }
     });
 
-    // Keyboard support: Escape & Focus trapping
-    dialog.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape') {
-        e.preventDefault();
-        closeModal();
-        return;
-      }
+    modalTrap = (window.FocusTrap && typeof window.FocusTrap.create === 'function')
+      ? window.FocusTrap.create(dialog, { onEscape: closeModal })
+      : null;
 
-      if (e.key === 'Tab') {
-        var focusable = dialog.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])');
-        if (!focusable.length) return;
-        var first = focusable[0];
-        var last = focusable[focusable.length - 1];
-
-        if (e.shiftKey && document.activeElement === first) {
-          e.preventDefault();
-          last.focus();
-        } else if (!e.shiftKey && document.activeElement === last) {
-          e.preventDefault();
-          first.focus();
-        }
-      }
+    dialog.addEventListener('cancel', function (e) {
+      e.preventDefault();
+      closeModal();
     });
+
+    // Keyboard support: fallback only when shared FocusTrap is unavailable
+    if (!modalTrap) {
+      dialog.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          e.preventDefault();
+          closeModal();
+          return;
+        }
+
+        if (e.key === 'Tab') {
+          var focusable = dialog.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])');
+          if (!focusable.length) return;
+          var first = focusable[0];
+          var last = focusable[focusable.length - 1];
+
+          if (e.shiftKey && document.activeElement === first) {
+            e.preventDefault();
+            last.focus();
+          } else if (!e.shiftKey && document.activeElement === last) {
+            e.preventDefault();
+            first.focus();
+          }
+        }
+      });
+    }
 
     return dialog;
   }
@@ -132,9 +144,13 @@
       dialog.setAttribute('open', '');
     }
 
-    // Set focus inside modal
+    // Set focus inside modal and activate shared focus trap
     var closeBtn = dialog.querySelector('.dept-modal-close');
-    if (closeBtn) closeBtn.focus();
+    if (modalTrap) {
+      modalTrap.activate(closeBtn, lastFocusedElement);
+    } else if (closeBtn) {
+      closeBtn.focus();
+    }
   }
 
   function closeModal() {
@@ -147,8 +163,12 @@
     dialog.removeAttribute('open');
     document.body.classList.remove('dept-modal-open');
 
-    if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
+    if (modalTrap) {
+      modalTrap.deactivate();
+      lastFocusedElement = null;
+    } else if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
       try { lastFocusedElement.focus(); } catch (err) { }
+      lastFocusedElement = null;
     }
   }
 

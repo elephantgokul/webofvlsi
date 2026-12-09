@@ -164,7 +164,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
             const linkedinHref = getExternalHref(student.linkedin || student.linkedin_url || student.linkedinUrl, 'linkedin');
             const linkedinBtn = linkedinHref
-                ? `<a href="${escapeHtml(linkedinHref)}" target="_blank" rel="noopener" aria-label="LinkedIn Profile" title="LinkedIn Profile" class="w-8 h-8 rounded-lg flex items-center justify-center text-xs transition-all" style="background:#f0f4ff;color:#1652c4" onmouseover="this.style.background='#1652c4';this.style.color='#fff'" onmouseout="this.style.background='#f0f4ff';this.style.color='#1652c4'"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>`
+                ? `<a href="${escapeHtml(linkedinHref)}" target="_blank" rel="noopener" aria-label="LinkedIn Profile" title="LinkedIn Profile" class="relative z-10 w-8 h-8 rounded-lg flex items-center justify-center text-xs transition-all" style="background:#f0f4ff;color:#1652c4" onmouseover="this.style.background='#1652c4';this.style.color='#fff'" onmouseout="this.style.background='#f0f4ff';this.style.color='#1652c4'"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>`
                 : '';
 
             const localFallback = typeof getLocalAssetFallback === 'function'
@@ -189,12 +189,8 @@ document.addEventListener('DOMContentLoaded', async () => {
             }
 
             const card = document.createElement('article');
-            card.className = 'student-item student-card surface-card rounded-2xl overflow-hidden interactive-detail-card focus:outline-none focus:ring-2 focus:ring-blue-500 cursor-pointer';
+            card.className = 'student-item student-card surface-card rounded-2xl overflow-hidden relative interactive-detail-card';
             card.dataset.year = student.yearToken;
-            card.setAttribute('role', 'button');
-            card.setAttribute('tabindex', '0');
-            card.setAttribute('aria-haspopup', 'dialog');
-            card.setAttribute('aria-label', `View profile of ${student.name}`);
             card.setAttribute('data-aos', 'fade-up');
             card.setAttribute('data-aos-delay', (index % 4) * 60);
 
@@ -215,29 +211,23 @@ document.addEventListener('DOMContentLoaded', async () => {
                   ${pointsBadgeHtml}
                 </div>
                 <div class="flex items-center justify-between pt-3 mt-3" style="border-top:1px solid #e2e8f0">
-                  <span class="view-details-hint"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> View Profile</span>
+                  <button type="button" class="card-trigger-btn view-details-hint" aria-haspopup="dialog" aria-label="View profile of ${escapeHtml(student.name)}"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> View Profile</button>
                   <div class="flex gap-2">
                     ${linkedinBtn}
-                    <button type="button" aria-label="View details" title="View Details" class="w-8 h-8 rounded-lg flex items-center justify-center text-xs transition-all text-blue-600 bg-blue-50 hover:bg-blue-600 hover:text-white"><i class="fa-solid fa-eye" aria-hidden="true"></i></button>
+                    <span aria-hidden="true" class="w-8 h-8 rounded-lg flex items-center justify-center text-xs text-blue-600 bg-blue-50"><i class="fa-solid fa-eye" aria-hidden="true"></i></span>
                   </div>
                 </div>
               </div>
             `;
 
-            function triggerStudentModal(e) {
-                if (e && e.target && e.target.closest('a')) return;
-                if (window.DeptModal && typeof window.DeptModal.openStudent === 'function') {
-                    window.DeptModal.openStudent(student);
-                }
+            const triggerBtn = card.querySelector('.card-trigger-btn');
+            if (triggerBtn) {
+                triggerBtn.addEventListener('click', function () {
+                    if (window.DeptModal && typeof window.DeptModal.openStudent === 'function') {
+                        window.DeptModal.openStudent(student);
+                    }
+                });
             }
-
-            card.addEventListener('click', triggerStudentModal);
-            card.addEventListener('keydown', function (e) {
-                if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault();
-                    triggerStudentModal(e);
-                }
-            });
 
             const imgEl = card.querySelector('.student-photo-img');
             if (imgEl) {

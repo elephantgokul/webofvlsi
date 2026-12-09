@@ -97,7 +97,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
                 <!-- Profile Card (Clickable to detail modal) -->
                 <div class="lg:col-span-1" data-aos="fade-right">
-                    <div id="hod-main-card" class="hod-profile-card surface-card rounded-2xl p-6 text-center interactive-detail-card focus:outline-none focus:ring-2 focus:ring-blue-500 cursor-pointer" role="button" tabindex="0" aria-haspopup="dialog" aria-label="View full profile of ${escapeHtml(hod.name)}">
+                    <div id="hod-main-card" class="hod-profile-card surface-card rounded-2xl p-6 text-center relative interactive-detail-card cursor-pointer">
                         <div class="hod-photo-section">
                             ${photoHtml}
                         </div>
@@ -109,7 +109,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                             <div class="mt-6 pt-5 space-y-3 border-t border-slate-100">
                                 ${hod.contact ? `<div class="flex items-center justify-center gap-2 text-xs text-slate-600">
                                     <i class="fa-solid fa-envelope text-blue-600" aria-hidden="true"></i>
-                                    <a href="mailto:${escapeHtml(hod.contact)}" onclick="event.stopPropagation();" class="hover:underline text-blue-600">${escapeHtml(hod.contact)}</a>
+                                    <a href="mailto:${escapeHtml(hod.contact)}" class="relative z-10 hover:underline text-blue-600">${escapeHtml(hod.contact)}</a>
                                 </div>` : ''}
                                 ${hod.phone ? `<div class="flex items-center justify-center gap-2 text-xs text-slate-600">
                                     <i class="fa-solid fa-phone text-blue-600" aria-hidden="true"></i>
@@ -118,7 +118,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                             </div>
                             
                             <div class="mt-5 pt-3 border-t border-slate-100">
-                                <span class="view-details-hint"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> View Full Details</span>
+                                <button type="button" id="hod-view-details-btn" class="card-trigger-btn view-details-hint" aria-haspopup="dialog" aria-label="View full profile of ${escapeHtml(hod.name)}"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> View Full Details</button>
                             </div>
                         </div>
                     </div>
@@ -166,19 +166,11 @@ document.addEventListener('DOMContentLoaded', async () => {
             </div>
         `;
 
-        // Card modal activation
-        const hodCard = document.getElementById('hod-main-card');
-        if (hodCard) {
-            function triggerHodModal() {
+        const hodBtn = document.getElementById('hod-view-details-btn');
+        if (hodBtn) {
+            hodBtn.addEventListener('click', function () {
                 if (window.DeptModal && typeof window.DeptModal.openHOD === 'function') {
                     window.DeptModal.openHOD(hod);
-                }
-            }
-            hodCard.addEventListener('click', triggerHodModal);
-            hodCard.addEventListener('keydown', function (e) {
-                if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault();
-                    triggerHodModal();
                 }
             });
         }

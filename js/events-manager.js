@@ -340,7 +340,7 @@
     var regButton = '';
     var registrationHref = safeHttpUrl(ev.registration_url);
     if (ev.reg && registrationHref) {
-      regButton = '<a href="' + escapeHtml(registrationHref) + '" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-semibold text-white rounded-lg px-3 py-1.5 transition-all" style="background:' + c + '" onmouseover="this.style.opacity=\'.85\'" onmouseout="this.style.opacity=\'1\'"><i class="fa-solid fa-arrow-up-right-from-square text-[10px]" aria-hidden="true"></i>Register Now</a>';
+      regButton = '<a href="' + escapeHtml(registrationHref) + '" target="_blank" rel="noopener noreferrer" class="relative z-10 inline-flex items-center gap-1.5 text-xs font-semibold text-white rounded-lg px-3 py-1.5 transition-all" style="background:' + c + '" onmouseover="this.style.opacity=\'.85\'" onmouseout="this.style.opacity=\'1\'"><i class="fa-solid fa-arrow-up-right-from-square text-[10px]" aria-hidden="true"></i>Register Now</a>';
     } else if (ev.reg) {
       regButton = '<span class="inline-flex items-center gap-1.5 text-xs font-semibold text-white rounded-lg px-3 py-1.5" style="background:' + c + '"><i class="fa-solid fa-registered text-[10px]" aria-hidden="true"></i>Registration link unavailable</span>';
     } else {
@@ -390,11 +390,12 @@
     if (ev.id) {
       var inPagesDir = typeof window !== 'undefined' && window.location && /\/pages\//i.test(window.location.pathname || '');
       var detailHref = (inPagesDir ? 'event-detail.html' : 'pages/event-detail.html') + '?id=' + encodeURIComponent(ev.id);
-      detailsButton = '<a href="' + detailHref + '" class="text-xs font-semibold hover:underline inline-flex items-center gap-1 min-h-[44px] px-1" style="color:#1652c4">Details <i class="fa-solid fa-arrow-right text-[10px]" aria-hidden="true"></i></a>';
+      detailsButton = '<a href="' + detailHref + '" class="relative z-10 text-xs font-semibold hover:underline inline-flex items-center gap-1 min-h-[44px] px-1" style="color:#1652c4">Details <i class="fa-solid fa-arrow-right text-[10px]" aria-hidden="true"></i></a>';
     }
 
     return [
-      '<article class="ev-card surface-card rounded-2xl overflow-hidden flex flex-col justify-between border border-slate-100 shadow-sm interactive-detail-card cursor-pointer" data-event-id="' + escapeHtml(ev.id) + '" role="button" tabindex="0" aria-label="View details of ' + escapeHtml(stripEmDash(ev.title)) + '" data-aos="fade-up" data-aos-delay="' + ((index || 0) % 3 * 70) + '">',
+      '<article class="ev-card surface-card rounded-2xl overflow-hidden flex flex-col justify-between border border-slate-100 shadow-sm relative interactive-detail-card cursor-pointer" data-event-id="' + escapeHtml(ev.id) + '" data-aos="fade-up" data-aos-delay="' + ((index || 0) % 3 * 70) + '">',
+      '<button type="button" class="card-hitbox-btn" aria-haspopup="dialog" aria-label="View details of ' + escapeHtml(stripEmDash(ev.title)) + '"></button>',
       '<div class="flex items-stretch flex-1">',
       dateBoxHtml,
       '<div class="p-5 flex-1 min-w-0 flex flex-col justify-between">',

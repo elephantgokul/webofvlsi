@@ -29,17 +29,13 @@ function createFacultyCardElement(fac, index) {
     var specialization = fac.specialization || 'VLSI Design and Technology';
 
     var card = document.createElement('article');
-    card.className = 'faculty-item faculty-card surface-card rounded-2xl overflow-hidden interactive-detail-card focus:outline-none focus:ring-2 focus:ring-blue-500';
+    card.className = 'faculty-item faculty-card surface-card rounded-2xl overflow-hidden relative interactive-detail-card';
     card.dataset.spec = [fac.specialization, fac.designation].join(' ').toLowerCase();
-    card.setAttribute('role', 'button');
-    card.setAttribute('tabindex', '0');
-    card.setAttribute('aria-haspopup', 'dialog');
-    card.setAttribute('aria-label', `View profile of ${fac.name}`);
     card.setAttribute('data-aos', 'fade-up');
     card.setAttribute('data-aos-delay', String(((index || 0) % 4) * 60));
 
     var emailButton = (fac.email && String(fac.email).trim())
-      ? `<a href="mailto:${escapeHtml(fac.email.trim())}" onclick="event.stopPropagation();" aria-label="Email ${escapeHtml(fac.name)}" title="Email" class="w-8 h-8 rounded-lg flex items-center justify-center text-xs text-blue-600 bg-blue-50 hover:bg-blue-600 hover:text-white transition-all"><i class="fa-solid fa-envelope" aria-hidden="true"></i></a>`
+      ? `<a href="mailto:${escapeHtml(fac.email.trim())}" aria-label="Email ${escapeHtml(fac.name)}" title="Email" class="relative z-10 w-8 h-8 rounded-lg flex items-center justify-center text-xs text-blue-600 bg-blue-50 hover:bg-blue-600 hover:text-white transition-all"><i class="fa-solid fa-envelope" aria-hidden="true"></i></a>`
       : '';
 
     card.innerHTML = `
@@ -59,26 +55,22 @@ function createFacultyCardElement(fac, index) {
           </div>
         </div>
         <div class="pt-3 border-t border-slate-100 flex items-center justify-between">
-          <span class="view-details-hint"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> View Profile</span>
+          <button type="button" class="card-trigger-btn view-details-hint" aria-haspopup="dialog" aria-label="View profile of ${escapeHtml(fac.name)}"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> View Profile</button>
           ${emailButton}
         </div>
       </div>
     `;
 
-    // Click & keyboard activation for modal
     function triggerModal() {
         if (window.DeptModal && typeof window.DeptModal.openFaculty === 'function') {
             window.DeptModal.openFaculty(fac);
         }
     }
 
-    card.addEventListener('click', triggerModal);
-    card.addEventListener('keydown', function (e) {
-        if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
-            triggerModal();
-        }
-    });
+    var triggerBtn = card.querySelector('.card-trigger-btn');
+    if (triggerBtn) {
+        triggerBtn.addEventListener('click', triggerModal);
+    }
 
     return card;
 }

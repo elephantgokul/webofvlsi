@@ -209,14 +209,23 @@
     if (counter) counter.textContent = (currentIndex + 1) + ' / ' + visibleItems.length;
   }
 
+  var galleryTrap = (window.FocusTrap && typeof window.FocusTrap.create === 'function')
+    ? window.FocusTrap.create(dialog, { onEscape: closeLightbox })
+    : null;
+
   function openLightbox(item) {
-    returnFocus = document.activeElement;
     var index = visibleItems.indexOf(item);
     showItem(index < 0 ? 0 : index);
     dialog.classList.add('is-active');
     dialog.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
-    document.getElementById('lightbox-close').focus();
+    var closeBtn = document.getElementById('lightbox-close');
+    if (galleryTrap) {
+      galleryTrap.activate(closeBtn);
+    } else {
+      returnFocus = document.activeElement;
+      if (closeBtn) closeBtn.focus();
+    }
   }
 
   function closeLightbox() {
@@ -226,7 +235,12 @@
     dialog.classList.remove('is-active');
     dialog.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
-    if (returnFocus && typeof returnFocus.focus === 'function') returnFocus.focus();
+    if (galleryTrap) {
+      galleryTrap.deactivate();
+    } else if (returnFocus && typeof returnFocus.focus === 'function') {
+      returnFocus.focus();
+      returnFocus = null;
+    }
   }
 
   function bindControls() {

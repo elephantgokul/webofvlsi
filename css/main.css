@@ -859,11 +859,12 @@ body.menu-open {
   justify-content: center;
   opacity: 0;
   visibility: hidden;
-  transition: opacity 0.3s ease, visibility 0.3s ease;
+  transition: opacity 0.3s ease, visibility 0s linear 0.3s;
 }
 .lightbox-overlay.is-active {
   opacity: 1;
   visibility: visible;
+  transition: opacity 0.3s ease, visibility 0s;
 }
 .lightbox-content {
   max-width: min(90vw, calc(100vw - 8.5rem));
@@ -3377,6 +3378,80 @@ dialog.dept-modal::backdrop {
 .interactive-detail-card:hover .view-details-hint {
   opacity: 1;
   transform: translateX(2px);
+}
+
+/* Specificity (5,1,1) temporarily beats the global button:not(#id...) rules until Phase E cleanup */
+#main-content button.card-trigger-btn:not(#a):not(#b):not(#c):not(#d) {
+  background: transparent !important;
+  color: inherit !important;
+  border: none !important;
+  border-radius: 4px !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  font-weight: 600 !important;
+  transform: none !important;
+}
+#main-content button.card-trigger-btn.view-details-hint:not(#a):not(#b):not(#c):not(#d) {
+  color: #1652c4 !important;
+}
+body.light-page #main-content button.card-trigger-btn.view-details-hint:not(#a):not(#b):not(#c):not(#d) {
+  color: inherit !important;
+}
+#main-content button.card-trigger-btn:not(#a):not(#b):not(#c):not(#d):hover,
+#main-content button.card-trigger-btn:not(#a):not(#b):not(#c):not(#d):active {
+  background: transparent !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+#main-content .interactive-detail-card:hover button.card-trigger-btn.view-details-hint:not(#a):not(#b):not(#c):not(#d) {
+  opacity: 1 !important;
+  transform: none !important;
+}
+#main-content .interactive-detail-card:hover button.card-trigger-btn.view-details-hint:not(#a):not(#b):not(#c):not(#d) > i {
+  transform: translateX(2px);
+}
+#main-content button.card-trigger-btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+}
+#main-content button.card-trigger-btn:focus-visible,
+#main-content button.card-hitbox-btn:focus-visible {
+  outline: 2px solid #1652c4 !important;
+  outline-offset: 2px !important;
+}
+.interactive-detail-card:has(button.card-trigger-btn:focus-visible),
+.interactive-detail-card:has(button.card-hitbox-btn:focus-visible) {
+  outline: 2px solid #1652c4 !important;
+  outline-offset: 2px !important;
+}
+#main-content button.card-hitbox-btn:not(#a):not(#b):not(#c):not(#d) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  background: transparent !important;
+  color: transparent !important;
+  border: none !important;
+  border-radius: inherit !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  font-size: 0 !important;
+  cursor: pointer;
+  transform: none !important;
+}
+#main-content button.card-hitbox-btn:focus-visible {
+  outline-offset: -2px !important;
+}
+#main-content button.card-hitbox-btn:not(#a):not(#b):not(#c):not(#d):hover,
+#main-content button.card-hitbox-btn:not(#a):not(#b):not(#c):not(#d):active {
+  background: transparent !important;
+  box-shadow: none !important;
+  transform: none !important;
 }
 
 

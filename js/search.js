@@ -43,6 +43,7 @@ var FALLBACK_SITE_INDEX = [
   overlay.id  = "search-overlay";
   overlay.setAttribute("role","dialog");
   overlay.setAttribute("aria-modal","true");
+  overlay.setAttribute("aria-hidden","true");
   overlay.setAttribute("aria-label","Site search");
   overlay.innerHTML = [
     '<div id="search-bg"></div>',
@@ -79,8 +80,8 @@ var FALLBACK_SITE_INDEX = [
   /* Styles for overlay + button */
   var style = document.createElement("style");
   style.textContent = [
-    "#search-overlay{position:fixed;inset:0;z-index:500;display:flex;align-items:flex-start;justify-content:center;padding:5rem 1rem 1rem;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}",
-    "#search-overlay.is-open{opacity:1;visibility:visible}",
+    "#search-overlay{position:fixed;inset:0;z-index:500;display:flex;align-items:flex-start;justify-content:center;padding:5rem 1rem 1rem;opacity:0;visibility:hidden;transition:opacity .25s,visibility 0s linear .25s}",
+    "#search-overlay.is-open{opacity:1;visibility:visible;transition:opacity .25s,visibility 0s}",
     "#search-bg{position:absolute;inset:0;background:rgba(11,27,51,.7);backdrop-filter:blur(8px)}",
     "#search-box{position:relative;z-index:1;background:#fff;border-radius:1.25rem;width:100%;max-width:600px;max-height:70vh;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 40px 80px -20px rgba(11,27,51,.4)}",
     "#search-input{flex:1;border:none;outline:none;font-family:'Inter',sans-serif;font-size:.95rem;color:#0b1b33;background:transparent}",
@@ -102,9 +103,40 @@ var FALLBACK_SITE_INDEX = [
 
   var isOpen = false;
   var focusIdx = -1;
+  var returnFocus = null;
+  var searchTrap = (window.FocusTrap && typeof window.FocusTrap.create === "function")
+    ? window.FocusTrap.create(overlay, { onEscape: close })
+    : null;
 
-  function open(){ overlay.classList.add("is-open"); document.body.style.overflow="hidden"; isOpen=true; setTimeout(function(){ document.getElementById("search-input").focus(); },50); render(""); }
-  function close(){ overlay.classList.remove("is-open"); document.body.style.overflow=""; isOpen=false; document.getElementById("search-input").value=""; focusIdx=-1; }
+  function open(){
+    overlay.classList.add("is-open");
+    overlay.setAttribute("aria-hidden","false");
+    document.body.style.overflow="hidden";
+    isOpen=true;
+    var input = document.getElementById("search-input");
+    if(searchTrap){
+      searchTrap.activate(input);
+    }else{
+      returnFocus = document.activeElement;
+      if(input) input.focus();
+    }
+    render("");
+  }
+  function close(){
+    if(!isOpen) return;
+    overlay.classList.remove("is-open");
+    overlay.setAttribute("aria-hidden","true");
+    document.body.style.overflow="";
+    isOpen=false;
+    document.getElementById("search-input").value="";
+    focusIdx=-1;
+    if(searchTrap){
+      searchTrap.deactivate();
+    }else if(returnFocus && typeof returnFocus.focus === "function"){
+      returnFocus.focus();
+      returnFocus = null;
+    }
+  }
 
   function render(q){
     var res = document.getElementById("search-results");

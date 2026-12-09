@@ -28,8 +28,8 @@
     .lab-card { cursor:pointer; transition:transform .35s ease,box-shadow .35s ease,border-color .35s ease; }
     .lab-card:hover { transform:translateY(-6px); box-shadow:0 28px 52px -20px rgba(11,27,51,.22); border-color:rgba(22,82,196,.3); }
     /* Modal */
-    #lab-modal { position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:1.25rem;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s; }
-    #lab-modal.is-open { opacity:1;visibility:visible; }
+    #lab-modal { position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:1.25rem;opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s linear .3s; }
+    #lab-modal.is-open { opacity:1;visibility:visible;transition:opacity .3s,visibility 0s; }
     #lab-modal-backdrop { position:absolute;inset:0;background:rgba(11,27,51,.65);backdrop-filter:blur(6px); }
     #lab-modal-box { position:relative;z-index:1;background:#fff;border-radius:1.5rem;max-width:720px;width:100%;max-height:90vh;overflow-y:auto;box-shadow:0 40px 80px -24px rgba(11,27,51,.4); }
   </style>
@@ -122,7 +122,7 @@
 </main>
 
 <!-- LAB DETAIL MODAL -->
-<div id="lab-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+<div id="lab-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="modal-title">
   <div id="lab-modal-backdrop"></div>
   <div id="lab-modal-box">
     <!-- Hero band -->
@@ -132,7 +132,7 @@
         <p class="font-mono text-xs mb-2" style="color:rgba(255,255,255,.92)" id="modal-lab-no"></p>
         <h2 class="font-display font-bold text-xl text-white" id="modal-title"></h2>
       </div>
-      <button id="modal-close" class="absolute top-4 right-4 rounded-xl flex items-center justify-center transition-all" style="width:44px;height:44px;background:rgba(255,255,255,.18);color:#fff" onmouseover="this.style.background='rgba(255,255,255,.3)'" onmouseout="this.style.background='rgba(255,255,255,.15)'" aria-label="Close">
+      <button id="modal-close" class="absolute top-4 right-4 rounded-xl flex items-center justify-center transition-colors" style="width:44px;height:44px;background:rgba(255,255,255,.18);color:#fff" onmouseover="this.style.background='rgba(255,255,255,.3)'" onmouseout="this.style.background='rgba(255,255,255,.15)'" aria-label="Close">
         <i class="fa-solid fa-xmark" aria-hidden="true"></i>
       </button>
     </div>
@@ -174,7 +174,7 @@
         <a href="resources.html" class="btn-primary flex items-center gap-2 rounded-xl text-sm font-semibold text-white min-h-[44px]">
           <i class="fa-solid fa-book text-xs" aria-hidden="true"></i> Lab Manual
         </a>
-        <a href="gallery.html" class="flex items-center gap-2 rounded-xl text-sm font-semibold border transition-all min-h-[44px]" style="padding:.6rem 1.25rem;border-color:#e2e8f0;color:#5b6478" onmouseover="this.style.borderColor='#1652c4';this.style.color='#1652c4'" onmouseout="this.style.borderColor='#e2e8f0';this.style.color='#5b6478'">
+        <a href="gallery.html" class="flex items-center gap-2 rounded-xl text-sm font-semibold border transition-colors min-h-[44px]" style="padding:.6rem 1.25rem;border-color:#e2e8f0;color:#5b6478" onmouseover="this.style.borderColor='#1652c4';this.style.color='#1652c4'" onmouseout="this.style.borderColor='#e2e8f0';this.style.color='#5b6478'">
           <i class="fa-solid fa-images text-xs" aria-hidden="true"></i> Photo Gallery
         </a>
       </div>
@@ -305,6 +305,11 @@ document.addEventListener("DOMContentLoaded", function () {
   // Modal logic
   var modal = document.getElementById('lab-modal');
   var modalHero = document.getElementById('modal-hero');
+  var modalCloseBtn = document.getElementById('modal-close');
+  var labTrap = (window.FocusTrap && typeof window.FocusTrap.create === 'function')
+    ? window.FocusTrap.create(modal, { onEscape: closeModal })
+    : null;
+  var labReturnFocus = null;
 
   function openModal(idx){
     var lab = labsData[idx];
@@ -343,20 +348,37 @@ document.addEventListener("DOMContentLoaded", function () {
     }));
 
     modal.classList.add('is-open');
+    modal.setAttribute('aria-hidden', 'false');
     document.body.style.overflow='hidden';
+    if (labTrap) {
+      labTrap.activate(modalCloseBtn);
+    } else {
+      labReturnFocus = document.activeElement;
+      if (modalCloseBtn) modalCloseBtn.focus();
+    }
   }
   function closeModal(){
+    if (!modal.classList.contains('is-open')) return;
     modal.classList.remove('is-open');
+    modal.setAttribute('aria-hidden', 'true');
     document.body.style.overflow='';
+    if (labTrap) {
+      labTrap.deactivate();
+    } else if (labReturnFocus && typeof labReturnFocus.focus === 'function') {
+      labReturnFocus.focus();
+      labReturnFocus = null;
+    }
   }
 
   document.querySelectorAll('.lab-card').forEach(function(card){
     card.addEventListener('click', function(){ openModal(parseInt(this.dataset.index, 10)); });
-    card.addEventListener('keydown', function(e){ if(e.key==='Enter'||e.key===' ') openModal(parseInt(this.dataset.index, 10)); });
+    card.addEventListener('keydown', function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); openModal(parseInt(this.dataset.index, 10)); } });
   });
-  document.getElementById('modal-close').addEventListener('click', closeModal);
+  modalCloseBtn.addEventListener('click', closeModal);
   document.getElementById('lab-modal-backdrop').addEventListener('click', closeModal);
-  document.addEventListener('keydown', function(e){ if(e.key==='Escape') closeModal(); });
+  if (!labTrap) {
+    document.addEventListener('keydown', function(e){ if(e.key==='Escape') closeModal(); });
+  }
 });
 </script>
 </body>

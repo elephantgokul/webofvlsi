@@ -410,6 +410,108 @@ window.initTablistKeyboard = function initTablistKeyboard(selector) {
   });
 };
 
+/* ---- Shared focus trap for modal dialogs and lightboxes ------------------ */
+window.FocusTrap = (function () {
+  var FOCUSABLE_SELECTOR = [
+    "a[href]",
+    "button:not([disabled])",
+    'input:not([disabled]):not([type="hidden"])',
+    "select:not([disabled])",
+    "textarea:not([disabled])",
+    "video[controls]",
+    '[tabindex]:not([tabindex="-1"])'
+  ].join(", ");
+
+  function getFocusable(container) {
+    if (!container) return [];
+    return Array.prototype.slice.call(container.querySelectorAll(FOCUSABLE_SELECTOR)).filter(function (el) {
+      if (el.disabled || el.getAttribute("tabindex") === "-1") return false;
+      if (el.tabIndex < 0 && el.tagName !== "VIDEO") return false;
+      if (el.closest('[hidden], [aria-hidden="true"]')) return false;
+      var style = window.getComputedStyle(el);
+      return style.visibility !== "hidden" && el.getClientRects().length > 0;
+    });
+  }
+
+  function create(container, options) {
+    var opts = options || {};
+    var active = false;
+    var returnFocus = null;
+
+    function onKeydown(e) {
+      if (!active) return;
+      if (e.key === "Escape" && typeof opts.onEscape === "function") {
+        e.preventDefault();
+        opts.onEscape();
+        return;
+      }
+      if (e.key !== "Tab") return;
+
+      var items = getFocusable(container);
+      if (!items.length) {
+        e.preventDefault();
+        return;
+      }
+      var first = items[0];
+      var last = items[items.length - 1];
+      var current = document.activeElement;
+
+      if (e.shiftKey) {
+        if (current === first || !container.contains(current)) {
+          e.preventDefault();
+          last.focus();
+        }
+      } else if (current === last || !container.contains(current)) {
+        e.preventDefault();
+        first.focus();
+      }
+    }
+
+    function activate(initialEl, explicitReturnFocus) {
+      if (!active) {
+        var opener = explicitReturnFocus || document.activeElement;
+        returnFocus = (opener && typeof opener.focus === "function") ? opener : null;
+        active = true;
+        document.addEventListener("keydown", onKeydown, true);
+      }
+
+      var target = initialEl || (typeof opts.getInitialFocus === "function" ? opts.getInitialFocus() : null);
+      if (target && typeof target.focus === "function") {
+        void container.offsetHeight;
+        try { target.focus(); } catch (_) {}
+      }
+      if (!target || document.activeElement !== target) {
+        var items = getFocusable(container);
+        var fallback = target || items[0] || container;
+        if (fallback && typeof fallback.focus === "function") {
+          window.requestAnimationFrame(function () {
+            if (!active) return;
+            try { fallback.focus(); } catch (_) {}
+          });
+        }
+      }
+    }
+
+    function deactivate(skipRestore) {
+      if (!active) return;
+      active = false;
+      document.removeEventListener("keydown", onKeydown, true);
+      if (!skipRestore && returnFocus && document.body.contains(returnFocus) && typeof returnFocus.focus === "function") {
+        try { returnFocus.focus(); } catch (_) {}
+      }
+      returnFocus = null;
+    }
+
+    return {
+      activate: activate,
+      deactivate: deactivate,
+      isActive: function () { return active; }
+    };
+  }
+
+  return { create: create, getFocusable: getFocusable };
+})();
+
 /* ---- Service worker registration across root & public subpages ------------- */
 (function registerServiceWorker() {
   if ("serviceWorker" in navigator) {
