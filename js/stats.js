@@ -337,7 +337,7 @@ async function initStats() {
     console.error('[Stats] Error:', err);
     var container = document.getElementById('stats-counters');
     if (container) {
-      container.innerHTML = '<div class="col-span-full py-12 text-center" style="color:var(--clr-text-secondary)"><i class="fa-solid fa-triangle-exclamation text-3xl mb-3" style="color:var(--clr-text-muted)"></i><p>Failed to load statistics</p></div>';
+      container.innerHTML = '<div class="col-span-full py-12 text-center" style="color:var(--clr-text-secondary)"><i class="fa-solid fa-triangle-exclamation text-3xl mb-3" style="color:var(--clr-text-muted)" aria-hidden="true"></i><p>Failed to load statistics</p></div>';
     }
   }
 }

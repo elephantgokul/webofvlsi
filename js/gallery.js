@@ -150,7 +150,17 @@
     });
   }
 
+  function stopActiveVideo() {
+    var video = content.querySelector('video');
+    if (video) {
+      video.pause();
+      video.removeAttribute('src');
+      video.load();
+    }
+  }
+
   function showItem(index) {
+    stopActiveVideo();
     currentIndex = (index + visibleItems.length) % visibleItems.length;
     var item = visibleItems[currentIndex];
     content.replaceChildren();
@@ -211,12 +221,7 @@
 
   function closeLightbox() {
     if (!dialog.classList.contains('is-active')) return;
-    var video = content.querySelector('video');
-    if (video) {
-      video.pause();
-      video.removeAttribute('src');
-      video.load();
-    }
+    stopActiveVideo();
     content.replaceChildren();
     dialog.classList.remove('is-active');
     dialog.setAttribute('aria-hidden', 'true');

@@ -55,7 +55,7 @@
     </nav>
     <a href="resources.html" class="hidden lg:inline-flex btn-primary text-sm font-semibold text-white rounded-xl">Resources</a>
     <button id="menu-toggle" class="lg:hidden nav-link w-11 h-11 flex items-center justify-center rounded-xl" aria-expanded="false" aria-label="Toggle menu">
-      <i class="fa-solid fa-bars text-lg"></i><i class="fa-solid fa-xmark text-lg hidden"></i>
+      <i class="fa-solid fa-bars text-lg" aria-hidden="true"></i><i class="fa-solid fa-xmark text-lg hidden" aria-hidden="true"></i>
     </button>
   </div>
   <nav id="mobile-menu" aria-label="Mobile navigation">
@@ -77,9 +77,9 @@
 <main id="main-content">
   <!-- PAGE HERO -->
   <section class="relative flex items-end overflow-hidden" style="min-height:38vh;background:linear-gradient(135deg,#f0f7ff 0%,#e0f0fe 100%);border-bottom:1px solid #bfdbfe;padding:8rem 1.25rem 3.5rem">
-    <div aria-hidden="true" style="position:absolute;inset:0;opacity:.11"><svg width="100%" height="100%"><defs><pattern id="ph" width="80" height="80" patternUnits="userSpaceOnUse"><path d="M0 40H80M40 0V80" stroke="#93c5fd" stroke-width="1" fill="none"/><circle cx="40" cy="40" r="2" fill="#93c5fd"/></pattern></defs><rect width="100%" height="100%" fill="url(#ph)"/></svg></div>
+    <div aria-hidden="true" style="position:absolute;inset:0;opacity:.11"><svg width="100%" height="100%" aria-hidden="true"><defs><pattern id="ph" width="80" height="80" patternUnits="userSpaceOnUse"><path d="M0 40H80M40 0V80" stroke="#93c5fd" stroke-width="1" fill="none"/><circle cx="40" cy="40" r="2" fill="#93c5fd"/></pattern></defs><rect width="100%" height="100%" fill="url(#ph)"/></svg></div>
     <div class="max-w-screen-xl mx-auto w-full relative z-10">
-      <nav aria-label="Breadcrumb" class="mb-4"><ol class="flex items-center gap-2 text-xs font-mono" style="color:#5b6478"><li><a href="../index.html" onmouseover="this.style.color='#2fe6dd'" onmouseout="this.style.color=''">Home</a></li><li><i class="fa-solid fa-chevron-right text-[10px]"></i></li><li style="color:#1652c4">Resources</li></ol></nav>
+      <nav aria-label="Breadcrumb" class="mb-4"><ol class="flex items-center gap-2 text-xs font-mono" style="color:#5b6478"><li><a href="../index.html" onmouseover="this.style.color='#2fe6dd'" onmouseout="this.style.color=''">Home</a></li><li><i class="fa-solid fa-chevron-right text-[10px]" aria-hidden="true"></i></li><li style="color:#1652c4">Resources</li></ol></nav>
       <h1 class="font-display font-bold text-3xl md:text-5xl" style="color:#0b1b33">Resources & Downloads</h1>
       <p class="mt-2 text-sm md:text-base" style="color:#5b6478">Academic materials, lab manuals, question papers, and department documents</p>
     </div>
@@ -92,7 +92,7 @@
       <!-- Search -->
       <div class="max-w-md mx-auto mb-10" data-aos="fade-up">
         <div class="search-wrapper">
-          <i class="fa-solid fa-search search-icon"></i>
+          <i class="fa-solid fa-search search-icon" aria-hidden="true"></i>
           <input type="text" id="resource-search" aria-label="Search resources" placeholder="Search resources..." class="search-input">
         </div>
       </div>
@@ -102,99 +102,99 @@
         <!-- Syllabus -->
         <!-- TODO(Gokul): Upload official B.E. EE (VLSI Design and Technology) syllabus PDFs, regulations, class timetables, lab manuals, and question papers for pages/resources.html. -->
         <div class="accordion-item" data-aos="fade-up">
-          <button class="accordion-header" onclick="this.parentElement.classList.toggle('is-open')">
-            <div class="flex items-center gap-3">
-              <div class="w-10 h-10 rounded-xl flex items-center justify-center" style="background:rgba(22,82,196,.1)"><i class="fa-solid fa-book-open" style="color:#1652c4"></i></div>
-              <div><p class="font-display font-semibold text-sm">Syllabus</p><p class="text-xs font-normal mt-0.5" style="color:#5b6478">B.E. Electronics Engineering (VLSI Design &amp; Technology)</p></div>
-            </div>
-            <i class="fa-solid fa-chevron-down accordion-icon"></i>
+          <button type="button" id="res-hdr-syllabus" class="accordion-header" aria-expanded="false" aria-controls="res-panel-syllabus">
+            <span class="flex items-center gap-3">
+              <span class="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0" style="background:rgba(22,82,196,.1)"><i class="fa-solid fa-book-open" style="color:#1652c4" aria-hidden="true"></i></span>
+              <span class="block"><span class="block font-display font-semibold text-sm">Syllabus</span><span class="block text-xs font-normal mt-0.5" style="color:#5b6478">B.E. Electronics Engineering (VLSI Design &amp; Technology)</span></span>
+            </span>
+            <i class="fa-solid fa-chevron-down accordion-icon" aria-hidden="true"></i>
           </button>
-          <div class="accordion-body"><div class="accordion-content">
-            <div class="download-item"><div class="file-info"><div class="file-icon"><i class="fa-solid fa-file-pdf"></i></div><div><p class="text-sm font-medium" style="color:#0b1b33">B.E. EE-VLSI Curriculum &amp; Syllabus</p><p class="text-xs" style="color:#5b6478">Semester-wise syllabus PDF to be uploaded from department office</p></div></div><span class="coming-soon-badge">Pending Upload</span></div>
+          <div id="res-panel-syllabus" class="accordion-body" role="region" aria-labelledby="res-hdr-syllabus" hidden><div class="accordion-content">
+            <div class="download-item"><div class="file-info"><div class="file-icon"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i></div><div><p class="text-sm font-medium" style="color:#0b1b33">B.E. EE-VLSI Curriculum &amp; Syllabus</p><p class="text-xs" style="color:#5b6478">Semester-wise syllabus PDF to be uploaded from department office</p></div></div><span class="coming-soon-badge">Pending Upload</span></div>
           </div></div>
         </div>
 
         <!-- Regulations -->
         <div class="accordion-item" data-aos="fade-up" data-aos-delay="60">
-          <button class="accordion-header" onclick="this.parentElement.classList.toggle('is-open')">
-            <div class="flex items-center gap-3">
-              <div class="w-10 h-10 rounded-xl flex items-center justify-center" style="background:rgba(47,230,221,.1)"><i class="fa-solid fa-scale-balanced" style="color:#1652c4"></i></div>
-              <div><p class="font-display font-semibold text-sm">Regulations</p><p class="text-xs font-normal mt-0.5" style="color:#5b6478">Academic regulations and guidelines</p></div>
-            </div>
-            <i class="fa-solid fa-chevron-down accordion-icon"></i>
+          <button type="button" id="res-hdr-regulations" class="accordion-header" aria-expanded="false" aria-controls="res-panel-regulations">
+            <span class="flex items-center gap-3">
+              <span class="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0" style="background:rgba(47,230,221,.1)"><i class="fa-solid fa-scale-balanced" style="color:#1652c4" aria-hidden="true"></i></span>
+              <span class="block"><span class="block font-display font-semibold text-sm">Regulations</span><span class="block text-xs font-normal mt-0.5" style="color:#5b6478">Academic regulations and guidelines</span></span>
+            </span>
+            <i class="fa-solid fa-chevron-down accordion-icon" aria-hidden="true"></i>
           </button>
-          <div class="accordion-body"><div class="accordion-content">
-            <div class="download-item"><div class="file-info"><div class="file-icon"><i class="fa-solid fa-file-lines"></i></div><div><p class="text-sm font-medium" style="color:#0b1b33">SIET / Anna University Academic Regulations</p><p class="text-xs" style="color:#5b6478">Examination, grading, and attendance guidelines (file pending upload)</p></div></div><span class="coming-soon-badge">Pending Upload</span></div>
+          <div id="res-panel-regulations" class="accordion-body" role="region" aria-labelledby="res-hdr-regulations" hidden><div class="accordion-content">
+            <div class="download-item"><div class="file-info"><div class="file-icon"><i class="fa-solid fa-file-lines" aria-hidden="true"></i></div><div><p class="text-sm font-medium" style="color:#0b1b33">SIET / Anna University Academic Regulations</p><p class="text-xs" style="color:#5b6478">Examination, grading, and attendance guidelines (file pending upload)</p></div></div><span class="coming-soon-badge">Pending Upload</span></div>
           </div></div>
         </div>
 
         <!-- Academic Calendar -->
         <div class="accordion-item" data-aos="fade-up" data-aos-delay="120">
-          <button class="accordion-header" onclick="this.parentElement.classList.toggle('is-open')">
-            <div class="flex items-center gap-3">
-              <div class="w-10 h-10 rounded-xl flex items-center justify-center" style="background:rgba(124,58,237,.1)"><i class="fa-solid fa-calendar-days" style="color:#7c3aed"></i></div>
-              <div><p class="font-display font-semibold text-sm">Academic Calendar</p><p class="text-xs font-normal mt-0.5" style="color:#5b6478">Semester schedule and important dates</p></div>
-            </div>
-            <i class="fa-solid fa-chevron-down accordion-icon"></i>
+          <button type="button" id="res-hdr-calendar" class="accordion-header" aria-expanded="false" aria-controls="res-panel-calendar">
+            <span class="flex items-center gap-3">
+              <span class="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0" style="background:rgba(124,58,237,.1)"><i class="fa-solid fa-calendar-days" style="color:#7c3aed" aria-hidden="true"></i></span>
+              <span class="block"><span class="block font-display font-semibold text-sm">Academic Calendar</span><span class="block text-xs font-normal mt-0.5" style="color:#5b6478">Semester schedule and important dates</span></span>
+            </span>
+            <i class="fa-solid fa-chevron-down accordion-icon" aria-hidden="true"></i>
           </button>
-          <div class="accordion-body"><div class="accordion-content">
-            <div class="download-item"><div class="file-info"><div class="file-icon"><i class="fa-solid fa-calendar"></i></div><div><p class="text-sm font-medium" style="color:#0b1b33">Department Activity Calendar</p><p class="text-xs" style="color:#5b6478">See verified workshop dates on calendar.html; printable PDF pending upload</p></div></div><span class="coming-soon-badge">Pending Upload</span></div>
+          <div id="res-panel-calendar" class="accordion-body" role="region" aria-labelledby="res-hdr-calendar" hidden><div class="accordion-content">
+            <div class="download-item"><div class="file-info"><div class="file-icon"><i class="fa-solid fa-calendar" aria-hidden="true"></i></div><div><p class="text-sm font-medium" style="color:#0b1b33">Department Activity Calendar</p><p class="text-xs" style="color:#5b6478">See verified workshop dates on calendar.html; printable PDF pending upload</p></div></div><span class="coming-soon-badge">Pending Upload</span></div>
           </div></div>
         </div>
 
         <!-- Timetable -->
         <div class="accordion-item" data-aos="fade-up" data-aos-delay="180">
-          <button class="accordion-header" onclick="this.parentElement.classList.toggle('is-open')">
-            <div class="flex items-center gap-3">
-              <div class="w-10 h-10 rounded-xl flex items-center justify-center" style="background:rgba(5,150,105,.1)"><i class="fa-solid fa-clock" style="color:#059669"></i></div>
-              <div><p class="font-display font-semibold text-sm">Timetable</p><p class="text-xs font-normal mt-0.5" style="color:#5b6478">Active cohort class and lab schedules (2024-2028 onwards)</p></div>
-            </div>
-            <i class="fa-solid fa-chevron-down accordion-icon"></i>
+          <button type="button" id="res-hdr-timetable" class="accordion-header" aria-expanded="false" aria-controls="res-panel-timetable">
+            <span class="flex items-center gap-3">
+              <span class="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0" style="background:rgba(5,150,105,.1)"><i class="fa-solid fa-clock" style="color:#059669" aria-hidden="true"></i></span>
+              <span class="block"><span class="block font-display font-semibold text-sm">Timetable</span><span class="block text-xs font-normal mt-0.5" style="color:#5b6478">Active cohort class and lab schedules (2024-2028 onwards)</span></span>
+            </span>
+            <i class="fa-solid fa-chevron-down accordion-icon" aria-hidden="true"></i>
           </button>
-          <div class="accordion-body"><div class="accordion-content">
-            <div class="download-item"><div class="file-info"><div class="file-icon"><i class="fa-solid fa-table-cells"></i></div><div><p class="text-sm font-medium" style="color:#0b1b33">B.E. EE-VLSI Class &amp; Lab Timetables</p><p class="text-xs" style="color:#5b6478">Official semester timetable PDFs to be uploaded by class advisors</p></div></div><span class="coming-soon-badge">Pending Upload</span></div>
+          <div id="res-panel-timetable" class="accordion-body" role="region" aria-labelledby="res-hdr-timetable" hidden><div class="accordion-content">
+            <div class="download-item"><div class="file-info"><div class="file-icon"><i class="fa-solid fa-table-cells" aria-hidden="true"></i></div><div><p class="text-sm font-medium" style="color:#0b1b33">B.E. EE-VLSI Class &amp; Lab Timetables</p><p class="text-xs" style="color:#5b6478">Official semester timetable PDFs to be uploaded by class advisors</p></div></div><span class="coming-soon-badge">Pending Upload</span></div>
           </div></div>
         </div>
 
         <!-- Lab Manuals -->
         <div class="accordion-item" data-aos="fade-up" data-aos-delay="240">
-          <button class="accordion-header" onclick="this.parentElement.classList.toggle('is-open')">
-            <div class="flex items-center gap-3">
-              <div class="w-10 h-10 rounded-xl flex items-center justify-center" style="background:rgba(217,119,6,.1)"><i class="fa-solid fa-flask-vial" style="color:#d97706"></i></div>
-              <div><p class="font-display font-semibold text-sm">Lab Manuals</p><p class="text-xs font-normal mt-0.5" style="color:#5b6478">Laboratory experiment guides and EDA references</p></div>
-            </div>
-            <i class="fa-solid fa-chevron-down accordion-icon"></i>
+          <button type="button" id="res-hdr-manuals" class="accordion-header" aria-expanded="false" aria-controls="res-panel-manuals">
+            <span class="flex items-center gap-3">
+              <span class="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0" style="background:rgba(217,119,6,.1)"><i class="fa-solid fa-flask-vial" style="color:#d97706" aria-hidden="true"></i></span>
+              <span class="block"><span class="block font-display font-semibold text-sm">Lab Manuals</span><span class="block text-xs font-normal mt-0.5" style="color:#5b6478">Laboratory experiment guides and EDA references</span></span>
+            </span>
+            <i class="fa-solid fa-chevron-down accordion-icon" aria-hidden="true"></i>
           </button>
-          <div class="accordion-body"><div class="accordion-content">
-            <div class="download-item"><div class="file-info"><div class="file-icon"><i class="fa-solid fa-file-pdf"></i></div><div><p class="text-sm font-medium" style="color:#0b1b33">VLSI, FPGA &amp; Electronics Lab Manuals</p><p class="text-xs" style="color:#5b6478">Cadence, Synopsys, FPGA, and foundational coursework manuals pending upload</p></div></div><span class="coming-soon-badge">Pending Upload</span></div>
+          <div id="res-panel-manuals" class="accordion-body" role="region" aria-labelledby="res-hdr-manuals" hidden><div class="accordion-content">
+            <div class="download-item"><div class="file-info"><div class="file-icon"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i></div><div><p class="text-sm font-medium" style="color:#0b1b33">VLSI, FPGA &amp; Electronics Lab Manuals</p><p class="text-xs" style="color:#5b6478">Cadence, Synopsys, FPGA, and foundational coursework manuals pending upload</p></div></div><span class="coming-soon-badge">Pending Upload</span></div>
           </div></div>
         </div>
 
         <!-- Question Papers -->
         <div class="accordion-item" data-aos="fade-up" data-aos-delay="300">
-          <button class="accordion-header" onclick="this.parentElement.classList.toggle('is-open')">
-            <div class="flex items-center gap-3">
-              <div class="w-10 h-10 rounded-xl flex items-center justify-center" style="background:rgba(239,68,68,.1)"><i class="fa-solid fa-file-circle-question" style="color:#ef4444"></i></div>
-              <div><p class="font-display font-semibold text-sm">Question Papers</p><p class="text-xs font-normal mt-0.5" style="color:#5b6478">Internal assessment and semester examination papers</p></div>
-            </div>
-            <i class="fa-solid fa-chevron-down accordion-icon"></i>
+          <button type="button" id="res-hdr-papers" class="accordion-header" aria-expanded="false" aria-controls="res-panel-papers">
+            <span class="flex items-center gap-3">
+              <span class="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0" style="background:rgba(239,68,68,.1)"><i class="fa-solid fa-file-circle-question" style="color:#ef4444" aria-hidden="true"></i></span>
+              <span class="block"><span class="block font-display font-semibold text-sm">Question Papers</span><span class="block text-xs font-normal mt-0.5" style="color:#5b6478">Internal assessment and semester examination papers</span></span>
+            </span>
+            <i class="fa-solid fa-chevron-down accordion-icon" aria-hidden="true"></i>
           </button>
-          <div class="accordion-body"><div class="accordion-content">
-            <div class="download-item"><div class="file-info"><div class="file-icon"><i class="fa-solid fa-file-lines"></i></div><div><p class="text-sm font-medium" style="color:#0b1b33">End Semester &amp; CAT Question Bank</p><p class="text-xs" style="color:#5b6478">Archive files to be uploaded by department coordinators</p></div></div><span class="coming-soon-badge">Pending Upload</span></div>
+          <div id="res-panel-papers" class="accordion-body" role="region" aria-labelledby="res-hdr-papers" hidden><div class="accordion-content">
+            <div class="download-item"><div class="file-info"><div class="file-icon"><i class="fa-solid fa-file-lines" aria-hidden="true"></i></div><div><p class="text-sm font-medium" style="color:#0b1b33">End Semester &amp; CAT Question Bank</p><p class="text-xs" style="color:#5b6478">Archive files to be uploaded by department coordinators</p></div></div><span class="coming-soon-badge">Pending Upload</span></div>
           </div></div>
         </div>
 
         <!-- Notes -->
         <div class="accordion-item" data-aos="fade-up" data-aos-delay="360">
-          <button class="accordion-header" onclick="this.parentElement.classList.toggle('is-open')">
-            <div class="flex items-center gap-3">
-              <div class="w-10 h-10 rounded-xl flex items-center justify-center" style="background:rgba(22,82,196,.1)"><i class="fa-solid fa-notes-medical" style="color:#1652c4"></i></div>
-              <div><p class="font-display font-semibold text-sm">Notes &amp; Study Materials</p><p class="text-xs font-normal mt-0.5" style="color:#5b6478">Faculty-prepared course notes</p></div>
-            </div>
-            <i class="fa-solid fa-chevron-down accordion-icon"></i>
+          <button type="button" id="res-hdr-notes" class="accordion-header" aria-expanded="false" aria-controls="res-panel-notes">
+            <span class="flex items-center gap-3">
+              <span class="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0" style="background:rgba(22,82,196,.1)"><i class="fa-solid fa-notes-medical" style="color:#1652c4" aria-hidden="true"></i></span>
+              <span class="block"><span class="block font-display font-semibold text-sm">Notes &amp; Study Materials</span><span class="block text-xs font-normal mt-0.5" style="color:#5b6478">Faculty-prepared course notes</span></span>
+            </span>
+            <i class="fa-solid fa-chevron-down accordion-icon" aria-hidden="true"></i>
           </button>
-          <div class="accordion-body"><div class="accordion-content">
-            <div class="download-item"><div class="file-info"><div class="file-icon"><i class="fa-solid fa-file-pdf"></i></div><div><p class="text-sm font-medium" style="color:#0b1b33">Course Lecture Notes Package</p><p class="text-xs" style="color:#5b6478">Subject-wise PDF notes pending upload from faculty members</p></div></div><span class="coming-soon-badge">Pending Upload</span></div>
+          <div id="res-panel-notes" class="accordion-body" role="region" aria-labelledby="res-hdr-notes" hidden><div class="accordion-content">
+            <div class="download-item"><div class="file-info"><div class="file-icon"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i></div><div><p class="text-sm font-medium" style="color:#0b1b33">Course Lecture Notes Package</p><p class="text-xs" style="color:#5b6478">Subject-wise PDF notes pending upload from faculty members</p></div></div><span class="coming-soon-badge">Pending Upload</span></div>
           </div></div>
         </div>
 
@@ -202,7 +202,7 @@
 
       <div class="mt-14 text-center" data-aos="fade-up">
         <div class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl text-sm" style="background:#f4f7fb;color:#5b6478">
-          <i class="fa-solid fa-circle-info" style="color:#1652c4"></i>
+          <i class="fa-solid fa-circle-info" style="color:#1652c4" aria-hidden="true"></i>
           Official PDF documents have not been attached yet. Students can request specific course files from the department office (<a href="mailto:hodvlsi@siet.ac.in" style="color:#1652c4;font-weight:600">hodvlsi@siet.ac.in</a>).
         </div>
       </div>
@@ -220,8 +220,8 @@
           <div><p class="font-display font-semibold text-sm" style="color:#111827">SIET</p><p class="text-xs opacity-60">VLSI Design & Technology</p></div>
         </div>
         <p class="text-xs leading-relaxed opacity-60">Department of VLSI Design and Technology, Sri Shakthi Institute of Engineering and Technology, Coimbatore.</p>
-        <a href="https://www.linkedin.com/in/siet-ee-vlsi-design-and-technology-6bb30541a" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 mt-4 text-xs hover:text-blue-600 transition-colors" style="color:#1652c4"><i class="fa-brands fa-linkedin"></i> LinkedIn</a>
-        <a href="https://www.instagram.com/vlsicrew_28/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 mt-4 text-xs hover:text-blue-600 transition-colors ml-4" style="color:#1652c4"><i class="fa-brands fa-instagram"></i> Instagram</a>
+        <a href="https://www.linkedin.com/in/siet-ee-vlsi-design-and-technology-6bb30541a" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 mt-4 text-xs hover:text-blue-600 transition-colors" style="color:#1652c4"><i class="fa-brands fa-linkedin" aria-hidden="true"></i> LinkedIn</a>
+        <a href="https://www.instagram.com/vlsicrew_28/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 mt-4 text-xs hover:text-blue-600 transition-colors ml-4" style="color:#1652c4"><i class="fa-brands fa-instagram" aria-hidden="true"></i> Instagram</a>
       </div>
       <div>
         <h2 class="font-display font-semibold text-sm mb-4" style="color:#111827">Quick Links</h2>
@@ -233,7 +233,7 @@
       </div>
       <div>
         <h2 class="font-display font-semibold text-sm mb-4" style="color:#111827">Contact</h2>
-        <ul class="space-y-3 text-xs"><li class="flex items-start gap-2"><i class="fa-solid fa-location-dot mt-0.5" style="color:#1652c4"></i>Sri Shakthi Institute of Engineering and Technology, Sri Shakthi Nagar, L&amp;T By-Pass, Chinniyampalayam Post, Coimbatore - 641062, Tamil Nadu, India</li><li class="flex items-center gap-2"><i class="fa-solid fa-envelope" style="color:#1652c4"></i>hodvlsi@siet.ac.in</li><li class="flex items-center gap-2"><i class="fa-solid fa-phone" style="color:#1652c4"></i>+91 96295 61731</li><li class="flex items-center gap-2"><i class="fa-solid fa-clock" style="color:#1652c4"></i>Mon–Sat, 9:00 AM – 4:30 PM</li></ul>
+        <ul class="space-y-3 text-xs"><li class="flex items-start gap-2"><i class="fa-solid fa-location-dot mt-0.5" style="color:#1652c4" aria-hidden="true"></i>Sri Shakthi Institute of Engineering and Technology, Sri Shakthi Nagar, L&amp;T By-Pass, Chinniyampalayam Post, Coimbatore - 641062, Tamil Nadu, India</li><li class="flex items-center gap-2"><i class="fa-solid fa-envelope" style="color:#1652c4" aria-hidden="true"></i>hodvlsi@siet.ac.in</li><li class="flex items-center gap-2"><i class="fa-solid fa-phone" style="color:#1652c4" aria-hidden="true"></i>+91 96295 61731</li><li class="flex items-center gap-2"><i class="fa-solid fa-clock" style="color:#1652c4" aria-hidden="true"></i>Mon–Sat, 9:00 AM – 4:30 PM</li></ul>
       </div>
     </div>
     <div class="mt-12 pt-6 flex flex-col md:flex-row justify-between items-center gap-4 text-xs" style="border-top:1px solid #e2e8f0">
@@ -243,7 +243,7 @@
   </div>
 </footer>
 
-<button id="back-to-top" aria-label="Back to top"><i class="fa-solid fa-arrow-up text-sm"></i></button>
+<button id="back-to-top" aria-label="Back to top"><i class="fa-solid fa-arrow-up text-sm" aria-hidden="true"></i></button>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js" integrity="sha384-n1AULnKdMJlK1oQCLNDL9qZsDgXtH6jRYFCpBtWFc+a9Yve0KSoMn575rk755NJZ" crossorigin="anonymous" defer></script>
 <script src="../js/main.js" defer></script>
@@ -251,6 +251,18 @@
 <script src="../js/search.js" defer></script>
 <script>
 document.addEventListener("DOMContentLoaded", function () { if (typeof AOS !== "undefined") AOS.init({duration:480,once:true,offset:60}); });
+
+document.querySelectorAll('#accordion-container .accordion-header').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+        var item = btn.closest('.accordion-item');
+        var panelId = btn.getAttribute('aria-controls');
+        var panel = panelId ? document.getElementById(panelId) : null;
+        var willOpen = item ? !item.classList.contains('is-open') : false;
+        if (panel) panel.hidden = !willOpen;
+        if (item) item.classList.toggle('is-open', willOpen);
+        btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+    });
+});
 
 // Resource search functionality
 document.getElementById('resource-search')?.addEventListener('input', function() {

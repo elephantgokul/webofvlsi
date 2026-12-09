@@ -48,7 +48,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     } catch (error) {
         console.error("Failed to load students:", error);
         grid.innerHTML = `<div class="col-span-full text-center py-12 text-red-500 font-medium">
-            <i class="fa-solid fa-triangle-exclamation text-3xl mb-3"></i>
+            <i class="fa-solid fa-triangle-exclamation text-3xl mb-3" aria-hidden="true"></i>
             <p>Failed to load student data. Please try again later.</p>
         </div>`;
     }
@@ -68,6 +68,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         wrap.className = 'col-span-full text-center py-16';
         const iconEl = document.createElement('i');
         iconEl.className = 'fa-solid ' + icon + ' text-4xl text-gray-300 mb-3';
+        iconEl.setAttribute('aria-hidden', 'true');
         const msgEl = document.createElement('p');
         msgEl.className = 'text-gray-500 font-medium';
         msgEl.textContent = message;
@@ -141,29 +142,29 @@ document.addEventListener('DOMContentLoaded', async () => {
                 ? resolveSupabaseImageUrl(primaryPhoto, 'students', fallbackPhoto)
                 : resolveAssetPath(primaryPhoto || fallbackPhoto);
 
-            const photoFallback = `<div class="w-16 h-16 rounded-full flex items-center justify-center" style="background:${colors.bg}"><i class="fa-solid fa-user-graduate text-white text-xl"></i></div>`;
+            const photoFallback = `<div class="w-16 h-16 rounded-full flex items-center justify-center" style="background:${colors.bg}"><i class="fa-solid fa-user-graduate text-white text-xl" aria-hidden="true"></i></div>`;
             const batchHtml = student.batch
                 ? `<span class="absolute top-3 left-3 px-2 py-0.5 rounded-md text-[10px] font-mono" style="background:rgba(11,27,51,0.06);color:#5b6478">Batch ${escapeHtml(student.batch)}</span>`
                 : '';
             const batchLine = student.batch
-                ? `<p><i class="fa-solid fa-calendar w-4" style="color:#2fe6dd"></i> Batch ${escapeHtml(student.batch)}</p>`
+                ? `<p><i class="fa-solid fa-calendar w-4" style="color:#2fe6dd" aria-hidden="true"></i> Batch ${escapeHtml(student.batch)}</p>`
                 : '';
             
             const achText = student.achievementTitle || student.achievement || '';
             const cleanAch = achText.replace(/^[-*•\d.\s]+/, '').split('\n')[0];
             const achievementPreview = cleanAch
-                ? `<p class="text-xs line-clamp-2 mt-2 pt-2" style="color:#5b6478;border-top:1px dashed #e2e8f0"><i class="fa-solid fa-trophy mr-1 text-[10px]" style="color:#d97706"></i>${escapeHtml(cleanAch)}</p>`
+                ? `<p class="text-xs line-clamp-2 mt-2 pt-2" style="color:#5b6478;border-top:1px dashed #e2e8f0"><i class="fa-solid fa-trophy mr-1 text-[10px]" style="color:#d97706" aria-hidden="true"></i>${escapeHtml(cleanAch)}</p>`
                 : '';
 
             const projText = student.projectsOverview || student.projects_overview || student.projects || student.project || '';
             const cleanProj = String(projText).replace(/^[-*•\d.\s]+/, '').split('\n')[0];
             const projectsPreview = cleanProj
-                ? `<p class="text-xs line-clamp-2 mt-1.5 pt-1.5" style="color:#5b6478;border-top:1px dashed #e2e8f0"><i class="fa-solid fa-microchip mr-1 text-[10px]" style="color:#1652c4"></i><span class="font-medium" style="color:#0b1b33">Projects: </span>${escapeHtml(cleanProj)}</p>`
+                ? `<p class="text-xs line-clamp-2 mt-1.5 pt-1.5" style="color:#5b6478;border-top:1px dashed #e2e8f0"><i class="fa-solid fa-microchip mr-1 text-[10px]" style="color:#1652c4" aria-hidden="true"></i><span class="font-medium" style="color:#0b1b33">Projects: </span>${escapeHtml(cleanProj)}</p>`
                 : '';
 
             const linkedinHref = getExternalHref(student.linkedin || student.linkedin_url || student.linkedinUrl, 'linkedin');
             const linkedinBtn = linkedinHref
-                ? `<a href="${escapeHtml(linkedinHref)}" target="_blank" rel="noopener" aria-label="LinkedIn Profile" title="LinkedIn Profile" class="w-8 h-8 rounded-lg flex items-center justify-center text-xs transition-all" style="background:#f0f4ff;color:#1652c4" onmouseover="this.style.background='#1652c4';this.style.color='#fff'" onmouseout="this.style.background='#f0f4ff';this.style.color='#1652c4'"><i class="fa-brands fa-linkedin-in"></i></a>`
+                ? `<a href="${escapeHtml(linkedinHref)}" target="_blank" rel="noopener" aria-label="LinkedIn Profile" title="LinkedIn Profile" class="w-8 h-8 rounded-lg flex items-center justify-center text-xs transition-all" style="background:#f0f4ff;color:#1652c4" onmouseover="this.style.background='#1652c4';this.style.color='#fff'" onmouseout="this.style.background='#f0f4ff';this.style.color='#1652c4'"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>`
                 : '';
 
             const localFallback = typeof getLocalAssetFallback === 'function'
@@ -181,8 +182,8 @@ document.addEventListener('DOMContentLoaded', async () => {
                 const scoring = computeStudentScore(student);
                 if (scoring.totalPoints > 0) {
                     pointsBadgeHtml = `<div class="flex items-center gap-2 mt-2 pt-2" style="border-top:1px dashed #e2e8f0">
-                        <span class="student-points-badge"><i class="fa-solid fa-star"></i> ${scoring.totalPoints} pts</span>
-                        ${scoring.projectCount > 0 ? `<span class="student-points-badge"><i class="fa-solid fa-microchip"></i> ${scoring.projectCount} projects</span>` : ''}
+                        <span class="student-points-badge"><i class="fa-solid fa-star" aria-hidden="true"></i> ${scoring.totalPoints} pts</span>
+                        ${scoring.projectCount > 0 ? `<span class="student-points-badge"><i class="fa-solid fa-microchip" aria-hidden="true"></i> ${scoring.projectCount} projects</span>` : ''}
                     </div>`;
                 }
             }
@@ -214,10 +215,10 @@ document.addEventListener('DOMContentLoaded', async () => {
                   ${pointsBadgeHtml}
                 </div>
                 <div class="flex items-center justify-between pt-3 mt-3" style="border-top:1px solid #e2e8f0">
-                  <span class="view-details-hint"><i class="fa-solid fa-arrow-up-right-from-square"></i> View Profile</span>
+                  <span class="view-details-hint"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> View Profile</span>
                   <div class="flex gap-2">
                     ${linkedinBtn}
-                    <button type="button" aria-label="View details" title="View Details" class="w-8 h-8 rounded-lg flex items-center justify-center text-xs transition-all text-blue-600 bg-blue-50 hover:bg-blue-600 hover:text-white"><i class="fa-solid fa-eye"></i></button>
+                    <button type="button" aria-label="View details" title="View Details" class="w-8 h-8 rounded-lg flex items-center justify-center text-xs transition-all text-blue-600 bg-blue-50 hover:bg-blue-600 hover:text-white"><i class="fa-solid fa-eye" aria-hidden="true"></i></button>
                   </div>
                 </div>
               </div>
@@ -303,10 +304,12 @@ document.addEventListener('DOMContentLoaded', async () => {
             btn.addEventListener('click', () => {
                 btns.forEach(b => {
                     b.classList.remove('active');
+                    b.setAttribute('aria-pressed', 'false');
                     b.style.background = '';
                     b.style.color = '';
                 });
                 btn.classList.add('active');
+                btn.setAttribute('aria-pressed', 'true');
                 currentFilter = btn.dataset.filter || 'ALL';
                 render();
             });
@@ -336,6 +339,8 @@ document.addEventListener('DOMContentLoaded', async () => {
             currentView = 'card';
             cardBtn.classList.add('active');
             tableBtn.classList.remove('active');
+            cardBtn.setAttribute('aria-pressed', 'true');
+            tableBtn.setAttribute('aria-pressed', 'false');
             render();
         });
 
@@ -343,6 +348,8 @@ document.addEventListener('DOMContentLoaded', async () => {
             currentView = 'table';
             tableBtn.classList.add('active');
             cardBtn.classList.remove('active');
+            tableBtn.setAttribute('aria-pressed', 'true');
+            cardBtn.setAttribute('aria-pressed', 'false');
             render();
         });
     }

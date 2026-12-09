@@ -28,7 +28,7 @@
       '  <div class="dept-modal-header">',
       '    <div id="dept-modal-badge" class="dept-modal-badge"></div>',
       '    <button type="button" class="dept-modal-close" aria-label="Close modal (Esc)">',
-      '      <i class="fa-solid fa-xmark"></i>',
+      '      <i class="fa-solid fa-xmark" aria-hidden="true"></i>',
       '    </button>',
       '  </div>',
       '  <div id="dept-modal-body" class="dept-modal-body"></div>',
@@ -222,26 +222,26 @@
       '    <h2 id="dept-modal-title" class="dept-modal-name">' + name + '</h2>',
       '    <p class="dept-modal-designation">' + designation + '</p>',
       '    <div class="dept-modal-meta-list">',
-      '      <div class="dept-modal-meta-item"><i class="fa-solid fa-graduation-cap"></i> <span><strong>Qualification:</strong> ' + qualification + '</span></div>',
-      '      <div class="dept-modal-meta-item"><i class="fa-solid fa-building-columns"></i> <span><strong>Department:</strong> ' + department + '</span></div>',
-      '      <div class="dept-modal-meta-item"><i class="fa-solid fa-flask"></i> <span><strong>Specialization:</strong> ' + specialization + '</span></div>',
-      email ? ('      <div class="dept-modal-meta-item"><i class="fa-solid fa-envelope"></i> <span><strong>Email:</strong> <a href="mailto:' + email + '" class="dept-modal-link">' + email + '</a></span></div>') : '',
+      '      <div class="dept-modal-meta-item"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> <span><strong>Qualification:</strong> ' + qualification + '</span></div>',
+      '      <div class="dept-modal-meta-item"><i class="fa-solid fa-building-columns" aria-hidden="true"></i> <span><strong>Department:</strong> ' + department + '</span></div>',
+      '      <div class="dept-modal-meta-item"><i class="fa-solid fa-flask" aria-hidden="true"></i> <span><strong>Specialization:</strong> ' + specialization + '</span></div>',
+      email ? ('      <div class="dept-modal-meta-item"><i class="fa-solid fa-envelope" aria-hidden="true"></i> <span><strong>Email:</strong> <a href="mailto:' + email + '" class="dept-modal-link">' + email + '</a></span></div>') : '',
       '    </div>',
       '  </div>',
       '</div>',
       bio ? [
         '<div class="dept-modal-section">',
-        '  <h3 class="dept-modal-section-title"><i class="fa-solid fa-user-tie"></i> Biography & Academic Profile</h3>',
+        '  <h3 class="dept-modal-section-title"><i class="fa-solid fa-user-tie" aria-hidden="true"></i> Biography & Academic Profile</h3>',
         '  <p class="dept-modal-text">' + bio + '</p>',
         '</div>'
       ].join('\n') : ''
     ].filter(Boolean).join('\n');
 
     openModal({
-      badge: '<span class="dept-badge-pill"><i class="fa-solid fa-chalkboard-user mr-1.5"></i>Faculty Profile</span>',
+      badge: '<span class="dept-badge-pill"><i class="fa-solid fa-chalkboard-user mr-1.5" aria-hidden="true"></i>Faculty Profile</span>',
       body: bodyHtml,
       footer: [
-        email ? ('<a href="mailto:' + email + '" class="dept-modal-btn-primary"><i class="fa-solid fa-envelope"></i> Contact via Email</a>') : '',
+        email ? ('<a href="mailto:' + email + '" class="dept-modal-btn-primary"><i class="fa-solid fa-envelope" aria-hidden="true"></i> Contact via Email</a>') : '',
         '<button type="button" class="dept-modal-btn-close">Close</button>'
       ].join('\n')
     });
@@ -281,28 +281,28 @@
       '    <h2 id="dept-modal-title" class="dept-modal-name">' + name + '</h2>',
       '    <p class="dept-modal-designation">' + designation + '</p>',
       '    <div class="dept-modal-meta-list">',
-      '      <div class="dept-modal-meta-item"><i class="fa-solid fa-graduation-cap"></i> <span><strong>Qualification:</strong> ' + qualification + '</span></div>',
-      '      <div class="dept-modal-meta-item"><i class="fa-solid fa-building-columns"></i> <span><strong>Department:</strong> ' + department + '</span></div>',
-      '      <div class="dept-modal-meta-item"><i class="fa-solid fa-envelope"></i> <span><strong>Email:</strong> <a href="mailto:' + email + '" class="dept-modal-link">' + email + '</a></span></div>',
-      '      <div class="dept-modal-meta-item"><i class="fa-solid fa-phone"></i> <span><strong>Phone:</strong> ' + phone + '</span></div>',
+      '      <div class="dept-modal-meta-item"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> <span><strong>Qualification:</strong> ' + qualification + '</span></div>',
+      '      <div class="dept-modal-meta-item"><i class="fa-solid fa-building-columns" aria-hidden="true"></i> <span><strong>Department:</strong> ' + department + '</span></div>',
+      '      <div class="dept-modal-meta-item"><i class="fa-solid fa-envelope" aria-hidden="true"></i> <span><strong>Email:</strong> <a href="mailto:' + email + '" class="dept-modal-link">' + email + '</a></span></div>',
+      '      <div class="dept-modal-meta-item"><i class="fa-solid fa-phone" aria-hidden="true"></i> <span><strong>Phone:</strong> ' + phone + '</span></div>',
       '    </div>',
       '  </div>',
       '</div>',
       '<div class="dept-modal-section">',
-      '  <h3 class="dept-modal-section-title"><i class="fa-solid fa-quote-left"></i> Message from the Head of Department</h3>',
+      '  <h3 class="dept-modal-section-title"><i class="fa-solid fa-quote-left" aria-hidden="true"></i> Message from the Head of Department</h3>',
       '  <blockquote class="dept-modal-quote">' + message + '</blockquote>',
       '</div>',
       '<div class="dept-modal-section">',
-      '  <h3 class="dept-modal-section-title"><i class="fa-solid fa-flask"></i> Research Interests</h3>',
+      '  <h3 class="dept-modal-section-title"><i class="fa-solid fa-flask" aria-hidden="true"></i> Research Interests</h3>',
       '  <div class="dept-modal-tag-container">' + interestsHtml + '</div>',
       '</div>'
     ].join('\n');
 
     openModal({
-      badge: '<span class="dept-badge-pill"><i class="fa-solid fa-crown mr-1.5"></i>Head of Department</span>',
+      badge: '<span class="dept-badge-pill"><i class="fa-solid fa-crown mr-1.5" aria-hidden="true"></i>Head of Department</span>',
       body: bodyHtml,
       footer: [
-        '<a href="mailto:' + email + '" class="dept-modal-btn-primary"><i class="fa-solid fa-envelope"></i> Contact HOD</a>',
+        '<a href="mailto:' + email + '" class="dept-modal-btn-primary"><i class="fa-solid fa-envelope" aria-hidden="true"></i> Contact HOD</a>',
         '<button type="button" class="dept-modal-btn-close">Close</button>'
       ].join('\n')
     });
@@ -341,14 +341,14 @@
       '<div class="dept-modal-event-header">',
       '  <h2 id="dept-modal-title" class="dept-modal-name">' + title + '</h2>',
       '  <div class="dept-modal-meta-list mt-3">',
-      '    <div class="dept-modal-meta-item"><i class="fa-solid fa-calendar-day"></i> <span><strong>Date:</strong> ' + date + '</span></div>',
-      '    <div class="dept-modal-meta-item"><i class="fa-solid fa-location-dot"></i> <span><strong>Venue:</strong> ' + venue + '</span></div>',
-      '    <div class="dept-modal-meta-item"><i class="fa-solid fa-user-check"></i> <span><strong>Coordinator:</strong> ' + coordinator + '</span></div>',
+      '    <div class="dept-modal-meta-item"><i class="fa-solid fa-calendar-day" aria-hidden="true"></i> <span><strong>Date:</strong> ' + date + '</span></div>',
+      '    <div class="dept-modal-meta-item"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> <span><strong>Venue:</strong> ' + venue + '</span></div>',
+      '    <div class="dept-modal-meta-item"><i class="fa-solid fa-user-check" aria-hidden="true"></i> <span><strong>Coordinator:</strong> ' + coordinator + '</span></div>',
       '  </div>',
       '</div>',
       mediaBlock,
       '<div class="dept-modal-section mt-6">',
-      '  <h3 class="dept-modal-section-title"><i class="fa-solid fa-circle-info"></i> Event Overview & Schedule</h3>',
+      '  <h3 class="dept-modal-section-title"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> Event Overview & Schedule</h3>',
       '  ' + description,
       '</div>'
     ].join('\n');
@@ -357,13 +357,13 @@
     if (eventData.detailHref) {
       var safeDetail = window.safeUrl ? window.safeUrl(eventData.detailHref, true) : String(eventData.detailHref);
       if (safeDetail) {
-        footerButtons.push('<a href="' + escapeHtml(safeDetail) + '" class="dept-modal-btn-primary"><i class="fa-solid fa-arrow-up-right-from-square"></i> Full Event Page</a>');
+        footerButtons.push('<a href="' + escapeHtml(safeDetail) + '" class="dept-modal-btn-primary"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Full Event Page</a>');
       }
     }
     footerButtons.push('<button type="button" class="dept-modal-btn-close">Close</button>');
 
     openModal({
-      badge: '<span class="dept-badge-pill"><i class="fa-solid fa-calendar-check mr-1.5"></i>' + badge + '</span>',
+      badge: '<span class="dept-badge-pill"><i class="fa-solid fa-calendar-check mr-1.5" aria-hidden="true"></i>' + badge + '</span>',
       body: bodyHtml,
       footer: footerButtons.join('\n')
     });
@@ -381,22 +381,22 @@
       '</div>',
       '<div class="dept-modal-section space-y-4 mt-6">',
       '  <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">',
-      '    <h4 class="font-bold text-sm text-slate-900 mb-1 flex items-center gap-2"><i class="fa-solid fa-microchip text-blue-600"></i> Cadence RTL to GDSII Workshop</h4>',
+      '    <h4 class="font-bold text-sm text-slate-900 mb-1 flex items-center gap-2"><i class="fa-solid fa-microchip text-blue-600" aria-hidden="true"></i> Cadence RTL to GDSII Workshop</h4>',
       '    <p class="text-xs text-slate-600 leading-relaxed">Comprehensive ASIC implementation flow utilizing Cadence digital toolsets. Covers logic synthesis (Genus), automated floorplanning, power planning, Clock Tree Synthesis (CTS), routing, and physical verification signoff (Innovus).</p>',
       '  </div>',
       '  <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">',
-      '    <h4 class="font-bold text-sm text-slate-900 mb-1 flex items-center gap-2"><i class="fa-solid fa-laptop-code text-blue-600"></i> Synopsys Front-End Design Workshop</h4>',
+      '    <h4 class="font-bold text-sm text-slate-900 mb-1 flex items-center gap-2"><i class="fa-solid fa-laptop-code text-blue-600" aria-hidden="true"></i> Synopsys Front-End Design Workshop</h4>',
       '    <p class="text-xs text-slate-600 leading-relaxed">Conducted for two batches: external participants (covering RTL synthesis and verification) and 23 second-year internal participants (covering RTL synthesis and simulation). Hands-on labs with Synopsys VCS simulator, Verdi debug platform, and Design Compiler logic synthesis.</p>',
       '  </div>',
       '  <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">',
-      '    <h4 class="font-bold text-sm text-slate-900 mb-1 flex items-center gap-2"><i class="fa-solid fa-bolt text-blue-600"></i> VELTRAXX \'26 24-Hour Hackathon</h4>',
+      '    <h4 class="font-bold text-sm text-slate-900 mb-1 flex items-center gap-2"><i class="fa-solid fa-bolt text-blue-600" aria-hidden="true"></i> VELTRAXX \'26 24-Hour Hackathon</h4>',
       '    <p class="text-xs text-slate-600 leading-relaxed">Department flagship 24-hour silicon hackathon challenging student teams to design, simulate, and verify innovative hardware solutions addressing real-world semiconductor computing problems.</p>',
       '  </div>',
       '</div>'
     ].join('\n');
 
     openModal({
-      badge: '<span class="dept-badge-pill"><i class="fa-solid fa-screwdriver-wrench mr-1.5"></i>Technical Training</span>',
+      badge: '<span class="dept-badge-pill"><i class="fa-solid fa-screwdriver-wrench mr-1.5" aria-hidden="true"></i>Technical Training</span>',
       body: bodyHtml
     });
   }
@@ -406,8 +406,12 @@
     var ui = window.StudentAchievementsUI;
     if (!ui) return;
 
-    if (!Array.isArray(rows) || rows.length === 0) {
-      container.innerHTML = '<p class="text-xs text-slate-400 italic">No student achievement records available.</p>';
+    if ((!Array.isArray(rows) || rows.length === 0) && eventId !== 'neuromorphic-vlsi-workshop') {
+      if ((!data || !data.participantsHtml) && container.parentNode) {
+        container.parentNode.style.display = 'none';
+      } else {
+        container.innerHTML = '<p class="text-xs text-slate-400 italic">No student achievement records available.</p>';
+      }
       return;
     }
 
@@ -430,13 +434,13 @@
     }
 
     var mode = (data && data.renderMode) || 'names';
-    var label = (data && data.participantsLabel) || '';
+    var label = (mode === 'neuromorphic-summary') ? '' : ((data && data.participantsLabel) || '');
     var prefixHtml = label
       ? '<p class="font-semibold text-slate-800 mb-1">' + escapeHtml(label) + '</p>'
       : '';
     var suffixText = (data && data.participantsSuffix) ? (' ' + ui.escapeHtml(data.participantsSuffix)) : '';
     var listHtml = ui.renderFooterListHtml(rows, mode);
-    if (mode === 'neuromorphic' || mode === 'ncc-camps-body') {
+    if (mode === 'neuromorphic' || mode === 'neuromorphic-summary' || mode === 'ncc-camps-body') {
       container.innerHTML = prefixHtml + '<div class="text-xs leading-relaxed text-slate-700">' + listHtml + '</div>';
     } else {
       container.innerHTML = prefixHtml + '<p class="text-[11px] text-slate-500">' + listHtml + suffixText + '</p>';
@@ -449,8 +453,18 @@
   function openAchievement(data) {
     var title = escapeHtml(data.title || 'Achievement Details');
     var category = escapeHtml(data.category || 'Department Achievement');
-    var date = escapeHtml(data.date || '2026');
-    var venue = escapeHtml(data.venue || 'SIET');
+    var timeLabel = 'Year:';
+    var timeValue = data.year || '2026';
+    if (data.date) {
+      timeLabel = 'Date:';
+      timeValue = data.date;
+    } else if (data.season) {
+      timeLabel = 'Season:';
+      timeValue = data.season;
+    }
+    var safeTimeLabel = escapeHtml(timeLabel);
+    var safeTimeValue = escapeHtml(timeValue);
+    var venue = data.venue ? escapeHtml(String(data.venue).trim()) : '';
     var imageSrc = data.image ? String(data.image) : '';
     var fullDescription = data.descriptionHtml || ('<p class="dept-modal-text">' + escapeHtml(data.description || '') + '</p>');
     var participantsHtml = data.participantsHtml || '';
@@ -462,34 +476,51 @@
         ? data.gallery.filter(Boolean)
         : (imageSrc ? [imageSrc] : []));
 
+    var isFullWidth = Boolean(data.fullWidthMedia);
     var imageBlock = '';
     if (achImages.length > 1) {
-      var gridCols = achImages.length >= 3 ? 'grid-cols-1 md:grid-cols-3' : 'grid-cols-1 sm:grid-cols-2';
-      imageBlock = [
-        '<div class="dept-modal-achievement-media grid ' + gridCols + ' gap-3 p-2 bg-slate-50 rounded-xl">',
-        achImages.map(function (item) {
-          var src = typeof item === 'string' ? item : (item && item.src ? item.src : '');
-          var alt = typeof item === 'object' && item && item.alt ? item.alt : title;
-          return '  <div class="overflow-hidden rounded-lg bg-slate-100 flex items-center justify-center p-1"><img src="' + escapeHtml(src) + '" alt="' + escapeHtml(alt) + '" class="dept-modal-achievement-img w-full h-full object-contain" style="max-height:380px;object-fit:contain;" onerror="this.parentNode.style.display=\'none\';"></div>';
-        }).join('\n'),
-        '</div>'
-      ].join('\n');
+      if (isFullWidth) {
+        var fullGridClass = achImages.length >= 3 ? 'dept-modal-achievement-grid--3' : 'dept-modal-achievement-grid--2';
+        imageBlock = [
+          '<div class="dept-modal-achievement-media dept-modal-achievement-media--full dept-modal-achievement-media--grid ' + fullGridClass + '">',
+          achImages.map(function (item) {
+            var src = typeof item === 'string' ? item : (item && item.src ? item.src : '');
+            var alt = typeof item === 'object' && item && item.alt ? item.alt : title;
+            return '  <div class="dept-modal-achievement-tile"><img src="' + escapeHtml(src) + '" alt="' + escapeHtml(alt) + '" class="dept-modal-achievement-img dept-modal-achievement-img--full" onerror="this.parentNode.style.display=\'none\';"></div>';
+          }).join('\n'),
+          '</div>'
+        ].join('\n');
+      } else {
+        var gridCols = achImages.length >= 3 ? 'grid-cols-1 md:grid-cols-3' : 'grid-cols-1 sm:grid-cols-2';
+        imageBlock = [
+          '<div class="dept-modal-achievement-media grid ' + gridCols + ' gap-3 p-2 bg-slate-50 rounded-xl">',
+          achImages.map(function (item) {
+            var src = typeof item === 'string' ? item : (item && item.src ? item.src : '');
+            var alt = typeof item === 'object' && item && item.alt ? item.alt : title;
+            return '  <div class="overflow-hidden rounded-lg bg-slate-100 flex items-center justify-center p-1"><img src="' + escapeHtml(src) + '" alt="' + escapeHtml(alt) + '" class="dept-modal-achievement-img w-full h-full object-contain" style="max-height:380px;object-fit:contain;" onerror="this.parentNode.style.display=\'none\';"></div>';
+          }).join('\n'),
+          '</div>'
+        ].join('\n');
+      }
     } else if (imageSrc) {
+      var mediaClass = 'dept-modal-achievement-media' + (isFullWidth ? ' dept-modal-achievement-media--full' : '');
+      var imgClass = 'dept-modal-achievement-img' + (isFullWidth ? ' dept-modal-achievement-img--full' : '');
       imageBlock = [
-        '<div class="dept-modal-achievement-media">',
-        '  <img src="' + escapeHtml(imageSrc) + '" alt="' + title + '" class="dept-modal-achievement-img" style="object-fit:contain;" onerror="this.parentNode.style.display=\'none\';">',
+        '<div class="' + mediaClass + '">',
+        '  <img src="' + escapeHtml(imageSrc) + '" alt="' + title + '" class="' + imgClass + '"' + (isFullWidth ? '' : ' style="object-fit:contain;"') + ' onerror="this.parentNode.style.display=\'none\';">',
         '</div>'
       ].join('\n');
     }
 
     var ui = window.StudentAchievementsUI;
-    var cachedRows = (eventId && typeof window.getCachedStudentAchievements === 'function')
+    var hideParticipants = Boolean(data.hideParticipants);
+    var cachedRows = (!hideParticipants && eventId && typeof window.getCachedStudentAchievements === 'function')
       ? window.getCachedStudentAchievements(eventId)
       : null;
 
-    var initialParticipantsBody = participantsHtml;
+    var initialParticipantsBody = hideParticipants ? '' : participantsHtml;
     var needsAsyncFetch = false;
-    if (eventId && typeof window.fetchStudentAchievements === 'function') {
+    if (!hideParticipants && eventId && typeof window.fetchStudentAchievements === 'function') {
       if (Array.isArray(cachedRows)) {
         initialParticipantsBody = '';
       } else {
@@ -498,16 +529,16 @@
       }
     }
 
-    var showParticipantsSection = Boolean(eventId || participantsHtml);
+    var showParticipantsSection = !hideParticipants && Boolean(eventId || (initialParticipantsBody && initialParticipantsBody.trim()));
     var examCentresHtml = '';
     if (eventId === 'nptel-certification-2026') {
       var initialCentres = (Array.isArray(cachedRows) && ui) ? ui.getUniqueCentres(cachedRows) : [];
       var centresText = initialCentres.length
         ? (escapeHtml(initialCentres.join('; ')) + ' (FN = Forenoon, AN = Afternoon)')
         : (data.examCentres ? escapeHtml(data.examCentres) : 'Loading exam centres...');
-      examCentresHtml = '    <div class="dept-modal-meta-item"><i class="fa-solid fa-building-columns"></i> <span id="dept-modal-exam-centres"><strong>Exam Centres:</strong> ' + centresText + '</span></div>';
+      examCentresHtml = '    <div class="dept-modal-meta-item"><i class="fa-solid fa-building-columns" aria-hidden="true"></i> <span id="dept-modal-exam-centres"><strong>Exam Centres:</strong> ' + centresText + '</span></div>';
     } else if (data.examCentres) {
-      examCentresHtml = '    <div class="dept-modal-meta-item"><i class="fa-solid fa-building-columns"></i> <span><strong>Exam Centres:</strong> ' + escapeHtml(data.examCentres) + '</span></div>';
+      examCentresHtml = '    <div class="dept-modal-meta-item"><i class="fa-solid fa-building-columns" aria-hidden="true"></i> <span><strong>Exam Centres:</strong> ' + escapeHtml(data.examCentres) + '</span></div>';
     }
 
     var bodyHtml = [
@@ -515,18 +546,18 @@
       '<div class="p-1">',
       '  <h2 id="dept-modal-title" class="dept-modal-name mt-3">' + title + '</h2>',
       '  <div class="dept-modal-meta-list mt-3">',
-      '    <div class="dept-modal-meta-item"><i class="fa-solid fa-trophy"></i> <span><strong>Category:</strong> ' + category + '</span></div>',
-      '    <div class="dept-modal-meta-item"><i class="fa-solid fa-calendar-day"></i> <span><strong>Date:</strong> ' + date + '</span></div>',
-      venue ? ('    <div class="dept-modal-meta-item"><i class="fa-solid fa-location-dot"></i> <span><strong>Venue:</strong> ' + venue + '</span></div>') : '',
+      '    <div class="dept-modal-meta-item"><i class="fa-solid fa-trophy" aria-hidden="true"></i> <span><strong>Category:</strong> ' + category + '</span></div>',
+      '    <div class="dept-modal-meta-item"><i class="fa-solid fa-calendar-day" aria-hidden="true"></i> <span><strong>' + safeTimeLabel + '</strong> ' + safeTimeValue + '</span></div>',
+      venue ? ('    <div class="dept-modal-meta-item"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> <span><strong>Venue:</strong> ' + venue + '</span></div>') : '',
       examCentresHtml,
       '  </div>',
       '  <div class="dept-modal-section mt-5">',
-      '    <h3 class="dept-modal-section-title"><i class="fa-solid fa-align-left"></i> Full Description & Highlights</h3>',
+      '    <h3 class="dept-modal-section-title"><i class="fa-solid fa-align-left" aria-hidden="true"></i> Full Description & Highlights</h3>',
       '    ' + fullDescription,
       '  </div>',
       showParticipantsSection ? [
         '  <div class="dept-modal-section mt-5">',
-        '    <h3 class="dept-modal-section-title"><i class="fa-solid fa-users"></i> Awardees & Participants</h3>',
+        '    <h3 class="dept-modal-section-title"><i class="fa-solid fa-users" aria-hidden="true"></i> Awardees & Participants</h3>',
         '    <div id="dept-modal-participants-body" class="text-xs leading-relaxed text-slate-600">' + initialParticipantsBody + '</div>',
         '  </div>'
       ].join('\n') : '',
@@ -534,11 +565,11 @@
     ].join('\n');
 
     openModal({
-      badge: '<span class="dept-badge-pill"><i class="fa-solid fa-award mr-1.5"></i>' + category + '</span>',
+      badge: '<span class="dept-badge-pill"><i class="fa-solid fa-award mr-1.5" aria-hidden="true"></i>' + category + '</span>',
       body: bodyHtml
     });
 
-    if (eventId && typeof window.fetchStudentAchievements === 'function') {
+    if (!hideParticipants && eventId && typeof window.fetchStudentAchievements === 'function') {
       var containerEl = document.getElementById('dept-modal-participants-body');
       var centresEl = document.getElementById('dept-modal-exam-centres');
       if (Array.isArray(cachedRows)) {
@@ -599,34 +630,34 @@
       '    <h2 id="dept-modal-title" class="dept-modal-name">' + name + '</h2>',
       '    <p class="dept-modal-designation">' + programme + '</p>',
       '    <div class="dept-modal-meta-list">',
-      '      <div class="dept-modal-meta-item"><i class="fa-solid fa-graduation-cap"></i> <span><strong>Year:</strong> ' + year + '</span></div>',
-      '      <div class="dept-modal-meta-item"><i class="fa-solid fa-calendar"></i> <span><strong>Batch:</strong> ' + batch + '</span></div>',
-      linkedin ? ('      <div class="dept-modal-meta-item"><i class="fa-brands fa-linkedin"></i> <span><strong>LinkedIn:</strong> <a href="' + linkedin + '" target="_blank" rel="noopener noreferrer" class="dept-modal-link">View Profile</a></span></div>') : '',
+      '      <div class="dept-modal-meta-item"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> <span><strong>Year:</strong> ' + year + '</span></div>',
+      '      <div class="dept-modal-meta-item"><i class="fa-solid fa-calendar" aria-hidden="true"></i> <span><strong>Batch:</strong> ' + batch + '</span></div>',
+      linkedin ? ('      <div class="dept-modal-meta-item"><i class="fa-brands fa-linkedin" aria-hidden="true"></i> <span><strong>LinkedIn:</strong> <a href="' + linkedin + '" target="_blank" rel="noopener noreferrer" class="dept-modal-link">View Profile</a></span></div>') : '',
       '    </div>',
       '  </div>',
       '</div>',
       summaryText ? [
         '<div class="dept-modal-section">',
-        '  <h3 class="dept-modal-section-title"><i class="fa-solid fa-id-card"></i> Profile & Skills Summary</h3>',
+        '  <h3 class="dept-modal-section-title"><i class="fa-solid fa-id-card" aria-hidden="true"></i> Profile & Skills Summary</h3>',
         '  <p class="dept-modal-text whitespace-pre-line">' + summaryText + '</p>',
         '</div>'
       ].join('\n') : '',
       '<div class="dept-modal-section">',
-      '  <h3 class="dept-modal-section-title"><i class="fa-solid fa-trophy"></i> ' + achTitle + '</h3>',
+      '  <h3 class="dept-modal-section-title"><i class="fa-solid fa-trophy" aria-hidden="true"></i> ' + achTitle + '</h3>',
       '  <p class="dept-modal-text whitespace-pre-line">' + achievement + '</p>',
       '</div>',
       '<div class="dept-modal-section">',
-      '  <h3 class="dept-modal-section-title"><i class="fa-solid fa-microchip"></i> Projects & Technical Portfolio</h3>',
+      '  <h3 class="dept-modal-section-title"><i class="fa-solid fa-microchip" aria-hidden="true"></i> Projects & Technical Portfolio</h3>',
       '  <p class="dept-modal-text whitespace-pre-line">' + projects + '</p>',
       '</div>'
     ].filter(Boolean).join('\n');
 
     openModal({
-      badge: '<span class="dept-badge-pill"><i class="fa-solid fa-user-graduate mr-1.5"></i>Student Profile</span>',
+      badge: '<span class="dept-badge-pill"><i class="fa-solid fa-user-graduate mr-1.5" aria-hidden="true"></i>Student Profile</span>',
       body: bodyHtml,
       footer: [
-        '<a href="' + escapeHtml(detailHref) + '" class="dept-modal-btn-primary"><i class="fa-solid fa-arrow-up-right-from-square"></i> Full Profile</a>',
-        linkedin ? ('<a href="' + linkedin + '" target="_blank" rel="noopener noreferrer" class="dept-modal-btn-close"><i class="fa-brands fa-linkedin"></i> LinkedIn</a>') : '',
+        '<a href="' + escapeHtml(detailHref) + '" class="dept-modal-btn-primary"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Full Profile</a>',
+        linkedin ? ('<a href="' + linkedin + '" target="_blank" rel="noopener noreferrer" class="dept-modal-btn-close"><i class="fa-brands fa-linkedin" aria-hidden="true"></i> LinkedIn</a>') : '',
         '<button type="button" class="dept-modal-btn-close">Close</button>'
       ].filter(Boolean).join('\n')
     });

@@ -63,7 +63,7 @@
     </nav>
     <a href="resources.html" class="hidden lg:inline-flex btn-primary text-sm font-semibold text-white rounded-xl">Resources</a>
     <button id="menu-toggle" class="lg:hidden nav-link w-11 h-11 flex items-center justify-center rounded-xl" aria-expanded="false" aria-label="Toggle menu">
-      <i class="fa-solid fa-bars text-lg"></i><i class="fa-solid fa-xmark text-lg hidden"></i>
+      <i class="fa-solid fa-bars text-lg" aria-hidden="true"></i><i class="fa-solid fa-xmark text-lg hidden" aria-hidden="true"></i>
     </button>
   </div>
   <nav id="mobile-menu" aria-label="Mobile navigation">
@@ -84,9 +84,9 @@
 
 <main id="main-content">
   <section class="relative flex items-end overflow-hidden" style="min-height:40vh;background:linear-gradient(135deg,#f0f7ff 0%,#e0f0fe 100%);border-bottom:1px solid #bfdbfe;padding:8rem 1.25rem 3.5rem">
-    <div aria-hidden="true" style="position:absolute;inset:0;opacity:.11"><svg width="100%" height="100%"><defs><pattern id="ph" width="80" height="80" patternUnits="userSpaceOnUse"><path d="M0 40H80M40 0V80" stroke="#93c5fd" stroke-width="1" fill="none"/><circle cx="40" cy="40" r="2" fill="#93c5fd"/></pattern></defs><rect width="100%" height="100%" fill="url(#ph)"/></svg></div>
+    <div aria-hidden="true" style="position:absolute;inset:0;opacity:.11"><svg width="100%" height="100%" aria-hidden="true"><defs><pattern id="ph" width="80" height="80" patternUnits="userSpaceOnUse"><path d="M0 40H80M40 0V80" stroke="#93c5fd" stroke-width="1" fill="none"/><circle cx="40" cy="40" r="2" fill="#93c5fd"/></pattern></defs><rect width="100%" height="100%" fill="url(#ph)"/></svg></div>
     <div class="max-w-screen-xl mx-auto w-full relative z-10">
-      <nav aria-label="Breadcrumb" class="mb-4"><ol class="flex items-center gap-2 text-xs font-mono" style="color:#5b6478"><li><a href="../index.html" onmouseover="this.style.color='#2fe6dd'" onmouseout="this.style.color=''">Home</a></li><li><i class="fa-solid fa-chevron-right text-[10px]"></i></li><li style="color:#1652c4">Events</li></ol></nav>
+      <nav aria-label="Breadcrumb" class="mb-4"><ol class="flex items-center gap-2 text-xs font-mono" style="color:#5b6478"><li><a href="../index.html" onmouseover="this.style.color='#2fe6dd'" onmouseout="this.style.color=''">Home</a></li><li><i class="fa-solid fa-chevron-right text-[10px]" aria-hidden="true"></i></li><li style="color:#1652c4">Events</li></ol></nav>
       <h1 class="font-display font-bold text-3xl md:text-5xl" style="color:#0b1b33">Events</h1>
       <p class="mt-2 text-sm md:text-base" style="color:#5b6478">Workshops, EDA tool training, hackathons, and technical sessions conducted by the department</p>
       <a href="events-conducted.html" class="mt-5 inline-flex items-center gap-2 text-sm font-semibold transition-all" style="color:#1652c4">Explore Events Conducted <i class="fa-solid fa-arrow-right text-xs" aria-hidden="true"></i></a>
@@ -95,20 +95,20 @@
 
   <!-- Tab bar (hidden when SITE_CONFIG.SHOW_UPCOMING_EVENTS is false) -->
   <div id="events-tabs-bar" class="sticky z-40 bg-white" hidden style="top:60px;border-bottom:1px solid #e2e8f0">
-    <div class="max-w-screen-xl mx-auto px-5 lg:px-8 flex gap-0">
-      <button class="ev-tab active px-6 py-4 text-sm font-semibold" id="tab-upcoming" onclick="switchEvTab('upcoming')">
-        <i class="fa-solid fa-calendar-plus mr-2"></i>Upcoming
+    <div class="max-w-screen-xl mx-auto px-5 lg:px-8 flex gap-0" role="tablist" aria-label="Event categories">
+      <button type="button" class="ev-tab active px-6 py-4 text-sm font-semibold" id="tab-upcoming" role="tab" aria-selected="true" aria-controls="panel-upcoming" tabindex="0" onclick="switchEvTab('upcoming')">
+        <i class="fa-solid fa-calendar-plus mr-2" aria-hidden="true"></i>Upcoming
         <span id="badge-upcoming" class="ml-2 px-2 py-0.5 text-xs rounded-full text-white" style="background:#1652c4;font-family:'JetBrains Mono',monospace">0</span>
       </button>
-      <button class="ev-tab px-6 py-4 text-sm font-semibold" id="tab-past" onclick="switchEvTab('past')" style="color:#5b6478">
-        <i class="fa-solid fa-clock-rotate-left mr-2"></i>Past Events
+      <button type="button" class="ev-tab px-6 py-4 text-sm font-semibold" id="tab-past" role="tab" aria-selected="false" aria-controls="panel-past" tabindex="-1" onclick="switchEvTab('past')" style="color:#5b6478">
+        <i class="fa-solid fa-clock-rotate-left mr-2" aria-hidden="true"></i>Past Events
         <span id="badge-past" class="ml-2 px-2 py-0.5 text-xs rounded-full text-white" style="background:#64748b;font-family:'JetBrains Mono',monospace">0</span>
       </button>
     </div>
   </div>
 
   <!-- Upcoming events (shown only when SITE_CONFIG.SHOW_UPCOMING_EVENTS is true) -->
-  <section id="panel-upcoming" class="py-24 bg-white" hidden style="display:none">
+  <section id="panel-upcoming" role="tabpanel" aria-labelledby="tab-upcoming" class="py-24 bg-white" hidden style="display:none">
     <div class="max-w-screen-xl mx-auto px-5 lg:px-8">
       <h2 class="sr-only">Upcoming Events</h2>
       <!-- Legend -->
@@ -121,7 +121,7 @@
       </div>
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="upcoming-grid">
         <div class="col-span-full events-loading">
-          <i class="fa-solid fa-spinner fa-spin text-3xl mb-3"></i>
+          <i class="fa-solid fa-spinner fa-spin text-3xl mb-3" aria-hidden="true"></i>
           <p class="text-sm">Loading upcoming events...</p>
         </div>
       </div>
@@ -129,7 +129,7 @@
   </section>
 
   <!-- Past events -->
-  <section id="panel-past" class="py-20 bg-white">
+  <section id="panel-past" role="tabpanel" aria-labelledby="tab-past" class="py-20 bg-white">
     <div class="max-w-screen-xl mx-auto px-5 lg:px-8">
       <div id="past-section-header" class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-8">
         <div>
@@ -140,7 +140,7 @@
       </div>
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="past-grid">
         <div class="col-span-full events-loading">
-          <i class="fa-solid fa-spinner fa-spin text-3xl mb-3"></i>
+          <i class="fa-solid fa-spinner fa-spin text-3xl mb-3" aria-hidden="true"></i>
           <p class="text-sm">Loading past events...</p>
         </div>
       </div>
@@ -157,8 +157,8 @@
           <div><p class="font-display font-semibold text-sm text-slate-900">SIET</p><p class="text-xs opacity-60">VLSI Design &amp; Technology</p></div>
         </div>
         <p class="text-xs leading-relaxed opacity-60">Department of VLSI Design and Technology, Sri Shakthi Institute of Engineering and Technology, Coimbatore.</p>
-        <a href="https://www.linkedin.com/in/siet-ee-vlsi-design-and-technology-6bb30541a" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 mt-4 text-xs hover:text-blue-600 transition-colors" style="color:#1652c4"><i class="fa-brands fa-linkedin"></i> LinkedIn</a>
-        <a href="https://www.instagram.com/vlsicrew_28/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 mt-4 text-xs hover:text-blue-600 transition-colors ml-4" style="color:#1652c4"><i class="fa-brands fa-instagram"></i> Instagram</a>
+        <a href="https://www.linkedin.com/in/siet-ee-vlsi-design-and-technology-6bb30541a" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 mt-4 text-xs hover:text-blue-600 transition-colors" style="color:#1652c4"><i class="fa-brands fa-linkedin" aria-hidden="true"></i> LinkedIn</a>
+        <a href="https://www.instagram.com/vlsicrew_28/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 mt-4 text-xs hover:text-blue-600 transition-colors ml-4" style="color:#1652c4"><i class="fa-brands fa-instagram" aria-hidden="true"></i> Instagram</a>
       </div>
       <div>
         <h2 class="font-display font-semibold text-sm text-slate-900 mb-4">Quick Links</h2>
@@ -186,10 +186,10 @@
       <div>
         <h2 class="font-display font-semibold text-sm text-slate-900 mb-4">Contact</h2>
         <ul class="space-y-3 text-xs">
-          <li class="flex items-start gap-2"><i class="fa-solid fa-location-dot mt-0.5" style="color:#1652c4"></i>Sri Shakthi Institute of Engineering and Technology, Sri Shakthi Nagar, L&amp;T By-Pass, Chinniyampalayam Post, Coimbatore - 641062, Tamil Nadu, India</li>
-          <li class="flex items-center gap-2"><i class="fa-solid fa-envelope" style="color:#1652c4"></i>hodvlsi@siet.ac.in</li>
-          <li class="flex items-center gap-2"><i class="fa-solid fa-phone" style="color:#1652c4"></i>+91 96295 61731</li>
-          <li class="flex items-center gap-2"><i class="fa-solid fa-clock" style="color:#1652c4"></i>Mon–Sat, 9:00 AM – 4:30 PM</li>
+          <li class="flex items-start gap-2"><i class="fa-solid fa-location-dot mt-0.5" style="color:#1652c4" aria-hidden="true"></i>Sri Shakthi Institute of Engineering and Technology, Sri Shakthi Nagar, L&amp;T By-Pass, Chinniyampalayam Post, Coimbatore - 641062, Tamil Nadu, India</li>
+          <li class="flex items-center gap-2"><i class="fa-solid fa-envelope" style="color:#1652c4" aria-hidden="true"></i>hodvlsi@siet.ac.in</li>
+          <li class="flex items-center gap-2"><i class="fa-solid fa-phone" style="color:#1652c4" aria-hidden="true"></i>+91 96295 61731</li>
+          <li class="flex items-center gap-2"><i class="fa-solid fa-clock" style="color:#1652c4" aria-hidden="true"></i>Mon–Sat, 9:00 AM – 4:30 PM</li>
         </ul>
       </div>
     </div>
@@ -199,7 +199,7 @@
     </div>
   </div>
 </footer>
-<button id="back-to-top" aria-label="Back to top"><i class="fa-solid fa-arrow-up text-sm"></i></button>
+<button id="back-to-top" aria-label="Back to top"><i class="fa-solid fa-arrow-up text-sm" aria-hidden="true"></i></button>
 
 <script src="../js/main.js" defer></script>
 <script src="../data/site-data.js" defer></script>
@@ -219,7 +219,7 @@ function renderPastList(list, status) {
   if (list.length === 0 && status && (status.offline || status.supabaseError)) {
     pastGrid.innerHTML = renderEventsErrorBlock(status.offline);
   } else if (list.length === 0) {
-    pastGrid.innerHTML = '<div class="col-span-full events-empty" style="color:#475569"><i class="fa-solid fa-calendar-xmark text-4xl mb-3"></i><p class="text-sm font-medium" style="color:#0b1b33">No past events recorded</p></div>';
+    pastGrid.innerHTML = '<div class="col-span-full events-empty" style="color:#475569"><i class="fa-solid fa-calendar-xmark text-4xl mb-3" aria-hidden="true"></i><p class="text-sm font-medium" style="color:#0b1b33">No past events recorded</p></div>';
   } else {
     pastGrid.innerHTML = list.map(function(ev, i) {
       return EventsManager.renderEventCard(ev, i);
@@ -260,12 +260,16 @@ function syncUpcomingVisibility() {
     panelUp.style.display = enabled ? 'block' : 'none';
   }
   if (panelPast) {
+    panelPast.hidden = enabled;
     panelPast.style.display = enabled ? 'none' : 'block';
   }
   if (pastHeader) {
     pastHeader.hidden = enabled;
   }
   if (enabled) {
+    if (typeof window.initTablistKeyboard === 'function') {
+      window.initTablistKeyboard('#events-tabs-bar [role="tablist"]');
+    }
     switchEvTab('upcoming');
   }
 }
@@ -275,7 +279,7 @@ function renderEventsErrorBlock(offline) {
     ? 'You appear to be offline - live updates could not be reached'
     : 'Failed to load live events';
   return '<div class="col-span-full events-error" style="color:#475569">' +
-    '<i class="fa-solid fa-triangle-exclamation text-3xl mb-3" style="color:#dc2626"></i>' +
+    '<i class="fa-solid fa-triangle-exclamation text-3xl mb-3" style="color:#dc2626" aria-hidden="true"></i>' +
     '<p class="text-sm font-semibold" style="color:#0b1b33">' + msg + '</p>' +
     '<p class="text-xs mt-1" style="color:#475569">Check your connection and retry.</p>' +
     '<button type="button" class="retry-events-btn btn-primary mt-4 px-4 py-2.5 rounded-xl text-xs font-semibold text-white min-h-[44px]">Retry</button>' +
@@ -299,7 +303,7 @@ async function loadEventsPage() {
         if (upcoming.length === 0 && (upStatus.offline || upStatus.supabaseError)) {
           upGrid.innerHTML = renderEventsErrorBlock(upStatus.offline);
         } else if (upcoming.length === 0) {
-          upGrid.innerHTML = '<div class="col-span-full events-empty" style="color:#475569"><i class="fa-solid fa-calendar-xmark text-4xl mb-3"></i><p class="text-sm font-medium" style="color:#0b1b33">No upcoming events</p><p class="text-xs mt-1">Check back later for new events!</p></div>';
+          upGrid.innerHTML = '<div class="col-span-full events-empty" style="color:#475569"><i class="fa-solid fa-calendar-xmark text-4xl mb-3" aria-hidden="true"></i><p class="text-sm font-medium" style="color:#0b1b33">No upcoming events</p><p class="text-xs mt-1">Check back later for new events!</p></div>';
         } else {
           upGrid.innerHTML = upcoming.map(function(ev, i) {
             return EventsManager.renderEventCard(ev, i);
@@ -331,10 +335,16 @@ function switchEvTab(which){
   ['upcoming','past'].forEach(function(t){
     var panel = document.getElementById('panel-'+t);
     var btn = document.getElementById('tab-'+t);
-    if (panel) panel.style.display = (t===which)?'block':'none';
+    var active = t === which;
+    if (panel) {
+      panel.hidden = !active;
+      panel.style.display = active ? 'block' : 'none';
+    }
     if (btn) {
-      if(t===which){ btn.classList.add('active'); btn.style.color=''; }
-      else          { btn.classList.remove('active'); btn.style.color='#5b6478'; }
+      btn.setAttribute('aria-selected', active ? 'true' : 'false');
+      btn.setAttribute('tabindex', active ? '0' : '-1');
+      if(active){ btn.classList.add('active'); btn.style.color=''; }
+      else      { btn.classList.remove('active'); btn.style.color='#5b6478'; }
     }
   });
 }

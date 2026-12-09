@@ -8,14 +8,14 @@ document.addEventListener('DOMContentLoaded', async () => {
     if (!studentId) {
         root.innerHTML = `<div class="surface-card rounded-2xl p-8 text-center">
             <p class="text-red-500 font-medium mb-4">Student ID is missing from the link.</p>
-            <a href="students.html" class="btn-primary inline-flex items-center gap-2 text-sm font-semibold text-white rounded-xl px-5 py-2.5"><i class="fa-solid fa-arrow-left text-xs"></i> Back to Students</a>
+            <a href="students.html" class="btn-primary inline-flex items-center gap-2 text-sm font-semibold text-white rounded-xl px-5 py-2.5"><i class="fa-solid fa-arrow-left text-xs" aria-hidden="true"></i> Back to Students</a>
         </div>`;
         return;
     }
 
     root.innerHTML = `
       <div class="surface-card rounded-2xl p-8 text-center">
-        <i class="fa-solid fa-circle-notch fa-spin text-3xl" style="color:#1652c4"></i>
+        <i class="fa-solid fa-circle-notch fa-spin text-3xl" style="color:#1652c4" aria-hidden="true"></i>
         <p class="mt-4 text-sm" style="color:#5b6478">Loading Student Details...</p>
       </div>
     `;
@@ -31,7 +31,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         if (!student) {
             root.innerHTML = `<div class="surface-card rounded-2xl p-8 text-center">
                 <p class="text-gray-600 font-medium mb-4">Student profile not found.</p>
-                <a href="students.html" class="btn-primary inline-flex items-center gap-2 text-sm font-semibold text-white rounded-xl px-5 py-2.5"><i class="fa-solid fa-arrow-left text-xs"></i> Back to Students</a>
+                <a href="students.html" class="btn-primary inline-flex items-center gap-2 text-sm font-semibold text-white rounded-xl px-5 py-2.5"><i class="fa-solid fa-arrow-left text-xs" aria-hidden="true"></i> Back to Students</a>
             </div>`;
             return;
         }
@@ -45,10 +45,10 @@ document.addEventListener('DOMContentLoaded', async () => {
 
         if (onlyWithPhoto && !hasPhoto) {
             root.innerHTML = `<div class="surface-card rounded-2xl p-8 text-center">
-                <i class="fa-solid fa-user-clock text-3xl mb-3" style="color:#1652c4"></i>
+                <i class="fa-solid fa-user-clock text-3xl mb-3" style="color:#1652c4" aria-hidden="true"></i>
                 <h2 class="font-display font-semibold text-lg mb-2" style="color:#0b1b33">Profile not yet displayed</h2>
                 <p class="text-sm mb-5" style="color:#5b6478">This student's profile is not currently displayed in the public directory because a profile photo has not been added yet.</p>
-                <a href="students.html" class="btn-primary inline-flex items-center gap-2 text-sm font-semibold text-white rounded-xl px-5 py-2.5"><i class="fa-solid fa-arrow-left text-xs"></i> Back to Students</a>
+                <a href="students.html" class="btn-primary inline-flex items-center gap-2 text-sm font-semibold text-white rounded-xl px-5 py-2.5"><i class="fa-solid fa-arrow-left text-xs" aria-hidden="true"></i> Back to Students</a>
             </div>`;
             return;
         }
@@ -78,14 +78,14 @@ document.addEventListener('DOMContentLoaded', async () => {
             ? getLocalAssetFallback(fallbackPhoto, 'students')
             : resolveAssetPath(fallbackPhoto);
 
-        const photoFallback = `<div class="w-20 h-20 rounded-full flex items-center justify-center" style="background:${colors.bg}"><i class="fa-solid fa-user-graduate text-white text-2xl"></i></div>`;
+        const photoFallback = `<div class="w-20 h-20 rounded-full flex items-center justify-center" style="background:${colors.bg}"><i class="fa-solid fa-user-graduate text-white text-2xl" aria-hidden="true"></i></div>`;
         const photoHtml = photoSrc
             ? `<div class="relative w-20 h-20 rounded-full">${photoFallback}<img src="${escapeHtml(photoSrc)}" alt="${escapeHtml(student.name)}" class="absolute inset-0 w-20 h-20 rounded-full object-cover shadow-lg border-2 border-white bg-white" data-fallback="${escapeHtml(localFallback)}" onerror="if(this.dataset.fallback && !this.dataset.tried && this.src !== this.dataset.fallback){ this.dataset.tried='1'; this.src = this.dataset.fallback; } else { this.style.display='none'; }"></div>`
             : photoFallback;
         const linksHtml = renderLinks(student);
         const achievementHtml = renderAchievement(student);
         const progLine = student.programme
-            ? `<p><i class="fa-solid fa-graduation-cap w-4" style="color:#2fe6dd"></i> ${escapeHtml(student.programme)}</p>`
+            ? `<p><i class="fa-solid fa-graduation-cap w-4" style="color:#2fe6dd" aria-hidden="true"></i> ${escapeHtml(student.programme)}</p>`
             : '';
 
         root.innerHTML = `
@@ -99,7 +99,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                 <h2 class="font-display font-semibold text-lg" style="color:#0b1b33">${escapeHtml(student.name)}</h2>
                 <div class="space-y-2 text-[0.8rem]" style="color:#5b6478">
                   ${progLine}
-                  ${student.batch ? `<p><i class="fa-solid fa-calendar w-4" style="color:#2fe6dd"></i> Batch ${escapeHtml(student.batch)}</p>` : ''}
+                  ${student.batch ? `<p><i class="fa-solid fa-calendar w-4" style="color:#2fe6dd" aria-hidden="true"></i> Batch ${escapeHtml(student.batch)}</p>` : ''}
                 </div>
                 ${linksHtml ? `<div class="flex flex-wrap gap-2 pt-4 mt-4" style="border-top:1px solid #e2e8f0">${linksHtml}</div>` : ''}
               </div>
@@ -117,7 +117,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
               ${student.projectsOverview ? `
               <div class="pt-6" style="border-top:1px solid #e2e8f0">
-                <p class="text-xs font-mono uppercase tracking-widest font-semibold mb-2" style="color:#1652c4"><i class="fa-solid fa-microchip mr-1.5"></i>PROJECTS OVERVIEW</p>
+                <p class="text-xs font-mono uppercase tracking-widest font-semibold mb-2" style="color:#1652c4"><i class="fa-solid fa-microchip mr-1.5" aria-hidden="true"></i>PROJECTS OVERVIEW</p>
                 <div class="text-sm leading-relaxed" style="color:#5b6478">
                   ${formatContent(student.projectsOverview)}
                 </div>
@@ -183,11 +183,11 @@ document.addEventListener('DOMContentLoaded', async () => {
         const linkedinHref = getExternalHref(student.linkedin, 'linkedin');
 
         if (githubHref) {
-            links.push(`<a href="${escapeHtml(githubHref)}" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub" class="w-8 h-8 rounded-lg flex items-center justify-center text-xs transition-all" style="background:#f0f4ff;color:#1652c4" onmouseover="this.style.background='#1652c4';this.style.color='#fff'" onmouseout="this.style.background='#f0f4ff';this.style.color='#1652c4'"><i class="fa-brands fa-github"></i></a>`);
+            links.push(`<a href="${escapeHtml(githubHref)}" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub" class="w-8 h-8 rounded-lg flex items-center justify-center text-xs transition-all" style="background:#f0f4ff;color:#1652c4" onmouseover="this.style.background='#1652c4';this.style.color='#fff'" onmouseout="this.style.background='#f0f4ff';this.style.color='#1652c4'"><i class="fa-brands fa-github" aria-hidden="true"></i></a>`);
         }
 
         if (linkedinHref) {
-            links.push(`<a href="${escapeHtml(linkedinHref)}" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn" class="w-8 h-8 rounded-lg flex items-center justify-center text-xs transition-all" style="background:#f0f4ff;color:#1652c4" onmouseover="this.style.background='#1652c4';this.style.color='#fff'" onmouseout="this.style.background='#f0f4ff';this.style.color='#1652c4'"><i class="fa-brands fa-linkedin-in"></i></a>`);
+            links.push(`<a href="${escapeHtml(linkedinHref)}" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn" class="w-8 h-8 rounded-lg flex items-center justify-center text-xs transition-all" style="background:#f0f4ff;color:#1652c4" onmouseover="this.style.background='#1652c4';this.style.color='#fff'" onmouseout="this.style.background='#f0f4ff';this.style.color='#1652c4'"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>`);
         }
 
         return links.join('');
@@ -270,7 +270,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                         <div>
                             <div class="project-detail-title">${escapeHtml(proj.title)}</div>
                             <span class="project-category-badge" style="background:${escapeHtml(proj.categoryColor)}15;color:${escapeHtml(proj.categoryColor)};border:1px solid ${escapeHtml(proj.categoryColor)}30;margin-top:4px">
-                                <i class="fa-solid fa-microchip" style="font-size:0.55rem"></i> ${escapeHtml(proj.categoryLabel)}
+                                <i class="fa-solid fa-microchip" style="font-size:0.55rem" aria-hidden="true"></i> ${escapeHtml(proj.categoryLabel)}
                             </span>
                         </div>
                         <div class="project-detail-points">${proj.totalPoints} pts</div>
@@ -295,7 +295,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             if (counts.ncc) items.push('NCC (+5)');
             achievementSummary = `
                 <div class="flex items-center justify-between text-xs" style="padding:0.5rem 0;color:var(--clr-text-secondary)">
-                    <span><i class="fa-solid fa-trophy mr-1" style="color:#d97706"></i> Achievement Points: ${items.map(escapeHtml).join(', ')}</span>
+                    <span><i class="fa-solid fa-trophy mr-1" style="color:#d97706" aria-hidden="true"></i> Achievement Points: ${items.map(escapeHtml).join(', ')}</span>
                     <span class="font-mono font-semibold" style="color:var(--clr-accent)">+${scoring.achievementPoints}</span>
                 </div>
             `;
@@ -305,16 +305,16 @@ document.addEventListener('DOMContentLoaded', async () => {
             <div class="pt-6" style="border-top:1px solid #e2e8f0">
                 <div class="flex items-center justify-between mb-4">
                     <p class="text-xs font-mono uppercase tracking-widest font-semibold" style="color:#1652c4">
-                        <i class="fa-solid fa-star mr-1.5"></i>PROJECT SCORING
+                        <i class="fa-solid fa-star mr-1.5" aria-hidden="true"></i>PROJECT SCORING
                     </p>
                     <span class="student-points-badge" style="font-size:0.75rem;padding:0.35rem 0.75rem">
-                        <i class="fa-solid fa-star"></i> Total: ${scoring.totalPoints} pts
+                        <i class="fa-solid fa-star" aria-hidden="true"></i> Total: ${scoring.totalPoints} pts
                     </span>
                 </div>
                 ${projectCardsHtml}
                 <div style="margin-top:0.75rem;padding:0.75rem 1rem;background:linear-gradient(135deg, rgba(22,82,196,0.04), rgba(47,230,221,0.04));border-radius:0.75rem;border:1px solid rgba(22,82,196,0.1)">
                     <div class="flex items-center justify-between text-xs" style="color:var(--clr-text-secondary)">
-                        <span><i class="fa-solid fa-microchip mr-1" style="color:var(--clr-accent)"></i> Project Points (${scoring.projectCount} projects)</span>
+                        <span><i class="fa-solid fa-microchip mr-1" style="color:var(--clr-accent)" aria-hidden="true"></i> Project Points (${scoring.projectCount} projects)</span>
                         <span class="font-mono font-semibold" style="color:var(--clr-accent)">${scoring.totalProjectPoints}</span>
                     </div>
                     ${achievementSummary}

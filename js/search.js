@@ -48,7 +48,7 @@ var FALLBACK_SITE_INDEX = [
     '<div id="search-bg"></div>',
     '<div id="search-box">',
       '<div style="display:flex;align-items:center;gap:.75rem;padding:1rem 1.25rem;border-bottom:1px solid #e2e8f0">',
-        '<i class="fa-solid fa-magnifying-glass" style="color:#5b6478;font-size:.9rem;flex-shrink:0"></i>',
+        '<i class="fa-solid fa-magnifying-glass" style="color:#5b6478;font-size:.9rem;flex-shrink:0" aria-hidden="true"></i>',
         '<input id="search-input" type="search" placeholder="Search pages, labs, placements…" aria-label="Search pages, labs, placements" autocomplete="off" spellcheck="false"/>',
         '<button id="search-close" type="button" aria-label="Close search">',
           '<span style="font-size:.65rem;font-family:\'JetBrains Mono\',monospace;padding:.2rem .5rem;border:1px solid #e2e8f0;border-radius:.4rem;color:#5b6478">ESC</span>',
@@ -133,6 +133,7 @@ var FALLBACK_SITE_INDEX = [
       iconBox.className = "sr-item-icon";
       var icon = document.createElement("i");
       icon.className = "fa-solid fa-file-lines";
+      icon.setAttribute("aria-hidden", "true");
       icon.style.color = "#1652c4";
       icon.style.fontSize = ".8rem";
       iconBox.appendChild(icon);

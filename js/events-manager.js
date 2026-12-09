@@ -340,18 +340,18 @@
     var regButton = '';
     var registrationHref = safeHttpUrl(ev.registration_url);
     if (ev.reg && registrationHref) {
-      regButton = '<a href="' + escapeHtml(registrationHref) + '" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-semibold text-white rounded-lg px-3 py-1.5 transition-all" style="background:' + c + '" onmouseover="this.style.opacity=\'.85\'" onmouseout="this.style.opacity=\'1\'"><i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>Register Now</a>';
+      regButton = '<a href="' + escapeHtml(registrationHref) + '" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-semibold text-white rounded-lg px-3 py-1.5 transition-all" style="background:' + c + '" onmouseover="this.style.opacity=\'.85\'" onmouseout="this.style.opacity=\'1\'"><i class="fa-solid fa-arrow-up-right-from-square text-[10px]" aria-hidden="true"></i>Register Now</a>';
     } else if (ev.reg) {
-      regButton = '<span class="inline-flex items-center gap-1.5 text-xs font-semibold text-white rounded-lg px-3 py-1.5" style="background:' + c + '"><i class="fa-solid fa-registered text-[10px]"></i>Registration link unavailable</span>';
+      regButton = '<span class="inline-flex items-center gap-1.5 text-xs font-semibold text-white rounded-lg px-3 py-1.5" style="background:' + c + '"><i class="fa-solid fa-registered text-[10px]" aria-hidden="true"></i>Registration link unavailable</span>';
     } else {
       regButton = '<span class="inline-flex items-center gap-1.5 text-xs font-mono rounded-lg px-3 py-1.5" style="background:#f4f7fb;color:#64748b">' + (isPast ? 'Completed' : 'Free Entry') + '</span>';
     }
 
     var typeBadge = '';
     if (ev.event_type === 'Conducted by Department') {
-      typeBadge = '<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full inline-flex items-center gap-1" style="background:#e0f2fe;color:#0369a1;border:1px solid #bae6fd"><i class="fa-solid fa-building-columns text-[9px]"></i>Conducted by Department</span>';
+      typeBadge = '<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full inline-flex items-center gap-1" style="background:#e0f2fe;color:#0369a1;border:1px solid #bae6fd"><i class="fa-solid fa-building-columns text-[9px]" aria-hidden="true"></i>Conducted by Department</span>';
     } else if (ev.event_type === 'Participated') {
-      typeBadge = '<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full inline-flex items-center gap-1" style="background:#fef3c7;color:#92400e;border:1px solid #fde68a"><i class="fa-solid fa-users-viewfinder text-[9px]"></i>Participated</span>';
+      typeBadge = '<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full inline-flex items-center gap-1" style="background:#fef3c7;color:#92400e;border:1px solid #fde68a"><i class="fa-solid fa-users-viewfinder text-[9px]" aria-hidden="true"></i>Participated</span>';
     }
 
     var dateBoxHtml = '';
@@ -383,14 +383,14 @@
     }
 
     var dateLabelHtml = ev.dateLabel
-      ? '<span><i class="fa-solid fa-calendar mr-1" style="color:#1652c4"></i>' + escapeHtml(stripEmDash(ev.dateLabel)) + '</span>'
+      ? '<span><i class="fa-solid fa-calendar mr-1" style="color:#1652c4" aria-hidden="true"></i>' + escapeHtml(stripEmDash(ev.dateLabel)) + '</span>'
       : '';
 
     var detailsButton = '';
     if (ev.id) {
       var inPagesDir = typeof window !== 'undefined' && window.location && /\/pages\//i.test(window.location.pathname || '');
       var detailHref = (inPagesDir ? 'event-detail.html' : 'pages/event-detail.html') + '?id=' + encodeURIComponent(ev.id);
-      detailsButton = '<a href="' + detailHref + '" class="text-xs font-semibold hover:underline inline-flex items-center gap-1 min-h-[44px] px-1" style="color:#1652c4">Details <i class="fa-solid fa-arrow-right text-[10px]"></i></a>';
+      detailsButton = '<a href="' + detailHref + '" class="text-xs font-semibold hover:underline inline-flex items-center gap-1 min-h-[44px] px-1" style="color:#1652c4">Details <i class="fa-solid fa-arrow-right text-[10px]" aria-hidden="true"></i></a>';
     }
 
     return [
@@ -410,7 +410,7 @@
       '</div>',
       '<div>',
       '<div class="flex flex-wrap gap-3 mb-3 text-xs" style="color:#64748b">',
-      '<span><i class="fa-solid fa-location-dot mr-1" style="color:#1652c4"></i>' + escapeHtml(stripEmDash(ev.venue || 'SIET Campus')) + '</span>',
+      '<span><i class="fa-solid fa-location-dot mr-1" style="color:#1652c4" aria-hidden="true"></i>' + escapeHtml(stripEmDash(ev.venue || 'SIET Campus')) + '</span>',
       dateLabelHtml,
       '</div>',
       '<div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-100">',

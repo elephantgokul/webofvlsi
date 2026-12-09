@@ -55,7 +55,7 @@
     </nav>
     <a href="resources.html" class="hidden lg:inline-flex btn-primary text-sm font-semibold text-white rounded-xl">Resources</a>
     <button id="menu-toggle" class="lg:hidden nav-link w-11 h-11 flex items-center justify-center rounded-xl" aria-expanded="false" aria-label="Toggle menu">
-      <i class="fa-solid fa-bars text-lg"></i><i class="fa-solid fa-xmark text-lg hidden"></i>
+      <i class="fa-solid fa-bars text-lg" aria-hidden="true"></i><i class="fa-solid fa-xmark text-lg hidden" aria-hidden="true"></i>
     </button>
   </div>
   <nav id="mobile-menu" aria-label="Mobile navigation">
@@ -77,9 +77,9 @@
 <main id="main-content">
   <!-- PAGE HERO -->
   <section class="relative flex items-end overflow-hidden" style="min-height:38vh;background:linear-gradient(135deg,#f0f7ff 0%,#e0f0fe 100%);border-bottom:1px solid #bfdbfe;padding:8rem 1.25rem 3.5rem">
-    <div aria-hidden="true" style="position:absolute;inset:0;opacity:.11"><svg width="100%" height="100%"><defs><pattern id="ph" width="80" height="80" patternUnits="userSpaceOnUse"><path d="M0 40H80M40 0V80" stroke="#93c5fd" stroke-width="1" fill="none"/><circle cx="40" cy="40" r="2" fill="#93c5fd"/></pattern></defs><rect width="100%" height="100%" fill="url(#ph)"/></svg></div>
+    <div aria-hidden="true" style="position:absolute;inset:0;opacity:.11"><svg width="100%" height="100%" aria-hidden="true"><defs><pattern id="ph" width="80" height="80" patternUnits="userSpaceOnUse"><path d="M0 40H80M40 0V80" stroke="#93c5fd" stroke-width="1" fill="none"/><circle cx="40" cy="40" r="2" fill="#93c5fd"/></pattern></defs><rect width="100%" height="100%" fill="url(#ph)"/></svg></div>
     <div class="max-w-screen-xl mx-auto w-full relative z-10">
-      <nav aria-label="Breadcrumb" class="mb-4"><ol class="flex items-center gap-2 text-xs font-mono" style="color:#5B6575"><li><a href="../index.html" onmouseover="this.style.color='#2fe6dd'" onmouseout="this.style.color=''">Home</a></li><li><i class="fa-solid fa-chevron-right text-[10px]"></i></li><li style="color:#1652c4">Contact</li></ol></nav>
+      <nav aria-label="Breadcrumb" class="mb-4"><ol class="flex items-center gap-2 text-xs font-mono" style="color:#5B6575"><li><a href="../index.html" onmouseover="this.style.color='#2fe6dd'" onmouseout="this.style.color=''">Home</a></li><li><i class="fa-solid fa-chevron-right text-[10px]" aria-hidden="true"></i></li><li style="color:#1652c4">Contact</li></ol></nav>
       <h1 class="font-display font-bold text-3xl md:text-5xl" style="color:#111827">Contact Us</h1>
       <p class="mt-2 text-sm md:text-base" style="color:#5B6575">Get in touch with the Department of VLSI Design and Technology</p>
     </div>
@@ -91,14 +91,14 @@
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
         <div class="surface-card rounded-2xl p-6 text-center" data-aos="fade-up">
           <div class="w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-4" style="background:rgba(22,82,196,.1)">
-            <i class="fa-solid fa-location-dot text-xl" style="color:#1652c4"></i>
+            <i class="fa-solid fa-location-dot text-xl" style="color:#1652c4" aria-hidden="true"></i>
           </div>
           <h2 class="font-display font-semibold text-sm mb-2">Address</h2>
           <p class="contact-address text-xs leading-relaxed" style="color:#5B6575">Sri Shakthi Institute of Engineering and Technology,<br>Sri Shakthi Nagar,<br>L&amp;T By-Pass,<br>Chinniyampalayam Post,<br>Coimbatore - 641062,<br>Tamil Nadu, India.</p>
         </div>
         <div class="surface-card rounded-2xl p-6 text-center" data-aos="fade-up" data-aos-delay="60">
           <div class="w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-4" style="background:rgba(47,230,221,.1)">
-            <i class="fa-solid fa-envelope text-xl" style="color:#1652c4"></i>
+            <i class="fa-solid fa-envelope text-xl" style="color:#1652c4" aria-hidden="true"></i>
           </div>
           <h2 class="font-display font-semibold text-sm mb-2">Email</h2>
           <a href="mailto:hodvlsi@siet.ac.in" class="contact-email text-xs hover:underline" style="color:#1652c4">hodvlsi@siet.ac.in</a>
@@ -106,7 +106,7 @@
         </div>
         <div class="surface-card rounded-2xl p-6 text-center" data-aos="fade-up" data-aos-delay="120">
           <div class="w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-4" style="background:rgba(124,58,237,.1)">
-            <i class="fa-solid fa-phone text-xl" style="color:#7c3aed"></i>
+            <i class="fa-solid fa-phone text-xl" style="color:#7c3aed" aria-hidden="true"></i>
           </div>
           <h2 class="font-display font-semibold text-sm mb-2">Phone</h2>
           <p class="text-xs" style="color:#1652c4">+91 96295 61731</p>
@@ -114,7 +114,7 @@
         </div>
         <div class="surface-card rounded-2xl p-6 text-center" data-aos="fade-up" data-aos-delay="180">
           <div class="w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-4" style="background:rgba(5,150,105,.1)">
-            <i class="fa-brands fa-linkedin text-xl" style="color:#059669"></i>
+            <i class="fa-brands fa-linkedin text-xl" style="color:#059669" aria-hidden="true"></i>
           </div>
           <h2 class="font-display font-semibold text-sm mb-2">LinkedIn</h2>
           <a href="https://www.linkedin.com/in/siet-ee-vlsi-design-and-technology-6bb30541a" target="_blank" rel="noopener noreferrer" class="text-xs hover:underline" style="color:#1652c4">Follow us on LinkedIn</a>
@@ -132,7 +132,7 @@
         <!-- Google Maps -->
         <div data-aos="fade-up">
           <h2 class="font-display font-bold text-2xl mb-6" style="color:#111827">
-            <i class="fa-solid fa-map-location-dot mr-2" style="color:#1652c4"></i> Find Us
+            <i class="fa-solid fa-map-location-dot mr-2" style="color:#1652c4" aria-hidden="true"></i> Find Us
           </h2>
           <div class="surface-card contact-map-frame rounded-2xl overflow-hidden">
             <iframe
@@ -150,7 +150,7 @@
         <!-- Contact Form -->
         <div data-aos="fade-up">
           <h2 class="font-display font-bold text-2xl mb-6" style="color:#111827">
-            <i class="fa-solid fa-paper-plane mr-2" style="color:#1652c4"></i> Send a Message
+            <i class="fa-solid fa-paper-plane mr-2" style="color:#1652c4" aria-hidden="true"></i> Send a Message
           </h2>
           <form id="contact-form" class="surface-card rounded-2xl p-8" novalidate>
             <div class="sr-only" aria-hidden="true">
@@ -180,21 +180,21 @@
               <p class="field-error" id="err-contact-message" aria-live="polite"></p>
             </div>
             <button id="contact-submit" type="submit" class="btn-primary w-full py-3 rounded-xl text-sm font-semibold text-white flex items-center justify-center gap-2 min-h-[44px]">
-              <i class="fa-solid fa-paper-plane"></i> Send Message
+              <i class="fa-solid fa-paper-plane" aria-hidden="true"></i> Send Message
             </button>
 
             <!-- Success / Error messages -->
             <div id="form-success" class="mt-4 items-center gap-2 px-4 py-3 rounded-xl text-sm" role="status" aria-live="polite" style="display:none;background:rgba(5,150,105,.1);color:#047857">
-              <i class="fa-solid fa-circle-check"></i>
+              <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
               <span>Thank you! Your message has been received. We'll get back to you soon.</span>
             </div>
             <div id="form-error" class="mt-4 items-center gap-2 px-4 py-3 rounded-xl text-sm" role="alert" style="display:none;background:#fef2f2;color:#b91c1c;border:1px solid #fecaca">
-              <i class="fa-solid fa-triangle-exclamation"></i>
+              <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
               <span id="form-error-text">Please fix the errors highlighted above.</span>
             </div>
           </form>
           <p class="mt-4 text-center text-xs" style="color:#5B6575">
-            <i class="fa-solid fa-shield-halved mr-1" style="color:#1652c4"></i>
+            <i class="fa-solid fa-shield-halved mr-1" style="color:#1652c4" aria-hidden="true"></i>
             Your information is safe. We don't share your details with third parties.
           </p>
         </div>
@@ -210,16 +210,16 @@
       </div>
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-3xl mx-auto">
         <div class="surface-card rounded-2xl p-6" data-aos="fade-up">
-          <h3 class="font-display font-semibold text-sm mb-3" style="color:#111827"><i class="fa-solid fa-user-tie mr-2" style="color:#1652c4"></i>Head of Department</h3>
+          <h3 class="font-display font-semibold text-sm mb-3" style="color:#111827"><i class="fa-solid fa-user-tie mr-2" style="color:#1652c4" aria-hidden="true"></i>Head of Department</h3>
           <p class="text-xs" style="color:#5B6575">Dr. P. Dhilipkumar</p>
           <p class="text-xs"><a href="mailto:hodvlsi@siet.ac.in" class="contact-email" style="color:#1652c4">hodvlsi@siet.ac.in</a></p>
         </div>
         <div class="surface-card rounded-2xl p-6" data-aos="fade-up" data-aos-delay="60">
-          <h3 class="font-display font-semibold text-sm mb-3" style="color:#111827"><i class="fa-solid fa-building mr-2" style="color:#1652c4"></i>Department Office</h3>
+          <h3 class="font-display font-semibold text-sm mb-3" style="color:#111827"><i class="fa-solid fa-building mr-2" style="color:#1652c4" aria-hidden="true"></i>Department Office</h3>
           <p class="text-xs" style="color:#5B6575">Department, Tech Park, 1st Floor</p>
         </div>
         <div class="surface-card rounded-2xl p-6" data-aos="fade-up" data-aos-delay="120">
-          <h3 class="font-display font-semibold text-sm mb-3" style="color:#111827"><i class="fa-solid fa-clock mr-2" style="color:#1652c4"></i>Office Hours</h3>
+          <h3 class="font-display font-semibold text-sm mb-3" style="color:#111827"><i class="fa-solid fa-clock mr-2" style="color:#1652c4" aria-hidden="true"></i>Office Hours</h3>
           <p class="text-xs" style="color:#5B6575">Monday – Saturday</p>
           <p class="text-xs" style="color:#5B6575">8:30 AM – 4:30 PM</p>
         </div>
@@ -238,8 +238,8 @@
           <div><p class="font-display font-semibold text-sm" style="color:#111827">SIET</p><p class="text-xs opacity-60">VLSI Design &amp; Technology</p></div>
         </div>
         <p class="text-xs leading-relaxed opacity-60">Department of VLSI Design and Technology, Sri Shakthi Institute of Engineering and Technology, Coimbatore.</p>
-        <a href="https://www.linkedin.com/in/siet-ee-vlsi-design-and-technology-6bb30541a" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 mt-4 text-xs hover:text-blue-600 transition-colors" style="color:#1652c4"><i class="fa-brands fa-linkedin"></i> LinkedIn</a>
-        <a href="https://www.instagram.com/vlsicrew_28/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 mt-4 text-xs hover:text-blue-600 transition-colors ml-4" style="color:#1652c4"><i class="fa-brands fa-instagram"></i> Instagram</a>
+        <a href="https://www.linkedin.com/in/siet-ee-vlsi-design-and-technology-6bb30541a" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 mt-4 text-xs hover:text-blue-600 transition-colors" style="color:#1652c4"><i class="fa-brands fa-linkedin" aria-hidden="true"></i> LinkedIn</a>
+        <a href="https://www.instagram.com/vlsicrew_28/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 mt-4 text-xs hover:text-blue-600 transition-colors ml-4" style="color:#1652c4"><i class="fa-brands fa-instagram" aria-hidden="true"></i> Instagram</a>
       </div>
       <div>
         <h2 class="font-display font-semibold text-sm mb-4" style="color:#111827">Quick Links</h2>
@@ -251,7 +251,7 @@
       </div>
       <div>
         <h2 class="font-display font-semibold text-sm mb-4" style="color:#111827">Contact</h2>
-        <ul class="space-y-3 text-xs"><li class="flex items-start gap-2"><i class="fa-solid fa-location-dot mt-0.5" style="color:#1652c4"></i><span class="contact-address">Sri Shakthi Institute of Engineering and Technology, Sri Shakthi Nagar, L&amp;T By-Pass, Chinniyampalayam Post, Coimbatore - 641062, Tamil Nadu, India</span></li><li class="flex items-start gap-2"><i class="fa-solid fa-envelope mt-0.5" style="color:#1652c4"></i><a href="mailto:hodvlsi@siet.ac.in" class="contact-email">hodvlsi@siet.ac.in</a></li><li class="flex items-center gap-2"><i class="fa-solid fa-phone" style="color:#1652c4"></i>+91 96295 61731</li><li class="flex items-center gap-2"><i class="fa-solid fa-clock" style="color:#1652c4"></i>Mon–Sat, 9:00 AM – 4:30 PM</li></ul>
+        <ul class="space-y-3 text-xs"><li class="flex items-start gap-2"><i class="fa-solid fa-location-dot mt-0.5" style="color:#1652c4" aria-hidden="true"></i><span class="contact-address">Sri Shakthi Institute of Engineering and Technology, Sri Shakthi Nagar, L&amp;T By-Pass, Chinniyampalayam Post, Coimbatore - 641062, Tamil Nadu, India</span></li><li class="flex items-start gap-2"><i class="fa-solid fa-envelope mt-0.5" style="color:#1652c4" aria-hidden="true"></i><a href="mailto:hodvlsi@siet.ac.in" class="contact-email">hodvlsi@siet.ac.in</a></li><li class="flex items-center gap-2"><i class="fa-solid fa-phone" style="color:#1652c4" aria-hidden="true"></i>+91 96295 61731</li><li class="flex items-center gap-2"><i class="fa-solid fa-clock" style="color:#1652c4" aria-hidden="true"></i>Mon–Sat, 9:00 AM – 4:30 PM</li></ul>
       </div>
     </div>
     <div class="mt-12 pt-6 flex flex-col md:flex-row justify-between items-center gap-4 text-xs" style="border-top:1px solid #e2e8f0">
@@ -261,7 +261,7 @@
   </div>
 </footer>
 
-<button id="back-to-top" aria-label="Back to top"><i class="fa-solid fa-arrow-up text-sm"></i></button>
+<button id="back-to-top" aria-label="Back to top"><i class="fa-solid fa-arrow-up text-sm" aria-hidden="true"></i></button>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js" integrity="sha384-n1AULnKdMJlK1oQCLNDL9qZsDgXtH6jRYFCpBtWFc+a9Yve0KSoMn575rk755NJZ" crossorigin="anonymous" defer></script>
 <script src="../js/main.js" defer></script>

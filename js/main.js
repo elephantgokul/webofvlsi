@@ -261,7 +261,7 @@ window.safeUrl = safeUrl;
     toast.className = 'toast toast--' + type;
     toast.setAttribute('role', 'alert');
     toast.innerHTML = [
-      '<i class="fa-solid ' + icons[type] + '"></i>',
+      '<i class="fa-solid ' + icons[type] + '" aria-hidden="true"></i>',
       '<span>' + escapeHtml(message) + '</span>',
       '<button class="toast-close" aria-label="Dismiss">&times;</button>'
     ].join('');
@@ -382,6 +382,33 @@ window.safeUrl = safeUrl;
 
   reconcilePlayback();
 })();
+
+/* ---- Keyboard navigation for ARIA tablists -------------------------------- */
+window.initTablistKeyboard = function initTablistKeyboard(selector) {
+  var list = typeof selector === "string" ? document.querySelector(selector) : selector;
+  if (!list || list.dataset.tablistBound) return;
+  list.dataset.tablistBound = "1";
+
+  list.addEventListener("keydown", function (e) {
+    var tabs = Array.prototype.slice.call(list.querySelectorAll('[role="tab"]')).filter(function (t) {
+      return !t.hidden && t.offsetParent !== null;
+    });
+    if (tabs.length < 2) return;
+    var currentIndex = tabs.indexOf(document.activeElement);
+    if (currentIndex === -1) return;
+
+    var nextIndex = -1;
+    if (e.key === "ArrowRight") nextIndex = (currentIndex + 1) % tabs.length;
+    else if (e.key === "ArrowLeft") nextIndex = (currentIndex - 1 + tabs.length) % tabs.length;
+    else if (e.key === "Home") nextIndex = 0;
+    else if (e.key === "End") nextIndex = tabs.length - 1;
+    else return;
+
+    e.preventDefault();
+    tabs[nextIndex].focus();
+    tabs[nextIndex].click();
+  });
+};
 
 /* ---- Service worker registration across root & public subpages ------------- */
 (function registerServiceWorker() {

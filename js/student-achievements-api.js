@@ -176,28 +176,28 @@
     'Elite + Gold': {
       label: 'Elite + Gold',
       headingClass: 'text-amber-600',
-      iconHtml: '<i class="fa-solid fa-medal text-amber-500"></i>',
+      iconHtml: '<i class="fa-solid fa-medal text-amber-500" aria-hidden="true"></i>',
       borderClass: 'border-amber-400',
       scoreClass: 'text-amber-600'
     },
     'Elite + Silver': {
       label: 'Elite + Silver',
       headingClass: 'text-slate-600',
-      iconHtml: '<i class="fa-solid fa-medal text-slate-400"></i>',
+      iconHtml: '<i class="fa-solid fa-medal text-slate-400" aria-hidden="true"></i>',
       borderClass: 'border-slate-300',
       scoreClass: 'text-slate-700'
     },
     'Elite': {
       label: 'Elite',
       headingClass: 'text-emerald-700',
-      iconHtml: '<i class="fa-solid fa-award text-emerald-600"></i>',
+      iconHtml: '<i class="fa-solid fa-award text-emerald-600" aria-hidden="true"></i>',
       borderClass: 'border-emerald-400',
       scoreClass: 'text-emerald-700'
     },
     'Passed': {
       label: 'Successfully Completed / Passed',
       headingClass: 'text-blue-700',
-      iconHtml: '<i class="fa-solid fa-circle-check text-blue-600"></i>',
+      iconHtml: '<i class="fa-solid fa-circle-check text-blue-600" aria-hidden="true"></i>',
       borderClass: 'border-blue-300',
       scoreClass: 'text-blue-700'
     }
@@ -239,8 +239,8 @@
       var courseRows = coursesMap[courseName];
       var isTcad = courseName.toUpperCase() === 'TCAD';
       var courseIcon = isTcad
-        ? '<i class="fa-solid fa-microchip text-blue-600"></i>'
-        : '<i class="fa-solid fa-robot text-blue-600"></i>';
+        ? '<i class="fa-solid fa-microchip text-blue-600" aria-hidden="true"></i>'
+        : '<i class="fa-solid fa-robot text-blue-600" aria-hidden="true"></i>';
 
       var tierMap = Object.create(null);
       courseRows.forEach(function (row) {
@@ -262,7 +262,7 @@
         var cfg = TIER_CONFIG[tierKey] || {
           label: tierKey,
           headingClass: 'text-slate-700',
-          iconHtml: '<i class="fa-solid fa-award text-blue-600"></i>',
+          iconHtml: '<i class="fa-solid fa-award text-blue-600" aria-hidden="true"></i>',
           borderClass: 'border-slate-300',
           scoreClass: 'text-blue-700'
         };
@@ -337,25 +337,50 @@
     return centres;
   }
 
-  function renderNeuromorphicBodyHtml(rows) {
-    if (!Array.isArray(rows) || rows.length === 0) {
-      return '<span class="text-slate-400 italic">No participant details available.</span>';
-    }
-    var rankOrder = { '1st Place': 1, '2nd Place': 2, '3rd Place': 3 };
-    var winners = rows.filter(function (r) { return r.tier && r.tier !== 'Participation'; })
-      .sort(function (a, b) {
-        return (rankOrder[a.tier] || 99) - (rankOrder[b.tier] || 99);
-      });
-    var participants = rows.filter(function (r) { return !r.tier || r.tier === 'Participation'; });
+  var NEUROMORPHIC_WINNERS = ['Tharun M', 'Sri Ram M R', 'Sanjeev GH'];
+  var NEUROMORPHIC_EXTRA_PARTICIPANTS = ['Tharun RM', 'Dhivya GB', 'Harini D'];
 
-    var lines = winners.map(function (w) {
-      var detail = w.award_title ? w.award_title.replace(/\s+in\s+/i, ' (') + ')' : (w.tier || '');
-      return '&bull; <strong>' + escapeHtml(w.name) + '</strong> \u2013 ' + escapeHtml(detail);
-    });
-    if (participants.length > 0) {
-      lines.push('&bull; <strong>Participation Certificates:</strong> ' + participants.map(function (p) { return escapeHtml(p.name); }).join(', '));
+  function appendUniqueExactNames(baseNames, extraNames) {
+    var result = [];
+    var seen = Object.create(null);
+    function add(raw) {
+      var name = String(raw || '').trim();
+      var key = name.toLowerCase();
+      if (!name || seen[key]) return;
+      seen[key] = true;
+      result.push(name);
+    }
+    baseNames.forEach(add);
+    extraNames.forEach(add);
+    return result;
+  }
+
+  function renderNeuromorphicBodyHtml(rows) {
+    var safeRows = Array.isArray(rows) ? rows : [];
+    var participationNames = appendUniqueExactNames(
+      safeRows.filter(function (r) { return !r.tier || r.tier === 'Participation'; })
+        .map(function (p) { return p.name; }),
+      NEUROMORPHIC_EXTRA_PARTICIPANTS
+    );
+
+    var lines = [
+      '&bull; <strong>Winners:</strong> ' + NEUROMORPHIC_WINNERS.map(escapeHtml).join(', ')
+    ];
+    if (participationNames.length > 0) {
+      lines.push('&bull; <strong>Participation Certificates:</strong> ' + participationNames.map(escapeHtml).join(', '));
     }
     return lines.join('<br>\n');
+  }
+
+  function renderNeuromorphicSummaryHtml(rows) {
+    var existingNames = (Array.isArray(rows) ? rows : []).map(function (r) { return r && r.name; });
+    var allParticipants = appendUniqueExactNames(existingNames, NEUROMORPHIC_EXTRA_PARTICIPANTS);
+    return [
+      '<p class="text-[11px] text-slate-600 mb-1"><strong class="text-slate-800">Winners:</strong> ' +
+        NEUROMORPHIC_WINNERS.map(escapeHtml).join(', ') + '</p>',
+      '<p class="text-[11px] text-slate-500"><strong class="text-slate-700">Participants:</strong> ' +
+        allParticipants.map(escapeHtml).join(', ') + '</p>'
+    ].join('\n');
   }
 
   function renderNccCampsBodyHtml(rows) {
@@ -389,6 +414,9 @@
   }
 
   function renderFooterListHtml(rows, mode) {
+    if (mode === 'neuromorphic-summary') {
+      return renderNeuromorphicSummaryHtml(rows);
+    }
     if (!Array.isArray(rows) || rows.length === 0) {
       return '<span class="text-slate-400 italic">Student details unavailable</span>';
     }
@@ -397,6 +425,9 @@
     }
     if (mode === 'neuromorphic') {
       return renderNeuromorphicBodyHtml(rows);
+    }
+    if (mode === 'neuromorphic-summary') {
+      return renderNeuromorphicSummaryHtml(rows);
     }
     if (mode === 'ncc-camps-body') {
       return renderNccCampsBodyHtml(rows);
@@ -413,7 +444,7 @@
     return rows.map(function (r) { return escapeHtml(r.name); }).join(', ');
   }
 
-  var LOADING_HTML = '<span class="text-slate-400 inline-flex items-center gap-1.5"><i class="fa-solid fa-circle-notch fa-spin text-blue-500"></i>Loading student details...</span>';
+  var LOADING_HTML = '<span class="text-slate-400 inline-flex items-center gap-1.5"><i class="fa-solid fa-circle-notch fa-spin text-blue-500" aria-hidden="true"></i>Loading student details...</span>';
 
   function errorHtml(msg) {
     return '<span class="text-amber-600">' + escapeHtml(msg || 'Unable to load student details right now.') + '</span>';
@@ -430,6 +461,7 @@
     renderNptelSummary: renderNptelSummary,
     getUniqueCentres: getUniqueCentres,
     renderNeuromorphicBodyHtml: renderNeuromorphicBodyHtml,
+    renderNeuromorphicSummaryHtml: renderNeuromorphicSummaryHtml,
     renderNccCampsBodyHtml: renderNccCampsBodyHtml,
     renderFooterListHtml: renderFooterListHtml
   };

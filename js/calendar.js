@@ -165,7 +165,7 @@ function renderListView(currentDate) {
 
   var html = '';
   if (events.length === 0) {
-    html = '<div class="surface-card p-12 text-center" style="border:1px solid var(--clr-border)"><i class="fa-solid fa-calendar-xmark text-4xl mb-3" style="color:var(--clr-text-muted)"></i><p style="color:var(--clr-text-secondary)">No events found</p></div>';
+    html = '<div class="surface-card p-12 text-center" style="border:1px solid var(--clr-border)"><i class="fa-solid fa-calendar-xmark text-4xl mb-3" style="color:var(--clr-text-muted)" aria-hidden="true"></i><p style="color:var(--clr-text-secondary)">No events found</p></div>';
   } else {
     html = events.map(function(e, idx) {
       var start = new Date(e.date + 'T00:00:00');
@@ -180,7 +180,7 @@ function renderListView(currentDate) {
           '<div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">',
             '<div class="flex items-start gap-4">',
               '<div class="flex-shrink-0 w-14 h-14 rounded-xl flex items-center justify-center text-xl" style="background:' + typeColor + ';color:white">',
-                '<i class="fa-solid ' + typeIcon + '"></i>',
+                '<i class="fa-solid ' + typeIcon + '" aria-hidden="true"></i>',
               '</div>',
               '<div>',
                 '<div class="flex items-center gap-2 mb-1">',
@@ -190,8 +190,8 @@ function renderListView(currentDate) {
                 '</div>',
                 '<p class="text-sm" style="color:var(--clr-text-secondary)">' + window.escapeHtml(e.desc) + '</p>',
                 '<div class="flex flex-wrap items-center gap-4 mt-2 text-sm" style="color:var(--clr-text-muted)">',
-                  '<span><i class="fa-solid fa-calendar mr-1"></i>' + formatDate(start) + (isMultiDay ? ' - ' + formatDate(end) : '') + '</span>',
-                  '<span><i class="fa-solid fa-location-dot mr-1"></i>' + window.escapeHtml(e.location) + '</span>',
+                  '<span><i class="fa-solid fa-calendar mr-1" aria-hidden="true"></i>' + formatDate(start) + (isMultiDay ? ' - ' + formatDate(end) : '') + '</span>',
+                  '<span><i class="fa-solid fa-location-dot mr-1" aria-hidden="true"></i>' + window.escapeHtml(e.location) + '</span>',
                 '</div>',
               '</div>',
             '</div>',
@@ -266,7 +266,7 @@ async function initCalendar() {
   }
 
   // Show loading state
-  listView.innerHTML = '<div class="surface-card p-12 text-center" style="border:1px solid var(--clr-border)"><i class="fa-solid fa-spinner fa-spin text-3xl mb-3" style="color:var(--clr-text-muted)"></i><p style="color:var(--clr-text-secondary)">Loading events...</p></div>';
+  listView.innerHTML = '<div class="surface-card p-12 text-center" style="border:1px solid var(--clr-border)"><i class="fa-solid fa-spinner fa-spin text-3xl mb-3" style="color:var(--clr-text-muted)" aria-hidden="true"></i><p style="color:var(--clr-text-secondary)">Loading events...</p></div>';
 
   // Load events from database
   await loadCalendarEvents();

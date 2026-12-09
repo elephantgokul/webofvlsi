@@ -75,7 +75,7 @@ document.addEventListener('DOMContentLoaded', function() {
     if (!submitBtn) return;
     var originalHtml = submitBtn.innerHTML;
     submitBtn.disabled = true;
-    submitBtn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Sending\u2026';
+    submitBtn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin" aria-hidden="true"></i> Sending\u2026';
 
     var payload = {
       name:       fields.name.el.value.trim(),

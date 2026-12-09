@@ -39,7 +39,7 @@ function createFacultyCardElement(fac, index) {
     card.setAttribute('data-aos-delay', String(((index || 0) % 4) * 60));
 
     var emailButton = (fac.email && String(fac.email).trim())
-      ? `<a href="mailto:${escapeHtml(fac.email.trim())}" onclick="event.stopPropagation();" aria-label="Email ${escapeHtml(fac.name)}" title="Email" class="w-8 h-8 rounded-lg flex items-center justify-center text-xs text-blue-600 bg-blue-50 hover:bg-blue-600 hover:text-white transition-all"><i class="fa-solid fa-envelope"></i></a>`
+      ? `<a href="mailto:${escapeHtml(fac.email.trim())}" onclick="event.stopPropagation();" aria-label="Email ${escapeHtml(fac.name)}" title="Email" class="w-8 h-8 rounded-lg flex items-center justify-center text-xs text-blue-600 bg-blue-50 hover:bg-blue-600 hover:text-white transition-all"><i class="fa-solid fa-envelope" aria-hidden="true"></i></a>`
       : '';
 
     card.innerHTML = `
@@ -54,12 +54,12 @@ function createFacultyCardElement(fac, index) {
           <h3 class="font-display font-semibold text-base text-slate-900">${escapeHtml(fac.name)}</h3>
           <p class="text-xs font-semibold text-blue-600 mt-0.5 mb-2">${escapeHtml(fac.designation)}</p>
           <div class="space-y-1 mb-3 text-xs text-slate-600">
-            <p><i class="fa-solid fa-graduation-cap text-blue-600 w-4"></i> ${escapeHtml(fac.qualification)}</p>
-            <p><i class="fa-solid fa-flask text-blue-600 w-4"></i> ${escapeHtml(specialization)}</p>
+            <p><i class="fa-solid fa-graduation-cap text-blue-600 w-4" aria-hidden="true"></i> ${escapeHtml(fac.qualification)}</p>
+            <p><i class="fa-solid fa-flask text-blue-600 w-4" aria-hidden="true"></i> ${escapeHtml(specialization)}</p>
           </div>
         </div>
         <div class="pt-3 border-t border-slate-100 flex items-center justify-between">
-          <span class="view-details-hint"><i class="fa-solid fa-arrow-up-right-from-square"></i> View Profile</span>
+          <span class="view-details-hint"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> View Profile</span>
           ${emailButton}
         </div>
       </div>
@@ -103,7 +103,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     async function loadData() {
         grid.innerHTML = `
             <div class="col-span-full text-center py-16">
-                <i class="fa-solid fa-circle-notch fa-spin text-3xl" style="color:#1652c4"></i>
+                <i class="fa-solid fa-circle-notch fa-spin text-3xl" style="color:#1652c4" aria-hidden="true"></i>
                 <p class="mt-4 text-sm font-medium text-slate-600">Loading Faculty Directory...</p>
             </div>
         `;
@@ -215,10 +215,12 @@ document.addEventListener('DOMContentLoaded', async () => {
             btn.addEventListener('click', () => {
                 btns.forEach(b => {
                     b.classList.remove('active');
+                    b.setAttribute('aria-pressed', 'false');
                     b.style.borderColor = '#e2e8f0';
                     b.style.color = '#5b6478';
                 });
                 btn.classList.add('active');
+                btn.setAttribute('aria-pressed', 'true');
                 activeFilter = (btn.dataset.filter || 'all').toLowerCase();
                 applyFilters();
             });

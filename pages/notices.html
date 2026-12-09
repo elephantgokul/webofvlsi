@@ -60,7 +60,7 @@
     </nav>
     <a href="resources.html" class="hidden lg:inline-flex btn-primary text-sm font-semibold text-white rounded-xl">Resources</a>
     <button id="menu-toggle" class="lg:hidden nav-link w-11 h-11 flex items-center justify-center rounded-xl" aria-expanded="false" aria-label="Toggle menu">
-      <i class="fa-solid fa-bars text-lg"></i><i class="fa-solid fa-xmark text-lg hidden"></i>
+      <i class="fa-solid fa-bars text-lg" aria-hidden="true"></i><i class="fa-solid fa-xmark text-lg hidden" aria-hidden="true"></i>
     </button>
   </div>
   <nav id="mobile-menu" aria-label="Mobile navigation">
@@ -81,9 +81,9 @@
 
 <main id="main-content">
   <section class="relative flex items-end overflow-hidden" style="min-height:38vh;background:linear-gradient(135deg,#f0f7ff 0%,#e0f0fe 100%);border-bottom:1px solid #bfdbfe;padding:8rem 1.25rem 3.5rem">
-    <div aria-hidden="true" style="position:absolute;inset:0;opacity:.11"><svg width="100%" height="100%"><defs><pattern id="ph" width="80" height="80" patternUnits="userSpaceOnUse"><path d="M0 40H80M40 0V80" stroke="#93c5fd" stroke-width="1" fill="none"/><circle cx="40" cy="40" r="2" fill="#93c5fd"/></pattern></defs><rect width="100%" height="100%" fill="url(#ph)"/></svg></div>
+    <div aria-hidden="true" style="position:absolute;inset:0;opacity:.11"><svg width="100%" height="100%" aria-hidden="true"><defs><pattern id="ph" width="80" height="80" patternUnits="userSpaceOnUse"><path d="M0 40H80M40 0V80" stroke="#93c5fd" stroke-width="1" fill="none"/><circle cx="40" cy="40" r="2" fill="#93c5fd"/></pattern></defs><rect width="100%" height="100%" fill="url(#ph)"/></svg></div>
     <div class="max-w-screen-xl mx-auto w-full relative z-10">
-      <nav aria-label="Breadcrumb" class="mb-4"><ol class="flex items-center gap-2 text-xs font-mono" style="color:#5b6478"><li><a href="../index.html" onmouseover="this.style.color='#2fe6dd'" onmouseout="this.style.color=''">Home</a></li><li><i class="fa-solid fa-chevron-right text-[10px]"></i></li><li style="color:#1652c4">Notice Board</li></ol></nav>
+      <nav aria-label="Breadcrumb" class="mb-4"><ol class="flex items-center gap-2 text-xs font-mono" style="color:#5b6478"><li><a href="../index.html" onmouseover="this.style.color='#2fe6dd'" onmouseout="this.style.color=''">Home</a></li><li><i class="fa-solid fa-chevron-right text-[10px]" aria-hidden="true"></i></li><li style="color:#1652c4">Notice Board</li></ol></nav>
       <h1 class="font-display font-bold text-3xl md:text-5xl" style="color:#0b1b33">Notice Board</h1>
       <p class="mt-2 text-sm md:text-base" style="color:#5b6478">Official announcements, academic updates, and department circulars</p>
     </div>
@@ -99,7 +99,7 @@
           <div class="mb-5">
             <label for="notice-search" class="block text-xs font-mono uppercase tracking-wide mb-2" style="color:#5b6478">Search Notices</label>
             <div class="relative">
-              <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-xs" style="color:#5b6478"></i>
+              <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-xs" style="color:#5b6478" aria-hidden="true"></i>
               <input type="search" id="notice-search" aria-label="Search notices" placeholder="Type to search…"
                 style="width:100%;padding:.65rem 1rem .65rem 2.4rem;border:1.5px solid #e2e8f0;border-radius:.75rem;font-size:.82rem;outline:none;transition:border-color .25s,box-shadow .25s"
                 onfocus="this.style.borderColor='#1652c4';this.style.boxShadow='0 0 0 3px rgba(22,82,196,.1)'"
@@ -109,14 +109,14 @@
           <!-- Categories -->
           <div class="mb-5">
             <p class="text-xs font-mono uppercase tracking-wide mb-3" style="color:#5b6478">Category</p>
-            <div class="flex flex-col gap-2" id="cat-btns">
-              <button class="cat-btn active text-left px-4 py-2.5 rounded-xl text-sm font-medium border transition-all" data-cat="all" style="background:#1652c4;border-color:#1652c4;color:#fff">All Notices</button>
-              <button class="cat-btn text-left px-4 py-2.5 rounded-xl text-sm font-medium border transition-all" data-cat="exam" style="border-color:#e2e8f0;color:#5b6478">📝 Examinations</button>
-              <button class="cat-btn text-left px-4 py-2.5 rounded-xl text-sm font-medium border transition-all" data-cat="academic" style="border-color:#e2e8f0;color:#5b6478">📚 Academic</button>
-              <button class="cat-btn text-left px-4 py-2.5 rounded-xl text-sm font-medium border transition-all" data-cat="placement" style="border-color:#e2e8f0;color:#5b6478">💼 Placements</button>
-              <button class="cat-btn text-left px-4 py-2.5 rounded-xl text-sm font-medium border transition-all" data-cat="event" style="border-color:#e2e8f0;color:#5b6478">🎯 Events</button>
-              <button class="cat-btn text-left px-4 py-2.5 rounded-xl text-sm font-medium border transition-all" data-cat="scholarship" style="border-color:#e2e8f0;color:#5b6478">🏅 Scholarships</button>
-              <button class="cat-btn text-left px-4 py-2.5 rounded-xl text-sm font-medium border transition-all" data-cat="general" style="border-color:#e2e8f0;color:#5b6478">📌 General</button>
+            <div class="flex flex-col gap-2" id="cat-btns" role="group" aria-label="Filter notices by category">
+              <button type="button" class="cat-btn active text-left px-4 py-2.5 rounded-xl text-sm font-medium border transition-all" data-cat="all" aria-pressed="true" style="background:#1652c4;border-color:#1652c4;color:#fff">All Notices</button>
+              <button type="button" class="cat-btn text-left px-4 py-2.5 rounded-xl text-sm font-medium border transition-all" data-cat="exam" aria-pressed="false" style="border-color:#e2e8f0;color:#5b6478">📝 Examinations</button>
+              <button type="button" class="cat-btn text-left px-4 py-2.5 rounded-xl text-sm font-medium border transition-all" data-cat="academic" aria-pressed="false" style="border-color:#e2e8f0;color:#5b6478">📚 Academic</button>
+              <button type="button" class="cat-btn text-left px-4 py-2.5 rounded-xl text-sm font-medium border transition-all" data-cat="placement" aria-pressed="false" style="border-color:#e2e8f0;color:#5b6478">💼 Placements</button>
+              <button type="button" class="cat-btn text-left px-4 py-2.5 rounded-xl text-sm font-medium border transition-all" data-cat="event" aria-pressed="false" style="border-color:#e2e8f0;color:#5b6478">🎯 Events</button>
+              <button type="button" class="cat-btn text-left px-4 py-2.5 rounded-xl text-sm font-medium border transition-all" data-cat="scholarship" aria-pressed="false" style="border-color:#e2e8f0;color:#5b6478">🏅 Scholarships</button>
+              <button type="button" class="cat-btn text-left px-4 py-2.5 rounded-xl text-sm font-medium border transition-all" data-cat="general" aria-pressed="false" style="border-color:#e2e8f0;color:#5b6478">📌 General</button>
             </div>
           </div>
           <!-- Stats box -->
@@ -154,8 +154,8 @@
           <div><p class="font-display font-semibold text-sm text-slate-900">SIET</p><p class="text-xs opacity-60">VLSI Design &amp; Technology</p></div>
         </div>
         <p class="text-xs leading-relaxed opacity-60">Department of VLSI Design and Technology, Sri Shakthi Institute of Engineering and Technology, Coimbatore.</p>
-        <a href="https://www.linkedin.com/in/siet-ee-vlsi-design-and-technology-6bb30541a" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 mt-4 text-xs hover:text-blue-600 transition-colors" style="color:#1652c4"><i class="fa-brands fa-linkedin"></i> LinkedIn</a>
-        <a href="https://www.instagram.com/vlsicrew_28/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 mt-4 text-xs hover:text-blue-600 transition-colors ml-4" style="color:#1652c4"><i class="fa-brands fa-instagram"></i> Instagram</a>
+        <a href="https://www.linkedin.com/in/siet-ee-vlsi-design-and-technology-6bb30541a" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 mt-4 text-xs hover:text-blue-600 transition-colors" style="color:#1652c4"><i class="fa-brands fa-linkedin" aria-hidden="true"></i> LinkedIn</a>
+        <a href="https://www.instagram.com/vlsicrew_28/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 mt-4 text-xs hover:text-blue-600 transition-colors ml-4" style="color:#1652c4"><i class="fa-brands fa-instagram" aria-hidden="true"></i> Instagram</a>
       </div>
       <div>
         <h2 class="font-display font-semibold text-sm text-slate-900 mb-4">Quick Links</h2>
@@ -183,10 +183,10 @@
       <div>
         <h2 class="font-display font-semibold text-sm text-slate-900 mb-4">Contact</h2>
         <ul class="space-y-3 text-xs">
-          <li class="flex items-start gap-2"><i class="fa-solid fa-location-dot mt-0.5" style="color:#1652c4"></i>Sri Shakthi Institute of Engineering and Technology, Sri Shakthi Nagar, L&amp;T By-Pass, Chinniyampalayam Post, Coimbatore - 641062, Tamil Nadu, India</li>
-          <li class="flex items-center gap-2"><i class="fa-solid fa-envelope" style="color:#1652c4"></i>hodvlsi@siet.ac.in</li>
-          <li class="flex items-center gap-2"><i class="fa-solid fa-phone" style="color:#1652c4"></i>+91 96295 61731</li>
-          <li class="flex items-center gap-2"><i class="fa-solid fa-clock" style="color:#1652c4"></i>Mon–Sat, 9:00 AM – 4:30 PM</li>
+          <li class="flex items-start gap-2"><i class="fa-solid fa-location-dot mt-0.5" style="color:#1652c4" aria-hidden="true"></i>Sri Shakthi Institute of Engineering and Technology, Sri Shakthi Nagar, L&amp;T By-Pass, Chinniyampalayam Post, Coimbatore - 641062, Tamil Nadu, India</li>
+          <li class="flex items-center gap-2"><i class="fa-solid fa-envelope" style="color:#1652c4" aria-hidden="true"></i>hodvlsi@siet.ac.in</li>
+          <li class="flex items-center gap-2"><i class="fa-solid fa-phone" style="color:#1652c4" aria-hidden="true"></i>+91 96295 61731</li>
+          <li class="flex items-center gap-2"><i class="fa-solid fa-clock" style="color:#1652c4" aria-hidden="true"></i>Mon–Sat, 9:00 AM – 4:30 PM</li>
         </ul>
       </div>
     </div>
@@ -196,7 +196,7 @@
     </div>
   </div>
 </footer>
-<button id="back-to-top" aria-label="Back to top"><i class="fa-solid fa-arrow-up text-sm"></i></button>
+<button id="back-to-top" aria-label="Back to top"><i class="fa-solid fa-arrow-up text-sm" aria-hidden="true"></i></button>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js" integrity="sha384-n1AULnKdMJlK1oQCLNDL9qZsDgXtH6jRYFCpBtWFc+a9Yve0KSoMn575rk755NJZ" crossorigin="anonymous" defer></script>
 <script src="../js/main.js" defer></script>
@@ -257,7 +257,7 @@ document.addEventListener("DOMContentLoaded", function () {
             '</div>',
             '<h2 class="font-display font-semibold text-sm leading-snug mb-1.5" style="color:#0b1b33">'+esc(n.title)+'</h2>',
             '<p class="text-xs leading-relaxed" style="color:#5b6478">'+esc(n.body)+'</p>',
-            n.attach?'<a href="resources.html" class="mt-2 inline-flex items-center gap-1.5 text-xs font-semibold" style="color:#1652c4"><i class="fa-solid fa-paperclip text-[10px]"></i>View Attachment</a>':'',
+            n.attach?'<a href="resources.html" class="mt-2 inline-flex items-center gap-1.5 text-xs font-semibold" style="color:#1652c4"><i class="fa-solid fa-paperclip text-[10px]" aria-hidden="true"></i>View Attachment</a>':'',
           '</div>',
         '</div>'
       ].join('');
@@ -272,9 +272,9 @@ document.addEventListener("DOMContentLoaded", function () {
   document.querySelectorAll('.cat-btn').forEach(function(btn){
     btn.addEventListener('click',function(){
       document.querySelectorAll('.cat-btn').forEach(function(b){
-        b.classList.remove('active'); b.style.background=''; b.style.borderColor='#e2e8f0'; b.style.color='#5b6478';
+        b.classList.remove('active'); b.setAttribute('aria-pressed','false'); b.style.background=''; b.style.borderColor='#e2e8f0'; b.style.color='#5b6478';
       });
-      btn.classList.add('active'); btn.style.background='#1652c4'; btn.style.borderColor='#1652c4'; btn.style.color='#fff';
+      btn.classList.add('active'); btn.setAttribute('aria-pressed','true'); btn.style.background='#1652c4'; btn.style.borderColor='#1652c4'; btn.style.color='#fff';
       var cat=btn.dataset.cat;
       filtered=cat==='all'?notices:notices.filter(function(n){return n.cat===cat;});
       renderNotices(filtered);

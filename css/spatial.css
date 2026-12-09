@@ -126,8 +126,8 @@ small, .text-xs, .text-sm {
 /* 6px: Badges, tags, pills, buttons */
 .badge, .status-badge, .glass-pill, .eyebrow-tag,
 .btn-primary, .btn-ghost, .btn-secondary,
-button:not(.rounded-full):not(#back-to-top):not(.circular-nav-btn):not(.swiper-button-next):not(.swiper-button-prev):not(#lightbox-close):not(#lb-prev):not(#lb-next):not(.gallery-zoom-btn),
-[type="submit"], [type="button"]:not(.rounded-full), .tab-btn, .filter-btn {
+button:not(.rounded-full):not(#back-to-top):not(.circular-nav-btn):not(.swiper-button-next):not(.swiper-button-prev):not(#lightbox-close):not(#lb-prev):not(#lb-next):not(#lightbox-previous):not(#lightbox-next):not(.gallery-zoom-btn),
+[type="submit"], [type="button"]:not(.rounded-full):not(#lightbox-close):not(#lb-prev):not(#lb-next):not(#lightbox-previous):not(#lightbox-next), .tab-btn, .filter-btn {
   border-radius: 6px !important;
 }
 
@@ -167,6 +167,8 @@ span.rounded-full,
 #lightbox-close,
 #lb-prev,
 #lb-next,
+#lightbox-previous,
+#lightbox-next,
 .gallery-zoom-btn,
 .toggle-thumb {
   border-radius: 50% !important;
@@ -268,8 +270,14 @@ textarea:focus-visible {
     box-shadow: 0 4px 12px -2px rgba(15, 23, 42, 0.12) !important;
   }
 }
-.btn-primary:active, .glass-pill:active, button:active, a:active {
+.btn-primary:active, .glass-pill:active, button:not(#lb-prev):not(#lb-next):not(#lightbox-previous):not(#lightbox-next):active, a:active {
   transform: scale(0.98) !important;
+}
+#lb-prev:active,
+#lb-next:active,
+#lightbox-previous:active,
+#lightbox-next:active {
+  transform: translateY(-50%) scale(0.96) !important;
 }
 
 /* 6. Card Hover: Subtle neutral shadow, no blue-tinted wash */

@@ -84,7 +84,7 @@
     </nav>
     <a href="resources.html" class="hidden lg:inline-flex btn-primary text-sm font-semibold text-white rounded-xl">Resources</a>
     <button id="menu-toggle" class="lg:hidden nav-link w-11 h-11 flex items-center justify-center rounded-xl" aria-expanded="false" aria-label="Toggle menu">
-      <i class="fa-solid fa-bars text-lg"></i><i class="fa-solid fa-xmark text-lg hidden"></i>
+      <i class="fa-solid fa-bars text-lg" aria-hidden="true"></i><i class="fa-solid fa-xmark text-lg hidden" aria-hidden="true"></i>
     </button>
   </div>
   <nav id="mobile-menu" aria-label="Mobile navigation">
@@ -106,9 +106,9 @@
 <main id="main-content">
   <!-- PAGE HERO -->
   <section class="relative flex items-end overflow-hidden" style="min-height:38vh;background:linear-gradient(135deg,#f0f7ff 0%,#e0f0fe 100%);border-bottom:1px solid #bfdbfe;padding:8rem 1.25rem 3.5rem">
-    <div aria-hidden="true" style="position:absolute;inset:0;opacity:.11"><svg width="100%" height="100%"><defs><pattern id="ph" width="80" height="80" patternUnits="userSpaceOnUse"><path d="M0 40H80M40 0V80" stroke="#93c5fd" stroke-width="1" fill="none"/><circle cx="40" cy="40" r="2" fill="#93c5fd"/></pattern></defs><rect width="100%" height="100%" fill="url(#ph)"/></svg></div>
+    <div aria-hidden="true" style="position:absolute;inset:0;opacity:.11"><svg width="100%" height="100%" aria-hidden="true"><defs><pattern id="ph" width="80" height="80" patternUnits="userSpaceOnUse"><path d="M0 40H80M40 0V80" stroke="#93c5fd" stroke-width="1" fill="none"/><circle cx="40" cy="40" r="2" fill="#93c5fd"/></pattern></defs><rect width="100%" height="100%" fill="url(#ph)"/></svg></div>
     <div class="max-w-screen-xl mx-auto w-full relative z-10">
-      <nav aria-label="Breadcrumb" class="mb-4"><ol class="flex items-center gap-2 text-xs font-mono" style="color:#5B6575"><li><a href="../index.html" onmouseover="this.style.color='#2fe6dd'" onmouseout="this.style.color=''">Home</a></li><li><i class="fa-solid fa-chevron-right text-[10px]"></i></li><li style="color:#1652c4">Achievements</li></ol></nav>
+      <nav aria-label="Breadcrumb" class="mb-4"><ol class="flex items-center gap-2 text-xs font-mono" style="color:#5B6575"><li><a href="../index.html" onmouseover="this.style.color='#2fe6dd'" onmouseout="this.style.color=''">Home</a></li><li><i class="fa-solid fa-chevron-right text-[10px]" aria-hidden="true"></i></li><li style="color:#1652c4">Achievements</li></ol></nav>
       <h1 class="font-display font-bold text-3xl md:text-5xl" style="color:#111827">Achievements</h1>
       <p class="mt-2 text-sm md:text-base" style="color:#5B6575">Celebrating excellence in academics, research, and extracurriculars</p>
     </div>
@@ -119,20 +119,20 @@
     <div class="max-w-screen-xl mx-auto px-5 lg:px-8">
 
       <!-- Tab navigation -->
-      <div class="tab-nav mb-12 flex justify-center" role="tablist" data-aos="fade-up">
-        <button class="tab-btn active px-6 py-3 font-semibold text-sm" role="tab" onclick="switchTab('dept',this)">
-          <i class="fa-solid fa-building-columns mr-2"></i>Department
+      <div class="tab-nav mb-12 flex justify-center" role="tablist" aria-label="Achievement categories" data-aos="fade-up">
+        <button id="ach-tab-btn-dept" type="button" class="tab-btn active px-6 py-3 font-semibold text-sm" role="tab" aria-selected="true" aria-controls="tab-dept" tabindex="0" onclick="switchTab('dept',this)">
+          <i class="fa-solid fa-building-columns mr-2" aria-hidden="true"></i>Department
         </button>
-        <button class="tab-btn px-6 py-3 font-semibold text-sm" role="tab" onclick="switchTab('faculty-ach',this)">
-          <i class="fa-solid fa-chalkboard-user mr-2"></i>Faculty
+        <button id="ach-tab-btn-faculty" type="button" class="tab-btn px-6 py-3 font-semibold text-sm" role="tab" aria-selected="false" aria-controls="tab-faculty-ach" tabindex="-1" onclick="switchTab('faculty-ach',this)">
+          <i class="fa-solid fa-chalkboard-user mr-2" aria-hidden="true"></i>Faculty
         </button>
-        <button class="tab-btn px-6 py-3 font-semibold text-sm" role="tab" onclick="switchTab('student-ach',this)">
-          <i class="fa-solid fa-user-graduate mr-2"></i>Students
+        <button id="ach-tab-btn-student" type="button" class="tab-btn px-6 py-3 font-semibold text-sm" role="tab" aria-selected="false" aria-controls="tab-student-ach" tabindex="-1" onclick="switchTab('student-ach',this)">
+          <i class="fa-solid fa-user-graduate mr-2" aria-hidden="true"></i>Students
         </button>
       </div>
 
       <!-- ================= DEPARTMENT TAB ================= -->
-      <div class="tab-panel active" id="tab-dept">
+      <div class="tab-panel active" id="tab-dept" role="tabpanel" aria-labelledby="ach-tab-btn-dept">
       <h2 class="sr-only">Department Achievements</h2>
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
 
@@ -142,7 +142,7 @@
               <div class="h-48 overflow-hidden bg-slate-100 relative">
                 <picture class="block w-full h-full"><source srcset="../assets/images/achievements/nptel-drones-elite-scorers.webp" type="image/webp"><img src="../assets/images/achievements/nptel-drones-elite-scorers.jpeg" alt="NPTEL AI driven Perception, Learning and Mapping for Drones - Elite, Silver and Gold Scorers" width="768" height="1024" loading="lazy" class="w-full h-full object-cover object-top transition-transform duration-300 hover:scale-105" onerror="this.parentNode.parentNode.style.display='none'" decoding="async"></picture>
                 <div class="absolute top-3 right-3 bg-white/95 backdrop-blur-sm px-2.5 py-0.5 rounded-full font-mono text-[11px] font-semibold text-blue-700 border border-blue-100 shadow-sm">25 Oct 2026</div>
-                <div class="absolute bottom-2 right-2 bg-slate-900/75 backdrop-blur-sm text-white px-2 py-0.5 rounded-md text-[10px] font-medium"><i class="fa-solid fa-images mr-1"></i>3 Photos</div>
+                <div class="absolute bottom-2 right-2 bg-slate-900/75 backdrop-blur-sm text-white px-2 py-0.5 rounded-md text-[10px] font-medium"><i class="fa-solid fa-images mr-1" aria-hidden="true"></i>3 Photos</div>
               </div>
               <div class="p-6">
                 <div class="flex items-center gap-2 mb-2.5">
@@ -156,8 +156,8 @@
               </div>
             </div>
             <div class="px-6 pb-5 pt-3 border-t border-slate-100 text-xs text-slate-600">
-              <span class="view-details-hint float-right"><i class="fa-solid fa-arrow-up-right-from-square"></i> Details</span>
-              <p class="font-semibold text-slate-800 mb-1"><i class="fa-solid fa-award text-blue-600 mr-1.5"></i>NPTEL Certified Students (III Year):</p>
+              <span class="view-details-hint float-right"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Details</span>
+              <p class="font-semibold text-slate-800 mb-1"><i class="fa-solid fa-award text-blue-600 mr-1.5" aria-hidden="true"></i>NPTEL Certified Students (III Year):</p>
               <p class="text-[11px] text-slate-500" data-student-list="nptel-certification-2026" data-render-mode="nptel-summary">Loading student details...</p>
             </div>
           </div>
@@ -180,14 +180,14 @@
                 </p>
               </div>
             </div>
-            <div class="px-6 pb-5 pt-3 border-t border-slate-100 text-xs text-slate-600"><span class="view-details-hint float-right"><i class="fa-solid fa-arrow-up-right-from-square"></i> Details</span>
-              <p class="font-semibold text-slate-800 mb-1"><i class="fa-solid fa-users text-blue-600 mr-1.5"></i>Selected Fellows:</p>
+            <div class="px-6 pb-5 pt-3 border-t border-slate-100 text-xs text-slate-600"><span class="view-details-hint float-right"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Details</span>
+              <p class="font-semibold text-slate-800 mb-1"><i class="fa-solid fa-users text-blue-600 mr-1.5" aria-hidden="true"></i>Selected Fellows:</p>
               <p class="text-[11px] text-slate-500" data-student-list="samsung-fellowship" data-render-mode="names">Loading student details...</p>
             </div>
           </div>
 
           <!-- Card 2: VELTRAXX '26 -->
-          <div class="ach-card surface-card rounded-2xl overflow-hidden border border-slate-200/80 shadow-sm flex flex-col justify-between interactive-detail-card cursor-pointer" role="button" tabindex="0" aria-haspopup="dialog" data-aos="fade-up" data-aos-delay="100">
+          <div class="ach-card surface-card rounded-2xl overflow-hidden border border-slate-200/80 shadow-sm flex flex-col justify-between interactive-detail-card cursor-pointer" data-date="28–29 August 2026" data-venue="VLSI Research Lab" role="button" tabindex="0" aria-haspopup="dialog" data-aos="fade-up" data-aos-delay="100">
             <div>
               <div class="h-48 overflow-hidden bg-slate-100 relative">
                 <picture class="block w-full h-full"><source srcset="../assets/images/achievements/veltraxx26.webp" type="image/webp"><img src="../assets/images/achievements/veltraxx26.jpg" alt="VELTRAXX '26 24-Hour Hackathon" width="502" height="572" loading="lazy" class="w-full h-full object-cover object-top transition-transform duration-300 hover:scale-105" onerror="this.parentNode.parentNode.style.display='none'" decoding="async"></picture>
@@ -204,14 +204,14 @@
                 </p>
               </div>
             </div>
-            <div class="px-6 pb-5 pt-3 border-t border-slate-100 text-xs text-slate-600"><span class="view-details-hint float-right"><i class="fa-solid fa-arrow-up-right-from-square"></i> Details</span>
-              <p class="font-semibold text-slate-800 mb-1"><i class="fa-solid fa-code text-blue-600 mr-1.5"></i>Venue &amp; Format:</p>
+            <div class="px-6 pb-5 pt-3 border-t border-slate-100 text-xs text-slate-600"><span class="view-details-hint float-right"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Details</span>
+              <p class="font-semibold text-slate-800 mb-1"><i class="fa-solid fa-code text-blue-600 mr-1.5" aria-hidden="true"></i>Venue &amp; Format:</p>
               <p class="text-[11px] text-slate-500">VLSI Research Lab, 24 Hours, Team Size: 4</p>
             </div>
           </div>
 
           <!-- Card 3: SEMICON & VDAT -->
-          <div class="ach-card surface-card rounded-2xl overflow-hidden border border-slate-200/80 shadow-sm flex flex-col justify-between interactive-detail-card cursor-pointer" role="button" tabindex="0" aria-haspopup="dialog" data-aos="fade-up" data-aos-delay="240">
+          <div class="ach-card surface-card rounded-2xl overflow-hidden border border-slate-200/80 shadow-sm flex flex-col justify-between interactive-detail-card cursor-pointer" data-date="17-19 September 2026" data-venue="Yashobhoomi, New Delhi &amp; JIIT Noida" data-full-width-media="true" role="button" tabindex="0" aria-haspopup="dialog" data-aos="fade-up" data-aos-delay="240">
             <div>
               <div class="h-48 overflow-hidden bg-slate-100 relative">
                 <picture class="block w-full h-full"><source srcset="../assets/images/achievements/semicon_india.webp" type="image/webp"><img src="../assets/images/achievements/semicon_india.jpg" alt="SEMICON India 2026 and VDAT 2026" width="768" height="435" loading="lazy" class="w-full h-full object-cover transition-transform duration-300 hover:scale-105" onerror="this.parentNode.parentNode.style.display='none'" decoding="async"></picture>
@@ -228,8 +228,8 @@
                 </p>
               </div>
             </div>
-            <div class="px-6 pb-5 pt-3 border-t border-slate-100 text-xs text-slate-600"><span class="view-details-hint float-right"><i class="fa-solid fa-arrow-up-right-from-square"></i> Details</span>
-              <p class="font-semibold text-slate-800 mb-1"><i class="fa-solid fa-globe text-blue-600 mr-1.5"></i>Events Attended:</p>
+            <div class="px-6 pb-5 pt-3 border-t border-slate-100 text-xs text-slate-600"><span class="view-details-hint float-right"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Details</span>
+              <p class="font-semibold text-slate-800 mb-1"><i class="fa-solid fa-globe text-blue-600 mr-1.5" aria-hidden="true"></i>Events Attended:</p>
               <p class="text-[11px] text-slate-500">SEMICON India 2026 (New Delhi) &amp; VDAT 2026 (JIIT Noida)</p>
             </div>
           </div>
@@ -238,7 +238,7 @@
       </div>
 
       <!-- ================= FACULTY TAB ================= -->
-      <div class="tab-panel" id="tab-faculty-ach">
+      <div class="tab-panel" id="tab-faculty-ach" role="tabpanel" aria-labelledby="ach-tab-btn-faculty" hidden>
       <h2 class="sr-only">Faculty Achievements</h2>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
 
@@ -258,7 +258,7 @@
               </p>
             </div>
             <div class="px-7 pb-6 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
-              <span><i class="fa-solid fa-building-columns text-blue-600 mr-1.5"></i>Department Head</span>
+              <span><i class="fa-solid fa-building-columns text-blue-600 mr-1.5" aria-hidden="true"></i>Department Head</span>
               <span class="font-mono text-[11px] font-semibold text-blue-600">2026</span>
             </div>
           </div>
@@ -276,7 +276,7 @@
               </div>
               <div id="ach-faculty-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
                 <div class="col-span-full text-center py-8 text-slate-400 text-sm">
-                  <i class="fa-solid fa-circle-notch fa-spin text-blue-600 mr-2"></i>Loading Faculty Members...
+                  <i class="fa-solid fa-circle-notch fa-spin text-blue-600 mr-2" aria-hidden="true"></i>Loading Faculty Members...
                 </div>
               </div>
               <p class="text-xs text-slate-600 leading-relaxed mt-4 pt-3 border-t border-slate-100">
@@ -284,7 +284,7 @@
               </p>
             </div>
             <div class="px-7 pb-6 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
-              <span><i class="fa-solid fa-graduation-cap text-blue-600 mr-1.5"></i>Academic Mentors</span>
+              <span><i class="fa-solid fa-graduation-cap text-blue-600 mr-1.5" aria-hidden="true"></i>Academic Mentors</span>
               <span class="font-mono text-[11px] font-semibold text-blue-600">2026</span>
             </div>
           </div>
@@ -305,7 +305,7 @@
               </p>
             </div>
             <div class="px-7 pb-6 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
-              <span><i class="fa-solid fa-trophy text-blue-600 mr-1.5"></i>TECKTORS Event Coordinator</span>
+              <span><i class="fa-solid fa-trophy text-blue-600 mr-1.5" aria-hidden="true"></i>TECKTORS Event Coordinator</span>
               <span class="font-mono text-[11px] font-semibold text-blue-600">12 Mar 2026</span>
             </div>
           </div>
@@ -315,7 +315,7 @@
             <div class="p-7">
               <div class="flex items-start gap-5 mb-5">
                 <div class="w-20 h-20 rounded-2xl flex items-center justify-center flex-shrink-0 bg-blue-50 border border-blue-100">
-                  <i class="fa-solid fa-microchip text-3xl text-blue-600"></i>
+                  <i class="fa-solid fa-microchip text-3xl text-blue-600" aria-hidden="true"></i>
                 </div>
                 <div>
                   <span class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-mono font-semibold text-blue-700 bg-blue-50 border border-blue-100 mb-1.5">Technical Leadership</span>
@@ -328,7 +328,7 @@
               </p>
             </div>
             <div class="px-7 pb-6 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
-              <span><i class="fa-solid fa-screwdriver-wrench text-blue-600 mr-1.5"></i>Cadence, Synopsys &amp; VELTRAXX</span>
+              <span><i class="fa-solid fa-screwdriver-wrench text-blue-600 mr-1.5" aria-hidden="true"></i>Cadence, Synopsys &amp; VELTRAXX</span>
               <span class="font-mono text-[11px] font-semibold text-blue-600">2026</span>
             </div>
           </div>
@@ -337,24 +337,24 @@
       </div>
 
       <!-- ================= STUDENTS TAB ================= -->
-      <div class="tab-panel" id="tab-student-ach">
+      <div class="tab-panel" id="tab-student-ach" role="tabpanel" aria-labelledby="ach-tab-btn-student" hidden>
       <h2 class="sr-only">Student Achievements</h2>
 
         <!-- Category filter chips -->
-        <div class="flex flex-wrap items-center justify-center gap-2 mb-10" id="student-filter-chips" data-aos="fade-up">
-          <button class="ach-chip active px-4 py-1.5 rounded-full text-xs font-semibold" data-filter="all" onclick="filterAchievements('all',this)">All</button>
-          <button class="ach-chip px-4 py-1.5 rounded-full text-xs font-semibold" data-filter="academic" onclick="filterAchievements('academic',this)">Academic</button>
-          <button class="ach-chip px-4 py-1.5 rounded-full text-xs font-semibold" data-filter="technical" onclick="filterAchievements('technical',this)">Technical</button>
-          <button class="ach-chip px-4 py-1.5 rounded-full text-xs font-semibold" data-filter="sports" onclick="filterAchievements('sports',this)">Sports</button>
-          <button class="ach-chip px-4 py-1.5 rounded-full text-xs font-semibold" data-filter="ncc" onclick="filterAchievements('ncc',this)">NCC</button>
-          <button class="ach-chip px-4 py-1.5 rounded-full text-xs font-semibold" data-filter="cultural" onclick="filterAchievements('cultural',this)">Cultural</button>
-          <button class="ach-chip px-4 py-1.5 rounded-full text-xs font-semibold" data-filter="entrepreneurship" onclick="filterAchievements('entrepreneurship',this)">Entrepreneurship</button>
+        <div class="flex flex-wrap items-center justify-center gap-2 mb-10" id="student-filter-chips" role="group" aria-label="Filter student achievements by category" data-aos="fade-up">
+          <button type="button" class="ach-chip active px-4 py-1.5 rounded-full text-xs font-semibold" data-filter="all" aria-pressed="true" onclick="filterAchievements('all',this)">All</button>
+          <button type="button" class="ach-chip px-4 py-1.5 rounded-full text-xs font-semibold" data-filter="academic" aria-pressed="false" onclick="filterAchievements('academic',this)">Academic</button>
+          <button type="button" class="ach-chip px-4 py-1.5 rounded-full text-xs font-semibold" data-filter="technical" aria-pressed="false" onclick="filterAchievements('technical',this)">Technical</button>
+          <button type="button" class="ach-chip px-4 py-1.5 rounded-full text-xs font-semibold" data-filter="sports" aria-pressed="false" onclick="filterAchievements('sports',this)">Sports</button>
+          <button type="button" class="ach-chip px-4 py-1.5 rounded-full text-xs font-semibold" data-filter="ncc" aria-pressed="false" onclick="filterAchievements('ncc',this)">NCC</button>
+          <button type="button" class="ach-chip px-4 py-1.5 rounded-full text-xs font-semibold" data-filter="cultural" aria-pressed="false" onclick="filterAchievements('cultural',this)">Cultural</button>
+          <button type="button" class="ach-chip px-4 py-1.5 rounded-full text-xs font-semibold" data-filter="entrepreneurship" aria-pressed="false" onclick="filterAchievements('entrepreneurship',this)">Entrepreneurship</button>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="student-ach-grid">
 
           <!-- 1. Neuromorphic Workshop -->
-          <div class="ach-card surface-card rounded-2xl overflow-hidden border border-slate-200/80 shadow-sm flex flex-col justify-between interactive-detail-card cursor-pointer" data-event-id="neuromorphic-vlsi-workshop" data-render-mode="names" role="button" tabindex="0" aria-haspopup="dialog" data-category="technical academic" data-full-desc="IEEE Circuits and Systems Society (CAS) outreach workshop on neuromorphic computing and bio-inspired VLSI architectures held on 26 September 2026 at Adishia College of Engineering, Kerala.&#10;&#10;The workshop provided practical exposure to brain-inspired neuromorphic computing, bio-inspired silicon architectures, and spike-based hardware design." data-gallery="../assets/images/achievements/neuromorphic-ieee-neuro26.jpeg,../assets/images/achievements/neuromorphic_varsha.jpg" data-aos="fade-up">
+          <div class="ach-card surface-card rounded-2xl overflow-hidden border border-slate-200/80 shadow-sm flex flex-col justify-between interactive-detail-card cursor-pointer" data-event-id="neuromorphic-vlsi-workshop" data-render-mode="neuromorphic-summary" data-date="26 September 2026" data-venue="Adishia College of Engineering, Kerala" data-full-width-media="true" role="button" tabindex="0" aria-haspopup="dialog" data-category="technical academic" data-full-desc="IEEE Circuits and Systems Society (CAS) outreach workshop on neuromorphic computing and bio-inspired VLSI architectures held on 26 September 2026 at Adishia College of Engineering, Kerala.&#10;&#10;The workshop provided practical exposure to brain-inspired neuromorphic computing, bio-inspired silicon architectures, and spike-based hardware design." data-gallery="../assets/images/achievements/neuromorphic-ieee-neuro26.jpeg" data-aos="fade-up">
             <div>
               <div class="h-48 overflow-hidden bg-slate-100 relative">
                 <picture class="block w-full h-full"><source srcset="../assets/images/achievements/neuromorphic-ieee-neuro26.webp" type="image/webp"><img src="../assets/images/achievements/neuromorphic-ieee-neuro26.jpeg" alt="Four VLSI students at the IEEE NEURO '26 backdrop, Neuromorphic VLSI Outreach Workshop" width="1024" height="768" loading="lazy" class="w-full h-full object-cover transition-transform duration-300 hover:scale-105" style="object-fit: cover; object-position: center top;" onerror="this.parentNode.parentNode.style.display='none'" decoding="async"></picture>
@@ -367,19 +367,19 @@
                 </div>
                 <h3 class="font-display font-bold text-base text-slate-900 mb-2">Neuromorphic VLSI Outreach Workshop</h3>
                 <p class="text-xs text-slate-600 leading-relaxed mb-3">
-                  26 Sep 2026, Adishia College of Engineering, Kerala (IEEE CAS):<br>
+                  26 Sep 2026, Adishia College of Engineering, Kerala (IEEE CAS)<br>
                   <span data-student-list="neuromorphic-vlsi-workshop" data-render-mode="neuromorphic">Loading student details...</span>
                 </p>
               </div>
             </div>
-            <div class="px-6 pb-5 pt-3 border-t border-slate-100 text-xs text-slate-600"><span class="view-details-hint float-right"><i class="fa-solid fa-arrow-up-right-from-square"></i> Details</span>
-              <p class="font-semibold text-slate-800 mb-1"><i class="fa-solid fa-trophy text-amber-500 mr-1.5"></i>Winners &amp; Participants:</p>
-              <p class="text-[11px] text-slate-500" data-student-list="neuromorphic-vlsi-workshop" data-render-mode="names">Loading student details...</p>
+            <div class="px-6 pb-5 pt-3 border-t border-slate-100 text-xs text-slate-600"><span class="view-details-hint float-right"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Details</span>
+              <p class="font-semibold text-slate-800 mb-1"><i class="fa-solid fa-trophy text-amber-500 mr-1.5" aria-hidden="true"></i>Winners &amp; Participants:</p>
+              <div data-student-list="neuromorphic-vlsi-workshop" data-render-mode="neuromorphic-summary">Loading student details...</div>
             </div>
           </div>
 
           <!-- 2. AI-ML Hackathon Roleup -->
-          <div class="ach-card surface-card rounded-2xl overflow-hidden border border-slate-200/80 shadow-sm flex flex-col justify-between interactive-detail-card cursor-pointer" data-event-id="ai-ml-hackathon" data-render-mode="names" role="button" tabindex="0" aria-haspopup="dialog" data-category="technical" data-aos="fade-up" data-aos-delay="50">
+          <div class="ach-card surface-card rounded-2xl overflow-hidden border border-slate-200/80 shadow-sm flex flex-col justify-between interactive-detail-card cursor-pointer" data-event-id="ai-ml-hackathon" data-render-mode="names" data-date="22–23 July 2026" role="button" tabindex="0" aria-haspopup="dialog" data-category="technical" data-aos="fade-up" data-aos-delay="50">
             <div>
               <div class="h-48 overflow-hidden bg-slate-100 relative">
                 <picture class="block w-full h-full"><source srcset="../assets/images/achievements/roleup_hackathon.webp" type="image/webp"><img src="../assets/images/achievements/roleup_hackathon.jpg" alt="AI-ML Hackathon Special Mention for Roleup" width="384" height="384" loading="lazy" class="w-full h-full object-cover transition-transform duration-300 hover:scale-105" onerror="this.parentNode.parentNode.style.display='none'" decoding="async"></picture>
@@ -396,22 +396,18 @@
                 </p>
               </div>
             </div>
-            <div class="px-6 pb-5 pt-3 border-t border-slate-100 text-xs text-slate-600"><span class="view-details-hint float-right"><i class="fa-solid fa-arrow-up-right-from-square"></i> Details</span>
-              <p class="font-semibold text-slate-800 mb-1"><i class="fa-solid fa-users text-blue-600 mr-1.5"></i>Project Team:</p>
+            <div class="px-6 pb-5 pt-3 border-t border-slate-100 text-xs text-slate-600"><span class="view-details-hint float-right"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Details</span>
+              <p class="font-semibold text-slate-800 mb-1"><i class="fa-solid fa-users text-blue-600 mr-1.5" aria-hidden="true"></i>Project Team:</p>
               <p class="text-[11px] text-slate-500" data-student-list="ai-ml-hackathon" data-render-mode="names">Loading student details...</p>
             </div>
           </div>
 
           <!-- 3. The Lost Silicon -->
-          <div class="ach-card surface-card rounded-2xl overflow-hidden border border-slate-200/80 shadow-sm flex flex-col justify-between interactive-detail-card cursor-pointer" data-event-id="the-lost-silicon" data-render-mode="names" data-footer-suffix="(Staff Coordinator: Mrs. P. Priscillasophia)" role="button" tabindex="0" aria-haspopup="dialog" data-category="technical" data-gallery="../assets/images/achievements/lost_silicon.jpg,../assets/images/achievements/lost-silicon-quiz.jpeg" data-aos="fade-up" data-aos-delay="100">
+          <div class="ach-card surface-card rounded-2xl overflow-hidden border border-slate-200/80 shadow-sm flex flex-col justify-between interactive-detail-card cursor-pointer" data-event-id="the-lost-silicon" data-render-mode="names" data-date="12 March 2026" data-venue="SIET Campus LH 46" data-footer-suffix="(Staff Coordinator: Mrs. P. Priscillasophia)" role="button" tabindex="0" aria-haspopup="dialog" data-category="technical" data-gallery="../assets/images/achievements/lost-silicon-quiz.jpeg" data-aos="fade-up" data-aos-delay="100">
             <div>
               <div class="h-48 overflow-hidden bg-slate-100 relative">
-                <div class="grid grid-cols-2 h-full w-full gap-0.5">
-                  <picture class="block w-full h-full"><source srcset="../assets/images/achievements/lost_silicon.webp" type="image/webp"><img src="../assets/images/achievements/lost_silicon.jpg" alt="THE LOST SILICON Technical Quiz" width="947" height="329" loading="lazy" class="w-full h-full object-cover transition-transform duration-300 hover:scale-105" onerror="this.style.display='none'" decoding="async"></picture>
-                  <picture class="block w-full h-full"><source srcset="../assets/images/achievements/lost-silicon-quiz.webp" type="image/webp"><img src="../assets/images/achievements/lost-silicon-quiz.jpeg" alt="THE LOST SILICON Quiz and Debugging Session" width="1024" height="362" loading="lazy" class="w-full h-full object-cover transition-transform duration-300 hover:scale-105" onerror="this.style.display='none'" decoding="async"></picture>
-                </div>
+                <picture class="block w-full h-full"><source srcset="../assets/images/achievements/lost-silicon-quiz.webp" type="image/webp"><img src="../assets/images/achievements/lost-silicon-quiz.jpeg" alt="THE LOST SILICON Quiz and Debugging Session" width="1024" height="362" loading="lazy" class="w-full h-full object-cover transition-transform duration-300 hover:scale-105" onerror="this.parentNode.parentNode.style.display='none'" decoding="async"></picture>
                 <div class="absolute top-3 right-3 bg-white/95 backdrop-blur-sm px-2.5 py-0.5 rounded-full font-mono text-[11px] font-semibold text-blue-700 border border-blue-100 shadow-sm">2026</div>
-                <div class="absolute bottom-2 right-2 bg-slate-900/75 backdrop-blur-sm text-white px-2 py-0.5 rounded-md text-[10px] font-medium"><i class="fa-solid fa-images mr-1"></i>2 Photos</div>
               </div>
               <div class="p-6">
                 <div class="flex items-center gap-2 mb-2.5">
@@ -424,14 +420,14 @@
                 </p>
               </div>
             </div>
-            <div class="px-6 pb-5 pt-3 border-t border-slate-100 text-xs text-slate-600"><span class="view-details-hint float-right"><i class="fa-solid fa-arrow-up-right-from-square"></i> Details</span>
-              <p class="font-semibold text-slate-800 mb-1"><i class="fa-solid fa-user-check text-blue-600 mr-1.5"></i>Student Coordinator:</p>
+            <div class="px-6 pb-5 pt-3 border-t border-slate-100 text-xs text-slate-600"><span class="view-details-hint float-right"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Details</span>
+              <p class="font-semibold text-slate-800 mb-1"><i class="fa-solid fa-user-check text-blue-600 mr-1.5" aria-hidden="true"></i>Student Coordinator:</p>
               <p class="text-[11px] text-slate-500"><span data-student-list="the-lost-silicon" data-render-mode="names">Loading student details...</span> (Staff Coordinator: Mrs. P. Priscillasophia)</p>
             </div>
           </div>
 
           <!-- Semiconductor and Manufacturing Workshop, IIT Tirupati -->
-          <div class="ach-card surface-card rounded-2xl overflow-hidden border border-slate-200/80 shadow-sm flex flex-col justify-between interactive-detail-card cursor-pointer" data-event-id="semiconductor-mfg-iit" data-render-mode="names" data-footer-suffix="(Venue: IIT Tirupati)" role="button" tabindex="0" aria-haspopup="dialog" data-category="technical workshop" data-gallery="../assets/images/achievements/iit-tirupati.jpeg" data-aos="fade-up" data-aos-delay="150">
+          <div class="ach-card surface-card rounded-2xl overflow-hidden border border-slate-200/80 shadow-sm flex flex-col justify-between interactive-detail-card cursor-pointer" data-event-id="semiconductor-mfg-iit" data-render-mode="names" data-venue="IIT Tirupati" data-footer-suffix="(Venue: IIT Tirupati)" role="button" tabindex="0" aria-haspopup="dialog" data-category="technical workshop" data-gallery="../assets/images/achievements/iit-tirupati.jpeg" data-aos="fade-up" data-aos-delay="150">
             <div>
               <div class="h-48 overflow-hidden bg-slate-100 relative">
                 <picture class="block w-full h-full"><source srcset="../assets/images/achievements/iit-tirupati.webp" type="image/webp"><img src="../assets/images/achievements/iit-tirupati.jpeg" alt="Five SIET VLSI students in front of the IIT Tirupati gate" width="1024" height="769" loading="lazy" class="w-full h-full object-cover transition-transform duration-300 hover:scale-105" onerror="this.parentNode.parentNode.style.display='none'" decoding="async"></picture>
@@ -448,8 +444,8 @@
                 </p>
               </div>
             </div>
-            <div class="px-6 pb-5 pt-3 border-t border-slate-100 text-xs text-slate-600"><span class="view-details-hint float-right"><i class="fa-solid fa-arrow-up-right-from-square"></i> Details</span>
-              <p class="font-semibold text-slate-800 mb-1"><i class="fa-solid fa-users text-blue-600 mr-1.5"></i>Participants:</p>
+            <div class="px-6 pb-5 pt-3 border-t border-slate-100 text-xs text-slate-600"><span class="view-details-hint float-right"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Details</span>
+              <p class="font-semibold text-slate-800 mb-1"><i class="fa-solid fa-users text-blue-600 mr-1.5" aria-hidden="true"></i>Participants:</p>
               <p class="text-[11px] text-slate-500"><span data-student-list="semiconductor-mfg-iit" data-render-mode="names">Loading student details...</span> (Venue: IIT Tirupati)</p>
             </div>
           </div>
@@ -472,8 +468,8 @@
                 </p>
               </div>
             </div>
-            <div class="px-6 pb-5 pt-3 border-t border-slate-100 text-xs text-slate-600"><span class="view-details-hint float-right"><i class="fa-solid fa-arrow-up-right-from-square"></i> Details</span>
-              <p class="font-semibold text-slate-800 mb-1"><i class="fa-solid fa-user-graduate text-blue-600 mr-1.5"></i>Fellowship Recipients:</p>
+            <div class="px-6 pb-5 pt-3 border-t border-slate-100 text-xs text-slate-600"><span class="view-details-hint float-right"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Details</span>
+              <p class="font-semibold text-slate-800 mb-1"><i class="fa-solid fa-user-graduate text-blue-600 mr-1.5" aria-hidden="true"></i>Fellowship Recipients:</p>
               <p class="text-[11px] text-slate-500" data-student-list="samsung-fellowship" data-render-mode="names">Loading student details...</p>
             </div>
           </div>
@@ -496,8 +492,8 @@
                 </p>
               </div>
             </div>
-            <div class="px-6 pb-5 pt-3 border-t border-slate-100 text-xs text-slate-600"><span class="view-details-hint float-right"><i class="fa-solid fa-arrow-up-right-from-square"></i> Details</span>
-              <p class="font-semibold text-slate-800 mb-1"><i class="fa-solid fa-lightbulb text-emerald-600 mr-1.5"></i>Innovator:</p>
+            <div class="px-6 pb-5 pt-3 border-t border-slate-100 text-xs text-slate-600"><span class="view-details-hint float-right"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Details</span>
+              <p class="font-semibold text-slate-800 mb-1"><i class="fa-solid fa-lightbulb text-emerald-600 mr-1.5" aria-hidden="true"></i>Innovator:</p>
               <p class="text-[11px] text-slate-500" data-student-list="interviewbot-ai" data-render-mode="awards">Loading student details...</p>
             </div>
           </div>
@@ -520,14 +516,14 @@
                 </p>
               </div>
             </div>
-            <div class="px-6 pb-5 pt-3 border-t border-slate-100 text-xs text-slate-600"><span class="view-details-hint float-right"><i class="fa-solid fa-arrow-up-right-from-square"></i> Details</span>
-              <p class="font-semibold text-slate-800 mb-1"><i class="fa-solid fa-medal text-amber-500 mr-1.5"></i>Athlete &amp; Tally:</p>
+            <div class="px-6 pb-5 pt-3 border-t border-slate-100 text-xs text-slate-600"><span class="view-details-hint float-right"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Details</span>
+              <p class="font-semibold text-slate-800 mb-1"><i class="fa-solid fa-medal text-amber-500 mr-1.5" aria-hidden="true"></i>Athlete &amp; Tally:</p>
               <p class="text-[11px] text-slate-500" data-student-list="shooting-championship-2026" data-render-mode="awards">Loading student details...</p>
             </div>
           </div>
 
           <!-- 8. Basketball & Netball -->
-          <div class="ach-card surface-card rounded-2xl overflow-hidden border border-slate-200/80 shadow-sm flex flex-col justify-between interactive-detail-card cursor-pointer" data-event-id="netball-basketball-sports" data-render-mode="awards" role="button" tabindex="0" aria-haspopup="dialog" data-category="sports" data-aos="fade-up" data-aos-delay="50">
+          <div class="ach-card surface-card rounded-2xl overflow-hidden border border-slate-200/80 shadow-sm flex flex-col justify-between interactive-detail-card cursor-pointer" data-event-id="netball-basketball-sports" data-render-mode="awards" data-season="2026-27" role="button" tabindex="0" aria-haspopup="dialog" data-category="sports" data-aos="fade-up" data-aos-delay="50">
             <div>
               <div class="h-48 overflow-hidden bg-slate-100 relative">
                 <picture class="block w-full h-full"><source srcset="../assets/images/achievements/volleyball-boy-new.webp" type="image/webp"><img src="../assets/images/achievements/volleyball-boy-new.jpeg" alt="State &amp; National Athlete in Anna University Sports Board jacket" width="571" height="1024" loading="lazy" class="w-full h-full object-cover object-top transition-transform duration-300 hover:scale-105" onerror="this.parentNode.parentNode.style.display='none'" decoding="async"></picture>
@@ -544,14 +540,14 @@
                 </p>
               </div>
             </div>
-            <div class="px-6 pb-5 pt-3 border-t border-slate-100 text-xs text-slate-600"><span class="view-details-hint float-right"><i class="fa-solid fa-arrow-up-right-from-square"></i> Details</span>
-              <p class="font-semibold text-slate-800 mb-1"><i class="fa-solid fa-basketball text-amber-600 mr-1.5"></i>Athlete:</p>
+            <div class="px-6 pb-5 pt-3 border-t border-slate-100 text-xs text-slate-600"><span class="view-details-hint float-right"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Details</span>
+              <p class="font-semibold text-slate-800 mb-1"><i class="fa-solid fa-basketball text-amber-600 mr-1.5" aria-hidden="true"></i>Athlete:</p>
               <p class="text-[11px] text-slate-500" data-student-list="netball-basketball-sports" data-render-mode="awards">Loading student details...</p>
             </div>
           </div>
 
           <!-- 9. Kho Kho Championship -->
-          <div class="ach-card surface-card rounded-2xl overflow-hidden border border-slate-200/80 shadow-sm flex flex-col justify-between interactive-detail-card cursor-pointer" data-event-id="kho-kho-championship" data-render-mode="awards" role="button" tabindex="0" aria-haspopup="dialog" data-category="sports" data-aos="fade-up" data-aos-delay="100">
+          <div class="ach-card surface-card rounded-2xl overflow-hidden border border-slate-200/80 shadow-sm flex flex-col justify-between interactive-detail-card cursor-pointer" data-event-id="kho-kho-championship" data-render-mode="awards" data-season="2024-25 and 2025-26" role="button" tabindex="0" aria-haspopup="dialog" data-category="sports" data-aos="fade-up" data-aos-delay="100">
             <div>
               <div class="h-48 overflow-hidden bg-slate-100 relative">
                 <picture class="block w-full h-full"><source srcset="../assets/images/achievements/khokho-new.webp" type="image/webp"><img src="../assets/images/achievements/khokho-new.jpeg" alt="Kho Kho Champion holding Anna University Zone 9 Trophy" width="573" height="1024" loading="lazy" class="w-full h-full object-cover object-top transition-transform duration-300 hover:scale-105" onerror="this.parentNode.parentNode.style.display='none'" decoding="async"></picture>
@@ -568,14 +564,14 @@
                 </p>
               </div>
             </div>
-            <div class="px-6 pb-5 pt-3 border-t border-slate-100 text-xs text-slate-600"><span class="view-details-hint float-right"><i class="fa-solid fa-arrow-up-right-from-square"></i> Details</span>
-              <p class="font-semibold text-slate-800 mb-1"><i class="fa-solid fa-person-running text-amber-600 mr-1.5"></i>Athlete:</p>
+            <div class="px-6 pb-5 pt-3 border-t border-slate-100 text-xs text-slate-600"><span class="view-details-hint float-right"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Details</span>
+              <p class="font-semibold text-slate-800 mb-1"><i class="fa-solid fa-person-running text-amber-600 mr-1.5" aria-hidden="true"></i>Athlete:</p>
               <p class="text-[11px] text-slate-500" data-student-list="kho-kho-championship" data-render-mode="awards">Loading student details...</p>
             </div>
           </div>
 
           <!-- 10. Athletics Throwing Events -->
-          <div class="ach-card surface-card rounded-2xl overflow-hidden border border-slate-200/80 shadow-sm flex flex-col justify-between interactive-detail-card cursor-pointer" data-event-id="zonal-athletics-field" data-render-mode="awards" role="button" tabindex="0" aria-haspopup="dialog" data-category="sports" data-aos="fade-up" data-aos-delay="150">
+          <div class="ach-card surface-card rounded-2xl overflow-hidden border border-slate-200/80 shadow-sm flex flex-col justify-between interactive-detail-card cursor-pointer" data-event-id="zonal-athletics-field" data-render-mode="awards" data-season="2025-26" role="button" tabindex="0" aria-haspopup="dialog" data-category="sports" data-aos="fade-up" data-aos-delay="150">
             <div>
               <div class="h-48 overflow-hidden bg-slate-100 relative">
                 <picture class="block w-full h-full"><source srcset="../assets/images/achievements/sanjey_throwing.webp" type="image/webp"><img src="../assets/images/achievements/sanjey_throwing.jpg" alt="Athletics Throwing Events" width="403" height="344" loading="lazy" class="w-full h-full object-cover transition-transform duration-300 hover:scale-105" onerror="this.parentNode.parentNode.style.display='none'" decoding="async"></picture>
@@ -595,14 +591,14 @@
                 </p>
               </div>
             </div>
-            <div class="px-6 pb-5 pt-3 border-t border-slate-100 text-xs text-slate-600"><span class="view-details-hint float-right"><i class="fa-solid fa-arrow-up-right-from-square"></i> Details</span>
-              <p class="font-semibold text-slate-800 mb-1"><i class="fa-solid fa-medal text-amber-500 mr-1.5"></i>Athlete &amp; Medals:</p>
+            <div class="px-6 pb-5 pt-3 border-t border-slate-100 text-xs text-slate-600"><span class="view-details-hint float-right"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Details</span>
+              <p class="font-semibold text-slate-800 mb-1"><i class="fa-solid fa-medal text-amber-500 mr-1.5" aria-hidden="true"></i>Athlete &amp; Medals:</p>
               <p class="text-[11px] text-slate-500" data-student-list="zonal-athletics-field" data-render-mode="awards">Loading student details...</p>
             </div>
           </div>
 
           <!-- 11. Badminton Tournament -->
-          <div class="ach-card surface-card rounded-2xl overflow-hidden border border-slate-200/80 shadow-sm flex flex-col justify-between interactive-detail-card cursor-pointer" data-event-id="badminton-zone9" data-render-mode="awards" role="button" tabindex="0" aria-haspopup="dialog" data-category="sports" data-aos="fade-up" data-aos-delay="200">
+          <div class="ach-card surface-card rounded-2xl overflow-hidden border border-slate-200/80 shadow-sm flex flex-col justify-between interactive-detail-card cursor-pointer" data-event-id="badminton-zone9" data-render-mode="awards" data-venue="SNS College of Engineering" role="button" tabindex="0" aria-haspopup="dialog" data-category="sports" data-aos="fade-up" data-aos-delay="200">
             <div>
               <div class="h-48 overflow-hidden bg-slate-100 relative">
                 <picture class="block w-full h-full"><source srcset="../assets/images/achievements/badminton_team.webp" type="image/webp"><img src="../assets/images/achievements/badminton_team.jpg" alt="Badminton Tournament" width="799" height="333" loading="lazy" class="w-full h-full object-cover transition-transform duration-300 hover:scale-105" onerror="this.parentNode.parentNode.style.display='none'" decoding="async"></picture>
@@ -619,14 +615,14 @@
                 </p>
               </div>
             </div>
-            <div class="px-6 pb-5 pt-3 border-t border-slate-100 text-xs text-slate-600"><span class="view-details-hint float-right"><i class="fa-solid fa-arrow-up-right-from-square"></i> Details</span>
-              <p class="font-semibold text-slate-800 mb-1"><i class="fa-solid fa-award text-amber-500 mr-1.5"></i>Athlete:</p>
+            <div class="px-6 pb-5 pt-3 border-t border-slate-100 text-xs text-slate-600"><span class="view-details-hint float-right"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Details</span>
+              <p class="font-semibold text-slate-800 mb-1"><i class="fa-solid fa-award text-amber-500 mr-1.5" aria-hidden="true"></i>Athlete:</p>
               <p class="text-[11px] text-slate-500" data-student-list="badminton-zone9" data-render-mode="awards">Loading student details...</p>
             </div>
           </div>
 
           <!-- 12. Karate Championship -->
-          <div class="ach-card surface-card rounded-2xl overflow-hidden border border-slate-200/80 shadow-sm flex flex-col justify-between interactive-detail-card cursor-pointer" data-event-id="karate-championship-2026" data-render-mode="awards" role="button" tabindex="0" aria-haspopup="dialog" data-category="sports" data-aos="fade-up" data-aos-delay="250">
+          <div class="ach-card surface-card rounded-2xl overflow-hidden border border-slate-200/80 shadow-sm flex flex-col justify-between interactive-detail-card cursor-pointer" data-event-id="karate-championship-2026" data-render-mode="awards" data-venue="Kochi, Kerala" role="button" tabindex="0" aria-haspopup="dialog" data-category="sports" data-aos="fade-up" data-aos-delay="250">
             <div>
               <div class="h-48 overflow-hidden bg-slate-100 relative">
                 <picture class="block w-full h-full"><source srcset="../assets/images/achievements/karate_vijay.webp" type="image/webp"><img src="../assets/images/achievements/karate_vijay.jpg" alt="7th International Karate Championship" width="426" height="576" loading="lazy" class="w-full h-full object-cover object-top transition-transform duration-300 hover:scale-105" onerror="this.parentNode.parentNode.style.display='none'" decoding="async"></picture>
@@ -643,14 +639,14 @@
                 </p>
               </div>
             </div>
-            <div class="px-6 pb-5 pt-3 border-t border-slate-100 text-xs text-slate-600"><span class="view-details-hint float-right"><i class="fa-solid fa-arrow-up-right-from-square"></i> Details</span>
-              <p class="font-semibold text-slate-800 mb-1"><i class="fa-solid fa-trophy text-amber-500 mr-1.5"></i>Gold Medallist:</p>
+            <div class="px-6 pb-5 pt-3 border-t border-slate-100 text-xs text-slate-600"><span class="view-details-hint float-right"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Details</span>
+              <p class="font-semibold text-slate-800 mb-1"><i class="fa-solid fa-trophy text-amber-500 mr-1.5" aria-hidden="true"></i>Gold Medallist:</p>
               <p class="text-[11px] text-slate-500" data-student-list="karate-championship-2026" data-render-mode="awards">Loading student details...</p>
             </div>
           </div>
 
           <!-- 13. Illusion Crew - Dance -->
-          <div class="ach-card surface-card rounded-2xl overflow-hidden border border-slate-200/80 shadow-sm flex flex-col justify-between interactive-detail-card cursor-pointer" data-event-id="cultural-dance-illusion" data-render-mode="names" role="button" tabindex="0" aria-haspopup="dialog" data-category="cultural" data-aos="fade-up">
+          <div class="ach-card surface-card rounded-2xl overflow-hidden border border-slate-200/80 shadow-sm flex flex-col justify-between interactive-detail-card cursor-pointer" data-hide-participants="true" role="button" tabindex="0" aria-haspopup="dialog" data-category="cultural" data-aos="fade-up">
             <div>
               <div class="h-48 overflow-hidden bg-slate-100 relative">
                 <picture class="block w-full h-full"><source srcset="../assets/images/achievements/illusion_crew.webp" type="image/webp"><img src="../assets/images/achievements/illusion_crew.jpg" alt="Illusion Crew Dance Performance" width="796" height="384" loading="lazy" class="w-full h-full object-cover transition-transform duration-300 hover:scale-105" onerror="this.parentNode.parentNode.style.display='none'" decoding="async"></picture>
@@ -670,14 +666,11 @@
                 </p>
               </div>
             </div>
-            <div class="px-6 pb-5 pt-3 border-t border-slate-100 text-xs text-slate-600"><span class="view-details-hint float-right"><i class="fa-solid fa-arrow-up-right-from-square"></i> Details</span>
-              <p class="font-semibold text-slate-800 mb-1"><i class="fa-solid fa-masks-theater text-purple-600 mr-1.5"></i>Performers:</p>
-              <p class="text-[11px] text-slate-500">Illusion Crew (<span data-student-list="cultural-dance-illusion" data-render-mode="names">Loading student details...</span>)</p>
-            </div>
+            <div class="px-6 pb-5 pt-3 border-t border-slate-100 text-xs text-slate-600 flex justify-end"><span class="view-details-hint"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Details</span></div>
           </div>
 
           <!-- 14. NCC RDC New Delhi -->
-          <div class="ach-card surface-card rounded-2xl overflow-hidden border border-slate-200/80 shadow-sm flex flex-col justify-between interactive-detail-card cursor-pointer" data-event-id="ncc-rdc-2026" data-render-mode="ncc-ranks" role="button" tabindex="0" aria-haspopup="dialog" data-category="ncc" data-aos="fade-up" data-aos-delay="50">
+          <div class="ach-card surface-card rounded-2xl overflow-hidden border border-slate-200/80 shadow-sm flex flex-col justify-between interactive-detail-card cursor-pointer" data-event-id="ncc-rdc-2026" data-render-mode="ncc-ranks" data-venue="New Delhi" role="button" tabindex="0" aria-haspopup="dialog" data-category="ncc" data-aos="fade-up" data-aos-delay="50">
             <div>
               <div class="h-48 overflow-hidden bg-slate-100 relative">
                 <picture class="block w-full h-full"><source srcset="../assets/images/achievements/ncc_cadets_rdc.webp" type="image/webp"><img src="../assets/images/achievements/ncc_cadets_rdc.jpg" alt="NCC Cadets Republic Day Camp RDC 2026" width="768" height="640" loading="lazy" class="w-full h-full object-cover transition-transform duration-300 hover:scale-105" onerror="this.parentNode.parentNode.style.display='none'" decoding="async"></picture>
@@ -694,8 +687,8 @@
                 </p>
               </div>
             </div>
-            <div class="px-6 pb-5 pt-3 border-t border-slate-100 text-xs text-slate-600"><span class="view-details-hint float-right"><i class="fa-solid fa-arrow-up-right-from-square"></i> Details</span>
-              <p class="font-semibold text-slate-800 mb-1"><i class="fa-solid fa-shield-halved text-red-600 mr-1.5"></i>Cadets:</p>
+            <div class="px-6 pb-5 pt-3 border-t border-slate-100 text-xs text-slate-600"><span class="view-details-hint float-right"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Details</span>
+              <p class="font-semibold text-slate-800 mb-1"><i class="fa-solid fa-shield-halved text-red-600 mr-1.5" aria-hidden="true"></i>Cadets:</p>
               <p class="text-[11px] text-slate-500" data-student-list="ncc-rdc-2026" data-render-mode="ncc-ranks">Loading student details...</p>
             </div>
           </div>
@@ -718,8 +711,8 @@
                 </p>
               </div>
             </div>
-            <div class="px-6 pb-5 pt-3 border-t border-slate-100 text-xs text-slate-600"><span class="view-details-hint float-right"><i class="fa-solid fa-arrow-up-right-from-square"></i> Details</span>
-              <p class="font-semibold text-slate-800 mb-1"><i class="fa-solid fa-award text-red-600 mr-1.5"></i>Trained Cadets:</p>
+            <div class="px-6 pb-5 pt-3 border-t border-slate-100 text-xs text-slate-600"><span class="view-details-hint float-right"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Details</span>
+              <p class="font-semibold text-slate-800 mb-1"><i class="fa-solid fa-award text-red-600 mr-1.5" aria-hidden="true"></i>Trained Cadets:</p>
               <p class="text-[11px] text-slate-500" data-student-list="ncc-national-camps-2026" data-render-mode="ncc-ranks">Loading student details...</p>
             </div>
           </div>
@@ -728,7 +721,7 @@
 
         <!-- Empty state when filtered category has 0 items -->
         <div id="student-ach-empty" class="text-center py-16 hidden">
-          <i class="fa-solid fa-award text-4xl text-slate-300 mb-3"></i>
+          <i class="fa-solid fa-award text-4xl text-slate-300 mb-3" aria-hidden="true"></i>
           <p class="text-slate-600 font-semibold text-sm">No achievements found in this category.</p>
           <p class="text-slate-400 text-xs mt-1">Check back later or choose another category filter.</p>
         </div>
@@ -750,8 +743,8 @@
         </div>
         <p class="text-xs leading-relaxed opacity-60">Department of VLSI Design and Technology, Sri Shakthi Institute of Engineering and Technology, Coimbatore.</p>
         <div class="flex items-center gap-4 mt-4">
-          <a href="https://www.linkedin.com/in/siet-ee-vlsi-design-and-technology-6bb30541a" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs hover:text-blue-600 transition-colors" style="color:#1652c4"><i class="fa-brands fa-linkedin"></i> LinkedIn</a>
-          <a href="https://www.instagram.com/vlsicrew_28/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs hover:text-blue-600 transition-colors" style="color:#1652c4"><i class="fa-brands fa-instagram"></i> Instagram</a>
+          <a href="https://www.linkedin.com/in/siet-ee-vlsi-design-and-technology-6bb30541a" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs hover:text-blue-600 transition-colors" style="color:#1652c4"><i class="fa-brands fa-linkedin" aria-hidden="true"></i> LinkedIn</a>
+          <a href="https://www.instagram.com/vlsicrew_28/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs hover:text-blue-600 transition-colors" style="color:#1652c4"><i class="fa-brands fa-instagram" aria-hidden="true"></i> Instagram</a>
         </div>
       </div>
       <div>
@@ -764,7 +757,7 @@
       </div>
       <div>
         <h2 class="font-display font-semibold text-sm mb-4" style="color:#111827">Contact</h2>
-        <ul class="space-y-3 text-xs"><li class="flex items-start gap-2"><i class="fa-solid fa-location-dot mt-0.5" style="color:#1652c4"></i>Sri Shakthi Institute of Engineering and Technology, Sri Shakthi Nagar, L&amp;T By-Pass, Chinniyampalayam Post, Coimbatore - 641062, Tamil Nadu, India</li><li class="flex items-center gap-2"><i class="fa-solid fa-envelope" style="color:#1652c4"></i>hodvlsi@siet.ac.in</li><li class="flex items-center gap-2"><i class="fa-solid fa-phone" style="color:#1652c4"></i>+91 96295 61731</li><li class="flex items-center gap-2"><i class="fa-solid fa-clock" style="color:#1652c4"></i>Mon–Sat, 9:00 AM – 4:30 PM</li></ul>
+        <ul class="space-y-3 text-xs"><li class="flex items-start gap-2"><i class="fa-solid fa-location-dot mt-0.5" style="color:#1652c4" aria-hidden="true"></i>Sri Shakthi Institute of Engineering and Technology, Sri Shakthi Nagar, L&amp;T By-Pass, Chinniyampalayam Post, Coimbatore - 641062, Tamil Nadu, India</li><li class="flex items-center gap-2"><i class="fa-solid fa-envelope" style="color:#1652c4" aria-hidden="true"></i>hodvlsi@siet.ac.in</li><li class="flex items-center gap-2"><i class="fa-solid fa-phone" style="color:#1652c4" aria-hidden="true"></i>+91 96295 61731</li><li class="flex items-center gap-2"><i class="fa-solid fa-clock" style="color:#1652c4" aria-hidden="true"></i>Mon–Sat, 9:00 AM – 4:30 PM</li></ul>
       </div>
     </div>
     <div class="mt-12 pt-6 flex flex-col md:flex-row justify-between items-center gap-4 text-xs" style="border-top:1px solid #e2e8f0">
@@ -774,7 +767,7 @@
   </div>
 </footer>
 
-<button id="back-to-top" aria-label="Back to top"><i class="fa-solid fa-arrow-up text-sm"></i></button>
+<button id="back-to-top" aria-label="Back to top"><i class="fa-solid fa-arrow-up text-sm" aria-hidden="true"></i></button>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js" integrity="sha384-n1AULnKdMJlK1oQCLNDL9qZsDgXtH6jRYFCpBtWFc+a9Yve0KSoMn575rk755NJZ" crossorigin="anonymous" defer></script>
 <script src="../js/main.js" defer></script>
@@ -788,14 +781,29 @@
 <script src="../js/faculty.js" defer></script>
 <script src="../js/modal.js" defer></script>
 <script>
-document.addEventListener("DOMContentLoaded", function () { if (typeof AOS !== "undefined") AOS.init({duration:480,once:true,offset:60}); });
+document.addEventListener("DOMContentLoaded", function () {
+    if (typeof AOS !== "undefined") AOS.init({duration:480,once:true,offset:60});
+    if (typeof window.initTablistKeyboard === "function") window.initTablistKeyboard('[role="tablist"]');
+});
 
 function switchTab(tabId, btn) {
-    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
-    btn.classList.add('active');
+    document.querySelectorAll('.tab-btn').forEach(function (b) {
+        b.classList.remove('active');
+        b.setAttribute('aria-selected', 'false');
+        b.setAttribute('tabindex', '-1');
+    });
+    document.querySelectorAll('.tab-panel').forEach(function (p) {
+        p.classList.remove('active');
+        p.hidden = true;
+    });
+    if (btn) {
+        btn.classList.add('active');
+        btn.setAttribute('aria-selected', 'true');
+        btn.setAttribute('tabindex', '0');
+    }
     var target = document.getElementById('tab-' + tabId);
     if (target) {
+      target.hidden = false;
       target.classList.add('active');
       if (typeof AOS !== 'undefined') AOS.refreshHard();
     }
@@ -822,8 +830,11 @@ function initCategoryChips() {
 }
 
 function filterAchievements(cat, btn) {
-    document.querySelectorAll('.ach-chip').forEach(b => b.classList.remove('active'));
-    if (btn) btn.classList.add('active');
+    document.querySelectorAll('.ach-chip').forEach(function (b) {
+        var active = b === btn;
+        b.classList.toggle('active', active);
+        b.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
     var cards = document.querySelectorAll('#student-ach-grid .ach-card');
     var matchCount = 0;
     cards.forEach(card => {
@@ -941,7 +952,6 @@ document.addEventListener('DOMContentLoaded', function () {
             venue: 'SIET Campus LH 46',
             coordinator: 'Mrs. P. Priscillasophia, Assistant Professor',
             gallery: [
-                '../assets/images/achievements/lost_silicon.jpg',
                 '../assets/images/achievements/lost-silicon-quiz.jpeg'
             ],
             descriptionHtml: '<div class="space-y-3 text-xs leading-relaxed text-slate-600"><p>Staff Coordinator Mrs. P. Priscillasophia organized and directed the department technical competition <strong>THE LOST SILICON</strong> on 12 March 2026 in SIET Campus LH 46.</p><p>The competition tested technical competence across 3 structured competitive rounds:</p><ul class="list-disc pl-5 space-y-1"><li><strong>Round 1: Boolean Logic & Fundamentals:</strong> Timed multiple-choice evaluations covering semiconductor basics, logic gates, and transistor operation.</li><li><strong>Round 2: Circuit Challenge:</strong> Schematic analysis, timing analysis, and state diagram formulation.</li><li><strong>Round 3: Debugging Arena:</strong> Hands-on silicon and Verilog RTL fault isolation and hardware debugging under tight time constraints.</li></ul></div>'
@@ -970,7 +980,7 @@ document.addEventListener('DOMContentLoaded', function () {
             descriptionHtml: '<div class="space-y-3 text-xs leading-relaxed text-slate-700">' +
                 '<p>Students from the Department of EE-VLSI Design and Technology, Sri Shakthi Institute of Engineering and Technology, cleared the NPTEL national certification examinations held on <strong>25 October 2026</strong> in TCAD and &ldquo;AI driven Perception, Learning and Mapping for Drones&rdquo;, with several students earning Elite, Silver and Gold certificates.</p>' +
                 '<div class="p-2.5 bg-blue-50/60 rounded-xl border border-blue-100">' +
-                '<div class="font-semibold text-slate-900 mb-1 flex items-center gap-1.5"><i class="fa-solid fa-building-columns text-blue-600"></i> Exam Centres:</div>' +
+                '<div class="font-semibold text-slate-900 mb-1 flex items-center gap-1.5"><i class="fa-solid fa-building-columns text-blue-600" aria-hidden="true"></i> Exam Centres:</div>' +
                 '<p id="dept-modal-nptel-centres-desc" class="text-[11px] text-slate-600 leading-normal">Loading exam centres...</p>' +
                 '</div>' +
                 '</div>'
@@ -1044,15 +1054,22 @@ document.addEventListener('DOMContentLoaded', function () {
             var achData = {
                 eventId: eventId,
                 renderMode: renderMode,
+                hideParticipants: card.getAttribute('data-hide-participants') === 'true',
+                fullWidthMedia: card.getAttribute('data-full-width-media') === 'true',
                 participantsLabel: footerTitleEl ? footerTitleEl.textContent.trim() : '',
                 participantsSuffix: footerSuffix,
                 title: titleElem ? titleElem.textContent.trim() : 'Achievement Details',
                 category: catElem ? catElem.textContent.trim() : 'Department Achievement',
-                date: dateBadge ? dateBadge.textContent.trim() : '2026',
+                date: card.getAttribute('data-date') || '',
+                season: card.getAttribute('data-season') || '',
+                year: card.getAttribute('data-year') || (dateBadge ? dateBadge.textContent.trim() : '2026'),
+                venue: card.getAttribute('data-venue') || '',
                 image: imgElem ? imgElem.src : '',
                 gallery: galleryArr,
                 descriptionHtml: descHtml,
-                participantsHtml: (!eventId && footerElem) ? ('<div class="text-xs leading-relaxed text-slate-600">' + serializeSafeInlineHtml(footerElem) + '</div>') : ''
+                participantsHtml: (!eventId && footerElem && card.getAttribute('data-hide-participants') !== 'true' && footerElem.textContent.replace('Details', '').trim())
+                  ? ('<div class="text-xs leading-relaxed text-slate-600">' + serializeSafeInlineHtml(footerElem) + '</div>')
+                  : ''
             };
 
             if (window.DeptModal) {

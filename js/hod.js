@@ -8,7 +8,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     async function loadData() {
         profileContainer.innerHTML = `
             <div class="text-center py-16">
-                <i class="fa-solid fa-circle-notch fa-spin text-3xl" style="color:#1652c4"></i>
+                <i class="fa-solid fa-circle-notch fa-spin text-3xl" style="color:#1652c4" aria-hidden="true"></i>
                 <p class="mt-4 text-sm font-medium text-slate-600">Loading HOD Profile...</p>
             </div>
         `;
@@ -108,17 +108,17 @@ document.addEventListener('DOMContentLoaded', async () => {
 
                             <div class="mt-6 pt-5 space-y-3 border-t border-slate-100">
                                 ${hod.contact ? `<div class="flex items-center justify-center gap-2 text-xs text-slate-600">
-                                    <i class="fa-solid fa-envelope text-blue-600"></i>
+                                    <i class="fa-solid fa-envelope text-blue-600" aria-hidden="true"></i>
                                     <a href="mailto:${escapeHtml(hod.contact)}" onclick="event.stopPropagation();" class="hover:underline text-blue-600">${escapeHtml(hod.contact)}</a>
                                 </div>` : ''}
                                 ${hod.phone ? `<div class="flex items-center justify-center gap-2 text-xs text-slate-600">
-                                    <i class="fa-solid fa-phone text-blue-600"></i>
+                                    <i class="fa-solid fa-phone text-blue-600" aria-hidden="true"></i>
                                     <span>${escapeHtml(hod.phone)}</span>
                                 </div>` : ''}
                             </div>
                             
                             <div class="mt-5 pt-3 border-t border-slate-100">
-                                <span class="view-details-hint"><i class="fa-solid fa-arrow-up-right-from-square"></i> View Full Details</span>
+                                <span class="view-details-hint"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> View Full Details</span>
                             </div>
                         </div>
                     </div>
@@ -129,7 +129,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                     <!-- Message from HOD -->
                     <div class="surface-card rounded-2xl p-8">
                         <h3 class="font-display font-bold text-lg mb-5 flex items-center gap-2 text-slate-900">
-                            <i class="fa-solid fa-quote-left text-blue-600"></i> Message from the HOD
+                            <i class="fa-solid fa-quote-left text-blue-600" aria-hidden="true"></i> Message from the HOD
                         </h3>
                         <blockquote class="dept-modal-quote">
                             <p style="color:#5b6478;line-height:1.85;font-size:.9rem;font-style:italic">${escapeHtml(hod.message)}</p>
@@ -140,7 +140,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                     ${researchTags ? `
                     <div class="surface-card rounded-2xl p-8">
                         <h3 class="font-display font-bold text-lg mb-5 flex items-center gap-2 text-slate-900">
-                            <i class="fa-solid fa-flask text-blue-600"></i> Research Interests
+                            <i class="fa-solid fa-flask text-blue-600" aria-hidden="true"></i> Research Interests
                         </h3>
                         <div class="flex flex-wrap gap-2">
                             ${researchTags}
