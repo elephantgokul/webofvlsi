@@ -281,7 +281,7 @@
     var department = escapeHtml(data.department || 'Department of Electronics Engineering (VLSI Design and Technology)');
     var email = escapeHtml(data.contact || 'dhilipkumarece@siet.ac.in');
     var phone = escapeHtml(data.phone || '+91 96295 61731');
-    var message = escapeHtml(data.message || 'Welcome to the Department of Electronics Engineering (VLSI Design and Technology) at Sri Shakthi Institute of Engineering and Technology.');
+    var message = escapeHtml(data.message || 'Department of Electronics Engineering (VLSI Design and Technology) — SIET, Coimbatore.');
     var interests = Array.isArray(data.researchInterests)
       ? data.researchInterests
       : (Array.isArray(data.research_interests) ? data.research_interests : ['VLSI Design', 'Embedded Systems', 'Signal Processing']);
@@ -617,7 +617,7 @@
     var name = escapeHtml(student.name);
     var programme = escapeHtml(student.programme || 'B.E. VLSI Design and Technology');
     var year = escapeHtml(student.year || 'III Year');
-    var batch = escapeHtml(student.batch || '2024 - 2028');
+    var batch = escapeHtml(student.batch || '2024–2028');
     var primaryPhoto = student.photoUrl || student.image || '';
     var fallbackPhoto = student.image || '';
     var photoSrc = resolveModalPhoto(primaryPhoto, 'students', fallbackPhoto);
