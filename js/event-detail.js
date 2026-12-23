@@ -244,6 +244,8 @@
       var image = add(button, element('img'));
       image.src = photo.src;
       image.alt = photo.alt;
+      image.width = 580;
+      image.height = 400;
       image.loading = 'lazy';
       image.decoding = 'async';
       image.addEventListener('error', function () { button.remove(); });
@@ -255,8 +257,8 @@
     var root = document.getElementById('event-detail');
     if (!root) return;
     root.setAttribute('aria-busy', 'true');
-    root.innerHTML = '<div class="text-center py-12" style="color:#5b6478">' +
-      '<i class="fa-solid fa-spinner fa-spin text-2xl mb-3" style="display:block;color:#1652c4" aria-hidden="true"></i>' +
+    root.innerHTML = '<div class="text-center py-12" style="color:var(--ink-muted)">' +
+      '<i class="fa-solid fa-spinner fa-spin text-2xl mb-3" style="display:block;color:var(--accent)" aria-hidden="true"></i>' +
       '<p class="text-sm">Loading event details...</p>' +
       '</div>';
   }

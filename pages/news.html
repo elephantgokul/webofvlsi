@@ -2,7 +2,7 @@
 <html data-theme="light" lang="en" class="scroll-smooth">
 <head>
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: blob: https://jwtynencyqwiybsspiih.supabase.co; connect-src 'self' https://jwtynencyqwiybsspiih.supabase.co wss://jwtynencyqwiybsspiih.supabase.co https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; media-src 'self' blob: https://jwtynencyqwiybsspiih.supabase.co; frame-src 'self' https://maps.google.com https://www.google.com; object-src 'none'; base-uri 'self'; form-action 'self';">
-  <meta charset="UTF-8"/>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
   <meta name="description" content="Latest news, press releases, departmental announcements, and milestone achievements from the SIET VLSI Department."/>
   <link rel="canonical" href="https://elephantgokul.github.io/webofvlsi/pages/news.html"/>
   <meta property="og:title" content="News | VLSI - SIET"/>
@@ -12,191 +12,220 @@
   <meta property="og:image" content="https://elephantgokul.github.io/webofvlsi/assets/images/department_logo.png"/>
   <meta name="twitter:card" content="summary"/>
   <meta name="twitter:title" content="News | VLSI - SIET"/>
-  <meta name="twitter:description" content="Latest news, press releases, departmental announcements, and milestone achievements from the SIET VLSI Department."/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <meta name="twitter:description" content="Latest news, press releases, departmental announcements, and milestone achievements from the SIET VLSI Department."/>
   <title>News | VLSI - SIET</title>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha384-t1nt8BQoYMLFN5p42tRAtuAAFQaCQODekUVeKKZrEnEyp4H2R0RHFz0KWpmj7i8g" crossorigin="anonymous"/>
   <link rel="stylesheet" href="../css/tailwind.min.css"/>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" integrity="sha384-/rJKQnzOkEo+daG0jMjU1IwwY9unxt1NBw3Ef2fmOJ3PW/TfAg2KXVoWwMZQZtw9" crossorigin="anonymous"/>
   <link rel="icon" type="image/png" href="../assets/images/department_logo.png"/>
   <link rel="stylesheet" href="../css/main.css"/>
   <link rel="stylesheet" href="../css/spatial.css"/>
   <script src="../js/spatial.js" defer></script>
-  <style>
-    .news-card{transition:transform .35s,box-shadow .35s,border-color .35s;}
-    .news-card:hover{transform:translateY(-6px);box-shadow:0 24px 48px -20px rgba(11,27,51,.22);border-color:rgba(22,82,196,.3);}
-    .tag-btn{transition:all .25s;} .tag-btn.active{color:#fff!important;}
-  </style>
   <link rel="manifest" href="../manifest.json"/>
-  <meta name="theme-color" content="#ffffff"/>
+  <meta name="theme-color" content="#141210"/>
   <meta name="mobile-web-app-capable" content="yes"/>
   <link rel="apple-touch-icon" href="../assets/images/icon-192.png"/>
 </head>
-<body class="font-body antialiased" style="color:#0b1b33;background:#fff">
+<body class="font-body antialiased">
 <a href="#main-content" class="skip-link sr-only focus:not-sr-only">Skip to main content</a>
 <div id="scroll-progress" aria-hidden="true"></div>
-<header id="site-header">
-  <div class="max-w-screen-xl mx-auto px-5 lg:px-8 flex items-center justify-between">
-    <a href="../index.html" class="flex items-center gap-3" aria-label="SIET VLSI Home">
-      <picture class="flex-shrink-0 inline-flex items-center"><source srcset="../assets/images/college_logo.webp" type="image/webp"><img src="../assets/images/college_logo.png" alt="SIET Logo" class="h-9 w-auto max-w-[140px] max-h-9 object-contain flex-shrink-0" onerror="this.style.display='none'" width="1130" height="928" /></picture>
-      <picture class="flex-shrink-0 inline-flex items-center"><source srcset="../assets/images/department_logo.webp" type="image/webp"><img src="../assets/images/department_logo.png" alt="VLSI Logo" class="h-9 w-auto max-w-[140px] max-h-9 object-contain flex-shrink-0" onerror="this.style.display='none'" width="461" height="479" /></picture>
-      <div><p class="brand-text font-display font-semibold text-sm transition-colors">SIET</p><p class="brand-text text-xs opacity-60 mt-0.5 transition-colors">VLSI Design and Technology</p></div>
+
+<header id="site-header" role="banner">
+  <div>
+    <a href="../index.html" class="brand-link" aria-label="SIET VLSI - Home">
+      <picture class="flex-shrink-0 inline-flex items-center">
+        <source srcset="../assets/images/college_logo.webp" type="image/webp"/>
+        <img src="../assets/images/college_logo.png" alt="SIET Logo" width="1130" height="928" class="h-9 w-auto object-contain flex-shrink-0" onerror="this.style.display='none'"/>
+      </picture>
+      <picture class="flex-shrink-0 inline-flex items-center">
+        <source srcset="../assets/images/department_logo.webp" type="image/webp"/>
+        <img src="../assets/images/department_logo.png" alt="VLSI Logo" width="461" height="479" class="h-9 w-auto object-contain flex-shrink-0" onerror="this.style.display='none'"/>
+      </picture>
+      <div class="leading-none">
+        <p class="brand-text font-display font-semibold text-sm">SIET</p>
+        <p class="brand-sub mt-0.5">VLSI Design and Technology</p>
+      </div>
     </a>
     <nav aria-label="Main navigation" class="hidden lg:flex items-center gap-1">
-      <a href="../index.html#about" class="nav-link px-3.5 py-2 text-sm font-medium rounded-lg transition-all">About</a>
-      <a href="hod.html"            class="nav-link px-3.5 py-2 text-sm font-medium rounded-lg transition-all">HOD</a>
-      <a href="faculty.html"        class="nav-link px-3.5 py-2 text-sm font-medium rounded-lg transition-all">Faculty</a>
-      <a href="students.html"       class="nav-link px-3.5 py-2 text-sm font-medium rounded-lg transition-all">Students</a>
-      <a href="events.html"         class="nav-link px-3.5 py-2 text-sm font-medium rounded-lg transition-all">Events</a>
-      <a href="leaderboard.html"    class="nav-link px-3.5 py-2 text-sm font-medium rounded-lg transition-all">Leaderboard</a>
-      <a href="achievements.html"   class="nav-link px-3.5 py-2 text-sm font-medium rounded-lg transition-all">Achievements</a>
-      <a href="placements.html"     class="nav-link px-3.5 py-2 text-sm font-medium rounded-lg transition-all">Placements</a>
-      <a href="contact.html"        class="nav-link px-3.5 py-2 text-sm font-medium rounded-lg transition-all">Contact</a>
+      <a href="../index.html#about" class="nav-link">About</a>
+      <a href="hod.html" class="nav-link">HOD</a>
+      <a href="faculty.html" class="nav-link">Faculty</a>
+      <a href="students.html" class="nav-link">Students</a>
+      <a href="events.html" class="nav-link">Events</a>
+      <a href="leaderboard.html" class="nav-link">Leaderboard</a>
+      <a href="achievements.html" class="nav-link">Achievements</a>
+      <a href="placements.html" class="nav-link">Placements</a>
+      <a href="contact.html" class="nav-link">Contact</a>
     </nav>
-    <a href="resources.html" class="hidden lg:inline-flex btn-primary text-sm font-semibold text-white rounded-xl">Resources</a>
-    <button id="menu-toggle" class="lg:hidden nav-link w-11 h-11 flex items-center justify-center rounded-xl" aria-expanded="false" aria-label="Toggle menu">
-      <i class="fa-solid fa-bars text-lg" aria-hidden="true"></i><i class="fa-solid fa-xmark text-lg hidden" aria-hidden="true"></i>
+    <div class="hidden lg:flex items-center gap-3">
+      <a href="resources.html" class="btn-primary">Resources</a>
+    </div>
+    <button id="menu-toggle" type="button" class="lg:hidden btn-icon" aria-expanded="false" aria-label="Toggle menu">
+      <i class="fa-solid fa-bars text-lg" aria-hidden="true"></i>
+      <i class="fa-solid fa-xmark text-lg hidden" aria-hidden="true"></i>
     </button>
   </div>
   <nav id="mobile-menu" aria-label="Mobile navigation">
-    <div class="max-w-screen-xl mx-auto px-5 pt-3 pb-5 flex flex-col gap-1" style="background:rgba(255,255,255,.98);backdrop-filter:blur(20px);border-top:1px solid #e2e8f0;box-shadow:0 12px 24px -6px rgba(11,27,51,0.08)">
-      <a href="../index.html#about" class="px-4 py-3 text-sm font-medium text-slate-700 hover:text-blue-600 rounded-xl hover:bg-blue-50 transition-all">About</a>
-      <a href="hod.html" class="px-4 py-3 text-sm font-medium text-slate-700 hover:text-blue-600 rounded-xl hover:bg-blue-50 transition-all">HOD</a>
-      <a href="faculty.html" class="px-4 py-3 text-sm font-medium text-slate-700 hover:text-blue-600 rounded-xl hover:bg-blue-50 transition-all">Faculty</a>
-      <a href="students.html" class="px-4 py-3 text-sm font-medium text-slate-700 hover:text-blue-600 rounded-xl hover:bg-blue-50 transition-all">Students</a>
-      <a href="events.html" class="px-4 py-3 text-sm font-medium text-slate-700 hover:text-blue-600 rounded-xl hover:bg-blue-50 transition-all">Events</a>
-      <a href="leaderboard.html" class="px-4 py-3 text-sm font-medium text-slate-700 hover:text-blue-600 rounded-xl hover:bg-blue-50 transition-all">Leaderboard</a>
-      <a href="achievements.html" class="px-4 py-3 text-sm font-medium text-slate-700 hover:text-blue-600 rounded-xl hover:bg-blue-50 transition-all">Achievements</a>
-      <a href="placements.html" class="px-4 py-3 text-sm font-medium text-slate-700 hover:text-blue-600 rounded-xl hover:bg-blue-50 transition-all">Placements</a>
-      <a href="contact.html" class="px-4 py-3 text-sm font-medium text-slate-700 hover:text-blue-600 rounded-xl hover:bg-blue-50 transition-all">Contact</a>
-      <a href="resources.html" class="mt-2 btn-primary text-sm font-semibold text-white px-4 py-3 rounded-xl text-center">Resources &amp; Downloads</a>
+    <div class="mobile-menu-inner">
+      <a href="../index.html#about" class="mobile-menu-link">About</a>
+      <a href="hod.html" class="mobile-menu-link">HOD</a>
+      <a href="faculty.html" class="mobile-menu-link">Faculty</a>
+      <a href="students.html" class="mobile-menu-link">Students</a>
+      <a href="events.html" class="mobile-menu-link">Events</a>
+      <a href="leaderboard.html" class="mobile-menu-link">Leaderboard</a>
+      <a href="achievements.html" class="mobile-menu-link">Achievements</a>
+      <a href="placements.html" class="mobile-menu-link">Placements</a>
+      <a href="contact.html" class="mobile-menu-link">Contact</a>
+      <a href="resources.html" class="btn-primary mobile-menu-cta">Resources &amp; downloads</a>
     </div>
   </nav>
 </header>
 
 <main id="main-content">
-  <section class="relative flex items-end overflow-hidden" style="min-height:38vh;background:linear-gradient(135deg,#f0f7ff 0%,#e0f0fe 100%);border-bottom:1px solid #bfdbfe;padding:8rem 1.25rem 3.5rem">
-    <div aria-hidden="true" style="position:absolute;inset:0;opacity:.11"><svg width="100%" height="100%" aria-hidden="true"><defs><pattern id="ph" width="80" height="80" patternUnits="userSpaceOnUse"><path d="M0 40H80M40 0V80" stroke="#93c5fd" stroke-width="1" fill="none"/><circle cx="40" cy="40" r="2" fill="#93c5fd"/></pattern></defs><rect width="100%" height="100%" fill="url(#ph)"/></svg></div>
-    <div class="max-w-screen-xl mx-auto w-full relative z-10">
-      <nav aria-label="Breadcrumb" class="mb-4"><ol class="flex items-center gap-2 text-xs font-mono" style="color:#5b6478"><li><a href="../index.html" onmouseover="this.style.color='#2fe6dd'" onmouseout="this.style.color=''">Home</a></li><li><i class="fa-solid fa-chevron-right text-[10px]" aria-hidden="true"></i></li><li style="color:#1652c4">News</li></ol></nav>
-      <h1 class="font-display font-bold text-3xl md:text-5xl" style="color:#0b1b33">Department News</h1>
-      <p class="mt-2 text-sm md:text-base" style="color:#5b6478">Achievements, partnerships, research updates, and department highlights</p>
+  <section class="ds-page-hero">
+    <div class="ds-container">
+      <nav aria-label="Breadcrumb">
+        <ol class="ds-breadcrumb">
+          <li><a href="../index.html">Home</a></li>
+          <li aria-hidden="true"><i class="fa-solid fa-chevron-right text-[10px]"></i></li>
+          <li class="ds-breadcrumb-current" aria-current="page">News</li>
+        </ol>
+      </nav>
+      <p class="ds-eyebrow">Updates</p>
+      <h1 class="ds-page-title">Department news</h1>
+      <p class="ds-page-sub">Achievements, partnerships, research updates, and department highlights.</p>
     </div>
   </section>
 
-  <section class="py-24 bg-white">
-    <div class="max-w-screen-xl mx-auto px-5 lg:px-8">
-
-      <!-- Filter + search -->
-      <div id="news-controls" class="flex flex-wrap items-center gap-3 mb-10" data-aos="fade-up">
-        <div class="relative flex-1" style="min-width:200px;max-width:320px">
-          <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-xs" style="color:#5b6478" aria-hidden="true"></i>
-          <input type="search" id="news-search" aria-label="Search news" placeholder="Search news…"
-            style="width:100%;padding:.65rem 1rem .65rem 2.4rem;border:1.5px solid #e2e8f0;border-radius:.75rem;font-size:.82rem;outline:none;transition:all .25s"
-            onfocus="this.style.borderColor='#1652c4';this.style.boxShadow='0 0 0 3px rgba(22,82,196,.1)'"
-            onblur="this.style.borderColor='#e2e8f0';this.style.boxShadow=''"/>
+  <section class="ds-toolbar" id="news-controls" aria-label="Filter department news">
+    <div class="ds-container">
+      <div class="ds-toolbar-inner">
+        <div class="ds-filter-group" role="group" aria-label="Filter news by tag">
+          <button type="button" class="tag-btn filter-chip active" data-tag="all" aria-pressed="true">All</button>
+          <button type="button" class="tag-btn filter-chip" data-tag="Achievement" aria-pressed="false">Achievement</button>
+          <button type="button" class="tag-btn filter-chip" data-tag="Research" aria-pressed="false">Research</button>
+          <button type="button" class="tag-btn filter-chip" data-tag="Partnership" aria-pressed="false">Partnership</button>
+          <button type="button" class="tag-btn filter-chip" data-tag="Placements" aria-pressed="false">Placements</button>
+          <button type="button" class="tag-btn filter-chip" data-tag="Awards" aria-pressed="false">Awards</button>
         </div>
-        <div class="flex flex-wrap gap-2" role="group" aria-label="Filter news by tag">
-          <button type="button" class="tag-btn active px-3.5 py-2 rounded-xl text-xs font-medium border" data-tag="all" aria-pressed="true" style="background:#1652c4;border-color:#1652c4;color:#fff">All</button>
-          <button type="button" class="tag-btn px-3.5 py-2 rounded-xl text-xs font-medium border" data-tag="Achievement" aria-pressed="false" style="border-color:#e2e8f0;color:#5b6478">Achievement</button>
-          <button type="button" class="tag-btn px-3.5 py-2 rounded-xl text-xs font-medium border" data-tag="Research" aria-pressed="false" style="border-color:#e2e8f0;color:#5b6478">Research</button>
-          <button type="button" class="tag-btn px-3.5 py-2 rounded-xl text-xs font-medium border" data-tag="Partnership" aria-pressed="false" style="border-color:#e2e8f0;color:#5b6478">Partnership</button>
-          <button type="button" class="tag-btn px-3.5 py-2 rounded-xl text-xs font-medium border" data-tag="Placements" aria-pressed="false" style="border-color:#e2e8f0;color:#5b6478">Placements</button>
-          <button type="button" class="tag-btn px-3.5 py-2 rounded-xl text-xs font-medium border" data-tag="Awards" aria-pressed="false" style="border-color:#e2e8f0;color:#5b6478">Awards</button>
+        <div class="search-wrapper w-full lg:w-64">
+          <i class="fa-solid fa-magnifying-glass search-icon" aria-hidden="true"></i>
+          <input type="search" id="news-search" aria-label="Search news" placeholder="Search news..." class="search-input"/>
         </div>
       </div>
+    </div>
+  </section>
 
-      <!-- Featured news (first item = large) -->
-      <div id="featured-news" class="mb-10"></div>
+  <section class="ds-band ds-band--spacious">
+    <div class="ds-container">
+      <div id="featured-news"></div>
+      <div class="ds-dir-list" id="news-grid"></div>
 
-      <!-- News grid -->
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="news-grid"></div>
-
-      <div id="news-empty" class="surface-card rounded-2xl p-10 text-center max-w-lg mx-auto my-6 border" style="display:none;border-color:#e2e8f0">
-        <div class="w-12 h-12 rounded-2xl flex items-center justify-center mx-auto mb-4" style="background:#f0f4ff;color:#1652c4">
-          <i class="fa-solid fa-newspaper text-xl" aria-hidden="true"></i>
-        </div>
-        <h2 class="font-display font-bold text-lg mb-2" style="color:#0b1b33" id="news-empty-title">No updates yet</h2>
-        <p class="text-sm leading-relaxed" style="color:#5b6478" id="news-empty-desc">Department announcements, research milestones, and press updates will appear here once published.</p>
-        <button type="button" id="news-reset-filters" class="btn-primary mt-5 px-4 py-2.5 rounded-xl text-xs font-semibold text-white min-h-[44px]" style="display:none">Reset filters</button>
+      <div id="news-empty" class="py-12 px-6 text-center max-w-lg mx-auto" style="display:none;border-top:2px solid var(--border-strong);border-bottom:1px solid var(--border)">
+        <i class="fa-regular fa-newspaper text-2xl mb-3" style="color:var(--accent)" aria-hidden="true"></i>
+        <h2 class="font-display font-semibold text-xl mb-2" style="color:var(--ink)" id="news-empty-title">No updates yet</h2>
+        <p class="text-sm leading-relaxed" style="color:var(--ink-secondary)" id="news-empty-desc">Department announcements, research milestones, and updates will appear here once published.</p>
+        <button type="button" id="news-reset-filters" class="btn-primary mt-5" style="display:none">Reset filters</button>
       </div>
     </div>
   </section>
 </main>
 
-<footer style="background:#f8fafc;border-top:1px solid #e2e8f0;color:#5b6478">
-  <div class="max-w-screen-xl mx-auto px-5 lg:px-8 py-24">
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
-      <div>
+<footer id="site-footer" role="contentinfo">
+  <div class="ds-container">
+    <div class="ds-footer-grid">
+      <div class="ds-footer-brand">
         <div class="flex items-center gap-3 mb-4">
-          <div class="w-10 h-10 rounded-xl flex items-center justify-center text-white font-mono font-semibold text-xs" style="background:linear-gradient(135deg,#1652c4,#2fe6dd)">VLSI</div>
-          <div><p class="font-display font-semibold text-sm text-slate-900">SIET</p><p class="text-xs opacity-60">VLSI Design &amp; Technology</p></div>
+          <picture class="flex-shrink-0 inline-flex items-center">
+            <source srcset="../assets/images/college_logo.webp" type="image/webp"/>
+            <img src="../assets/images/college_logo.png" alt="SIET Logo" width="1130" height="928" loading="lazy" class="h-9 w-auto object-contain flex-shrink-0" onerror="this.style.display='none'"/>
+          </picture>
+          <picture class="flex-shrink-0 inline-flex items-center">
+            <source srcset="../assets/images/department_logo.webp" type="image/webp"/>
+            <img src="../assets/images/department_logo.png" alt="VLSI Logo" width="461" height="479" loading="lazy" class="h-9 w-auto object-contain flex-shrink-0" onerror="this.style.display='none'"/>
+          </picture>
+          <div>
+            <p class="text-sm font-semibold font-display" style="color:var(--ink)">SIET</p>
+            <p class="text-xs" style="color:var(--ink-muted)">VLSI Design and Technology</p>
+          </div>
         </div>
-        <p class="text-xs leading-relaxed opacity-60">Department of VLSI Design and Technology, Sri Shakthi Institute of Engineering and Technology, Coimbatore.</p>
-        <a href="https://www.linkedin.com/in/siet-ee-vlsi-design-and-technology-6bb30541a" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 mt-4 text-xs hover:text-blue-600 transition-colors" style="color:#1652c4"><i class="fa-brands fa-linkedin" aria-hidden="true"></i> LinkedIn</a>
-        <a href="https://www.instagram.com/vlsicrew_28/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 mt-4 text-xs hover:text-blue-600 transition-colors ml-4" style="color:#1652c4"><i class="fa-brands fa-instagram" aria-hidden="true"></i> Instagram</a>
+        <p class="text-sm leading-relaxed max-w-sm mb-5" style="color:var(--ink-secondary)">Department of Electronics Engineering (VLSI Design and Technology), Sri Shakthi Institute of Engineering and Technology, Coimbatore.</p>
+        <div class="flex gap-2">
+          <a href="https://www.linkedin.com/in/siet-ee-vlsi-design-and-technology-6bb30541a" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="ds-footer-social"><i class="fa-brands fa-linkedin-in text-sm" aria-hidden="true"></i></a>
+          <a href="https://www.instagram.com/vlsicrew_28/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="ds-footer-social"><i class="fa-brands fa-instagram text-sm" aria-hidden="true"></i></a>
+        </div>
       </div>
       <div>
-        <h2 class="font-display font-semibold text-sm text-slate-900 mb-4">Quick Links</h2>
-        <ul class="space-y-2 text-xs">
-          <li><a href="../index.html" class="hover:text-blue-600 transition-colors">Home</a></li>
-          <li><a href="faculty.html" class="hover:text-blue-600 transition-colors">Faculty</a></li>
-          <li><a href="students.html" class="hover:text-blue-600 transition-colors">Students</a></li>
-          <li><a href="events.html" class="hover:text-blue-600 transition-colors">Events</a></li>
-          <li><a href="leaderboard.html" class="hover:text-blue-600 transition-colors">Leaderboard</a></li>
-          <li><a href="labs.html" class="hover:text-blue-600 transition-colors">Laboratories</a></li>
-          <li><a href="research.html" class="hover:text-blue-600 transition-colors">Research</a></li>
-          <li><a href="placements.html" class="hover:text-blue-600 transition-colors">Placements</a></li>
+        <h2 class="ds-footer-heading">Explore</h2>
+        <ul class="ds-footer-list">
+          <li><a href="../index.html" class="ds-footer-link">Home</a></li>
+          <li><a href="hod.html" class="ds-footer-link">HOD</a></li>
+          <li><a href="faculty.html" class="ds-footer-link">Faculty</a></li>
+          <li><a href="students.html" class="ds-footer-link">Students</a></li>
+          <li><a href="alumni.html" class="ds-footer-link">Alumni</a></li>
+          <li><a href="placements.html" class="ds-footer-link">Placements</a></li>
+          <li><a href="leaderboard.html" class="ds-footer-link">Leaderboard</a></li>
         </ul>
       </div>
       <div>
-        <h2 class="font-display font-semibold text-sm text-slate-900 mb-4">Academics</h2>
-        <ul class="space-y-2 text-xs">
-          <li><a href="resources.html" class="hover:text-blue-600 transition-colors">Resources &amp; Downloads</a></li>
-          <li><a href="gallery.html" class="hover:text-blue-600 transition-colors">Gallery</a></li>
-          <li><a href="achievements.html" class="hover:text-blue-600 transition-colors">Achievements</a></li>
-          <li><a href="workshops.html" class="hover:text-blue-600 transition-colors">Workshops</a></li>
-          <li><a href="events.html" class="hover:text-blue-600 transition-colors">Events</a></li>
+        <h2 class="ds-footer-heading">Academics</h2>
+        <ul class="ds-footer-list">
+          <li><a href="labs.html" class="ds-footer-link">Laboratories</a></li>
+          <li><a href="research.html" class="ds-footer-link">Research</a></li>
+          <li><a href="resources.html" class="ds-footer-link">Resources and Downloads</a></li>
+          <li><a href="workshops.html" class="ds-footer-link">Workshops</a></li>
+          <li><a href="gallery.html" class="ds-footer-link">Gallery</a></li>
         </ul>
       </div>
       <div>
-        <h2 class="font-display font-semibold text-sm text-slate-900 mb-4">Contact</h2>
-        <ul class="space-y-3 text-xs">
-          <li class="flex items-start gap-2"><i class="fa-solid fa-location-dot mt-0.5" style="color:#1652c4" aria-hidden="true"></i>Sri Shakthi Institute of Engineering and Technology, Sri Shakthi Nagar, L&amp;T By-Pass, Chinniyampalayam Post, Coimbatore - 641062, Tamil Nadu, India</li>
-          <li class="flex items-center gap-2"><i class="fa-solid fa-envelope" style="color:#1652c4" aria-hidden="true"></i>hodvlsi@siet.ac.in</li>
-          <li class="flex items-center gap-2"><i class="fa-solid fa-phone" style="color:#1652c4" aria-hidden="true"></i>+91 96295 61731</li>
-          <li class="flex items-center gap-2"><i class="fa-solid fa-clock" style="color:#1652c4" aria-hidden="true"></i>Mon–Sat, 9:00 AM – 4:30 PM</li>
+        <h2 class="ds-footer-heading">Updates</h2>
+        <ul class="ds-footer-list">
+          <li><a href="notices.html" class="ds-footer-link">Notices</a></li>
+          <li><a href="calendar.html" class="ds-footer-link">Calendar</a></li>
+          <li><a href="news.html" class="ds-footer-link">News</a></li>
+          <li><a href="events.html" class="ds-footer-link">Events</a></li>
+          <li><a href="events-conducted.html" class="ds-footer-link">Events conducted</a></li>
+          <li><a href="achievements.html" class="ds-footer-link">Achievements</a></li>
+          <li><a href="stats.html" class="ds-footer-link">Stats</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="ds-footer-heading">Contact</h2>
+        <ul class="ds-footer-list ds-footer-contact-list">
+          <li class="ds-footer-contact-item ds-footer-contact-item--top"><i class="fa-solid fa-location-dot" aria-hidden="true"></i><span class="contact-address">Sri Shakthi Institute of Engineering and Technology, Sri Shakthi Nagar, L&amp;T By-Pass, Chinniyampalayam Post, Coimbatore - 641062, Tamil Nadu, India</span></li>
+          <li class="ds-footer-contact-item"><i class="fa-solid fa-envelope" aria-hidden="true"></i><a href="mailto:hodvlsi@siet.ac.in" class="ds-footer-link">hodvlsi@siet.ac.in</a></li>
+          <li class="ds-footer-contact-item"><i class="fa-solid fa-phone" aria-hidden="true"></i><a href="tel:+919629561731" class="ds-footer-link">+91 96295 61731</a></li>
+          <li class="ds-footer-contact-item"><i class="fa-solid fa-clock" aria-hidden="true"></i><span>Mon–Sat, 9:00 AM – 4:30 PM</span></li>
+          <li class="ds-footer-contact-item"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i><a href="contact.html" class="ds-footer-link">Contact page</a></li>
         </ul>
       </div>
     </div>
-    <div class="mt-12 pt-6 flex flex-col md:flex-row justify-between items-center gap-4 text-xs" style="border-top:1px solid #e2e8f0">
-      <p>&copy; <span id="current-year">2026</span> Department of VLSI Design and Technology, SIET. All rights reserved.</p>
-      <div class="flex items-center gap-4"><a href="privacy.html" class="hover:text-blue-600 transition-colors">Privacy Policy</a><button type="button" class="footer-back-to-top hover:text-blue-600 transition-colors">Back to Top ↑</button></div>
+    <div class="ds-footer-bottom">
+      <p>&copy; <span id="current-year">2026</span> Department of VLSI, SIET. All rights reserved.</p>
+      <a href="privacy.html" class="ds-footer-link">Privacy</a>
     </div>
   </div>
 </footer>
-<button id="back-to-top" aria-label="Back to top"><i class="fa-solid fa-arrow-up text-sm" aria-hidden="true"></i></button>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js" integrity="sha384-n1AULnKdMJlK1oQCLNDL9qZsDgXtH6jRYFCpBtWFc+a9Yve0KSoMn575rk755NJZ" crossorigin="anonymous" defer></script>
+<button id="back-to-top" type="button" aria-label="Back to top"><i class="fa-solid fa-arrow-up text-sm" aria-hidden="true"></i></button>
+
 <script src="../js/main.js" defer></script>
 <script src="../data/site-data.js" defer></script>
 <script src="../js/search.js" defer></script>
 <script>
-document.addEventListener("DOMContentLoaded", function () {
-  if (typeof AOS !== "undefined") AOS.init({duration:480,once:true,offset:60});
+document.addEventListener('DOMContentLoaded', function () {
   var esc = window.escapeHtml;
-
-  var tagColors={Achievement:'#1652c4',Research:'#0b6e8c',Partnership:'#166444',Placements:'#6416c4',Awards:'#8c4516',Events:'#c41652'};
   var allNews = [];
-  var activeTag='all'; var searchQ='';
+  var activeTag = 'all';
+  var searchQ = '';
 
-  function fmtDate(iso){
-    return new Date(iso).toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'});
+  function fmtDate(iso) {
+    return new Date(iso).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' });
   }
 
-  function render(){
+  function render() {
     var controls = document.getElementById('news-controls');
     var emptyBox = document.getElementById('news-empty');
     var emptyTitle = document.getElementById('news-empty-title');
@@ -208,7 +237,7 @@ document.addEventListener("DOMContentLoaded", function () {
     if (!allNews.length) {
       if (controls) controls.style.display = 'none';
       if (featEl) featEl.replaceChildren();
-      if (gridEl) gridEl.replaceChildren();
+      if (gridEl) { gridEl.replaceChildren(); gridEl.style.display = 'none'; }
       if (emptyTitle) emptyTitle.textContent = 'No updates yet';
       if (emptyDesc) emptyDesc.textContent = 'Department announcements, research milestones, and updates will appear here once published.';
       if (resetBtn) resetBtn.style.display = 'none';
@@ -216,16 +245,16 @@ document.addEventListener("DOMContentLoaded", function () {
       return;
     }
 
-    if (controls) controls.style.display = 'flex';
-    var list=allNews.filter(function(n){
-      var tagOk=activeTag==='all'||n.tag===activeTag;
-      var qOk=!searchQ||(n.title+n.body).toLowerCase().includes(searchQ);
-      return tagOk&&qOk;
+    if (controls) controls.style.display = '';
+    var list = allNews.filter(function (n) {
+      var tagOk = activeTag === 'all' || n.tag === activeTag;
+      var qOk = !searchQ || (n.title + n.body).toLowerCase().includes(searchQ);
+      return tagOk && qOk;
     });
 
     if (!list.length) {
       if (featEl) featEl.replaceChildren();
-      if (gridEl) gridEl.replaceChildren();
+      if (gridEl) { gridEl.replaceChildren(); gridEl.style.display = 'none'; }
       if (emptyTitle) emptyTitle.textContent = 'No matching updates';
       if (emptyDesc) emptyDesc.textContent = 'Try clearing your search query or choosing All categories.';
       if (resetBtn) resetBtn.style.display = 'inline-flex';
@@ -235,61 +264,83 @@ document.addEventListener("DOMContentLoaded", function () {
 
     if (emptyBox) emptyBox.style.display = 'none';
 
-    if(activeTag==='all'&&!searchQ&&list[0]&&list[0].featured){
-      var f=list[0]; var cc=esc(tagColors[f.tag]||'#1652c4');
-      featEl.innerHTML=[
-        '<div class="news-card surface-card rounded-3xl overflow-hidden" data-aos="fade-up">',
-          '<div class="grid grid-cols-1 md:grid-cols-2">',
-            '<div class="h-52 md:h-auto flex items-center justify-center relative" style="background:linear-gradient(145deg,'+cc+'dd,'+cc+');min-height:200px">',
-              '<div aria-hidden="true" style="position:absolute;inset:0;opacity:.15"><svg width="100%" height="100%" aria-hidden="true"><defs><pattern id="fn" width="50" height="50" patternUnits="userSpaceOnUse"><path d="M0 25H50M25 0V50" stroke="#93c5fd" stroke-width=".8" fill="none"/></pattern></defs><rect width="100%" height="100%" fill="url(#fn)"/></svg></div>',
-              '<i class="fa-solid fa-newspaper text-6xl relative z-10" style="color:rgba(255,255,255,.25)" aria-hidden="true"></i>',
+    if (activeTag === 'all' && !searchQ && list[0] && list[0].featured) {
+      var f = list[0];
+      featEl.innerHTML = [
+        '<article class="ds-news-lead">',
+          '<div class="ds-news-media" aria-hidden="true"><i class="fa-regular fa-newspaper text-4xl"></i></div>',
+          '<div>',
+            '<div class="flex flex-wrap items-center gap-2 mb-3">',
+              '<span class="ds-tag ds-tag--accent">' + esc(f.tag) + '</span>',
+              '<span class="ds-tag">Featured</span>',
+              '<span class="font-mono text-xs tabular-nums" style="color:var(--ink-muted)">' + esc(fmtDate(f.date)) + '</span>',
             '</div>',
-            '<div class="p-8">',
-              '<div class="flex items-center gap-2 mb-3">',
-                '<span class="text-xs font-mono px-2.5 py-1 rounded-full text-white" style="background:'+cc+'">'+esc(f.tag)+'</span>',
-                '<span class="text-xs font-mono" style="color:#5b6478">'+esc(fmtDate(f.date))+'</span>',
-                '<span class="text-xs font-mono px-2 py-0.5 rounded-full" style="background:#2fe6dd;color:#0b1b33">FEATURED</span>',
-              '</div>',
-              '<h2 class="font-display font-bold text-xl leading-snug mb-3" style="color:#0b1b33">'+esc(f.title)+'</h2>',
-              '<p class="text-sm leading-relaxed" style="color:#5b6478">'+esc(f.body)+'</p>',
-            '</div>',
+            '<h2 class="font-display font-semibold text-2xl leading-snug mb-3" style="color:var(--ink);letter-spacing:-0.02em">' + esc(f.title) + '</h2>',
+            '<p class="text-sm leading-relaxed" style="color:var(--ink-secondary)">' + esc(f.body) + '</p>',
           '</div>',
-        '</div>'
+        '</article>'
       ].join('');
-      list=list.slice(1);
-    } else { featEl.replaceChildren(); }
+      list = list.slice(1);
+    } else {
+      featEl.replaceChildren();
+    }
 
-    gridEl.innerHTML=list.map(function(n,i){
-      var cc=esc(tagColors[n.tag]||'#1652c4');
+    if (!list.length) {
+      gridEl.replaceChildren();
+      gridEl.style.display = 'none';
+      return;
+    }
+
+    gridEl.style.display = '';
+    gridEl.innerHTML = list.map(function (n) {
       return [
-        '<article class="news-card surface-card rounded-2xl overflow-hidden" data-aos="fade-up" data-aos-delay="'+(i%3*70)+'">',
-          '<div class="h-28 flex items-center justify-center relative" style="background:linear-gradient(145deg,'+cc+'cc,'+cc+')">',
-            '<div aria-hidden="true" style="position:absolute;inset:0;opacity:.13"><svg width="100%" height="100%" aria-hidden="true"><defs><pattern id="ng'+i+'" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M0 20H40M20 0V40" stroke="#93c5fd" stroke-width=".7" fill="none"/></pattern></defs><rect width="100%" height="100%" fill="url(#ng'+i+')"/></svg></div>',
-            '<i class="fa-solid fa-newspaper text-3xl relative z-10" style="color:rgba(255,255,255,.25)" aria-hidden="true"></i>',
+        '<article class="ds-news-row">',
+          '<div class="flex flex-wrap items-center gap-2 mb-2">',
+            '<span class="ds-tag ds-tag--accent">' + esc(n.tag) + '</span>',
+            '<span class="font-mono text-xs tabular-nums" style="color:var(--ink-muted)">' + esc(fmtDate(n.date)) + '</span>',
           '</div>',
-          '<div class="p-5">',
-            '<div class="flex items-center gap-2 mb-2.5">',
-              '<span class="text-[10px] font-mono px-2 py-0.5 rounded-full text-white" style="background:'+cc+'">'+esc(n.tag)+'</span>',
-              '<span class="text-[10px] font-mono" style="color:#5b6478">'+esc(fmtDate(n.date))+'</span>',
-            '</div>',
-            '<h3 class="font-display font-semibold text-sm leading-snug mb-2" style="color:#0b1b33">'+esc(n.title)+'</h3>',
-            '<p class="text-xs leading-relaxed" style="color:#5b6478">'+esc(String(n.body||'').substring(0,110))+'…</p>',
-          '</div>',
+          '<h3 class="font-display font-semibold text-lg leading-snug mb-1.5" style="color:var(--ink)">' + esc(n.title) + '</h3>',
+          '<p class="text-sm leading-relaxed" style="color:var(--ink-secondary);max-width:72ch">' + esc(String(n.body || '').substring(0, 180)) + '</p>',
         '</article>'
       ].join('');
     }).join('');
   }
+
   render();
 
-  document.querySelectorAll('.tag-btn').forEach(function(btn){
-    btn.addEventListener('click',function(){
-      document.querySelectorAll('.tag-btn').forEach(function(b){b.classList.remove('active');b.setAttribute('aria-pressed','false');b.style.background='';b.style.borderColor='#e2e8f0';b.style.color='#5b6478';});
-      btn.classList.add('active'); btn.setAttribute('aria-pressed','true'); btn.style.background='#1652c4'; btn.style.borderColor='#1652c4'; btn.style.color='#fff';
-      activeTag=btn.dataset.tag; render();
+  document.querySelectorAll('.tag-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      document.querySelectorAll('.tag-btn').forEach(function (b) {
+        var active = b === btn;
+        b.classList.toggle('active', active);
+        b.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+      activeTag = btn.dataset.tag;
+      render();
     });
   });
-  document.getElementById('news-search').addEventListener('input',function(){ searchQ=this.value.toLowerCase(); render(); });
-  document.getElementById('news-reset-filters')?.addEventListener('click',function(){ activeTag='all'; searchQ=''; var inp=document.getElementById('news-search'); if(inp) inp.value=''; document.querySelectorAll('.tag-btn').forEach(function(b,i){b.classList.toggle('active',i===0);b.setAttribute('aria-pressed',i===0?'true':'false');b.style.background=i===0?'#1652c4':'';b.style.borderColor=i===0?'#1652c4':'#e2e8f0';b.style.color=i===0?'#fff':'#5b6478';}); render(); });
+
+  var searchInput = document.getElementById('news-search');
+  if (searchInput) {
+    searchInput.addEventListener('input', function () {
+      searchQ = this.value.toLowerCase();
+      render();
+    });
+  }
+
+  var resetBtn = document.getElementById('news-reset-filters');
+  if (resetBtn) {
+    resetBtn.addEventListener('click', function () {
+      activeTag = 'all';
+      searchQ = '';
+      if (searchInput) searchInput.value = '';
+      document.querySelectorAll('.tag-btn').forEach(function (b, i) {
+        b.classList.toggle('active', i === 0);
+        b.setAttribute('aria-pressed', i === 0 ? 'true' : 'false');
+      });
+      render();
+    });
+  }
 });
 </script>
 </body>

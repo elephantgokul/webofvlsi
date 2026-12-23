@@ -4,6 +4,27 @@
 const API_CACHE_PREFIX = "vlsi_api_v2_";
 const API_CACHE_TTL = 30 * 60 * 1000; // 30 minutes cache
 const PUBLIC_STUDENT_FIELDS = 'id,name,programme,year,batch,achievementTitle,achievement,description,projectsOverview,image,photoUrl,linkedin,github';
+const FACULTY_FIELDS = 'id,name,designation,qualification,specialization,email,orcid,image,photo_url';
+const HOD_FIELDS = 'id,name,designation,qualification,message,contact,phone,research_interests,photo_url';
+
+let lastDeptStatus = {
+    offline: false,
+    supabaseError: null,
+    usedFallback: false,
+    cached: false
+};
+
+function getDepartmentDataStatus() {
+    return Object.assign({}, lastDeptStatus);
+}
+
+if (typeof window !== 'undefined') {
+    window.getDepartmentDataStatus = getDepartmentDataStatus;
+}
+
+function isBrowserOffline() {
+    return typeof navigator !== 'undefined' && navigator.onLine === false;
+}
 
 function storeDepartmentCache(cacheKey, data) {
     try {
@@ -13,8 +34,50 @@ function storeDepartmentCache(cacheKey, data) {
     } catch (e) {}
 }
 
+async function queryRemoteDepartmentData() {
+    const [studentsRes, facultyRes, hodRes] = await Promise.all([
+        window.supabaseClient.from('public_students').select(PUBLIC_STUDENT_FIELDS).limit(300),
+        window.supabaseClient.from('faculty').select(FACULTY_FIELDS).limit(50),
+        window.supabaseClient.from('hod').select(HOD_FIELDS).limit(5)
+    ]);
+
+    const fallback = getFallbackData();
+    const errors = [studentsRes, facultyRes, hodRes]
+        .filter(res => res && res.error)
+        .map(res => res.error.message || 'Supabase query failed');
+
+    const studentsData = mergeStudentsWithFallback(
+        (studentsRes && !studentsRes.error) ? studentsRes.data : null,
+        fallback.students
+    );
+
+    const remoteFaculty = (facultyRes && !facultyRes.error && Array.isArray(facultyRes.data)) ? facultyRes.data : [];
+    const facultyData = (typeof window.mergeCanonicalFacultyList === 'function')
+        ? window.mergeCanonicalFacultyList(remoteFaculty, fallback.faculty)
+        : (remoteFaculty.length ? remoteFaculty : fallback.faculty);
+
+    const hodData = (hodRes && !hodRes.error && Array.isArray(hodRes.data) && hodRes.data.length > 0)
+        ? hodRes.data[0]
+        : fallback.hod;
+
+    const offline = isBrowserOffline();
+    lastDeptStatus = {
+        offline: offline,
+        supabaseError: errors.length ? errors[0] : null,
+        usedFallback: offline || errors.length > 0 || !studentsRes || !studentsRes.data || !studentsRes.data.length,
+        cached: false
+    };
+
+    return {
+        students: studentsData,
+        faculty: facultyData,
+        hod: hodData
+    };
+}
+
 async function fetchDepartmentData() {
     const cacheKey = API_CACHE_PREFIX + "all";
+    const offline = isBrowserOffline();
 
     try {
         const raw = localStorage.getItem(cacheKey) || sessionStorage.getItem(cacheKey);
@@ -22,6 +85,12 @@ async function fetchDepartmentData() {
             const parsed = JSON.parse(raw);
             if (parsed && parsed.data && Date.now() - parsed.timestamp < API_CACHE_TTL) {
                 const safeData = withDefaultStudentFields(parsed.data);
+                lastDeptStatus = {
+                    offline: offline,
+                    supabaseError: null,
+                    usedFallback: offline,
+                    cached: true
+                };
                 // Replace legacy cached student records that may contain direct identifiers.
                 storeDepartmentCache(cacheKey, safeData);
                 revalidateSupabaseDataInBackground(cacheKey);
@@ -34,36 +103,24 @@ async function fetchDepartmentData() {
     let data = Object.assign({}, fallbackInitial, {
         students: Array.isArray(fallbackInitial.students) ? fallbackInitial.students : []
     });
+    lastDeptStatus = {
+        offline: offline,
+        supabaseError: null,
+        usedFallback: true,
+        cached: false
+    };
+
     if (typeof window !== 'undefined' && window.supabaseClient) {
         try {
-            const [studentsRes, facultyRes, hodRes] = await Promise.all([
-                window.supabaseClient.from('public_students').select(PUBLIC_STUDENT_FIELDS),
-                window.supabaseClient.from('faculty').select('*'),
-                window.supabaseClient.from('hod').select('*')
-            ]);
-
-            var fallback = getFallbackData();
-            var studentsData = mergeStudentsWithFallback(
-                (studentsRes && !studentsRes.error) ? studentsRes.data : null,
-                fallback.students
-            );
-
-            var remoteFaculty = (facultyRes && !facultyRes.error && Array.isArray(facultyRes.data)) ? facultyRes.data : [];
-            var facultyData = (typeof window.mergeCanonicalFacultyList === 'function')
-                ? window.mergeCanonicalFacultyList(remoteFaculty, fallback.faculty)
-                : (remoteFaculty.length ? remoteFaculty : fallback.faculty);
-
-            var hodData = (hodRes && !hodRes.error && Array.isArray(hodRes.data) && hodRes.data.length > 0)
-                ? hodRes.data[0]
-                : fallback.hod;
-
-            data = {
-                students: studentsData,
-                faculty: facultyData,
-                hod: hodData
-            };
+            data = await queryRemoteDepartmentData();
             storeDepartmentCache(cacheKey, data);
         } catch (e) {
+            lastDeptStatus = {
+                offline: isBrowserOffline(),
+                supabaseError: (e && e.message) ? e.message : 'Network error',
+                usedFallback: true,
+                cached: false
+            };
             if (typeof window.isExpectedOfflineError !== 'function' || !window.isExpectedOfflineError(e)) {
                 console.error('[API] Unexpected Supabase error:', e);
             }
@@ -76,32 +133,8 @@ async function fetchDepartmentData() {
 async function revalidateSupabaseDataInBackground(cacheKey) {
     if (typeof window === 'undefined' || !window.supabaseClient) return;
     try {
-        const [studentsRes, facultyRes, hodRes] = await Promise.all([
-            window.supabaseClient.from('public_students').select(PUBLIC_STUDENT_FIELDS),
-            window.supabaseClient.from('faculty').select('*'),
-            window.supabaseClient.from('hod').select('*')
-        ]);
-
-        var fallback = getFallbackData();
-        var studentsData = mergeStudentsWithFallback(
-            (studentsRes && !studentsRes.error) ? studentsRes.data : null,
-            fallback.students
-        );
-
-        var remoteFaculty = (facultyRes && !facultyRes.error && Array.isArray(facultyRes.data)) ? facultyRes.data : [];
-        var facultyData = (typeof window.mergeCanonicalFacultyList === 'function')
-            ? window.mergeCanonicalFacultyList(remoteFaculty, fallback.faculty)
-            : (remoteFaculty.length ? remoteFaculty : fallback.faculty);
-
-        var hodData = (hodRes && !hodRes.error && Array.isArray(hodRes.data) && hodRes.data.length > 0)
-            ? hodRes.data[0]
-            : fallback.hod;
-
-        storeDepartmentCache(cacheKey, {
-            students: studentsData,
-            faculty: facultyData,
-            hod: hodData
-        });
+        const data = await queryRemoteDepartmentData();
+        storeDepartmentCache(cacheKey, data);
     } catch (e) {}
 }
 

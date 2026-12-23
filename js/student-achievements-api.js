@@ -72,7 +72,8 @@
           .from('student_achievements')
           .select(SELECT_FIELDS)
           .eq('event_id', id)
-          .order('id', { ascending: true });
+          .order('id', { ascending: true })
+          .limit(200);
 
         if (res.error) throw res.error;
 
@@ -134,7 +135,8 @@
         .from('student_achievements')
         .select(SELECT_FIELDS)
         .in('event_id', missing)
-        .order('id', { ascending: true });
+        .order('id', { ascending: true })
+        .limit(500);
 
       if (res.error) throw res.error;
 
@@ -175,31 +177,31 @@
   var TIER_CONFIG = {
     'Elite + Gold': {
       label: 'Elite + Gold',
-      headingClass: 'text-amber-600',
-      iconHtml: '<i class="fa-solid fa-medal text-amber-500" aria-hidden="true"></i>',
-      borderClass: 'border-amber-400',
-      scoreClass: 'text-amber-600'
+      headingStyle: 'color:var(--warning)',
+      iconHtml: '<i class="fa-solid fa-medal" style="color:var(--warning)" aria-hidden="true"></i>',
+      borderStyle: 'border-left:2px solid var(--warning)',
+      scoreStyle: 'color:var(--warning)'
     },
     'Elite + Silver': {
       label: 'Elite + Silver',
-      headingClass: 'text-slate-600',
-      iconHtml: '<i class="fa-solid fa-medal text-slate-400" aria-hidden="true"></i>',
-      borderClass: 'border-slate-300',
-      scoreClass: 'text-slate-700'
+      headingStyle: 'color:var(--ink-secondary)',
+      iconHtml: '<i class="fa-solid fa-medal" style="color:var(--ink-muted)" aria-hidden="true"></i>',
+      borderStyle: 'border-left:2px solid var(--ink-muted)',
+      scoreStyle: 'color:var(--ink)'
     },
     'Elite': {
       label: 'Elite',
-      headingClass: 'text-emerald-700',
-      iconHtml: '<i class="fa-solid fa-award text-emerald-600" aria-hidden="true"></i>',
-      borderClass: 'border-emerald-400',
-      scoreClass: 'text-emerald-700'
+      headingStyle: 'color:var(--success)',
+      iconHtml: '<i class="fa-solid fa-award" style="color:var(--success)" aria-hidden="true"></i>',
+      borderStyle: 'border-left:2px solid var(--success)',
+      scoreStyle: 'color:var(--success)'
     },
     'Passed': {
       label: 'Successfully Completed / Passed',
-      headingClass: 'text-blue-700',
-      iconHtml: '<i class="fa-solid fa-circle-check text-blue-600" aria-hidden="true"></i>',
-      borderClass: 'border-blue-300',
-      scoreClass: 'text-blue-700'
+      headingStyle: 'color:var(--accent)',
+      iconHtml: '<i class="fa-solid fa-circle-check" style="color:var(--accent)" aria-hidden="true"></i>',
+      borderStyle: 'border-left:2px solid var(--accent)',
+      scoreStyle: 'color:var(--accent)'
     }
   };
   var TIER_ORDER = ['Elite + Gold', 'Elite + Silver', 'Elite', 'Passed'];
@@ -215,7 +217,7 @@
 
   function renderNptelModalHtml(rows) {
     if (!Array.isArray(rows) || rows.length === 0) {
-      return '<p class="text-xs text-slate-500 italic">No student certification records available at the moment.</p>';
+      return '<p class="text-xs italic" style="color:var(--ink-muted)">No student certification records available at the moment.</p>';
     }
 
     var coursesMap = Object.create(null);
@@ -239,8 +241,8 @@
       var courseRows = coursesMap[courseName];
       var isTcad = courseName.toUpperCase() === 'TCAD';
       var courseIcon = isTcad
-        ? '<i class="fa-solid fa-microchip text-blue-600" aria-hidden="true"></i>'
-        : '<i class="fa-solid fa-robot text-blue-600" aria-hidden="true"></i>';
+        ? '<i class="fa-solid fa-microchip" style="color:var(--accent)" aria-hidden="true"></i>'
+        : '<i class="fa-solid fa-robot" style="color:var(--accent)" aria-hidden="true"></i>';
 
       var tierMap = Object.create(null);
       courseRows.forEach(function (row) {
@@ -261,10 +263,10 @@
       var tierHtml = tiers.map(function (tierKey, idx) {
         var cfg = TIER_CONFIG[tierKey] || {
           label: tierKey,
-          headingClass: 'text-slate-700',
-          iconHtml: '<i class="fa-solid fa-award text-blue-600" aria-hidden="true"></i>',
-          borderClass: 'border-slate-300',
-          scoreClass: 'text-blue-700'
+          headingStyle: 'color:var(--ink-secondary)',
+          iconHtml: '<i class="fa-solid fa-award" style="color:var(--accent)" aria-hidden="true"></i>',
+          borderStyle: 'border-left:2px solid var(--border-strong)',
+          scoreStyle: 'color:var(--accent)'
         };
         var sorted = sortRowsByScoreDesc(tierMap[tierKey]);
         var spacingCls = idx === 0 ? 'mt-2.5' : 'mt-3';
@@ -272,32 +274,32 @@
 
         var studentItems = sorted.map(function (r) {
           var scoreHtml = (typeof r.score === 'number')
-            ? ' <span class="text-xs font-semibold ' + cfg.scoreClass + ' ml-1">' + escapeHtml(r.score) + '%</span>'
+            ? ' <span class="text-xs font-semibold ml-1" style="' + cfg.scoreStyle + '">' + escapeHtml(r.score) + '%</span>'
             : '';
           var centreHtml = '';
           if (r.exam_centre) {
             var centreLabel = r.exam_centre + (r.session ? ' \u2013 ' + r.session : '');
-            centreHtml = '<span class="text-[11px] text-slate-500 break-words">' + escapeHtml(centreLabel) + '</span>';
+            centreHtml = '<span class="text-[11px] break-words" style="color:var(--ink-muted)">' + escapeHtml(centreLabel) + '</span>';
           }
           return '<div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5">' +
-            '<span class="font-medium text-slate-800">' + escapeHtml(r.name) + scoreHtml + '</span>' +
+            '<span class="font-medium" style="color:var(--ink)">' + escapeHtml(r.name) + scoreHtml + '</span>' +
             centreHtml +
             '</div>';
         }).join('');
 
         return '<div class="' + spacingCls + '">' +
-          '<div class="flex items-center gap-1.5 ' + cfg.headingClass + ' font-semibold text-xs mb-1.5">' + cfg.iconHtml + ' ' + escapeHtml(cfg.label) + '</div>' +
-          '<div class="' + rowSpaceCls + ' pl-4 border-l-2 ' + cfg.borderClass + '">' + studentItems + '</div>' +
+          '<div class="flex items-center gap-1.5 font-semibold text-xs mb-1.5" style="' + cfg.headingStyle + '">' + cfg.iconHtml + ' ' + escapeHtml(cfg.label) + '</div>' +
+          '<div class="' + rowSpaceCls + ' pl-4" style="' + cfg.borderStyle + '">' + studentItems + '</div>' +
           '</div>';
       }).join('');
 
-      return '<div class="p-3 bg-slate-50 rounded-xl border border-slate-200/70">' +
-        '<div class="flex items-center gap-2 mb-2 font-semibold text-slate-900 text-sm">' + courseIcon + '<span>' + escapeHtml(courseName) + '</span></div>' +
+      return '<div class="p-3 rounded border" style="background:var(--surface-muted);border-color:var(--border)">' +
+        '<div class="flex items-center gap-2 mb-2 font-semibold text-sm" style="color:var(--ink)">' + courseIcon + '<span>' + escapeHtml(courseName) + '</span></div>' +
         tierHtml +
         '</div>';
     }).join('');
 
-    return '<div class="space-y-4 text-xs text-slate-700">' + courseBlocks + '</div>';
+    return '<div class="space-y-4 text-xs" style="color:var(--ink-secondary)">' + courseBlocks + '</div>';
   }
 
   function renderNptelSummary(rows) {
@@ -376,16 +378,16 @@
     var existingNames = (Array.isArray(rows) ? rows : []).map(function (r) { return r && r.name; });
     var allParticipants = appendUniqueExactNames(existingNames, NEUROMORPHIC_EXTRA_PARTICIPANTS);
     return [
-      '<p class="text-[11px] text-slate-600 mb-1"><strong class="text-slate-800">Winners:</strong> ' +
+      '<p class="text-[11px] mb-1" style="color:var(--ink-secondary)"><strong style="color:var(--ink)">Winners:</strong> ' +
         NEUROMORPHIC_WINNERS.map(escapeHtml).join(', ') + '</p>',
-      '<p class="text-[11px] text-slate-500"><strong class="text-slate-700">Participants:</strong> ' +
+      '<p class="text-[11px]" style="color:var(--ink-muted)"><strong style="color:var(--ink-secondary)">Participants:</strong> ' +
         allParticipants.map(escapeHtml).join(', ') + '</p>'
     ].join('\n');
   }
 
   function renderNccCampsBodyHtml(rows) {
     if (!Array.isArray(rows) || rows.length === 0) {
-      return '<span class="text-slate-400 italic">No cadet records available.</span>';
+      return '<span class="italic" style="color:var(--ink-muted)">No cadet records available.</span>';
     }
     var groups = Object.create(null);
     var groupOrder = [];
@@ -418,7 +420,7 @@
       return renderNeuromorphicSummaryHtml(rows);
     }
     if (!Array.isArray(rows) || rows.length === 0) {
-      return '<span class="text-slate-400 italic">Student details unavailable</span>';
+      return '<span class="italic" style="color:var(--ink-muted)">Student details unavailable</span>';
     }
     if (mode === 'nptel-summary') {
       return renderNptelSummary(rows);
@@ -444,10 +446,10 @@
     return rows.map(function (r) { return escapeHtml(r.name); }).join(', ');
   }
 
-  var LOADING_HTML = '<span class="text-slate-400 inline-flex items-center gap-1.5"><i class="fa-solid fa-circle-notch fa-spin text-blue-500" aria-hidden="true"></i>Loading student details...</span>';
+  var LOADING_HTML = '<span class="inline-flex items-center gap-1.5" style="color:var(--ink-muted)"><i class="fa-solid fa-circle-notch fa-spin" style="color:var(--accent)" aria-hidden="true"></i>Loading student details...</span>';
 
   function errorHtml(msg) {
-    return '<span class="text-amber-600">' + escapeHtml(msg || 'Unable to load student details right now.') + '</span>';
+    return '<span style="color:var(--warning)">' + escapeHtml(msg || 'Unable to load student details right now.') + '</span>';
   }
 
   window.fetchStudentAchievements = fetchStudentAchievements;

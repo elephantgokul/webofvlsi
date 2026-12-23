@@ -6,6 +6,7 @@ var newsData = [];
 var eventsData = [];
 
 var noticesData = [];
+window.noticesData = noticesData;
 
 window.SITE_DATA = {
   homePage: { title: 'Home', url: 'index.html', description: 'Department of VLSI Design and Technology overview and highlights', keywords: ['home', 'landing', 'hero', 'department', 'overview', 'vlsi', 'siet'] },

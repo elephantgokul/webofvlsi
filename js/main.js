@@ -512,6 +512,167 @@ window.FocusTrap = (function () {
   return { create: create, getFocusable: getFocusable };
 })();
 
+/* ---- Shared UI State Helper (loading, empty, error+retry, offline) ------- */
+window.UiStates = (function () {
+  function isOffline() {
+    return typeof navigator !== "undefined" && navigator.onLine === false;
+  }
+
+  function createIcon(classes, extraStyle) {
+    var icon = document.createElement("i");
+    icon.className = classes;
+    icon.setAttribute("aria-hidden", "true");
+    if (extraStyle) icon.setAttribute("style", extraStyle);
+    return icon;
+  }
+
+  function buildPanel(role, live, className) {
+    var box = document.createElement("div");
+    box.className = className || "col-span-full text-center py-12 px-4 rounded";
+    box.style.gridColumn = "1 / -1";
+    box.style.background = "var(--surface-muted)";
+    box.style.border = "1px solid var(--border)";
+    box.style.color = "var(--ink-secondary)";
+    if (role) box.setAttribute("role", role);
+    if (live) box.setAttribute("aria-live", live);
+    return box;
+  }
+
+  function showLoading(container, opts) {
+    if (!container) return null;
+    var cfg = opts || {};
+    var box = buildPanel("status", "polite", cfg.className || "col-span-full text-center py-12 px-4");
+    box.style.background = "transparent";
+    box.style.border = "none";
+    box.appendChild(createIcon("fa-solid fa-circle-notch fa-spin text-3xl mb-3", "color:var(--accent)"));
+    var text = document.createElement("p");
+    text.className = "text-sm font-medium";
+    text.style.color = "var(--ink-secondary)";
+    text.textContent = cfg.message || "Loading...";
+    box.appendChild(text);
+    container.replaceChildren(box);
+    return box;
+  }
+
+  function showEmpty(container, opts) {
+    if (!container) return null;
+    var cfg = opts || {};
+    var box = buildPanel("status", "polite", cfg.className || "col-span-full text-center py-12 px-6 rounded");
+    box.appendChild(createIcon("fa-solid " + (cfg.icon || "fa-inbox") + " text-3xl mb-3", "color:var(--ink-muted)"));
+    var msg = document.createElement("p");
+    msg.className = "text-sm font-semibold";
+    msg.style.color = "var(--ink)";
+    msg.textContent = cfg.message || "No records found.";
+    box.appendChild(msg);
+    if (cfg.hint) {
+      var hint = document.createElement("p");
+      hint.className = "text-xs mt-1";
+      hint.textContent = cfg.hint;
+      box.appendChild(hint);
+    }
+    if (cfg.actionLabel && typeof cfg.onAction === "function") {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "btn-secondary mt-4 px-4 py-2 text-xs font-semibold min-h-[44px]";
+      btn.textContent = cfg.actionLabel;
+      btn.addEventListener("click", cfg.onAction);
+      box.appendChild(btn);
+    }
+    container.replaceChildren(box);
+    return box;
+  }
+
+  function showError(container, messageOrOpts, onRetry) {
+    if (!container) return null;
+    var cfg = (messageOrOpts && typeof messageOrOpts === "object")
+      ? messageOrOpts
+      : { message: messageOrOpts, onRetry: onRetry };
+    var offline = typeof cfg.offline === "boolean" ? cfg.offline : isOffline();
+    var retryFn = cfg.onRetry || onRetry;
+    var box = buildPanel("alert", null, cfg.className || "col-span-full text-center py-10 px-6 rounded");
+    box.appendChild(createIcon(offline ? "fa-solid fa-wifi text-3xl mb-3" : "fa-solid fa-triangle-exclamation text-3xl mb-3", "color:var(--accent)"));
+    var title = document.createElement("p");
+    title.className = "text-sm font-semibold";
+    title.style.color = "var(--ink)";
+    title.textContent = offline
+      ? (cfg.offlineMessage || "You appear to be offline. Live updates could not be reached.")
+      : (cfg.message || "Unable to load data right now.");
+    box.appendChild(title);
+    var hint = document.createElement("p");
+    hint.className = "text-xs mt-1";
+    hint.textContent = cfg.hint || "Check your connection and try again.";
+    box.appendChild(hint);
+    if (typeof retryFn === "function") {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "retry-btn btn-primary mt-4 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold text-white min-h-[44px]";
+      btn.appendChild(createIcon("fa-solid fa-rotate-right text-xs"));
+      btn.appendChild(document.createTextNode(cfg.retryLabel || "Retry"));
+      btn.addEventListener("click", retryFn);
+      box.appendChild(btn);
+    }
+    container.replaceChildren(box);
+    return box;
+  }
+
+  function setOfflineNotice(target, visible, opts) {
+    if (!target || !target.parentNode) return null;
+    var key = target.id || "default";
+    var parent = target.parentNode;
+    var existing = parent.querySelector('[data-ui-offline-notice="' + key + '"]');
+    if (!visible) {
+      if (existing) existing.remove();
+      return null;
+    }
+    var cfg = opts || {};
+    var banner = existing || document.createElement("div");
+    banner.setAttribute("data-ui-offline-notice", key);
+    banner.setAttribute("role", "status");
+    banner.setAttribute("aria-live", "polite");
+    banner.className = "rounded px-4 py-3 mb-5 flex flex-wrap items-center justify-between gap-3 text-xs";
+    banner.style.gridColumn = "1 / -1";
+    banner.style.background = "var(--surface-muted)";
+    banner.style.border = "1px solid var(--border)";
+    banner.style.color = "var(--ink-secondary)";
+
+    var left = document.createElement("span");
+    left.className = "inline-flex items-center gap-2 font-medium";
+    left.appendChild(createIcon("fa-solid fa-cloud-arrow-down", "color:var(--accent)"));
+    left.appendChild(document.createTextNode(
+      cfg.message || (isOffline()
+        ? "Offline mode: showing saved department records."
+        : "Live updates unavailable: showing saved department records.")
+    ));
+    banner.replaceChildren(left);
+
+    if (typeof cfg.onRetry === "function") {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "btn-secondary px-3 py-2 text-xs font-semibold min-h-[44px]";
+      btn.textContent = cfg.retryLabel || "Retry";
+      btn.addEventListener("click", cfg.onRetry);
+      banner.appendChild(btn);
+    }
+
+    if (!existing) {
+      parent.insertBefore(banner, target);
+    }
+    return banner;
+  }
+
+  return {
+    isOffline: isOffline,
+    showLoading: showLoading,
+    showEmpty: showEmpty,
+    showError: showError,
+    setOfflineNotice: setOfflineNotice
+  };
+})();
+
+window.renderSupabaseError = function (container, message, onRetry) {
+  return window.UiStates.showError(container, message, onRetry);
+};
+
 /* ---- Service worker registration across root & public subpages ------------- */
 (function registerServiceWorker() {
   if ("serviceWorker" in navigator) {

@@ -1,14 +1,6 @@
 // js/faculty.js - Faculty Directory with Resilient Loading, Deduplication & Detail Modal
 
-// Shared reusable function to render a faculty card (used by faculty.html and achievements.html)
-function createFacultyCardElement(fac, index) {
-    var escapeHtml = window.escapeHtml;
-    var isProf = fac.designation && fac.designation.toLowerCase().includes('head');
-    var isAssoc = fac.designation && fac.designation.toLowerCase().includes('associate');
-    var badgeBg = isProf ? '#1652c4' : (isAssoc ? '#7eb6ff' : '#2fe6a0');
-    var badgeColor = isProf ? '#fff' : (isAssoc ? '#0b1b33' : '#0a3320');
-    var outerBg = isProf ? 'linear-gradient(145deg,#e8edf5,#d0daea)' : 'linear-gradient(145deg,#edf0f5,#d8dae8)';
-
+function resolveFacultyPhotoChain(fac) {
     var LOCAL_FACULTY_WEBP = ['dhilipkumar', 'prema', 'priscillasophia', 'renita', 'vasanthi'];
     var rawPhoto = fac.photoUrl || fac.photo_url || fac.image || '';
     var baseName = rawPhoto ? String(rawPhoto).split('?')[0].split('#')[0].split('/').pop() : '';
@@ -22,65 +14,129 @@ function createFacultyCardElement(fac, index) {
     var chain = [localWebp, supaSrc, localOrig, defaultAvatar].filter(function (v, idx, arr) {
         return v && arr.indexOf(v) === idx;
     });
-    var photoSrc = chain[0] || defaultAvatar;
-    var fb1 = chain[1] || defaultAvatar;
-    var fb2 = chain[2] || defaultAvatar;
-    var designationLabel = (fac.designation || '').replace('Assistant Professor', 'Asst. Prof').replace('Associate Professor & Head', 'Assoc. Prof & Head');
+    return {
+        photoSrc: chain[0] || defaultAvatar,
+        fb1: chain[1] || defaultAvatar,
+        fb2: chain[2] || defaultAvatar,
+        defaultAvatar: defaultAvatar
+    };
+}
+
+// Shared card renderer (used by achievements.html faculty tab until Batch B)
+function createFacultyCardElement(fac, index) {
+    var escapeHtml = window.escapeHtml;
+    var isHead = fac.designation && fac.designation.toLowerCase().includes('head');
+    var photo = resolveFacultyPhotoChain(fac);
+    var designationLabel = (fac.designation || '')
+        .replace('Assistant Professor', 'Asst. Prof')
+        .replace('Associate Professor & Head', 'Assoc. Prof & Head');
     var specialization = fac.specialization || 'VLSI Design and Technology';
 
     var card = document.createElement('article');
-    card.className = 'faculty-item faculty-card surface-card rounded-2xl overflow-hidden relative interactive-detail-card';
+    card.className = 'faculty-item faculty-card surface-card overflow-hidden relative interactive-detail-card flex flex-col';
     card.dataset.spec = [fac.specialization, fac.designation].join(' ').toLowerCase();
-    card.setAttribute('data-aos', 'fade-up');
-    card.setAttribute('data-aos-delay', String(((index || 0) % 4) * 60));
 
     var emailButton = (fac.email && String(fac.email).trim())
-      ? `<a href="mailto:${escapeHtml(fac.email.trim())}" aria-label="Email ${escapeHtml(fac.name)}" title="Email" class="relative z-10 w-8 h-8 rounded-lg flex items-center justify-center text-xs text-blue-600 bg-blue-50 hover:bg-blue-600 hover:text-white transition-all"><i class="fa-solid fa-envelope" aria-hidden="true"></i></a>`
-      : '';
+        ? `<a href="mailto:${escapeHtml(fac.email.trim())}" aria-label="Email ${escapeHtml(fac.name)}" title="Email" class="ds-faculty-mail relative z-10"><i class="fa-solid fa-envelope" aria-hidden="true"></i></a>`
+        : '';
 
     card.innerHTML = `
-      <div class="h-44 flex items-center justify-center relative" style="background:${outerBg}">
-        <div class="relative w-24 h-24 rounded-full overflow-hidden border-2 border-white shadow-md bg-white">
-          <img src="${escapeHtml(photoSrc)}" alt="${escapeHtml(fac.name)}" width="96" height="96" loading="lazy" decoding="async" class="w-full h-full object-cover object-top" data-fb1="${escapeHtml(fb1)}" data-fb2="${escapeHtml(fb2)}" data-fb-end="${escapeHtml(defaultAvatar)}" onerror="var s=(+this.dataset.step||0)+1;this.dataset.step=s;if(s===1&&this.dataset.fb1&&this.src!==this.dataset.fb1){this.src=this.dataset.fb1;}else if(s===2&&this.dataset.fb2&&this.src!==this.dataset.fb2){this.src=this.dataset.fb2;}else{this.onerror=null;this.src=this.dataset.fbEnd||'../assets/images/department_logo.png';}">
+      <div class="ds-faculty-card-top">
+        <div class="ds-faculty-avatar-wrap">
+          <img src="${escapeHtml(photo.photoSrc)}" alt="${escapeHtml(fac.name)}" width="88" height="88" loading="lazy" decoding="async" class="ds-faculty-avatar" data-fb1="${escapeHtml(photo.fb1)}" data-fb2="${escapeHtml(photo.fb2)}" data-fb-end="${escapeHtml(photo.defaultAvatar)}" onerror="var s=(+this.dataset.step||0)+1;this.dataset.step=s;if(s===1&&this.dataset.fb1&&this.src!==this.dataset.fb1){this.src=this.dataset.fb1;}else if(s===2&&this.dataset.fb2&&this.src!==this.dataset.fb2){this.src=this.dataset.fb2;}else{this.onerror=null;this.src=this.dataset.fbEnd||'../assets/images/department_logo.png';}">
         </div>
-        <span class="absolute top-3 right-3 px-2.5 py-1 rounded-lg text-[11px] font-mono font-medium" style="background:${badgeBg};color:${badgeColor}">${escapeHtml(designationLabel)}</span>
+        <span class="ds-tag ${isHead ? 'ds-tag--accent' : ''}">${escapeHtml(designationLabel)}</span>
       </div>
       <div class="p-5 flex flex-col justify-between flex-1">
         <div>
-          <h3 class="font-display font-semibold text-base text-slate-900">${escapeHtml(fac.name)}</h3>
-          <p class="text-xs font-semibold text-blue-600 mt-0.5 mb-2">${escapeHtml(fac.designation)}</p>
-          <div class="space-y-1 mb-3 text-xs text-slate-600">
-            <p><i class="fa-solid fa-graduation-cap text-blue-600 w-4" aria-hidden="true"></i> ${escapeHtml(fac.qualification)}</p>
-            <p><i class="fa-solid fa-flask text-blue-600 w-4" aria-hidden="true"></i> ${escapeHtml(specialization)}</p>
+          <h3 class="font-display font-semibold text-base" style="color:var(--ink)">${escapeHtml(fac.name)}</h3>
+          <p class="text-xs font-medium mt-0.5 mb-3" style="color:var(--accent)">${escapeHtml(fac.designation)}</p>
+          <div class="space-y-1 mb-4 text-xs" style="color:var(--ink-secondary)">
+            <p><i class="fa-solid fa-graduation-cap w-4" style="color:var(--ink-muted)" aria-hidden="true"></i> ${escapeHtml(fac.qualification)}</p>
+            <p><i class="fa-solid fa-flask w-4" style="color:var(--ink-muted)" aria-hidden="true"></i> ${escapeHtml(specialization)}</p>
           </div>
         </div>
-        <div class="pt-3 border-t border-slate-100 flex items-center justify-between">
-          <button type="button" class="card-trigger-btn view-details-hint" aria-haspopup="dialog" aria-label="View profile of ${escapeHtml(fac.name)}"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> View Profile</button>
+        <div class="pt-3 flex items-center justify-between" style="border-top:1px solid var(--border)">
+          <button type="button" class="card-trigger-btn view-details-hint" aria-haspopup="dialog" aria-label="View profile of ${escapeHtml(fac.name)}"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> View profile</button>
           ${emailButton}
         </div>
       </div>
     `;
 
-    function triggerModal() {
-        if (window.DeptModal && typeof window.DeptModal.openFaculty === 'function') {
-            window.DeptModal.openFaculty(fac);
-        }
-    }
-
     var triggerBtn = card.querySelector('.card-trigger-btn');
     if (triggerBtn) {
-        triggerBtn.addEventListener('click', triggerModal);
+        triggerBtn.addEventListener('click', function () {
+            if (window.DeptModal && typeof window.DeptModal.openFaculty === 'function') {
+                window.DeptModal.openFaculty(fac);
+            }
+        });
     }
 
     return card;
 }
 
+// Ruled editorial directory row renderer (used by pages/faculty.html)
+function createFacultyRowElement(fac, index) {
+    var escapeHtml = window.escapeHtml;
+    var isHead = fac.designation && fac.designation.toLowerCase().includes('head');
+    var photo = resolveFacultyPhotoChain(fac);
+    var rowNum = String((index || 0) + 1).padStart(2, '0');
+    var specialization = fac.specialization || 'VLSI Design and Technology';
+    var email = fac.email && String(fac.email).trim() ? String(fac.email).trim() : '';
+
+    var row = document.createElement('article');
+    row.className = 'faculty-item ds-faculty-row relative interactive-detail-card';
+    row.dataset.spec = [fac.specialization, fac.designation].join(' ').toLowerCase();
+
+    var emailLink = email
+        ? `<a href="mailto:${escapeHtml(email)}" aria-label="Email ${escapeHtml(fac.name)}" class="ds-faculty-mail relative z-10"><i class="fa-solid fa-envelope text-xs" aria-hidden="true"></i><span class="ds-faculty-mail-text">${escapeHtml(email)}</span></a>`
+        : '';
+
+    row.innerHTML = `
+      <span class="ds-dir-idx">${escapeHtml(rowNum)}</span>
+      <div class="ds-faculty-row-photo">
+        <img src="${escapeHtml(photo.photoSrc)}" alt="${escapeHtml(fac.name)}" width="88" height="88" loading="${index < 3 ? 'eager' : 'lazy'}" decoding="async" class="ds-faculty-avatar" data-fb1="${escapeHtml(photo.fb1)}" data-fb2="${escapeHtml(photo.fb2)}" data-fb-end="${escapeHtml(photo.defaultAvatar)}" onerror="var s=(+this.dataset.step||0)+1;this.dataset.step=s;if(s===1&&this.dataset.fb1&&this.src!==this.dataset.fb1){this.src=this.dataset.fb1;}else if(s===2&&this.dataset.fb2&&this.src!==this.dataset.fb2){this.src=this.dataset.fb2;}else{this.onerror=null;this.src=this.dataset.fbEnd||'../assets/images/department_logo.png';}">
+      </div>
+      <div class="ds-faculty-row-main">
+        <div class="ds-faculty-row-head">
+          <h2 class="ds-faculty-row-name">${escapeHtml(fac.name)}</h2>
+          <span class="ds-tag ${isHead ? 'ds-tag--accent' : ''}">${escapeHtml(isHead ? 'Head of department' : 'Faculty')}</span>
+        </div>
+        <p class="ds-faculty-row-role">${escapeHtml(fac.designation)}</p>
+        <p class="ds-faculty-row-meta">
+          <span>${escapeHtml(fac.qualification)}</span>
+          <span class="ds-dot-sep" aria-hidden="true">·</span>
+          <span>${escapeHtml(specialization)}</span>
+        </p>
+      </div>
+      <div class="ds-faculty-row-actions">
+        <button type="button" class="card-trigger-btn view-details-hint" aria-haspopup="dialog" aria-label="View profile of ${escapeHtml(fac.name)}">
+          View profile <i class="fa-solid fa-arrow-right text-xs" aria-hidden="true"></i>
+        </button>
+        ${emailLink}
+      </div>
+    `;
+
+    var triggerBtn = row.querySelector('.card-trigger-btn');
+    if (triggerBtn) {
+        triggerBtn.addEventListener('click', function () {
+            if (window.DeptModal && typeof window.DeptModal.openFaculty === 'function') {
+                window.DeptModal.openFaculty(fac);
+            }
+        });
+    }
+
+    return row;
+}
+
 window.createFacultyCardElement = createFacultyCardElement;
+window.createFacultyRowElement = createFacultyRowElement;
 
 document.addEventListener('DOMContentLoaded', async () => {
-    const grid = document.getElementById('faculty-grid');
-    if (!grid) return;
+    const listContainer = document.getElementById('faculty-grid');
+    if (!listContainer) return;
 
+    const useRows = listContainer.dataset.layout === 'rows';
     let facultyList = [];
     let isRendering = false;
 
@@ -93,12 +149,9 @@ document.addEventListener('DOMContentLoaded', async () => {
     };
 
     async function loadData() {
-        grid.innerHTML = `
-            <div class="col-span-full text-center py-16">
-                <i class="fa-solid fa-circle-notch fa-spin text-3xl" style="color:#1652c4" aria-hidden="true"></i>
-                <p class="mt-4 text-sm font-medium text-slate-600">Loading Faculty Directory...</p>
-            </div>
-        `;
+        if (window.UiStates && typeof window.UiStates.showLoading === 'function') {
+            window.UiStates.showLoading(listContainer, { message: 'Loading faculty directory...' });
+        }
 
         try {
             var data = null;
@@ -108,9 +161,9 @@ document.addEventListener('DOMContentLoaded', async () => {
                 data = await fetchDepartmentData();
             }
 
+            var deptStatus = (typeof window.getDepartmentDataStatus === 'function') ? window.getDepartmentDataStatus() : {};
             var rawList = (data && Array.isArray(data.faculty)) ? data.faculty : [];
-            
-            // Deduplicate faculty by both name and email
+
             var seen = new Set();
             facultyList = [];
             for (var i = 0; i < rawList.length; i++) {
@@ -124,7 +177,6 @@ document.addEventListener('DOMContentLoaded', async () => {
                 facultyList.push(f);
             }
 
-            // Fallback ensure all 5 members are present
             if (window.DEPT_FALLBACK_DATA && Array.isArray(window.DEPT_FALLBACK_DATA.faculty)) {
                 window.DEPT_FALLBACK_DATA.faculty.forEach(function (fb) {
                     var fbName = (fb.name || '').toLowerCase().trim();
@@ -137,25 +189,25 @@ document.addEventListener('DOMContentLoaded', async () => {
             }
 
             if (facultyList.length === 0) {
-                grid.innerHTML = '<div class="col-span-full text-center py-12 text-slate-500">No faculty data available.</div>';
+                if (window.UiStates) {
+                    window.UiStates.setOfflineNotice(listContainer, false);
+                    window.UiStates.showEmpty(listContainer, { icon: 'fa-user-tie', message: 'No faculty data available.' });
+                } else {
+                    listContainer.innerHTML = '<p class="py-12 text-center text-sm" style="color:var(--ink-muted)">No faculty data available.</p>';
+                }
                 return;
             }
 
             renderFaculty(facultyList);
             setupFilters();
+            if (window.UiStates) {
+                window.UiStates.setOfflineNotice(listContainer, Boolean(deptStatus.offline || deptStatus.supabaseError), { onRetry: loadData });
+            }
         } catch (error) {
             console.error('[Faculty] Error loading faculty data:', error);
-            if (typeof window.renderSupabaseError === 'function') {
-                window.renderSupabaseError(grid, 'Could not load faculty data, please refresh', loadData);
-            } else {
-                grid.innerHTML = `
-                    <div class="col-span-full text-center py-12">
-                        <p class="text-red-500 font-semibold mb-3">Could not load faculty data, please refresh</p>
-                        <button type="button" class="retry-btn inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold bg-blue-600 text-white">Retry</button>
-                    </div>
-                `;
-                var btn = grid.querySelector('.retry-btn');
-                if (btn) btn.addEventListener('click', loadData);
+            if (window.renderSupabaseError) {
+                window.UiStates.setOfflineNotice(listContainer, false);
+                window.renderSupabaseError(listContainer, 'Could not load faculty data, please refresh', loadData);
             }
         }
     }
@@ -164,7 +216,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         if (isRendering) return;
         isRendering = true;
 
-        grid.replaceChildren();
+        listContainer.replaceChildren();
 
         const sorted = (typeof window.sortFacultyList === 'function')
             ? window.sortFacultyList(list)
@@ -175,13 +227,9 @@ document.addEventListener('DOMContentLoaded', async () => {
             });
 
         sorted.forEach(function (fac, index) {
-            var card = createFacultyCardElement(fac, index);
-            grid.appendChild(card);
+            var el = useRows ? createFacultyRowElement(fac, index) : createFacultyCardElement(fac, index);
+            listContainer.appendChild(el);
         });
-
-        if (typeof AOS !== 'undefined') {
-            AOS.refreshHard();
-        }
 
         isRendering = false;
     }
@@ -194,22 +242,59 @@ document.addEventListener('DOMContentLoaded', async () => {
 
         function applyFilters() {
             const items = document.querySelectorAll('.faculty-item');
+            let visible = 0;
             items.forEach(item => {
                 const spec = (item.dataset.spec || '').toLowerCase();
                 const text = item.textContent.toLowerCase();
                 const matchesFilter = activeFilter === 'all' || spec.indexOf(activeFilter) !== -1;
                 const matchesSearch = !searchQuery || text.indexOf(searchQuery) !== -1;
-                item.style.display = (matchesFilter && matchesSearch) ? '' : 'none';
+                const show = matchesFilter && matchesSearch;
+                item.hidden = !show;
+                if (show) visible++;
             });
+
+            let emptyWrap = document.getElementById('faculty-filter-empty');
+            if (visible === 0 && items.length > 0) {
+                if (!emptyWrap) {
+                    emptyWrap = document.createElement('div');
+                    emptyWrap.id = 'faculty-filter-empty';
+                    emptyWrap.className = 'py-8';
+                    listContainer.appendChild(emptyWrap);
+                }
+                if (window.UiStates) {
+                    window.UiStates.showEmpty(emptyWrap, {
+                        icon: 'fa-user-slash',
+                        message: 'No faculty members match your current filter.',
+                        actionLabel: 'Clear filters',
+                        onAction: function () {
+                            activeFilter = 'all';
+                            searchQuery = '';
+                            if (searchInput) searchInput.value = '';
+                            btns.forEach(b => {
+                                const isAll = (b.dataset.filter || 'all').toLowerCase() === 'all';
+                                b.classList.toggle('active', isAll);
+                                b.setAttribute('aria-pressed', isAll ? 'true' : 'false');
+                            });
+                            applyFilters();
+                        }
+                    });
+                }
+            } else if (emptyWrap) {
+                emptyWrap.remove();
+            }
         }
+
+        if (listContainer.dataset.filtersBound) {
+            applyFilters();
+            return;
+        }
+        listContainer.dataset.filtersBound = '1';
 
         btns.forEach(btn => {
             btn.addEventListener('click', () => {
                 btns.forEach(b => {
                     b.classList.remove('active');
                     b.setAttribute('aria-pressed', 'false');
-                    b.style.borderColor = '#e2e8f0';
-                    b.style.color = '#5b6478';
                 });
                 btn.classList.add('active');
                 btn.setAttribute('aria-pressed', 'true');
@@ -227,6 +312,5 @@ document.addEventListener('DOMContentLoaded', async () => {
         }
     }
 
-    // Initial load
     loadData();
 });

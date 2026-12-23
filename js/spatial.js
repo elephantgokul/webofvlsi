@@ -20,25 +20,7 @@ document.addEventListener('DOMContentLoaded', () => {
     document.documentElement.setAttribute('data-theme', 'light');
     try { localStorage.removeItem('theme'); } catch (e) { }
 
-    // 3. Ultra-efficient pointer light effect using event delegation & RAF
-    // Only runs when hovering directly over a .surface-card (zero DOM thrashing)
-    if (window.matchMedia("(hover: hover)").matches) {
-        let mouseRaf = null;
-        document.addEventListener('mousemove', (e) => {
-            if (mouseRaf) return;
-            mouseRaf = requestAnimationFrame(() => {
-                mouseRaf = null;
-                const card = e.target.closest('.surface-card');
-                if (card) {
-                    const rect = card.getBoundingClientRect();
-                    card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
-                    card.style.setProperty('--my', `${e.clientY - rect.top}px`);
-                }
-            });
-        }, { passive: true });
-    }
-
-    // 4. Optional 3D tilt effect on hero cards (if any have data-tilt) - RAF throttled
+    // 3. Optional 3D tilt effect on hero cards (if any have data-tilt) - RAF throttled
     if (!window.matchMedia || !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         document.querySelectorAll('.surface-card[data-tilt]').forEach(card => {
             let tiltRaf = null;

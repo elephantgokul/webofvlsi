@@ -20,6 +20,8 @@
    * @param {Object} [options] - { status: 'published', upcoming: true/false }
    * @returns {Promise<Array>}
    */
+  var EVENT_FIELDS = 'id,title,category,event_date,event_time,end_date,venue,description,poster_url,registration_url,registration_deadline,status,created_at,updated_at';
+
   var lastFetchStatus = {
     offline: false,
     supabaseError: null,
@@ -72,14 +74,14 @@
     // 1. Try Supabase first
     if (client && typeof window.isSupabaseConfigured === 'function' && window.isSupabaseConfigured()) {
       try {
-        var query = client.from('events').select('*');
+        var query = client.from('events').select(EVENT_FIELDS);
 
         // By default, only show published events on public pages
         if (opts.status !== 'all') {
           query = query.eq('status', 'published');
         }
 
-        query = query.order('event_date', { ascending: true });
+        query = query.order('event_date', { ascending: true }).limit(100);
 
         var result = await withTimeout(query, 4000, 'Supabase events query');
         if (result.error) {
@@ -187,7 +189,7 @@
     var client = window.supabaseClient;
     if (client && typeof window.isSupabaseConfigured === 'function' && window.isSupabaseConfigured()) {
       try {
-        var result = await withTimeout(client.from('events').select('*').eq('id', id).single(), 4000, 'Supabase event lookup');
+        var result = await withTimeout(client.from('events').select(EVENT_FIELDS).eq('id', id).single(), 4000, 'Supabase event lookup');
         if (result.error) throw result.error;
         return normalizeSupabaseEvent(result.data);
       } catch (err) {
@@ -287,17 +289,17 @@
      ========================================================================= */
 
   var CATEGORY_COLORS = {
-    symposium: '#1652c4',
-    talk: '#0b6e8c',
-    workshop: '#166444',
-    competition: '#8c4516',
-    cultural: '#c41652',
-    alumni: '#6416c4',
-    hackathon: '#ea580c',
-    academic: '#7c3aed',
-    lecture: '#059669',
-    career: '#d97706',
-    event: '#1652c4'
+    symposium: 'var(--accent)',
+    talk: 'var(--accent)',
+    workshop: 'var(--accent)',
+    competition: 'var(--accent)',
+    cultural: 'var(--accent)',
+    alumni: 'var(--accent)',
+    hackathon: 'var(--accent)',
+    academic: 'var(--accent)',
+    lecture: 'var(--accent)',
+    career: 'var(--accent)',
+    event: 'var(--accent)'
   };
 
   var CATEGORY_ICONS = {
@@ -315,7 +317,7 @@
   };
 
   function getCategoryColor(cat) {
-    return CATEGORY_COLORS[cat] || '#1652c4';
+    return CATEGORY_COLORS[cat] || 'var(--accent)';
   }
 
   function getCategoryIcon(cat) {
@@ -326,8 +328,7 @@
      3. EVENT CARD RENDERER
      ========================================================================= */
 
-  function renderEventCard(ev, index) {
-    var c = getCategoryColor(ev.cat || ev.category);
+  function renderEventCard(ev) {
     var now = new Date();
     now.setHours(0, 0, 0, 0);
     var eventDate = new Date(ev.event_date);
@@ -340,85 +341,66 @@
     var regButton = '';
     var registrationHref = safeHttpUrl(ev.registration_url);
     if (ev.reg && registrationHref) {
-      regButton = '<a href="' + escapeHtml(registrationHref) + '" target="_blank" rel="noopener noreferrer" class="relative z-10 inline-flex items-center gap-1.5 text-xs font-semibold text-white rounded-lg px-3 py-1.5 transition-all" style="background:' + c + '" onmouseover="this.style.opacity=\'.85\'" onmouseout="this.style.opacity=\'1\'"><i class="fa-solid fa-arrow-up-right-from-square text-[10px]" aria-hidden="true"></i>Register Now</a>';
+      regButton = '<a href="' + escapeHtml(registrationHref) + '" target="_blank" rel="noopener noreferrer" class="relative z-10 btn-primary text-xs"><i class="fa-solid fa-arrow-up-right-from-square text-[10px]" aria-hidden="true"></i> Register now</a>';
     } else if (ev.reg) {
-      regButton = '<span class="inline-flex items-center gap-1.5 text-xs font-semibold text-white rounded-lg px-3 py-1.5" style="background:' + c + '"><i class="fa-solid fa-registered text-[10px]" aria-hidden="true"></i>Registration link unavailable</span>';
+      regButton = '<span class="ds-tag">Registration link unavailable</span>';
     } else {
-      regButton = '<span class="inline-flex items-center gap-1.5 text-xs font-mono rounded-lg px-3 py-1.5" style="background:#f4f7fb;color:#64748b">' + (isPast ? 'Completed' : 'Free Entry') + '</span>';
+      regButton = '<span class="ds-tag">' + (isPast ? 'Completed' : 'Free entry') + '</span>';
     }
 
     var typeBadge = '';
     if (ev.event_type === 'Conducted by Department') {
-      typeBadge = '<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full inline-flex items-center gap-1" style="background:#e0f2fe;color:#0369a1;border:1px solid #bae6fd"><i class="fa-solid fa-building-columns text-[9px]" aria-hidden="true"></i>Conducted by Department</span>';
+      typeBadge = '<span class="ds-tag ds-tag--accent">Conducted by department</span>';
     } else if (ev.event_type === 'Participated') {
-      typeBadge = '<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full inline-flex items-center gap-1" style="background:#fef3c7;color:#92400e;border:1px solid #fde68a"><i class="fa-solid fa-users-viewfinder text-[9px]" aria-hidden="true"></i>Participated</span>';
+      typeBadge = '<span class="ds-tag">Participated</span>';
     }
 
-    var dateBoxHtml = '';
-    if (ev.has_exact_date === false) {
-      dateBoxHtml = [
-        '<div class="flex flex-col items-center justify-center px-4 py-6 flex-shrink-0 text-center" style="background:' + c + ';min-width:5.5rem">',
-        '<span class="font-display font-bold text-white text-xl leading-none">2026</span>',
-        '<span class="font-mono text-white text-[10px] mt-1 opacity-80 uppercase tracking-wider">Date: 2026</span>',
-        '</div>'
-      ].join('');
-    } else {
-      dateBoxHtml = [
-        '<div class="flex flex-col items-center justify-center px-5 py-6 flex-shrink-0" style="background:' + c + ';min-width:5.5rem">',
-        '<span class="font-display font-bold text-white text-3xl leading-none">' + escapeHtml(ev.day) + '</span>',
-        '<span class="font-mono text-white text-xs mt-1 opacity-75">' + escapeHtml(ev.month) + '</span>',
-        '<span class="font-mono text-white text-xs opacity-50">' + escapeHtml(ev.year) + '</span>',
-        '</div>'
-      ].join('');
-    }
+    var dateColHtml = ev.has_exact_date === false
+      ? '<div class="ds-event-date"><span class="ds-event-day">2026</span><span class="ds-event-month">Year only</span></div>'
+      : '<div class="ds-event-date"><span class="ds-event-day">' + escapeHtml(ev.day) + '</span><span class="ds-event-month">' + escapeHtml(ev.month) + ' ' + escapeHtml(ev.year) + '</span></div>';
 
     var rawPoster = ev.poster_url || (Array.isArray(ev.photos) && ev.photos[0] && ev.photos[0].src) || '';
     var normalizedPoster = normalizeRelativeAsset(rawPoster);
     var posterHtml = '';
     var posterSrc = safeHttpUrl(normalizedPoster, true);
     if (posterSrc) {
-      posterHtml = '<div class="mb-3 rounded-xl overflow-hidden border border-slate-100" style="max-height:160px">' +
-        '<img src="' + escapeHtml(posterSrc) + '" alt="' + escapeHtml(stripEmDash(ev.title)) + ' poster" class="w-full object-cover" loading="lazy" decoding="async" style="max-height:160px" onerror="this.parentNode.style.display=\'none\'">' +
+      posterHtml = '<div class="ds-event-thumb">' +
+        '<img src="' + escapeHtml(posterSrc) + '" alt="' + escapeHtml(stripEmDash(ev.title)) + ' poster" width="128" height="80" loading="lazy" decoding="async" onerror="this.parentNode.style.display=\'none\'">' +
         '</div>';
     }
 
     var dateLabelHtml = ev.dateLabel
-      ? '<span><i class="fa-solid fa-calendar mr-1" style="color:#1652c4" aria-hidden="true"></i>' + escapeHtml(stripEmDash(ev.dateLabel)) + '</span>'
+      ? '<span><i class="fa-solid fa-calendar mr-1.5" style="color:var(--accent)" aria-hidden="true"></i>' + escapeHtml(stripEmDash(ev.dateLabel)) + '</span>'
       : '';
 
     var detailsButton = '';
     if (ev.id) {
       var inPagesDir = typeof window !== 'undefined' && window.location && /\/pages\//i.test(window.location.pathname || '');
       var detailHref = (inPagesDir ? 'event-detail.html' : 'pages/event-detail.html') + '?id=' + encodeURIComponent(ev.id);
-      detailsButton = '<a href="' + detailHref + '" class="relative z-10 text-xs font-semibold hover:underline inline-flex items-center gap-1 min-h-[44px] px-1" style="color:#1652c4">Details <i class="fa-solid fa-arrow-right text-[10px]" aria-hidden="true"></i></a>';
+      detailsButton = '<a href="' + detailHref + '" class="relative z-10 text-link text-link--accent">Details <i class="fa-solid fa-arrow-right text-[10px]" aria-hidden="true"></i></a>';
     }
 
     return [
-      '<article class="ev-card surface-card rounded-2xl overflow-hidden flex flex-col justify-between border border-slate-100 shadow-sm relative interactive-detail-card cursor-pointer" data-event-id="' + escapeHtml(ev.id) + '" data-aos="fade-up" data-aos-delay="' + ((index || 0) % 3 * 70) + '">',
+      '<article class="ev-card ds-event-row relative interactive-detail-card cursor-pointer" data-event-id="' + escapeHtml(ev.id) + '">',
       '<button type="button" class="card-hitbox-btn" aria-haspopup="dialog" aria-label="View details of ' + escapeHtml(stripEmDash(ev.title)) + '"></button>',
-      '<div class="flex items-stretch flex-1">',
-      dateBoxHtml,
-      '<div class="p-5 flex-1 min-w-0 flex flex-col justify-between">',
-      '<div>',
+      dateColHtml,
+      '<div class="ds-event-main">',
       '<div class="flex flex-wrap items-center gap-2 mb-2">',
-      '<span class="cat-dot" style="background:' + c + '"></span>',
-      '<span class="text-[10px] font-mono uppercase tracking-wide font-semibold" style="color:' + c + '">' + escapeHtml(ev.cat || ev.category) + '</span>',
+      '<span class="ds-tag">' + escapeHtml(ev.cat || ev.category) + '</span>',
       typeBadge,
       '</div>',
-      '<h3 class="font-display font-semibold text-sm leading-snug mb-2" style="color:#0b1b33">' + escapeHtml(stripEmDash(ev.title)) + '</h3>',
-      posterHtml,
-      '<p class="text-xs leading-relaxed mb-3" style="color:#5b6478">' + escapeHtml(stripEmDash(descText)) + '</p>',
-      '</div>',
-      '<div>',
-      '<div class="flex flex-wrap gap-3 mb-3 text-xs" style="color:#64748b">',
-      '<span><i class="fa-solid fa-location-dot mr-1" style="color:#1652c4" aria-hidden="true"></i>' + escapeHtml(stripEmDash(ev.venue || 'SIET Campus')) + '</span>',
+      '<h3 class="ds-row-title">' + escapeHtml(stripEmDash(ev.title)) + '</h3>',
+      '<p class="ds-row-desc">' + escapeHtml(stripEmDash(descText)) + '</p>',
+      '<p class="ds-row-meta">',
+      '<span><i class="fa-solid fa-location-dot mr-1.5" style="color:var(--accent)" aria-hidden="true"></i>' + escapeHtml(stripEmDash(ev.venue || 'SIET Campus')) + '</span>',
       dateLabelHtml,
+      '</p>',
       '</div>',
-      '<div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-100">',
+      '<div class="ds-event-side">',
+      posterHtml,
+      '<div class="ds-row-actions">',
       regButton,
       detailsButton,
-      '</div>',
-      '</div>',
       '</div>',
       '</div>',
       '</article>'

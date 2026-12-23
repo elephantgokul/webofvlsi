@@ -63,16 +63,13 @@ if (document.readyState === "loading") {
   heroIntro();
 }
 
-/* ---- GSAP + ScrollTrigger: readout-style stat counters -------------------- */
+/* ---- GSAP: readout-style stat counters ----------------------------------- */
 (function statCounters() {
   const cards = document.querySelectorAll(".readout-card");
   if (!cards.length) return;
 
   const hasGSAP = typeof gsap !== "undefined";
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (hasGSAP && typeof ScrollTrigger !== "undefined") {
-    gsap.registerPlugin(ScrollTrigger);
-  }
 
   function animateCard(card) {
     if (card.dataset.animated === "true") return;

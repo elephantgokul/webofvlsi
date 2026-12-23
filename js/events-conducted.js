@@ -115,6 +115,8 @@
       var image = node('img', 'ec-card-image');
       image.src = photo.src;
       image.alt = photo.alt;
+      image.width = 640;
+      image.height = 420;
       image.loading = 'lazy';
       image.decoding = 'async';
       image.addEventListener('error', function () {

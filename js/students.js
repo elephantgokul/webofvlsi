@@ -31,31 +31,59 @@ document.addEventListener('DOMContentLoaded', async () => {
     let currentFilter = 'ALL';
     let currentSearch = '';
     let currentView = 'card'; // 'card' or 'table'
+    let controlsBound = false;
 
-    // Initial Loading Skeleton
-    grid.innerHTML = generateSkeletons(8);
+    async function loadStudents() {
+        grid.className = 'ds-dir-list';
+        grid.innerHTML = generateSkeletons(5);
 
-    try {
-        const data = await fetchDepartmentData();
-        const normalizedStudents = (data.students || []).map(normalizeStudent);
-        allStudents = SHOW_ONLY_STUDENTS_WITH_PHOTO
-            ? normalizedStudents.filter(hasRealPhoto)
-            : normalizedStudents;
-        render();
-        setupFilters();
-        setupSearch();
-        setupViewToggle();
-    } catch (error) {
-        console.error("Failed to load students:", error);
-        grid.innerHTML = `<div class="col-span-full text-center py-12 text-red-500 font-medium">
-            <i class="fa-solid fa-triangle-exclamation text-3xl mb-3" aria-hidden="true"></i>
-            <p>Failed to load student data. Please try again later.</p>
-        </div>`;
+        try {
+            const data = await fetchDepartmentData();
+            const deptStatus = (typeof window.getDepartmentDataStatus === 'function') ? window.getDepartmentDataStatus() : {};
+            const normalizedStudents = (data.students || []).map(normalizeStudent);
+            allStudents = SHOW_ONLY_STUDENTS_WITH_PHOTO
+                ? normalizedStudents.filter(hasRealPhoto)
+                : normalizedStudents;
+            render();
+            if (!controlsBound) {
+                controlsBound = true;
+                setupFilters();
+                setupSearch();
+                setupViewToggle();
+            }
+            if (window.UiStates) {
+                window.UiStates.setOfflineNotice(grid, Boolean(deptStatus.offline || deptStatus.supabaseError), { onRetry: loadStudents });
+            }
+        } catch (error) {
+            console.error("Failed to load students:", error);
+            if (window.UiStates) {
+                window.UiStates.setOfflineNotice(grid, false);
+                window.UiStates.showError(grid, {
+                    message: 'Failed to load student data. Please try again.',
+                    onRetry: loadStudents
+                });
+            }
+        }
     }
+
+    loadStudents();
 
     function getActiveStudentsPool() {
         if (!SHOW_ONLY_STUDENTS_WITH_PHOTO) return allStudents;
         return allStudents.filter(s => !brokenPhotoKeys.has(getStudentIdentifier(s).toLowerCase()));
+    }
+
+    function clearStudentFilters() {
+        currentFilter = 'ALL';
+        currentSearch = '';
+        const searchInput = document.getElementById('student-search');
+        if (searchInput) searchInput.value = '';
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            const isAll = (btn.dataset.filter || 'ALL').toUpperCase() === 'ALL';
+            btn.classList.toggle('active', isAll);
+            btn.setAttribute('aria-pressed', isAll ? 'true' : 'false');
+        });
+        render();
     }
 
     function showEmptyMessage(isNoPhotosAtAll) {
@@ -63,16 +91,18 @@ document.addEventListener('DOMContentLoaded', async () => {
         const message = isNoPhotosAtAll
             ? 'Student profiles will be added soon.'
             : 'No students found matching your criteria.';
-        const icon = isNoPhotosAtAll ? 'fa-users' : 'fa-user-slash';
+        if (window.UiStates) {
+            window.UiStates.showEmpty(grid, {
+                icon: isNoPhotosAtAll ? 'fa-users' : 'fa-user-slash',
+                message: message,
+                actionLabel: isNoPhotosAtAll ? '' : 'Clear filters',
+                onAction: isNoPhotosAtAll ? null : clearStudentFilters
+            });
+            return;
+        }
         const wrap = document.createElement('div');
         wrap.className = 'col-span-full text-center py-16';
-        const iconEl = document.createElement('i');
-        iconEl.className = 'fa-solid ' + icon + ' text-4xl text-gray-300 mb-3';
-        iconEl.setAttribute('aria-hidden', 'true');
-        const msgEl = document.createElement('p');
-        msgEl.className = 'text-gray-500 font-medium';
-        msgEl.textContent = message;
-        wrap.append(iconEl, msgEl);
+        wrap.textContent = message;
         grid.replaceChildren(wrap);
     }
 
@@ -121,50 +151,37 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
 
     function renderCardView(students) {
-        grid.className = 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6';
+        grid.className = 'ds-dir-list';
         grid.replaceChildren();
-
-        const yearColors = {
-            'IV': { bg: 'linear-gradient(135deg,#1652c4,#2fe6dd)', badge: '#1652c4', text: '#fff' },
-            'III': { bg: 'linear-gradient(135deg,#7c3aed,#a78bfa)', badge: '#7c3aed', text: '#fff' },
-            'II': { bg: 'linear-gradient(135deg,#059669,#34d399)', badge: '#059669', text: '#fff' },
-            'I': { bg: 'linear-gradient(135deg,#d97706,#fbbf24)', badge: '#d97706', text: '#fff' }
-        };
 
         const fragment = document.createDocumentFragment();
         students.forEach((student, index) => {
-            const colors = yearColors[student.yearToken] || yearColors['III'];
             const yearLabel = getYearLabel(student);
-            const detailHref = escapeHtml(getStudentDetailHref(student));
+            const rowNum = String(index + 1).padStart(2, '0');
             const primaryPhoto = student.photoUrl || student.image;
             const fallbackPhoto = student.image || '';
             const photoSrc = typeof resolveSupabaseImageUrl === 'function'
                 ? resolveSupabaseImageUrl(primaryPhoto, 'students', fallbackPhoto)
                 : resolveAssetPath(primaryPhoto || fallbackPhoto);
 
-            const photoFallback = `<div class="w-16 h-16 rounded-full flex items-center justify-center" style="background:${colors.bg}"><i class="fa-solid fa-user-graduate text-white text-xl" aria-hidden="true"></i></div>`;
-            const batchHtml = student.batch
-                ? `<span class="absolute top-3 left-3 px-2 py-0.5 rounded-md text-[10px] font-mono" style="background:rgba(11,27,51,0.06);color:#5b6478">Batch ${escapeHtml(student.batch)}</span>`
-                : '';
-            const batchLine = student.batch
-                ? `<p><i class="fa-solid fa-calendar w-4" style="color:#2fe6dd" aria-hidden="true"></i> Batch ${escapeHtml(student.batch)}</p>`
-                : '';
-            
+            const photoFallback = '<div class="ds-student-fallback"><i class="fa-solid fa-user-graduate" aria-hidden="true"></i></div>';
+            const batchText = student.batch ? `Batch ${escapeHtml(student.batch)}` : '';
+
             const achText = student.achievementTitle || student.achievement || '';
             const cleanAch = achText.replace(/^[-*•\d.\s]+/, '').split('\n')[0];
             const achievementPreview = cleanAch
-                ? `<p class="text-xs line-clamp-2 mt-2 pt-2" style="color:#5b6478;border-top:1px dashed #e2e8f0"><i class="fa-solid fa-trophy mr-1 text-[10px]" style="color:#d97706" aria-hidden="true"></i>${escapeHtml(cleanAch)}</p>`
+                ? `<p class="text-xs line-clamp-2 mt-2" style="color:var(--ink-secondary)"><i class="fa-solid fa-trophy mr-1.5" style="color:var(--accent)" aria-hidden="true"></i>${escapeHtml(cleanAch)}</p>`
                 : '';
 
             const projText = student.projectsOverview || student.projects_overview || student.projects || student.project || '';
             const cleanProj = String(projText).replace(/^[-*•\d.\s]+/, '').split('\n')[0];
             const projectsPreview = cleanProj
-                ? `<p class="text-xs line-clamp-2 mt-1.5 pt-1.5" style="color:#5b6478;border-top:1px dashed #e2e8f0"><i class="fa-solid fa-microchip mr-1 text-[10px]" style="color:#1652c4" aria-hidden="true"></i><span class="font-medium" style="color:#0b1b33">Projects: </span>${escapeHtml(cleanProj)}</p>`
+                ? `<p class="text-xs line-clamp-2 mt-1" style="color:var(--ink-secondary)"><i class="fa-solid fa-microchip mr-1.5" style="color:var(--accent)" aria-hidden="true"></i><span class="font-medium" style="color:var(--ink)">Projects: </span>${escapeHtml(cleanProj)}</p>`
                 : '';
 
             const linkedinHref = getExternalHref(student.linkedin || student.linkedin_url || student.linkedinUrl, 'linkedin');
             const linkedinBtn = linkedinHref
-                ? `<a href="${escapeHtml(linkedinHref)}" target="_blank" rel="noopener" aria-label="LinkedIn Profile" title="LinkedIn Profile" class="relative z-10 w-8 h-8 rounded-lg flex items-center justify-center text-xs transition-all" style="background:#f0f4ff;color:#1652c4" onmouseover="this.style.background='#1652c4';this.style.color='#fff'" onmouseout="this.style.background='#f0f4ff';this.style.color='#1652c4'"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>`
+                ? `<a href="${escapeHtml(linkedinHref)}" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile of ${escapeHtml(student.name)}" title="LinkedIn profile" class="relative z-10 ds-faculty-mail"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>`
                 : '';
 
             const localFallback = typeof getLocalAssetFallback === 'function'
@@ -173,54 +190,46 @@ document.addEventListener('DOMContentLoaded', async () => {
 
             const fallbackPlaceholderHtml = SHOW_ONLY_STUDENTS_WITH_PHOTO ? '' : photoFallback;
             const photoHtml = photoSrc
-                ? `<div class="relative w-16 h-16 rounded-full">${fallbackPlaceholderHtml}<img data-src="${escapeHtml(photoSrc)}" alt="${escapeHtml(student.name)}" loading="lazy" decoding="async" class="student-photo-img absolute inset-0 w-16 h-16 rounded-full object-cover shadow-lg border-2 border-white bg-white" data-fallback="${escapeHtml(localFallback)}"></div>`
-                : fallbackPlaceholderHtml;
+                ? `<div class="ds-student-photo">${fallbackPlaceholderHtml}<img data-src="${escapeHtml(photoSrc)}" alt="${escapeHtml(student.name)}" width="88" height="88" loading="${index < 4 ? 'eager' : 'lazy'}" decoding="async" class="student-photo-img" data-fallback="${escapeHtml(localFallback)}"></div>`
+                : `<div class="ds-student-photo">${fallbackPlaceholderHtml}</div>`;
 
-            // Compute points if scoring.js is loaded
             let pointsBadgeHtml = '';
             if (typeof computeStudentScore === 'function') {
                 const scoring = computeStudentScore(student);
                 if (scoring.totalPoints > 0) {
-                    pointsBadgeHtml = `<div class="flex items-center gap-2 mt-2 pt-2" style="border-top:1px dashed #e2e8f0">
-                        <span class="student-points-badge"><i class="fa-solid fa-star" aria-hidden="true"></i> ${scoring.totalPoints} pts</span>
-                        ${scoring.projectCount > 0 ? `<span class="student-points-badge"><i class="fa-solid fa-microchip" aria-hidden="true"></i> ${scoring.projectCount} projects</span>` : ''}
+                    pointsBadgeHtml = `<div class="flex flex-wrap items-center gap-2 mt-2">
+                        <span class="ds-student-points">${scoring.totalPoints} pts</span>
+                        ${scoring.projectCount > 0 ? `<span class="ds-tag">${scoring.projectCount} projects</span>` : ''}
                     </div>`;
                 }
             }
 
-            const card = document.createElement('article');
-            card.className = 'student-item student-card surface-card rounded-2xl overflow-hidden relative interactive-detail-card';
-            card.dataset.year = student.yearToken;
-            card.setAttribute('data-aos', 'fade-up');
-            card.setAttribute('data-aos-delay', (index % 4) * 60);
+            const row = document.createElement('article');
+            row.className = 'student-item ds-student-row relative interactive-detail-card';
+            row.dataset.year = student.yearToken;
 
-            card.innerHTML = `
-              <div class="h-36 flex items-center justify-center relative" style="background:linear-gradient(145deg,#e8edf5,#d0daea)">
-                ${photoHtml}
-                <span class="absolute top-3 right-3 px-2.5 py-1 rounded-lg text-xs font-mono font-medium" style="background:${colors.badge};color:${colors.text}">${escapeHtml(yearLabel)}</span>
-                ${batchHtml}
+            row.innerHTML = `
+              ${photoHtml}
+              <div class="min-w-0">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="ds-dir-idx">${escapeHtml(rowNum)}</span>
+                  <h3 class="font-display font-semibold text-base" style="color:var(--ink)">${escapeHtml(student.name)}</h3>
+                  <span class="ds-tag ds-tag--accent">${escapeHtml(yearLabel)}</span>
+                  ${batchText ? `<span class="ds-tag">${batchText}</span>` : ''}
+                </div>
+                ${achievementPreview}
+                ${projectsPreview}
+                ${pointsBadgeHtml}
               </div>
-              <div class="p-5 flex flex-col justify-between flex-1">
-                <div>
-                  <h3 class="font-display font-semibold text-sm" style="color:#0b1b33">${escapeHtml(student.name)}</h3>
-                  <div class="space-y-1.5 text-[0.75rem]" style="color:#5b6478">
-                    ${batchLine}
-                  </div>
-                  ${achievementPreview}
-                  ${projectsPreview}
-                  ${pointsBadgeHtml}
-                </div>
-                <div class="flex items-center justify-between pt-3 mt-3" style="border-top:1px solid #e2e8f0">
-                  <button type="button" class="card-trigger-btn view-details-hint" aria-haspopup="dialog" aria-label="View profile of ${escapeHtml(student.name)}"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> View Profile</button>
-                  <div class="flex gap-2">
-                    ${linkedinBtn}
-                    <span aria-hidden="true" class="w-8 h-8 rounded-lg flex items-center justify-center text-xs text-blue-600 bg-blue-50"><i class="fa-solid fa-eye" aria-hidden="true"></i></span>
-                  </div>
-                </div>
+              <div class="ds-student-actions">
+                <button type="button" class="card-trigger-btn view-details-hint" aria-haspopup="dialog" aria-label="View profile of ${escapeHtml(student.name)}">
+                  View profile <i class="fa-solid fa-arrow-right text-xs" aria-hidden="true"></i>
+                </button>
+                ${linkedinBtn}
               </div>
             `;
 
-            const triggerBtn = card.querySelector('.card-trigger-btn');
+            const triggerBtn = row.querySelector('.card-trigger-btn');
             if (triggerBtn) {
                 triggerBtn.addEventListener('click', function () {
                     if (window.DeptModal && typeof window.DeptModal.openStudent === 'function') {
@@ -229,7 +238,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                 });
             }
 
-            const imgEl = card.querySelector('.student-photo-img');
+            const imgEl = row.querySelector('.student-photo-img');
             if (imgEl) {
                 imgEl.addEventListener('error', function () {
                     const fb = this.dataset.fallback;
@@ -240,7 +249,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                     }
                     if (SHOW_ONLY_STUDENTS_WITH_PHOTO) {
                         brokenPhotoKeys.add(getStudentIdentifier(student).toLowerCase());
-                        if (card.parentNode) card.remove();
+                        if (row.parentNode) row.remove();
                         if (grid.querySelectorAll('.student-item').length === 0) {
                             showEmptyMessage(getActiveStudentsPool().length === 0);
                         }
@@ -252,17 +261,15 @@ document.addEventListener('DOMContentLoaded', async () => {
                 imgEl.src = imgEl.dataset.src || '';
             }
 
-            fragment.appendChild(card);
+            fragment.appendChild(row);
         });
         grid.appendChild(fragment);
-
-        if (typeof AOS !== 'undefined') AOS.refreshHard();
     }
 
     function renderTableView(students) {
         grid.className = '';
         grid.innerHTML = `
-        <div class="surface-card rounded-2xl overflow-hidden overflow-x-auto">
+        <div class="ds-dir-list overflow-x-auto">
             <table class="data-table">
                 <thead>
                     <tr>
@@ -277,10 +284,10 @@ document.addEventListener('DOMContentLoaded', async () => {
                     ${students.map((s, i) => `
                         <tr>
                             <td class="font-mono text-xs">${i + 1}</td>
-                            <td class="font-semibold" style="color:#0b1b33">${escapeHtml(s.name)}</td>
-                            <td><span class="px-2 py-0.5 rounded-md text-xs font-mono" style="background:#f0f4ff;color:#1652c4">${escapeHtml(getYearLabel(s))}</span></td>
+                            <td class="font-semibold" style="color:var(--ink)">${escapeHtml(s.name)}</td>
+                            <td><span class="ds-tag ds-tag--accent">${escapeHtml(getYearLabel(s))}</span></td>
                             <td class="font-mono text-xs">${escapeHtml(s.batch)}</td>
-                            <td><a href="${escapeHtml(getStudentDetailHref(s))}" class="text-xs hover:underline" style="color:#1652c4">View</a></td>
+                            <td><a href="${escapeHtml(getStudentDetailHref(s))}" class="text-link text-link--accent text-xs">View</a></td>
                         </tr>
                     `).join('')}
                 </tbody>

@@ -175,22 +175,22 @@ function renderCounters(metrics) {
   if (!container) return;
 
   var counters = [
-    { label: 'Total Students', value: metrics.totalStudents, icon: 'fa-user-graduate', color: 'var(--clr-accent)' },
-    { label: 'Faculty Members', value: metrics.totalFaculty, icon: 'fa-chalkboard-user', color: 'var(--clr-cyan)' },
-    { label: 'Internships Completed', value: metrics.internships, icon: 'fa-briefcase', color: '#059669' },
-    { label: 'Workshops Attended', value: metrics.workshops, icon: 'fa-chalkboard-teacher', color: '#7c3aed' },
-    { label: 'Projects Built', value: metrics.projects, icon: 'fa-code', color: '#ea580c' },
-    { label: 'Avg Achievement Score', value: metrics.avgScore, icon: 'fa-trophy', color: '#f59e0b' },
-    { label: 'LinkedIn Profiles', value: metrics.linkedinPct + '%', icon: 'fa-brands fa-linkedin', color: '#0a66c2' },
-    { label: 'GitHub Profiles', value: metrics.githubPct + '%', icon: 'fa-brands fa-github', color: '#24292e' }
+    { label: 'Total Students', value: metrics.totalStudents, icon: 'fa-user-graduate', color: 'var(--accent)' },
+    { label: 'Faculty Members', value: metrics.totalFaculty, icon: 'fa-chalkboard-user', color: 'var(--ink)' },
+    { label: 'Internships Completed', value: metrics.internships, icon: 'fa-briefcase', color: 'var(--success)' },
+    { label: 'Workshops Attended', value: metrics.workshops, icon: 'fa-chalkboard-teacher', color: 'var(--ink-secondary)' },
+    { label: 'Projects Built', value: metrics.projects, icon: 'fa-code', color: 'var(--accent-hover)' },
+    { label: 'Avg Achievement Score', value: metrics.avgScore, icon: 'fa-trophy', color: 'var(--warning)' },
+    { label: 'LinkedIn Profiles', value: metrics.linkedinPct + '%', icon: 'fa-brands fa-linkedin', color: 'var(--ink)' },
+    { label: 'GitHub Profiles', value: metrics.githubPct + '%', icon: 'fa-brands fa-github', color: 'var(--ink-secondary)' }
   ];
 
   container.innerHTML = counters.map(function(c) {
     var iconCls = /^(?:fa-solid|fa-regular|fa-brands)\b/.test(c.icon) ? c.icon : ('fa-solid ' + c.icon);
     var safeColor = window.escapeHtml(c.color);
     return [
-      '<div class="stat-card" data-aos="zoom-in" data-aos-delay="100">',
-        '<div class="stat-icon mb-3" style="color:' + safeColor + '"><i class="' + window.escapeHtml(iconCls) + ' text-3xl" aria-hidden="true"></i></div>',
+      '<div class="stat-card">',
+        '<div class="stat-icon mb-3" style="color:' + safeColor + '"><i class="' + window.escapeHtml(iconCls) + ' text-2xl" aria-hidden="true"></i></div>',
         '<div class="stat-value" data-target="' + window.escapeHtml(c.value) + '" style="color:' + safeColor + '">0</div>',
         '<div class="stat-label">' + window.escapeHtml(c.label) + '</div>',
       '</div>'
@@ -216,7 +216,7 @@ function renderTechBars(metrics) {
     var name = _ref[0], count = _ref[1];
     var pct = Math.round((count / maxVal) * 100);
     return [
-      '<div class="bar-row" data-aos="fade-right" data-aos-delay="' + (idx * 80) + '">',
+      '<div class="bar-row">',
         '<span class="bar-label">' + window.escapeHtml(name) + '</span>',
         '<div class="bar-track" role="progressbar" aria-valuenow="' + count + '" aria-valuemin="0" aria-valuemax="' + maxVal + '" aria-label="' + window.escapeHtml(name) + ': ' + count + ' mentions">',
           '<div class="bar-fill" style="width:0%" data-width="' + pct + '%"></div>',
@@ -241,15 +241,15 @@ function renderDonutChart(metrics) {
   var yearCounts = metrics.yearCounts;
   var total = Object.values(yearCounts).reduce(function(a, b) { return a + b; }, 0);
   if (total === 0) {
-    svg.innerHTML = '<text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" style="fill:var(--clr-text-muted);font-family:Inter, sans-serif">No data</text>';
+    svg.innerHTML = '<text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" style="fill:var(--ink-muted);font-family:IBM Plex Sans,sans-serif">No data</text>';
     return;
   }
 
   var colors = {
-    I: 'var(--clr-accent)',
-    II: 'var(--clr-cyan)',
-    III: '#7c3aed',
-    IV: '#059669'
+    I: 'var(--accent)',
+    II: 'var(--ink)',
+    III: 'var(--ink-secondary)',
+    IV: 'var(--success)'
   };
   var yearLabels = { I: 'I Year', II: 'II Year', III: 'III Year', IV: 'IV Year' };
 
@@ -270,7 +270,7 @@ function renderDonutChart(metrics) {
     var dashArray = pct * circumference;
     var dashOffset = -(cumulativePct * circumference);
 
-    segmentsHtml += '<circle class="donut-segment" cx="140" cy="140" r="' + radius + '" stroke-width="' + strokeWidth + '" stroke="' + window.escapeHtml(colors[year]) + '" fill="none" stroke-dasharray="' + dashArray + ' ' + circumference + '" stroke-dashoffset="' + dashOffset + '" transform="rotate(-90 140 140)" style="transition: stroke-dashoffset 1.2s cubic-bezier(.25,.8,.25,1);" data-aos="fade-in" data-aos-delay="' + (idx * 150) + '"></circle>';
+    segmentsHtml += '<circle class="donut-segment" cx="140" cy="140" r="' + radius + '" fill="none" stroke-width="' + strokeWidth + '" stroke-dasharray="' + dashArray + ' ' + circumference + '" stroke-dashoffset="' + dashOffset + '" transform="rotate(-90 140 140)" style="stroke:' + window.escapeHtml(colors[year]) + ';transition:stroke-dashoffset 1.2s cubic-bezier(0.22,1,0.36,1);"></circle>';
 
     cumulativePct += pct;
 
@@ -280,8 +280,8 @@ function renderDonutChart(metrics) {
   svg.innerHTML = [
     '<svg width="280" height="280" viewBox="0 0 280 280" role="img" aria-label="Student distribution by year">',
     segmentsHtml,
-    '<text x="140" y="132" dominant-baseline="middle" text-anchor="middle" style="fill:var(--clr-text-primary,#0b1b33);font-family:Space Grotesk,sans-serif;font-weight:700;font-size:2rem">' + total + '</text>',
-    '<text x="140" y="158" dominant-baseline="middle" text-anchor="middle" style="fill:var(--clr-text-muted,#5b6478);font-family:JetBrains Mono,monospace;font-size:0.65rem;text-transform:uppercase;letter-spacing:0.08em">Total Students</text>',
+    '<text x="140" y="132" dominant-baseline="middle" text-anchor="middle" style="fill:var(--ink);font-family:Bricolage Grotesque,sans-serif;font-weight:700;font-size:2rem">' + total + '</text>',
+    '<text x="140" y="158" dominant-baseline="middle" text-anchor="middle" style="fill:var(--ink-muted);font-family:JetBrains Mono,monospace;font-size:0.65rem;text-transform:uppercase;letter-spacing:0.08em">Total Students</text>',
     '</svg>'
   ].join('');
 
@@ -312,20 +312,40 @@ function renderWordCloud(metrics) {
     var ratio = freq / maxFreq;
     var size = minSize + (maxSize - minSize) * ratio;
     var opacity = 0.5 + 0.5 * ratio;
-    return '<span class="word-cloud-item" style="font-size:' + size + 'rem;opacity:' + opacity + '" data-aos="zoom-in" data-aos-delay="' + (idx * 20) + '">' + window.escapeHtml(name) + '</span>';
+    return '<span class="word-cloud-item" style="font-size:' + size + 'rem;opacity:' + opacity + '">' + window.escapeHtml(name) + '</span>';
   }).join('');
 }
 
 async function initStats() {
   var timestampEl = document.getElementById('stats-timestamp');
+  var countersEl = document.getElementById('stats-counters');
+  if (!countersEl) return;
+
+  if (window.UiStates) {
+    window.UiStates.setOfflineNotice(countersEl, false);
+    window.UiStates.showLoading(countersEl, { message: 'Loading department statistics...' });
+  }
+
   try {
     var data = await window.fetchDepartmentData();
+    var deptStatus = (typeof window.getDepartmentDataStatus === 'function') ? window.getDepartmentDataStatus() : {};
     var metrics = computeMetrics(data);
 
-    renderCounters(metrics);
+    if (metrics.totalStudents === 0 && metrics.totalFaculty === 0) {
+      if (window.UiStates) {
+        window.UiStates.showEmpty(countersEl, { icon: 'fa-chart-column', message: 'No department statistics available yet.' });
+      }
+    } else {
+      renderCounters(metrics);
+    }
+
     renderTechBars(metrics);
     renderDonutChart(metrics);
     renderWordCloud(metrics);
+
+    if (window.UiStates) {
+      window.UiStates.setOfflineNotice(countersEl, Boolean(deptStatus.offline || deptStatus.supabaseError), { onRetry: initStats });
+    }
 
     if (timestampEl) {
       timestampEl.textContent = new Date().toLocaleString();
@@ -335,9 +355,14 @@ async function initStats() {
 
   } catch (err) {
     console.error('[Stats] Error:', err);
-    var container = document.getElementById('stats-counters');
-    if (container) {
-      container.innerHTML = '<div class="col-span-full py-12 text-center" style="color:var(--clr-text-secondary)"><i class="fa-solid fa-triangle-exclamation text-3xl mb-3" style="color:var(--clr-text-muted)" aria-hidden="true"></i><p>Failed to load statistics</p></div>';
+    if (window.UiStates) {
+      window.UiStates.setOfflineNotice(countersEl, false);
+      window.UiStates.showError(countersEl, {
+        message: 'Failed to load statistics.',
+        onRetry: initStats
+      });
+    } else {
+      countersEl.innerHTML = '<div class="col-span-full py-12 text-center" style="color:var(--clr-text-secondary)"><i class="fa-solid fa-triangle-exclamation text-3xl mb-3" style="color:var(--clr-text-muted)" aria-hidden="true"></i><p>Failed to load statistics</p></div>';
     }
   }
 }
