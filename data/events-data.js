@@ -37,11 +37,11 @@
     "staff": 4,
     "photos": [
       {
-        "src": "../assets/images/events/synopsys-workshop/synopsys-workshop-session.jpg",
+        "src": "../assets/images/events/synopsys-workshop/synopsys-workshop-session.webp",
         "alt": "Synopsys Front-End Design Workshop at Sri Shakthi Tech Park"
       }
     ],
-    "poster_url": "../assets/images/events/synopsys-workshop/synopsys-workshop-session.jpg"
+    "poster_url": "../assets/images/events/synopsys-workshop/synopsys-workshop-session.webp"
   },
   {
     "id": "veltraxx26",
@@ -71,15 +71,15 @@
     "staff": 5,
     "photos": [
       {
-        "src": "../assets/images/achievements/veltraxx26.jpg",
+        "src": "../assets/images/achievements/veltraxx26.webp",
         "alt": "VELTRAXX '26 Hackathon participants"
       },
       {
-        "src": "../assets/images/events/veltraxx26/veltraxx26-team.jpg",
+        "src": "../assets/images/events/veltraxx26/veltraxx26-team.webp",
         "alt": "VELTRAXX '26 team working in lab"
       }
     ],
-    "poster_url": "../assets/images/achievements/veltraxx26.jpg"
+    "poster_url": "../assets/images/achievements/veltraxx26.webp"
   },
   {
     "id": "cadence-workshop-internal",
@@ -109,11 +109,11 @@
     "staff": 5,
     "photos": [
       {
-        "src": "../assets/images/events/chip-design/chip-design-training.jpg",
+        "src": "../assets/images/events/chip-design/chip-design-training.webp",
         "alt": "Internal students at Cadence RTL to GDSII workshop"
       }
     ],
-    "poster_url": "../assets/images/events/chip-design/chip-design-training.jpg"
+    "poster_url": "../assets/images/events/chip-design/chip-design-training.webp"
   },
   {
     "id": "backend-cadence",
@@ -143,11 +143,11 @@
     "staff": 5,
     "photos": [
       {
-        "src": "../assets/images/events/backend-cadence/backend-cadence-lab.jpg",
+        "src": "../assets/images/events/backend-cadence/backend-cadence-lab.webp",
         "alt": "Students working in Cadence back-end design lab"
       }
     ],
-    "poster_url": "../assets/images/events/backend-cadence/backend-cadence-lab.jpg"
+    "poster_url": "../assets/images/events/backend-cadence/backend-cadence-lab.webp"
   },
   {
     "id": "the-lost-silicon",
@@ -179,19 +179,19 @@
     "staff": 3,
     "photos": [
       {
-        "src": "../assets/images/achievements/lost_silicon.jpg",
+        "src": "../assets/images/achievements/lost_silicon.webp",
         "alt": "THE LOST SILICON challenge event"
       },
       {
-        "src": "../assets/images/achievements/lost-silicon-quiz.jpeg",
+        "src": "../assets/images/achievements/lost-silicon-quiz.webp",
         "alt": "THE LOST SILICON VLSI Technical Quiz & Debugging Challenge"
       }
     ],
     "gallery": [
-      "../assets/images/achievements/lost_silicon.jpg",
-      "../assets/images/achievements/lost-silicon-quiz.jpeg"
+      "../assets/images/achievements/lost_silicon.webp",
+      "../assets/images/achievements/lost-silicon-quiz.webp"
     ],
-    "poster_url": "../assets/images/achievements/lost_silicon.jpg"
+    "poster_url": "../assets/images/achievements/lost_silicon.webp"
   },
   {
     "id": "tecktors-kalam26",
@@ -221,11 +221,11 @@
     "staff": 5,
     "photos": [
       {
-        "src": "../assets/images/events/tecktors-kalam26/tecktors-kalam26-session.jpg",
+        "src": "../assets/images/events/tecktors-kalam26/tecktors-kalam26-session.webp",
         "alt": "TECKTORS Kalam 26 workshop session"
       }
     ],
-    "poster_url": "../assets/images/events/tecktors-kalam26/tecktors-kalam26-session.jpg"
+    "poster_url": "../assets/images/events/tecktors-kalam26/tecktors-kalam26-session.webp"
   },
   {
     "id": "synopsys-workshop-feb",
@@ -255,11 +255,11 @@
     "staff": 5,
     "photos": [
       {
-        "src": "../assets/images/events/synopsys-workshop/synopsys-workshop-session.jpg",
+        "src": "../assets/images/events/synopsys-workshop/synopsys-workshop-session.webp",
         "alt": "Synopsys 5-day hands-on workshop in lab"
       }
     ],
-    "poster_url": "../assets/images/events/synopsys-workshop/synopsys-workshop-session.jpg"
+    "poster_url": "../assets/images/events/synopsys-workshop/synopsys-workshop-session.webp"
   },
   {
     "id": "frontend-cadence",
@@ -289,11 +289,11 @@
     "staff": 5,
     "photos": [
       {
-        "src": "../assets/images/events/frontend-cadence/frontend-cadence-session.jpg",
+        "src": "../assets/images/events/frontend-cadence/frontend-cadence-session.webp",
         "alt": "Front-end Cadence session guided by faculty"
       }
     ],
-    "poster_url": "../assets/images/events/frontend-cadence/frontend-cadence-session.jpg"
+    "poster_url": "../assets/images/events/frontend-cadence/frontend-cadence-session.webp"
   },
   {
     "id": "cadence-rtl-gds",
@@ -323,11 +323,11 @@
     "staff": 5,
     "photos": [
       {
-        "src": "../assets/images/events/cadence-rtl-gds/cadence-rtl-gds-lab.jpg",
+        "src": "../assets/images/events/cadence-rtl-gds/cadence-rtl-gds-lab.webp",
         "alt": "Cadence 10-day RTL to GDS workshop"
       }
     ],
-    "poster_url": "../assets/images/events/cadence-rtl-gds/cadence-rtl-gds-lab.jpg"
+    "poster_url": "../assets/images/events/cadence-rtl-gds/cadence-rtl-gds-lab.webp"
   },
   {
     "id": "altera-fpga",
@@ -357,11 +357,11 @@
     "staff": 1,
     "photos": [
       {
-        "src": "../assets/images/events/altera-fpga/altera-fpga-session.jpg",
+        "src": "../assets/images/events/altera-fpga/altera-fpga-session.webp",
         "alt": "Students at Altera FPGA workshop"
       }
     ],
-    "poster_url": "../assets/images/events/altera-fpga/altera-fpga-session.jpg"
+    "poster_url": "../assets/images/events/altera-fpga/altera-fpga-session.webp"
   },
   {
     "id": "cadence-workshop-external",
@@ -425,24 +425,24 @@
     "staff": 0,
     "photos": [
       {
-        "src": "../assets/images/achievements/nptel-drones-elite-scorers.jpeg",
+        "src": "../assets/images/achievements/nptel-drones-elite-scorers.webp",
         "alt": "NPTEL AI driven Perception, Learning and Mapping for Drones - Elite, Silver and Gold Scorers"
       },
       {
-        "src": "../assets/images/achievements/nptel-drones-participants.jpeg",
+        "src": "../assets/images/achievements/nptel-drones-participants.webp",
         "alt": "NPTEL AI driven Perception, Learning and Mapping for Drones - Successful Participants"
       },
       {
-        "src": "../assets/images/achievements/nptel-tcad-mohamed-jaim.jpeg",
+        "src": "../assets/images/achievements/nptel-tcad-mohamed-jaim.webp",
         "alt": "NPTEL TCAD Certification Poster"
       }
     ],
     "gallery": [
-      "../assets/images/achievements/nptel-drones-elite-scorers.jpeg",
-      "../assets/images/achievements/nptel-drones-participants.jpeg",
-      "../assets/images/achievements/nptel-tcad-mohamed-jaim.jpeg"
+      "../assets/images/achievements/nptel-drones-elite-scorers.webp",
+      "../assets/images/achievements/nptel-drones-participants.webp",
+      "../assets/images/achievements/nptel-tcad-mohamed-jaim.webp"
     ],
-    "poster_url": "../assets/images/achievements/nptel-drones-elite-scorers.jpeg"
+    "poster_url": "../assets/images/achievements/nptel-drones-elite-scorers.webp"
   },
   {
     "id": "matlab-workshop",
@@ -502,19 +502,19 @@
     "staff": 0,
     "photos": [
       {
-        "src": "../assets/images/achievements/neuromorphic-ieee-neuro26.jpeg",
+        "src": "../assets/images/achievements/neuromorphic-ieee-neuro26.webp",
         "alt": "Four VLSI students at the IEEE NEURO '26 backdrop, Neuromorphic VLSI Outreach Workshop"
       },
       {
-        "src": "../assets/images/achievements/neuromorphic_varsha.jpg",
+        "src": "../assets/images/achievements/neuromorphic_varsha.webp",
         "alt": "Student awardee at the Neuromorphic VLSI Outreach Workshop"
       }
     ],
     "gallery": [
-      "../assets/images/achievements/neuromorphic-ieee-neuro26.jpeg",
-      "../assets/images/achievements/neuromorphic_varsha.jpg"
+      "../assets/images/achievements/neuromorphic-ieee-neuro26.webp",
+      "../assets/images/achievements/neuromorphic_varsha.webp"
     ],
-    "poster_url": "../assets/images/achievements/neuromorphic-ieee-neuro26.jpeg"
+    "poster_url": "../assets/images/achievements/neuromorphic-ieee-neuro26.webp"
   },
   {
     "id": "quantum-pro-26",
@@ -573,11 +573,11 @@
     "staff": 0,
     "photos": [
       {
-        "src": "../assets/images/achievements/semicon_india.jpg",
+        "src": "../assets/images/achievements/semicon_india.webp",
         "alt": "Department delegation at SEMICON India 2026, New Delhi"
       }
     ],
-    "poster_url": "../assets/images/achievements/semicon_india.jpg"
+    "poster_url": "../assets/images/achievements/semicon_india.webp"
   },
   {
     "id": "risc-v-symposium",
@@ -635,11 +635,11 @@
     "staff": 0,
     "photos": [
       {
-        "src": "../assets/images/achievements/roleup_hackathon.jpg",
+        "src": "../assets/images/achievements/roleup_hackathon.webp",
         "alt": "Roleup AI team receiving award"
       }
     ],
-    "poster_url": "../assets/images/achievements/roleup_hackathon.jpg"
+    "poster_url": "../assets/images/achievements/roleup_hackathon.webp"
   },
   {
     "id": "semiconductor-mfg-iit",
@@ -670,14 +670,14 @@
     "staff": 0,
     "photos": [
       {
-        "src": "../assets/images/achievements/iit-tirupati.jpeg",
+        "src": "../assets/images/achievements/iit-tirupati.webp",
         "alt": "Five SIET VLSI students in front of the IIT Tirupati gate"
       }
     ],
     "gallery": [
-      "../assets/images/achievements/iit-tirupati.jpeg"
+      "../assets/images/achievements/iit-tirupati.webp"
     ],
-    "poster_url": "../assets/images/achievements/iit-tirupati.jpeg"
+    "poster_url": "../assets/images/achievements/iit-tirupati.webp"
   },
   {
     "id": "iit-riscv-participation",
@@ -738,11 +738,11 @@
     "staff": 0,
     "photos": [
       {
-        "src": "../assets/images/achievements/vdat_2026.jpg",
+        "src": "../assets/images/achievements/vdat_2026.webp",
         "alt": "VDAT 2026 Symposium participation"
       }
     ],
-    "poster_url": "../assets/images/achievements/vdat_2026.jpg"
+    "poster_url": "../assets/images/achievements/vdat_2026.webp"
   }
 ];
 

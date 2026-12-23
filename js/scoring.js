@@ -10,15 +10,15 @@
      1. PROJECT CATEGORY DEFINITIONS & POINT VALUES
      ========================================================================= */
   var PROJECT_CATEGORIES = {
-    'basic':        { label: 'Basic Academic',            points: 10, color: '#6b7280' },
-    'hardware':     { label: 'Hardware / Embedded',       points: 15, color: '#d97706' },
-    'fpga':         { label: 'FPGA Implementation',       points: 20, color: '#059669' },
-    'rtl':          { label: 'RTL / Verilog / SV',        points: 25, color: '#7c3aed' },
-    'verification': { label: 'Verification',              points: 25, color: '#2563eb' },
-    'asic':         { label: 'ASIC / VLSI Design',        points: 30, color: '#dc2626' },
-    'rtl-to-gdsii': { label: 'RTL-to-GDSII',             points: 40, color: '#be185d' },
-    'silicon':      { label: 'Silicon / Real Hardware',   points: 45, color: '#b45309' },
-    'software':     { label: 'Software / Web / AI',       points: 10, color: '#0891b2' }
+    'basic':        { label: 'Basic Academic',            points: 10, color: 'var(--ink-muted)' },
+    'hardware':     { label: 'Hardware / Embedded',       points: 15, color: 'var(--warning)' },
+    'fpga':         { label: 'FPGA Implementation',       points: 20, color: 'var(--success)' },
+    'rtl':          { label: 'RTL / Verilog / SV',        points: 25, color: 'var(--ink-secondary)' },
+    'verification': { label: 'Verification',              points: 25, color: 'var(--ink)' },
+    'asic':         { label: 'ASIC / VLSI Design',        points: 30, color: 'var(--accent)' },
+    'rtl-to-gdsii': { label: 'RTL-to-GDSII',             points: 40, color: 'var(--accent-hover)' },
+    'silicon':      { label: 'Silicon / Real Hardware',   points: 45, color: 'var(--warning)' },
+    'software':     { label: 'Software / Web / AI',       points: 10, color: 'var(--ink-muted)' }
   };
 
   var QUALITY_BONUSES = {

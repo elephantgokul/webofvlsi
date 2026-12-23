@@ -60,13 +60,26 @@
   }
 
   async function loadPublishedItems() {
+    if (window.UiStates && window.UiStates.isOffline()) {
+      throw new Error('Offline');
+    }
     var client = window.supabaseClient;
     if (!client || !window.isSupabaseConfigured || !window.isSupabaseConfigured()) return [];
-    var result = await client.from('gallery_media')
-      .select('id,caption,media_kind,uploaded_at,gallery_categories(slug,name)')
-      .eq('status', 'published')
-      .order('uploaded_at', { ascending: false })
-      .limit(100);
+    var timeoutId;
+    var timeoutPromise = new Promise(function (_, reject) {
+      timeoutId = setTimeout(function () {
+        reject(new Error('Gallery request timed out'));
+      }, 5000);
+    });
+    var result = await Promise.race([
+      client.from('gallery_media')
+        .select('id,caption,media_kind,uploaded_at,gallery_categories(slug,name)')
+        .eq('status', 'published')
+        .order('uploaded_at', { ascending: false })
+        .limit(100),
+      timeoutPromise
+    ]);
+    clearTimeout(timeoutId);
     if (result.error) throw result.error;
     var rows = result.data || [];
     var signed = {};
@@ -95,12 +108,12 @@
     card.type = 'button';
     card.dataset.category = item.category;
     card.setAttribute('aria-label', (item.type === 'video' ? 'Play ' : 'View ') + item.title);
-    card.setAttribute('data-aos', 'fade-up');
-    card.setAttribute('data-aos-delay', String((index % 4) * 50));
 
     if (item.type === 'image' && item.preview) {
       var image = element('img', 'gallery-card-image');
       image.alt = item.title;
+      image.width = 400;
+      image.height = 300;
       image.loading = 'lazy';
       image.decoding = 'async';
       image.src = item.preview;
@@ -131,11 +144,33 @@
     return card;
   }
 
+  function resetFilterToAll() {
+    activeFilter = 'all';
+    document.querySelectorAll('#gallery-filters [data-filter]').forEach(function (other) {
+      var active = other.dataset.filter === 'all';
+      other.classList.toggle('active', active);
+      other.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+    render();
+  }
+
   function render() {
     visibleItems = items.filter(function (item) { return activeFilter === 'all' || item.category === activeFilter; });
     grid.replaceChildren();
+    if (visibleItems.length === 0) {
+      if (window.UiStates) {
+        window.UiStates.showEmpty(grid, {
+          icon: 'fa-images',
+          message: 'No gallery media is available in this category yet.',
+          actionLabel: activeFilter !== 'all' ? 'Show All Categories' : '',
+          onAction: activeFilter !== 'all' ? resetFilterToAll : null
+        });
+      }
+      if (status) status.textContent = 'No gallery media is available in this category yet.';
+      return;
+    }
     visibleItems.forEach(function (item, index) { grid.appendChild(createCard(item, index)); });
-    if (status) status.textContent = visibleItems.length ? visibleItems.length + ' gallery item' + (visibleItems.length === 1 ? '' : 's') + ' shown.' : 'No gallery media is available in this category yet.';
+    if (status) status.textContent = visibleItems.length + ' gallery item' + (visibleItems.length === 1 ? '' : 's') + ' shown.';
     if (window.AOS && typeof window.AOS.refreshHard === 'function') window.AOS.refreshHard();
   }
 
@@ -267,15 +302,47 @@
     });
   }
 
-  async function init() {
-    bindControls();
+  async function loadGallery() {
+    if (window.UiStates) {
+      window.UiStates.setOfflineNotice(grid, false);
+      window.UiStates.showLoading(grid, { message: 'Loading gallery media...' });
+    }
+    if (status) status.textContent = 'Loading gallery media...';
     items = staticItems();
+    var hadRemoteFailure = false;
     try {
       items = items.concat(await loadPublishedItems());
     } catch (error) {
-      if (status) status.textContent = 'Showing locally available gallery media. Online gallery media could not be loaded.';
+      hadRemoteFailure = true;
     }
+
+    var isOffline = window.UiStates && window.UiStates.isOffline();
+    if (items.length === 0 && (hadRemoteFailure || isOffline)) {
+      if (status) status.textContent = 'Gallery media could not be loaded.';
+      if (window.UiStates) {
+        window.UiStates.showError(grid, {
+          offline: isOffline,
+          message: 'Could not load gallery media right now.',
+          onRetry: loadGallery
+        });
+      }
+      return;
+    }
+
+    if (window.UiStates && (hadRemoteFailure || isOffline)) {
+      var offlineMsg = isOffline
+        ? 'Offline mode: showing locally available gallery media.'
+        : 'Online gallery media could not be loaded; showing locally available items.';
+      if (status) status.textContent = offlineMsg;
+      window.UiStates.setOfflineNotice(grid, true, { message: offlineMsg, onRetry: loadGallery });
+    }
+
     render();
+  }
+
+  function init() {
+    bindControls();
+    loadGallery();
   }
 
   init();

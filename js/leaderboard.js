@@ -42,6 +42,7 @@ function getPhotoHtml(student, size) {
   return '<div class="leaderboard-avatar" style="width:' + sz + 'px;height:' + sz + 'px">' +
     fallbackDiv +
     '<img src="' + window.escapeHtml(src) + '" alt="' + window.escapeHtml(student.name) + '" ' +
+    'width="' + sz + '" height="' + sz + '" decoding="async"' + (sz <= 48 ? ' loading="lazy"' : '') + ' ' +
     'class="leaderboard-avatar-img object-top" style="width:' + sz + 'px;height:' + sz + 'px" ' +
     'data-fallback="' + window.escapeHtml(localFallback) + '" ' +
     'onerror="if(this.dataset.fallback&&!this.dataset.tried&&this.src!==this.dataset.fallback){this.dataset.tried=\'1\';this.src=this.dataset.fallback;}else{this.style.display=\'none\';}">' +
@@ -68,7 +69,7 @@ function formatProjectCount(count) {
 function getMedalSvg(place) {
   var palettes = {
     1: { ribbonA: '#d97706', ribbonB: '#f59e0b', rim: '#b45309', face: '#fbbf24', inner: '#fef3c7', text: '#78350f' },
-    2: { ribbonA: '#64748b', ribbonB: '#94a3b8', rim: '#475569', face: '#e2e8f0', inner: '#f8fafc', text: '#334155' },
+    2: { ribbonA: '#78716c', ribbonB: '#a8a29e', rim: '#57534e', face: '#e7e5e4', inner: '#f5f5f4', text: '#44403c' },
     3: { ribbonA: '#9a3412', ribbonB: '#c2631c', rim: '#7c2d12', face: '#d97706', inner: '#ffedd5', text: '#ffffff' }
   };
   var p = palettes[place] || palettes[3];
@@ -200,7 +201,10 @@ function triggerConfetti() {
   if (prefersReducedMotion) return;
 
   var host = document.querySelector('.lbv2-section') || document.body;
-  var colors = ['#fbbf24', '#1652c4', '#94a3b8', '#f59e0b', '#cbd5e1'];
+  var rootStyle = window.getComputedStyle(document.documentElement);
+  var accent = rootStyle.getPropertyValue('--accent').trim() || '#665d53';
+  var accentHover = rootStyle.getPropertyValue('--accent-hover').trim() || '#4a433b';
+  var colors = ['#d97706', accent, '#665d53', accentHover, '#d6cfc2'];
   var wrapper = document.createElement('div');
   wrapper.className = 'lbv2-confetti-layer';
   wrapper.setAttribute('aria-hidden', 'true');
@@ -412,6 +416,7 @@ async function initLeaderboard() {
 
   try {
     var data = await window.fetchDepartmentData();
+    var deptStatus = (typeof window.getDepartmentDataStatus === 'function') ? window.getDepartmentDataStatus() : {};
     var rawStudents = data.students || [];
 
     leaderboardState.allStudents = window.generateLeaderboard(rawStudents);
@@ -420,6 +425,9 @@ async function initLeaderboard() {
     if (loadingEl) loadingEl.classList.add('hidden');
     applyLeaderboardFilters();
     if (noteEl) noteEl.classList.remove('hidden');
+    if (window.UiStates) {
+      window.UiStates.setOfflineNotice(podium, Boolean(deptStatus.offline || deptStatus.supabaseError), { onRetry: initLeaderboard });
+    }
 
     if (typeof AOS !== 'undefined') AOS.refreshHard();
 
@@ -428,12 +436,21 @@ async function initLeaderboard() {
     }
   } catch (err) {
     console.error('[Leaderboard] Error:', err);
+    if (window.UiStates) window.UiStates.setOfflineNotice(podium, false);
     if (loadingEl) loadingEl.classList.add('hidden');
     podium.classList.add('hidden');
     if (wrapEl) wrapEl.classList.add('hidden');
     if (emptyEl) emptyEl.classList.add('hidden');
     if (noteEl) noteEl.classList.add('hidden');
-    if (errorEl) errorEl.classList.remove('hidden');
+    if (errorEl) {
+      var msgEl = errorEl.querySelector('p');
+      if (msgEl) {
+        msgEl.textContent = (window.UiStates && window.UiStates.isOffline())
+          ? 'You appear to be offline. Live updates could not be reached.'
+          : 'Failed to load leaderboard data.';
+      }
+      errorEl.classList.remove('hidden');
+    }
   }
 }
 

@@ -2,23 +2,22 @@
 <html data-theme="light" lang="en" class="scroll-smooth">
 <head>
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: blob: https://jwtynencyqwiybsspiih.supabase.co; connect-src 'self' https://jwtynencyqwiybsspiih.supabase.co wss://jwtynencyqwiybsspiih.supabase.co https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; media-src 'self' blob: https://jwtynencyqwiybsspiih.supabase.co; frame-src 'self' https://maps.google.com https://www.google.com; object-src 'none'; base-uri 'self'; form-action 'self';">
-  <meta charset="UTF-8"/>
-  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
   <meta name="description" content="Event highlights, participant statistics, photographs, and outcomes from SIET VLSI Department activities."/>
-  <meta name="theme-color" content="#ffffff"/>
+  <meta name="theme-color" content="#141210"/>
   <link rel="canonical" href="https://elephantgokul.github.io/webofvlsi/pages/event-detail.html"/>
-  <meta property="og:title" content="Event Details - VLSI | SIET"/>
+  <meta property="og:title" content="Event Details | VLSI - SIET"/>
   <meta property="og:description" content="Event highlights, participant statistics, photographs, and outcomes from SIET VLSI Department activities."/>
   <meta property="og:type" content="website"/>
   <meta property="og:url" content="https://elephantgokul.github.io/webofvlsi/pages/event-detail.html"/>
   <meta property="og:image" content="https://elephantgokul.github.io/webofvlsi/assets/images/department_logo.png"/>
   <meta name="twitter:card" content="summary"/>
-  <meta name="twitter:title" content="Event Details - VLSI | SIET"/>
+  <meta name="twitter:title" content="Event Details | VLSI - SIET"/>
   <meta name="twitter:description" content="Event highlights, participant statistics, photographs, and outcomes from SIET VLSI Department activities."/>
-  <title>Event Details - VLSI | SIET</title>
+  <title>Event Details | VLSI - SIET</title>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha384-t1nt8BQoYMLFN5p42tRAtuAAFQaCQODekUVeKKZrEnEyp4H2R0RHFz0KWpmj7i8g" crossorigin="anonymous"/>
   <link rel="stylesheet" href="../css/tailwind.min.css"/>
   <link rel="icon" type="image/png" href="../assets/images/department_logo.png"/>
@@ -40,58 +39,148 @@
   <meta name="mobile-web-app-capable" content="yes"/>
   <link rel="apple-touch-icon" href="../assets/images/icon-192.png"/>
 </head>
-<body class="event-detail-page">
+<body class="event-detail-page font-body antialiased">
 <a href="#main-content" class="skip-link sr-only focus:not-sr-only">Skip to main content</a>
 <div id="scroll-progress" aria-hidden="true"></div>
-<header id="site-header">
-  <div class="max-w-screen-xl mx-auto px-5 lg:px-8 flex items-center justify-between">
-    <a href="../index.html" class="flex items-center gap-3">
-      <picture class="flex-shrink-0 inline-flex items-center"><source srcset="../assets/images/college_logo.webp" type="image/webp"><img src="../assets/images/college_logo.png" alt="Sri Shakthi Institute of Engineering and Technology" class="h-9 w-auto object-contain flex-shrink-0" width="1130" height="928" /></picture>
-      <picture class="flex-shrink-0 inline-flex items-center"><source srcset="../assets/images/department_logo.webp" type="image/webp"><img src="../assets/images/department_logo.png" alt="VLSI Design and Technology Department" class="h-9 w-auto object-contain flex-shrink-0" width="461" height="479" /></picture>
-      <div><p class="brand-text font-display font-semibold text-sm transition-colors">SIET</p><p class="brand-text text-xs opacity-60 mt-0.5 transition-colors">VLSI Design and Technology</p></div>
+
+<header id="site-header" role="banner">
+  <div>
+    <a href="../index.html" class="brand-link" aria-label="SIET VLSI - Home">
+      <picture class="flex-shrink-0 inline-flex items-center">
+        <source srcset="../assets/images/college_logo.webp" type="image/webp"/>
+        <img src="../assets/images/college_logo.png" alt="SIET Logo" width="1130" height="928" class="h-9 w-auto object-contain flex-shrink-0" onerror="this.style.display='none'"/>
+      </picture>
+      <picture class="flex-shrink-0 inline-flex items-center">
+        <source srcset="../assets/images/department_logo.webp" type="image/webp"/>
+        <img src="../assets/images/department_logo.png" alt="VLSI Logo" width="461" height="479" class="h-9 w-auto object-contain flex-shrink-0" onerror="this.style.display='none'"/>
+      </picture>
+      <div class="leading-none">
+        <p class="brand-text font-display font-semibold text-sm">SIET</p>
+        <p class="brand-sub mt-0.5">VLSI Design and Technology</p>
+      </div>
     </a>
-    <nav class="hidden lg:flex items-center gap-1" aria-label="Main navigation">
-      <a href="../index.html#about" class="nav-link px-3.5 py-2 text-sm font-medium rounded-lg transition-all">About</a>
-      <a href="hod.html" class="nav-link px-3.5 py-2 text-sm font-medium rounded-lg transition-all">HOD</a>
-      <a href="faculty.html" class="nav-link px-3.5 py-2 text-sm font-medium rounded-lg transition-all">Faculty</a>
-      <a href="students.html" class="nav-link px-3.5 py-2 text-sm font-medium rounded-lg transition-all">Students</a>
-      <a href="events.html" class="nav-link px-3.5 py-2 text-sm font-medium rounded-lg transition-all" aria-current="page">Events</a>
-      <a href="leaderboard.html" class="nav-link px-3.5 py-2 text-sm font-medium rounded-lg transition-all">Leaderboard</a>
-      <a href="achievements.html" class="nav-link px-3.5 py-2 text-sm font-medium rounded-lg transition-all">Achievements</a>
-      <a href="placements.html" class="nav-link px-3.5 py-2 text-sm font-medium rounded-lg transition-all">Placements</a>
-      <a href="contact.html" class="nav-link px-3.5 py-2 text-sm font-medium rounded-lg transition-all">Contact</a>
+    <nav aria-label="Main navigation" class="hidden lg:flex items-center gap-1">
+      <a href="../index.html#about" class="nav-link">About</a>
+      <a href="hod.html" class="nav-link">HOD</a>
+      <a href="faculty.html" class="nav-link">Faculty</a>
+      <a href="students.html" class="nav-link">Students</a>
+      <a href="events.html" class="nav-link" aria-current="page">Events</a>
+      <a href="leaderboard.html" class="nav-link">Leaderboard</a>
+      <a href="achievements.html" class="nav-link">Achievements</a>
+      <a href="placements.html" class="nav-link">Placements</a>
+      <a href="contact.html" class="nav-link">Contact</a>
     </nav>
-    <a href="resources.html" class="hidden lg:inline-flex btn-primary text-sm font-semibold text-white rounded-xl">Resources</a>
-    <button id="menu-toggle" class="lg:hidden nav-link w-11 h-11 flex items-center justify-center rounded-xl" aria-expanded="false" aria-label="Toggle menu">
-      <i class="fa-solid fa-bars text-lg" aria-hidden="true"></i><i class="fa-solid fa-xmark text-lg hidden" aria-hidden="true"></i>
+    <div class="hidden lg:flex items-center gap-3">
+      <a href="resources.html" class="btn-primary">Resources</a>
+    </div>
+    <button id="menu-toggle" type="button" class="lg:hidden btn-icon" aria-expanded="false" aria-label="Toggle menu">
+      <i class="fa-solid fa-bars text-lg" aria-hidden="true"></i>
+      <i class="fa-solid fa-xmark text-lg hidden" aria-hidden="true"></i>
     </button>
   </div>
   <nav id="mobile-menu" aria-label="Mobile navigation">
-    <div class="max-w-screen-xl mx-auto px-5 pt-3 pb-5 flex flex-col gap-1" style="background:rgba(255,255,255,.98);backdrop-filter:blur(20px);border-top:1px solid #e2e8f0;box-shadow:0 12px 24px -6px rgba(11,27,51,0.08)">
-      <a href="../index.html#about" class="px-4 py-3 text-sm font-medium text-slate-700 hover:text-blue-600 rounded-xl hover:bg-blue-50 transition-all">About</a>
-      <a href="hod.html" class="px-4 py-3 text-sm font-medium text-slate-700 hover:text-blue-600 rounded-xl hover:bg-blue-50 transition-all">HOD</a>
-      <a href="faculty.html" class="px-4 py-3 text-sm font-medium text-slate-700 hover:text-blue-600 rounded-xl hover:bg-blue-50 transition-all">Faculty</a>
-      <a href="students.html" class="px-4 py-3 text-sm font-medium text-slate-700 hover:text-blue-600 rounded-xl hover:bg-blue-50 transition-all">Students</a>
-      <a href="events.html" class="px-4 py-3 text-sm font-medium text-slate-700 hover:text-blue-600 rounded-xl hover:bg-blue-50 transition-all" style="color:#1652c4" aria-current="page">Events</a>
-      <a href="leaderboard.html" class="px-4 py-3 text-sm font-medium text-slate-700 hover:text-blue-600 rounded-xl hover:bg-blue-50 transition-all">Leaderboard</a>
-      <a href="achievements.html" class="px-4 py-3 text-sm font-medium text-slate-700 hover:text-blue-600 rounded-xl hover:bg-blue-50 transition-all">Achievements</a>
-      <a href="placements.html" class="px-4 py-3 text-sm font-medium text-slate-700 hover:text-blue-600 rounded-xl hover:bg-blue-50 transition-all">Placements</a>
-      <a href="contact.html" class="px-4 py-3 text-sm font-medium text-slate-700 hover:text-blue-600 rounded-xl hover:bg-blue-50 transition-all">Contact</a>
-      <a href="resources.html" class="mt-2 btn-primary text-sm font-semibold text-white px-4 py-3 rounded-xl text-center">Resources &amp; Downloads</a>
+    <div class="mobile-menu-inner">
+      <a href="../index.html#about" class="mobile-menu-link">About</a>
+      <a href="hod.html" class="mobile-menu-link">HOD</a>
+      <a href="faculty.html" class="mobile-menu-link">Faculty</a>
+      <a href="students.html" class="mobile-menu-link">Students</a>
+      <a href="events.html" class="mobile-menu-link" aria-current="page">Events</a>
+      <a href="leaderboard.html" class="mobile-menu-link">Leaderboard</a>
+      <a href="achievements.html" class="mobile-menu-link">Achievements</a>
+      <a href="placements.html" class="mobile-menu-link">Placements</a>
+      <a href="contact.html" class="mobile-menu-link">Contact</a>
+      <a href="resources.html" class="btn-primary mobile-menu-cta">Resources &amp; downloads</a>
     </div>
   </nav>
 </header>
+
 <main id="main-content" class="ed-main">
   <div class="ec-wrap" id="event-detail" aria-live="polite" aria-busy="true">
-    <h1 id="event-detail-title" class="sr-only">Event Details</h1>
-    <div class="text-center py-12" style="color:#5b6478">
-      <i class="fa-solid fa-spinner fa-spin text-2xl mb-3" style="display:block;color:#1652c4" aria-hidden="true"></i>
+    <h1 id="event-detail-title" class="sr-only">Event details</h1>
+    <div class="text-center py-12" style="color:var(--ink-muted)">
+      <i class="fa-solid fa-spinner fa-spin text-2xl mb-3" style="display:block;color:var(--accent)" aria-hidden="true"></i>
       <p class="text-sm">Loading event details...</p>
     </div>
   </div>
 </main>
-<footer class="ec-footer"><div class="ec-wrap py-7 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs"><p>© <span id="current-year">2026</span> VLSI Department, SIET</p><a href="events.html">← Back to Events</a></div></footer>
-<button id="back-to-top" aria-label="Back to top"><i class="fa-solid fa-arrow-up text-sm" aria-hidden="true"></i></button>
+
+<footer id="site-footer" role="contentinfo">
+  <div class="ds-container">
+    <div class="ds-footer-grid">
+      <div class="ds-footer-brand">
+        <div class="flex items-center gap-3 mb-4">
+          <picture class="flex-shrink-0 inline-flex items-center">
+            <source srcset="../assets/images/college_logo.webp" type="image/webp"/>
+            <img src="../assets/images/college_logo.png" alt="SIET Logo" width="1130" height="928" loading="lazy" class="h-9 w-auto object-contain flex-shrink-0" onerror="this.style.display='none'"/>
+          </picture>
+          <picture class="flex-shrink-0 inline-flex items-center">
+            <source srcset="../assets/images/department_logo.webp" type="image/webp"/>
+            <img src="../assets/images/department_logo.png" alt="VLSI Logo" width="461" height="479" loading="lazy" class="h-9 w-auto object-contain flex-shrink-0" onerror="this.style.display='none'"/>
+          </picture>
+          <div>
+            <p class="text-sm font-semibold font-display" style="color:var(--ink)">SIET</p>
+            <p class="text-xs" style="color:var(--ink-muted)">VLSI Design and Technology</p>
+          </div>
+        </div>
+        <p class="text-sm leading-relaxed max-w-sm mb-5" style="color:var(--ink-secondary)">Department of Electronics Engineering (VLSI Design and Technology), Sri Shakthi Institute of Engineering and Technology, Coimbatore.</p>
+        <div class="flex gap-2">
+          <a href="https://www.linkedin.com/in/siet-ee-vlsi-design-and-technology-6bb30541a" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="ds-footer-social"><i class="fa-brands fa-linkedin-in text-sm" aria-hidden="true"></i></a>
+          <a href="https://www.instagram.com/vlsicrew_28/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="ds-footer-social"><i class="fa-brands fa-instagram text-sm" aria-hidden="true"></i></a>
+        </div>
+      </div>
+      <div>
+        <h2 class="ds-footer-heading">Explore</h2>
+        <ul class="ds-footer-list">
+          <li><a href="../index.html" class="ds-footer-link">Home</a></li>
+          <li><a href="hod.html" class="ds-footer-link">HOD</a></li>
+          <li><a href="faculty.html" class="ds-footer-link">Faculty</a></li>
+          <li><a href="students.html" class="ds-footer-link">Students</a></li>
+          <li><a href="alumni.html" class="ds-footer-link">Alumni</a></li>
+          <li><a href="placements.html" class="ds-footer-link">Placements</a></li>
+          <li><a href="leaderboard.html" class="ds-footer-link">Leaderboard</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="ds-footer-heading">Academics</h2>
+        <ul class="ds-footer-list">
+          <li><a href="labs.html" class="ds-footer-link">Laboratories</a></li>
+          <li><a href="research.html" class="ds-footer-link">Research</a></li>
+          <li><a href="resources.html" class="ds-footer-link">Resources and Downloads</a></li>
+          <li><a href="workshops.html" class="ds-footer-link">Workshops</a></li>
+          <li><a href="gallery.html" class="ds-footer-link">Gallery</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="ds-footer-heading">Updates</h2>
+        <ul class="ds-footer-list">
+          <li><a href="notices.html" class="ds-footer-link">Notices</a></li>
+          <li><a href="calendar.html" class="ds-footer-link">Calendar</a></li>
+          <li><a href="news.html" class="ds-footer-link">News</a></li>
+          <li><a href="events.html" class="ds-footer-link">Events</a></li>
+          <li><a href="events-conducted.html" class="ds-footer-link">Events conducted</a></li>
+          <li><a href="achievements.html" class="ds-footer-link">Achievements</a></li>
+          <li><a href="stats.html" class="ds-footer-link">Stats</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="ds-footer-heading">Contact</h2>
+        <ul class="ds-footer-list ds-footer-contact-list">
+          <li class="ds-footer-contact-item ds-footer-contact-item--top"><i class="fa-solid fa-location-dot" aria-hidden="true"></i><span class="contact-address">Sri Shakthi Institute of Engineering and Technology, Sri Shakthi Nagar, L&amp;T By-Pass, Chinniyampalayam Post, Coimbatore - 641062, Tamil Nadu, India</span></li>
+          <li class="ds-footer-contact-item"><i class="fa-solid fa-envelope" aria-hidden="true"></i><a href="mailto:hodvlsi@siet.ac.in" class="ds-footer-link">hodvlsi@siet.ac.in</a></li>
+          <li class="ds-footer-contact-item"><i class="fa-solid fa-phone" aria-hidden="true"></i><a href="tel:+919629561731" class="ds-footer-link">+91 96295 61731</a></li>
+          <li class="ds-footer-contact-item"><i class="fa-solid fa-clock" aria-hidden="true"></i><span>Mon–Sat, 9:00 AM – 4:30 PM</span></li>
+          <li class="ds-footer-contact-item"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i><a href="contact.html" class="ds-footer-link">Contact page</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="ds-footer-bottom">
+      <p>&copy; <span id="current-year">2026</span> Department of VLSI, SIET. All rights reserved.</p>
+      <a href="privacy.html" class="ds-footer-link">Privacy</a>
+    </div>
+  </div>
+</footer>
+
+<button id="back-to-top" type="button" aria-label="Back to top"><i class="fa-solid fa-arrow-up text-sm" aria-hidden="true"></i></button>
 <dialog class="ed-lightbox" id="event-lightbox" aria-modal="true" aria-label="Event photo viewer">
   <div class="ed-lightbox-inner">
     <div class="ed-lightbox-bar"><p class="ed-lightbox-count" id="lightbox-count"></p><div class="ed-lightbox-actions">

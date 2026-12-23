@@ -9,7 +9,7 @@
   function renderEmptyState(el, message) {
     if (!el) return;
     var box = document.createElement("div");
-    box.setAttribute("style", "padding:1.5rem;text-align:center;color:#5b6478;font-size:.85rem");
+    box.setAttribute("style", "padding:1.5rem;text-align:center;color:var(--ink-secondary);font-size:.85rem");
     box.textContent = message;
     el.replaceChildren(box);
   }

@@ -16,221 +16,195 @@
   <title>Achievements | VLSI - SIET</title>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha384-t1nt8BQoYMLFN5p42tRAtuAAFQaCQODekUVeKKZrEnEyp4H2R0RHFz0KWpmj7i8g" crossorigin="anonymous"/>
   <link rel="stylesheet" href="../css/tailwind.min.css"/>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" integrity="sha384-/rJKQnzOkEo+daG0jMjU1IwwY9unxt1NBw3Ef2fmOJ3PW/TfAg2KXVoWwMZQZtw9" crossorigin="anonymous"/>
   <link rel="icon" type="image/png" href="../assets/images/department_logo.png"/>
   <link rel="stylesheet" href="../css/main.css"/>
   <link rel="stylesheet" href="../css/spatial.css"/>
   <script src="../js/spatial.js" defer></script>
-  <style>
-    .ach-card {
-      transition: transform 0.25s cubic-bezier(0.2, 0, 0, 1), box-shadow 0.25s cubic-bezier(0.2, 0, 0, 1), border-color 0.25s;
-    }
-    .ach-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 16px 32px -12px rgba(11, 27, 51, 0.12);
-      border-color: rgba(22, 82, 196, 0.3);
-    }
-    .ach-chip {
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      color: #475569;
-      cursor: pointer;
-      font-family: inherit;
-      transition: all 0.2s ease;
-    }
-    .ach-chip:hover {
-      background: #f1f5f9;
-      color: #0f172a;
-      border-color: #cbd5e1;
-    }
-    .ach-chip.active {
-      background: #1652c4;
-      border-color: #1652c4;
-      color: #ffffff;
-      box-shadow: 0 4px 14px rgba(22, 82, 196, 0.25);
-    }
-  </style>
   <link rel="manifest" href="../manifest.json"/>
-  <meta name="theme-color" content="#ffffff"/>
+  <meta name="theme-color" content="#141210"/>
   <meta name="mobile-web-app-capable" content="yes"/>
   <link rel="apple-touch-icon" href="../assets/images/icon-192.png"/>
 </head>
-<body class="font-body antialiased light-page" style="color:#111827;background:#FFFFFF">
+<body class="font-body antialiased">
 <a href="#main-content" class="skip-link sr-only focus:not-sr-only">Skip to main content</a>
-
 <div id="scroll-progress" aria-hidden="true"></div>
 
-<!-- HEADER -->
-<header id="site-header">
-  <div class="max-w-screen-xl mx-auto px-5 lg:px-8 flex items-center justify-between">
-    <a href="../index.html" class="flex items-center gap-3" aria-label="SIET VLSI Home">
-      <picture class="flex-shrink-0 inline-flex items-center"><source srcset="../assets/images/college_logo.webp" type="image/webp"><img src="../assets/images/college_logo.png" alt="SIET Logo" class="h-9 w-auto max-w-[140px] max-h-9 object-contain flex-shrink-0" onerror="this.style.display='none'" width="1130" height="928" /></picture>
-      <picture class="flex-shrink-0 inline-flex items-center"><source srcset="../assets/images/department_logo.webp" type="image/webp"><img src="../assets/images/department_logo.png" alt="VLSI Logo" class="h-9 w-auto max-w-[140px] max-h-9 object-contain flex-shrink-0" onerror="this.style.display='none'" width="461" height="479" /></picture>
-      <div><p class="brand-text font-display font-semibold text-sm transition-colors">SIET</p><p class="brand-text text-xs opacity-60 mt-0.5 transition-colors">VLSI Design and Technology</p></div>
+<header id="site-header" role="banner">
+  <div>
+    <a href="../index.html" class="brand-link" aria-label="SIET VLSI - Home">
+      <picture class="flex-shrink-0 inline-flex items-center">
+        <source srcset="../assets/images/college_logo.webp" type="image/webp"/>
+        <img src="../assets/images/college_logo.png" alt="SIET Logo" width="1130" height="928" class="h-9 w-auto object-contain flex-shrink-0" onerror="this.style.display='none'"/>
+      </picture>
+      <picture class="flex-shrink-0 inline-flex items-center">
+        <source srcset="../assets/images/department_logo.webp" type="image/webp"/>
+        <img src="../assets/images/department_logo.png" alt="VLSI Logo" width="461" height="479" class="h-9 w-auto object-contain flex-shrink-0" onerror="this.style.display='none'"/>
+      </picture>
+      <div class="leading-none">
+        <p class="brand-text font-display font-semibold text-sm">SIET</p>
+        <p class="brand-sub mt-0.5">VLSI Design and Technology</p>
+      </div>
     </a>
     <nav aria-label="Main navigation" class="hidden lg:flex items-center gap-1">
-      <a href="../index.html#about" class="nav-link px-3.5 py-2 text-sm font-medium rounded-lg transition-all">About</a>
-      <a href="hod.html"            class="nav-link px-3.5 py-2 text-sm font-medium rounded-lg transition-all">HOD</a>
-      <a href="faculty.html"        class="nav-link px-3.5 py-2 text-sm font-medium rounded-lg transition-all">Faculty</a>
-      <a href="students.html"       class="nav-link px-3.5 py-2 text-sm font-medium rounded-lg transition-all">Students</a>
-      <a href="events.html"         class="nav-link px-3.5 py-2 text-sm font-medium rounded-lg transition-all">Events</a>
-      <a href="leaderboard.html"    class="nav-link px-3.5 py-2 text-sm font-medium rounded-lg transition-all">Leaderboard</a>
-      <a href="achievements.html"   class="nav-link px-3.5 py-2 text-sm font-medium rounded-lg transition-all" style="color:#1652c4" aria-current="page">Achievements</a>
-      <a href="placements.html"     class="nav-link px-3.5 py-2 text-sm font-medium rounded-lg transition-all">Placements</a>
-      <a href="contact.html"        class="nav-link px-3.5 py-2 text-sm font-medium rounded-lg transition-all">Contact</a>
+      <a href="../index.html#about" class="nav-link">About</a>
+      <a href="hod.html" class="nav-link">HOD</a>
+      <a href="faculty.html" class="nav-link">Faculty</a>
+      <a href="students.html" class="nav-link">Students</a>
+      <a href="events.html" class="nav-link">Events</a>
+      <a href="leaderboard.html" class="nav-link">Leaderboard</a>
+      <a href="achievements.html" class="nav-link" aria-current="page">Achievements</a>
+      <a href="placements.html" class="nav-link">Placements</a>
+      <a href="contact.html" class="nav-link">Contact</a>
     </nav>
-    <a href="resources.html" class="hidden lg:inline-flex btn-primary text-sm font-semibold text-white rounded-xl">Resources</a>
-    <button id="menu-toggle" class="lg:hidden nav-link w-11 h-11 flex items-center justify-center rounded-xl" aria-expanded="false" aria-label="Toggle menu">
-      <i class="fa-solid fa-bars text-lg" aria-hidden="true"></i><i class="fa-solid fa-xmark text-lg hidden" aria-hidden="true"></i>
+    <div class="hidden lg:flex items-center gap-3">
+      <a href="resources.html" class="btn-primary">Resources</a>
+    </div>
+    <button id="menu-toggle" type="button" class="lg:hidden btn-icon" aria-expanded="false" aria-label="Toggle menu">
+      <i class="fa-solid fa-bars text-lg" aria-hidden="true"></i>
+      <i class="fa-solid fa-xmark text-lg hidden" aria-hidden="true"></i>
     </button>
   </div>
   <nav id="mobile-menu" aria-label="Mobile navigation">
-    <div class="max-w-screen-xl mx-auto px-5 pt-3 pb-5 flex flex-col gap-1" style="background:rgba(255,255,255,.98);backdrop-filter:blur(20px);border-top:1px solid #e2e8f0;box-shadow:0 12px 24px -6px rgba(11,27,51,0.08)">
-      <a href="../index.html#about" class="px-4 py-3 text-sm font-medium text-slate-700 hover:text-blue-600 rounded-xl hover:bg-blue-50 transition-all">About</a>
-      <a href="hod.html" class="px-4 py-3 text-sm font-medium text-slate-700 hover:text-blue-600 rounded-xl hover:bg-blue-50 transition-all">HOD</a>
-      <a href="faculty.html" class="px-4 py-3 text-sm font-medium text-slate-700 hover:text-blue-600 rounded-xl hover:bg-blue-50 transition-all">Faculty</a>
-      <a href="students.html" class="px-4 py-3 text-sm font-medium text-slate-700 hover:text-blue-600 rounded-xl hover:bg-blue-50 transition-all">Students</a>
-      <a href="events.html" class="px-4 py-3 text-sm font-medium text-slate-700 hover:text-blue-600 rounded-xl hover:bg-blue-50 transition-all">Events</a>
-      <a href="leaderboard.html" class="px-4 py-3 text-sm font-medium text-slate-700 hover:text-blue-600 rounded-xl hover:bg-blue-50 transition-all">Leaderboard</a>
-      <a href="achievements.html" class="px-4 py-3 text-sm font-medium text-slate-700 hover:text-blue-600 rounded-xl hover:bg-blue-50 transition-all" style="color:#1652c4" aria-current="page">Achievements</a>
-      <a href="placements.html" class="px-4 py-3 text-sm font-medium text-slate-700 hover:text-blue-600 rounded-xl hover:bg-blue-50 transition-all">Placements</a>
-      <a href="contact.html" class="px-4 py-3 text-sm font-medium text-slate-700 hover:text-blue-600 rounded-xl hover:bg-blue-50 transition-all">Contact</a>
-      <a href="resources.html" class="mt-2 btn-primary text-sm font-semibold text-white px-4 py-3 rounded-xl text-center">Resources &amp; Downloads</a>
+    <div class="mobile-menu-inner">
+      <a href="../index.html#about" class="mobile-menu-link">About</a>
+      <a href="hod.html" class="mobile-menu-link">HOD</a>
+      <a href="faculty.html" class="mobile-menu-link">Faculty</a>
+      <a href="students.html" class="mobile-menu-link">Students</a>
+      <a href="events.html" class="mobile-menu-link">Events</a>
+      <a href="leaderboard.html" class="mobile-menu-link">Leaderboard</a>
+      <a href="achievements.html" class="mobile-menu-link" aria-current="page">Achievements</a>
+      <a href="placements.html" class="mobile-menu-link">Placements</a>
+      <a href="contact.html" class="mobile-menu-link">Contact</a>
+      <a href="resources.html" class="btn-primary mobile-menu-cta">Resources &amp; downloads</a>
     </div>
   </nav>
 </header>
 
 <main id="main-content">
-  <!-- PAGE HERO -->
-  <section class="relative flex items-end overflow-hidden" style="min-height:38vh;background:linear-gradient(135deg,#f0f7ff 0%,#e0f0fe 100%);border-bottom:1px solid #bfdbfe;padding:8rem 1.25rem 3.5rem">
-    <div aria-hidden="true" style="position:absolute;inset:0;opacity:.11"><svg width="100%" height="100%" aria-hidden="true"><defs><pattern id="ph" width="80" height="80" patternUnits="userSpaceOnUse"><path d="M0 40H80M40 0V80" stroke="#93c5fd" stroke-width="1" fill="none"/><circle cx="40" cy="40" r="2" fill="#93c5fd"/></pattern></defs><rect width="100%" height="100%" fill="url(#ph)"/></svg></div>
-    <div class="max-w-screen-xl mx-auto w-full relative z-10">
-      <nav aria-label="Breadcrumb" class="mb-4"><ol class="flex items-center gap-2 text-xs font-mono" style="color:#5B6575"><li><a href="../index.html" onmouseover="this.style.color='#2fe6dd'" onmouseout="this.style.color=''">Home</a></li><li><i class="fa-solid fa-chevron-right text-[10px]" aria-hidden="true"></i></li><li style="color:#1652c4">Achievements</li></ol></nav>
-      <h1 class="font-display font-bold text-3xl md:text-5xl" style="color:#111827">Achievements</h1>
-      <p class="mt-2 text-sm md:text-base" style="color:#5B6575">Celebrating excellence in academics, research, and extracurriculars</p>
+  <section class="ds-page-hero">
+    <div class="ds-container">
+      <nav aria-label="Breadcrumb">
+        <ol class="ds-breadcrumb">
+          <li><a href="../index.html">Home</a></li>
+          <li aria-hidden="true"><i class="fa-solid fa-chevron-right text-[10px]"></i></li>
+          <li class="ds-breadcrumb-current" aria-current="page">Achievements</li>
+        </ol>
+      </nav>
+      <p class="ds-eyebrow">Records</p>
+      <h1 class="ds-page-title">Achievements</h1>
+      <p class="ds-page-sub">Recognition across academics, research, competitions, and extracurricular activities.</p>
     </div>
   </section>
 
-  <!-- TABS -->
-  <section class="py-16 md:py-20 bg-white">
-    <div class="max-w-screen-xl mx-auto px-5 lg:px-8">
-
-      <!-- Tab navigation -->
-      <div class="tab-nav mb-12 flex justify-center" role="tablist" aria-label="Achievement categories" data-aos="fade-up">
-        <button id="ach-tab-btn-dept" type="button" class="tab-btn active px-6 py-3 font-semibold text-sm" role="tab" aria-selected="true" aria-controls="tab-dept" tabindex="0" onclick="switchTab('dept',this)">
-          <i class="fa-solid fa-building-columns mr-2" aria-hidden="true"></i>Department
+  <div class="ds-tabs">
+    <div class="ds-container">
+      <div class="flex gap-1 overflow-x-auto" role="tablist" aria-label="Achievement categories">
+        <button id="ach-tab-btn-dept" type="button" class="tab-btn ds-tab-btn active" role="tab" aria-selected="true" aria-controls="tab-dept" tabindex="0" onclick="switchTab('dept',this)">
+          <i class="fa-solid fa-building-columns" aria-hidden="true"></i><span>Department</span>
         </button>
-        <button id="ach-tab-btn-faculty" type="button" class="tab-btn px-6 py-3 font-semibold text-sm" role="tab" aria-selected="false" aria-controls="tab-faculty-ach" tabindex="-1" onclick="switchTab('faculty-ach',this)">
-          <i class="fa-solid fa-chalkboard-user mr-2" aria-hidden="true"></i>Faculty
+        <button id="ach-tab-btn-faculty" type="button" class="tab-btn ds-tab-btn" role="tab" aria-selected="false" aria-controls="tab-faculty-ach" tabindex="-1" onclick="switchTab('faculty-ach',this)">
+          <i class="fa-solid fa-chalkboard-user" aria-hidden="true"></i><span>Faculty</span>
         </button>
-        <button id="ach-tab-btn-student" type="button" class="tab-btn px-6 py-3 font-semibold text-sm" role="tab" aria-selected="false" aria-controls="tab-student-ach" tabindex="-1" onclick="switchTab('student-ach',this)">
-          <i class="fa-solid fa-user-graduate mr-2" aria-hidden="true"></i>Students
+        <button id="ach-tab-btn-student" type="button" class="tab-btn ds-tab-btn" role="tab" aria-selected="false" aria-controls="tab-student-ach" tabindex="-1" onclick="switchTab('student-ach',this)">
+          <i class="fa-solid fa-user-graduate" aria-hidden="true"></i><span>Students</span>
         </button>
       </div>
+    </div>
+  </div>
+
+  <section class="ds-band ds-band--spacious">
+    <div class="ds-container">
 
       <!-- ================= DEPARTMENT TAB ================= -->
       <div class="tab-panel active" id="tab-dept" role="tabpanel" aria-labelledby="ach-tab-btn-dept">
-      <h2 class="sr-only">Department Achievements</h2>
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <h2 class="sr-only">Department Achievements</h2>
+        <div class="ds-ach-list">
 
-          <!-- Card 1: NPTEL Certification 2026 -->
-          <div class="ach-card surface-card rounded-2xl overflow-hidden border border-slate-200/80 shadow-sm flex flex-col justify-between interactive-detail-card cursor-pointer" id="ach-nptel-2026-card" data-event-id="nptel-certification-2026" role="button" tabindex="0" aria-haspopup="dialog" data-category="academic certification" data-gallery="../assets/images/achievements/nptel-drones-elite-scorers.jpeg,../assets/images/achievements/nptel-drones-participants.jpeg,../assets/images/achievements/nptel-tcad-mohamed-jaim.jpeg" data-aos="fade-up">
-            <div>
-              <div class="h-48 overflow-hidden bg-slate-100 relative">
-                <picture class="block w-full h-full"><source srcset="../assets/images/achievements/nptel-drones-elite-scorers.webp" type="image/webp"><img src="../assets/images/achievements/nptel-drones-elite-scorers.jpeg" alt="NPTEL AI driven Perception, Learning and Mapping for Drones - Elite, Silver and Gold Scorers" width="768" height="1024" loading="lazy" class="w-full h-full object-cover object-top transition-transform duration-300 hover:scale-105" onerror="this.parentNode.parentNode.style.display='none'" decoding="async"></picture>
-                <div class="absolute top-3 right-3 bg-white/95 backdrop-blur-sm px-2.5 py-0.5 rounded-full font-mono text-[11px] font-semibold text-blue-700 border border-blue-100 shadow-sm">25 Oct 2026</div>
-                <div class="absolute bottom-2 right-2 bg-slate-900/75 backdrop-blur-sm text-white px-2 py-0.5 rounded-md text-[10px] font-medium"><i class="fa-solid fa-images mr-1" aria-hidden="true"></i>3 Photos</div>
+          <div class="ach-card ds-ach-row interactive-detail-card" id="ach-nptel-2026-card" data-event-id="nptel-certification-2026" role="button" tabindex="0" aria-haspopup="dialog" data-category="academic certification" data-gallery="../assets/images/achievements/nptel-drones-elite-scorers.webp,../assets/images/achievements/nptel-drones-participants.webp,../assets/images/achievements/nptel-tcad-mohamed-jaim.webp">
+            <div class="ds-ach-thumb">
+              <picture class="block w-full h-full"><source srcset="../assets/images/achievements/nptel-drones-elite-scorers.webp" type="image/webp"><img src="../assets/images/achievements/nptel-drones-elite-scorers.webp" alt="NPTEL AI driven Perception, Learning and Mapping for Drones - Elite, Silver and Gold Scorers" width="768" height="1024" loading="lazy" decoding="async" style="object-position:top" onerror="this.parentNode.parentNode.style.display='none'"/></picture>
+            </div>
+            <div class="min-w-0">
+              <div class="ds-ach-meta">
+                <span class="ds-tag ds-tag--accent ds-ach-cat">National Certification</span>
+                <span class="ds-ach-year" data-badge-year="25 Oct 2026">25 Oct 2026</span>
+                <span class="font-mono text-[11px]" style="color:var(--ink-muted)"><i class="fa-regular fa-images mr-1" aria-hidden="true"></i>3 photos</span>
               </div>
-              <div class="p-6">
-                <div class="flex items-center gap-2 mb-2.5">
-                  <span class="w-2 h-2 rounded-full bg-blue-600"></span>
-                  <span class="text-xs font-mono uppercase tracking-wider font-semibold text-blue-600">National Certification</span>
-                </div>
-                <h3 class="font-display font-bold text-base text-slate-900 mb-2">NPTEL Certification 2026</h3>
-                <p class="text-xs text-slate-600 leading-relaxed mb-4">
-                  Students from the Department of EE-VLSI Design and Technology, Sri Shakthi Institute of Engineering and Technology, cleared the NPTEL national certification examinations held on 25 October 2026 in TCAD and &ldquo;AI driven Perception, Learning and Mapping for Drones&rdquo;, with several students earning Elite, Silver and Gold certificates.
-                </p>
+              <h3 class="font-display font-semibold text-lg leading-snug" style="color:var(--ink)">NPTEL Certification 2026</h3>
+              <p class="ds-ach-desc">Students from the Department of EE-VLSI Design and Technology, Sri Shakthi Institute of Engineering and Technology, cleared the NPTEL national certification examinations held on 25 October 2026 in TCAD and &ldquo;AI driven Perception, Learning and Mapping for Drones&rdquo;, with several students earning Elite, Silver and Gold certificates.</p>
+              <div class="ds-ach-footer">
+                <p class="ds-ach-footer-title font-semibold mb-1" style="color:var(--ink)"><i class="fa-solid fa-award mr-1.5" style="color:var(--accent)" aria-hidden="true"></i>NPTEL Certified Students (III Year):</p>
+                <p style="color:var(--ink-muted)" data-student-list="nptel-certification-2026" data-render-mode="nptel-summary">Loading student details...</p>
               </div>
             </div>
-            <div class="px-6 pb-5 pt-3 border-t border-slate-100 text-xs text-slate-600">
-              <span class="view-details-hint float-right"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Details</span>
-              <p class="font-semibold text-slate-800 mb-1"><i class="fa-solid fa-award text-blue-600 mr-1.5" aria-hidden="true"></i>NPTEL Certified Students (III Year):</p>
-              <p class="text-[11px] text-slate-500" data-student-list="nptel-certification-2026" data-render-mode="nptel-summary">Loading student details...</p>
+            <div class="ds-ach-side">
+              <span class="view-details-hint">Details <i class="fa-solid fa-arrow-up-right-from-square text-[10px]" aria-hidden="true"></i></span>
             </div>
           </div>
 
-          <!-- Card 2: Samsung Fellowship -->
-          <div class="ach-card surface-card rounded-2xl overflow-hidden border border-slate-200/80 shadow-sm flex flex-col justify-between interactive-detail-card cursor-pointer" data-event-id="samsung-fellowship" data-render-mode="names" role="button" tabindex="0" aria-haspopup="dialog" data-full-desc="This achievement recognizes their interest in semiconductor technology and advanced chip design. The learning initiative offers exposure to semiconductor fundamentals, MOSFET and CMOS technologies, and TCAD simulations, helping connect classroom concepts with practical applications.&#10;&#10;The institution congratulates all seven students and wishes them success in their learning journey and future engineering careers." data-aos="fade-up">
-            <div>
-              <div class="h-48 overflow-hidden bg-slate-100 relative">
-                <picture class="block w-full h-full"><source srcset="../assets/images/achievements/samsung_fellowship_cropped.webp" type="image/webp"><img src="../assets/images/achievements/samsung_fellowship_cropped.jpg" alt="Samsung India Fellowship Programme" width="536" height="345" loading="lazy" class="w-full h-full object-cover transition-transform duration-300 hover:scale-105" onerror="this.parentNode.parentNode.style.display='none'" decoding="async"></picture>
-                <div class="absolute top-3 right-3 bg-white/95 backdrop-blur-sm px-2.5 py-0.5 rounded-full font-mono text-[11px] font-semibold text-blue-700 border border-blue-100 shadow-sm">2026</div>
+          <div class="ach-card ds-ach-row interactive-detail-card" data-event-id="samsung-fellowship" data-render-mode="names" role="button" tabindex="0" aria-haspopup="dialog" data-full-desc="This achievement recognizes their interest in semiconductor technology and advanced chip design. The learning initiative offers exposure to semiconductor fundamentals, MOSFET and CMOS technologies, and TCAD simulations, helping connect classroom concepts with practical applications.&#10;&#10;The institution congratulates all seven students and wishes them success in their learning journey and future engineering careers.">
+            <div class="ds-ach-thumb">
+              <picture class="block w-full h-full"><source srcset="../assets/images/achievements/samsung_fellowship_cropped.webp" type="image/webp"><img src="../assets/images/achievements/samsung_fellowship_cropped.webp" alt="Samsung India Fellowship Programme" width="536" height="345" loading="lazy" decoding="async" onerror="this.parentNode.parentNode.style.display='none'"/></picture>
+            </div>
+            <div class="min-w-0">
+              <div class="ds-ach-meta">
+                <span class="ds-tag ds-tag--accent ds-ach-cat">Academic &amp; Industry</span>
+                <span class="ds-ach-year" data-badge-year="2026">2026</span>
               </div>
-              <div class="p-6">
-                <div class="flex items-center gap-2 mb-2.5">
-                  <span class="w-2 h-2 rounded-full bg-blue-600"></span>
-                  <span class="text-xs font-mono uppercase tracking-wider font-semibold text-blue-600">Academic &amp; Industry</span>
-                </div>
-                <h3 class="font-display font-bold text-base text-slate-900 mb-2">Samsung India Fellowship Programme</h3>
-                <p class="text-xs text-slate-600 leading-relaxed mb-4">
-                  7 third-year VLSI students selected for the prestigious Samsung India Fellowship Programme covering semiconductor fundamentals, MOSFET physics, CMOS fabrication, and TCAD simulations.
-                </p>
+              <h3 class="font-display font-semibold text-lg leading-snug" style="color:var(--ink)">Samsung India Fellowship Programme</h3>
+              <p class="ds-ach-desc">7 third-year VLSI students selected for the prestigious Samsung India Fellowship Programme covering semiconductor fundamentals, MOSFET physics, CMOS fabrication, and TCAD simulations.</p>
+              <div class="ds-ach-footer">
+                <p class="ds-ach-footer-title font-semibold mb-1" style="color:var(--ink)"><i class="fa-solid fa-users mr-1.5" style="color:var(--accent)" aria-hidden="true"></i>Selected Fellows:</p>
+                <p style="color:var(--ink-muted)" data-student-list="samsung-fellowship" data-render-mode="names">Loading student details...</p>
               </div>
             </div>
-            <div class="px-6 pb-5 pt-3 border-t border-slate-100 text-xs text-slate-600"><span class="view-details-hint float-right"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Details</span>
-              <p class="font-semibold text-slate-800 mb-1"><i class="fa-solid fa-users text-blue-600 mr-1.5" aria-hidden="true"></i>Selected Fellows:</p>
-              <p class="text-[11px] text-slate-500" data-student-list="samsung-fellowship" data-render-mode="names">Loading student details...</p>
+            <div class="ds-ach-side">
+              <span class="view-details-hint">Details <i class="fa-solid fa-arrow-up-right-from-square text-[10px]" aria-hidden="true"></i></span>
             </div>
           </div>
 
-          <!-- Card 2: VELTRAXX '26 -->
-          <div class="ach-card surface-card rounded-2xl overflow-hidden border border-slate-200/80 shadow-sm flex flex-col justify-between interactive-detail-card cursor-pointer" data-date="28–29 August 2026" data-venue="VLSI Research Lab" role="button" tabindex="0" aria-haspopup="dialog" data-aos="fade-up" data-aos-delay="100">
-            <div>
-              <div class="h-48 overflow-hidden bg-slate-100 relative">
-                <picture class="block w-full h-full"><source srcset="../assets/images/achievements/veltraxx26.webp" type="image/webp"><img src="../assets/images/achievements/veltraxx26.jpg" alt="VELTRAXX '26 24-Hour Hackathon" width="502" height="572" loading="lazy" class="w-full h-full object-cover object-top transition-transform duration-300 hover:scale-105" onerror="this.parentNode.parentNode.style.display='none'" decoding="async"></picture>
-                <div class="absolute top-3 right-3 bg-white/95 backdrop-blur-sm px-2.5 py-0.5 rounded-full font-mono text-[11px] font-semibold text-blue-700 border border-blue-100 shadow-sm">2026</div>
+          <div class="ach-card ds-ach-row interactive-detail-card" data-date="28–29 August 2026" data-venue="VLSI Research Lab" role="button" tabindex="0" aria-haspopup="dialog">
+            <div class="ds-ach-thumb">
+              <picture class="block w-full h-full"><source srcset="../assets/images/achievements/veltraxx26.webp" type="image/webp"><img src="../assets/images/achievements/veltraxx26.webp" alt="VELTRAXX '26 24-Hour Hackathon" width="502" height="572" loading="lazy" decoding="async" style="object-position:top" onerror="this.parentNode.parentNode.style.display='none'"/></picture>
+            </div>
+            <div class="min-w-0">
+              <div class="ds-ach-meta">
+                <span class="ds-tag ds-tag--accent ds-ach-cat">Hardware Hackathon</span>
+                <span class="ds-ach-year" data-badge-year="2026">2026</span>
               </div>
-              <div class="p-6">
-                <div class="flex items-center gap-2 mb-2.5">
-                  <span class="w-2 h-2 rounded-full bg-blue-600"></span>
-                  <span class="text-xs font-mono uppercase tracking-wider font-semibold text-blue-600">Hardware Hackathon</span>
-                </div>
-                <h3 class="font-display font-bold text-base text-slate-900 mb-2">VELTRAXX '26 24-Hour Hackathon</h3>
-                <p class="text-xs text-slate-600 leading-relaxed mb-4">
-                  24-Hour VLSI &amp; Hardware Hackathon organised by the department on 28–29 August 2026 in the VLSI Research Lab with teams of 4, focusing on RTL design, verification, and rapid hardware prototyping.
-                </p>
+              <h3 class="font-display font-semibold text-lg leading-snug" style="color:var(--ink)">VELTRAXX '26 24-Hour Hackathon</h3>
+              <p class="ds-ach-desc">24-Hour VLSI &amp; Hardware Hackathon organised by the department on 28–29 August 2026 in the VLSI Research Lab with teams of 4, focusing on RTL design, verification, and rapid hardware prototyping.</p>
+              <div class="ds-ach-footer">
+                <p class="ds-ach-footer-title font-semibold mb-1" style="color:var(--ink)"><i class="fa-solid fa-code mr-1.5" style="color:var(--accent)" aria-hidden="true"></i>Venue &amp; Format:</p>
+                <p style="color:var(--ink-muted)">VLSI Research Lab, 24 Hours, Team Size: 4</p>
               </div>
             </div>
-            <div class="px-6 pb-5 pt-3 border-t border-slate-100 text-xs text-slate-600"><span class="view-details-hint float-right"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Details</span>
-              <p class="font-semibold text-slate-800 mb-1"><i class="fa-solid fa-code text-blue-600 mr-1.5" aria-hidden="true"></i>Venue &amp; Format:</p>
-              <p class="text-[11px] text-slate-500">VLSI Research Lab, 24 Hours, Team Size: 4</p>
+            <div class="ds-ach-side">
+              <span class="view-details-hint">Details <i class="fa-solid fa-arrow-up-right-from-square text-[10px]" aria-hidden="true"></i></span>
             </div>
           </div>
 
-          <!-- Card 3: SEMICON & VDAT -->
-          <div class="ach-card surface-card rounded-2xl overflow-hidden border border-slate-200/80 shadow-sm flex flex-col justify-between interactive-detail-card cursor-pointer" data-date="17-19 September 2026" data-venue="Yashobhoomi, New Delhi &amp; JIIT Noida" data-full-width-media="true" role="button" tabindex="0" aria-haspopup="dialog" data-aos="fade-up" data-aos-delay="240">
-            <div>
-              <div class="h-48 overflow-hidden bg-slate-100 relative">
-                <picture class="block w-full h-full"><source srcset="../assets/images/achievements/semicon_india.webp" type="image/webp"><img src="../assets/images/achievements/semicon_india.jpg" alt="SEMICON India 2026 and VDAT 2026" width="768" height="435" loading="lazy" class="w-full h-full object-cover transition-transform duration-300 hover:scale-105" onerror="this.parentNode.parentNode.style.display='none'" decoding="async"></picture>
-                <div class="absolute top-3 right-3 bg-white/95 backdrop-blur-sm px-2.5 py-0.5 rounded-full font-mono text-[11px] font-semibold text-blue-700 border border-blue-100 shadow-sm">2026</div>
+          <div class="ach-card ds-ach-row interactive-detail-card" data-date="17-19 September 2026" data-venue="Yashobhoomi, New Delhi &amp; JIIT Noida" data-full-width-media="true" role="button" tabindex="0" aria-haspopup="dialog">
+            <div class="ds-ach-thumb">
+              <picture class="block w-full h-full"><source srcset="../assets/images/achievements/semicon_india.webp" type="image/webp"><img src="../assets/images/achievements/semicon_india.webp" alt="SEMICON India 2026 and VDAT 2026" width="768" height="435" loading="lazy" decoding="async" onerror="this.parentNode.parentNode.style.display='none'"/></picture>
+            </div>
+            <div class="min-w-0">
+              <div class="ds-ach-meta">
+                <span class="ds-tag ds-tag--accent ds-ach-cat">Industry Exposure</span>
+                <span class="ds-ach-year" data-badge-year="2026">2026</span>
               </div>
-              <div class="p-6">
-                <div class="flex items-center gap-2 mb-2.5">
-                  <span class="w-2 h-2 rounded-full bg-blue-600"></span>
-                  <span class="text-xs font-mono uppercase tracking-wider font-semibold text-blue-600">Industry Exposure</span>
-                </div>
-                <h3 class="font-display font-bold text-base text-slate-900 mb-2">SEMICON India 2026 &amp; VDAT 2026</h3>
-                <p class="text-xs text-slate-600 leading-relaxed mb-4">
-                  Department faculty and student delegations participated in SEMICON India 2026 (Yashobhoomi, New Delhi) and the 30th International Symposium on VLSI Design &amp; Test (VDAT 2026, JIIT Noida).
-                </p>
+              <h3 class="font-display font-semibold text-lg leading-snug" style="color:var(--ink)">SEMICON India 2026 &amp; VDAT 2026</h3>
+              <p class="ds-ach-desc">Department faculty and student delegations participated in SEMICON India 2026 (Yashobhoomi, New Delhi) and the 30th International Symposium on VLSI Design &amp; Test (VDAT 2026, JIIT Noida).</p>
+              <div class="ds-ach-footer">
+                <p class="ds-ach-footer-title font-semibold mb-1" style="color:var(--ink)"><i class="fa-solid fa-globe mr-1.5" style="color:var(--accent)" aria-hidden="true"></i>Events Attended:</p>
+                <p style="color:var(--ink-muted)">SEMICON India 2026 (New Delhi) &amp; VDAT 2026 (JIIT Noida)</p>
               </div>
             </div>
-            <div class="px-6 pb-5 pt-3 border-t border-slate-100 text-xs text-slate-600"><span class="view-details-hint float-right"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Details</span>
-              <p class="font-semibold text-slate-800 mb-1"><i class="fa-solid fa-globe text-blue-600 mr-1.5" aria-hidden="true"></i>Events Attended:</p>
-              <p class="text-[11px] text-slate-500">SEMICON India 2026 (New Delhi) &amp; VDAT 2026 (JIIT Noida)</p>
+            <div class="ds-ach-side">
+              <span class="view-details-hint">Details <i class="fa-solid fa-arrow-up-right-from-square text-[10px]" aria-hidden="true"></i></span>
             </div>
           </div>
 
@@ -239,97 +213,77 @@
 
       <!-- ================= FACULTY TAB ================= -->
       <div class="tab-panel" id="tab-faculty-ach" role="tabpanel" aria-labelledby="ach-tab-btn-faculty" hidden>
-      <h2 class="sr-only">Faculty Achievements</h2>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <h2 class="sr-only">Faculty Achievements</h2>
+        <div class="ds-ach-list">
 
-          <!-- Card 1: HOD -->
-          <div id="ach-hod-card" class="ach-card surface-card rounded-2xl overflow-hidden border border-slate-200/80 shadow-sm flex flex-col justify-between interactive-detail-card cursor-pointer" role="button" tabindex="0" aria-haspopup="dialog" aria-label="View full HOD profile" data-aos="fade-up">
-            <div class="p-7">
-              <div class="flex items-start gap-5 mb-5">
-                <picture class="w-20 h-20 flex-shrink-0 block"><source srcset="../assets/images/faculty/dhilipkumar.webp" type="image/webp"><img src="../assets/images/faculty/dhilipkumar.jpg" alt="Dr. P. Dhilipkumar" width="1056" height="1188" loading="lazy" class="w-20 h-20 rounded-2xl object-cover object-top border border-slate-200 flex-shrink-0 shadow-sm" onerror="this.style.display='none'" decoding="async"></picture>
-                <div>
-                  <span class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-mono font-semibold text-blue-700 bg-blue-50 border border-blue-100 mb-1.5">Leadership</span>
-                  <h3 class="font-display font-bold text-lg text-slate-900">Dr. P. Dhilipkumar</h3>
-                  <p class="text-xs font-medium text-slate-600">Head of the Department, EE–VDT</p>
-                </div>
-              </div>
-              <p class="text-xs text-slate-600 leading-relaxed">
-                Leading the Department of Electronics Engineering – VLSI Design and Technology. Mentoring chip design projects, guiding curriculum development aligned with semiconductor industry demands, and coordinating C2S MeitY initiatives.
-              </p>
+          <div id="ach-hod-card" class="ach-card ds-ach-row ds-ach-row--person interactive-detail-card" role="button" tabindex="0" aria-haspopup="dialog" aria-label="View full HOD profile">
+            <div class="ds-ach-avatar">
+              <picture class="block w-full h-full"><source srcset="../assets/images/faculty/dhilipkumar.webp" type="image/webp"><img src="../assets/images/faculty/dhilipkumar.webp" alt="Dr. P. Dhilipkumar" width="88" height="88" loading="lazy" decoding="async" onerror="this.style.display='none'"/></picture>
             </div>
-            <div class="px-7 pb-6 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
-              <span><i class="fa-solid fa-building-columns text-blue-600 mr-1.5" aria-hidden="true"></i>Department Head</span>
-              <span class="font-mono text-[11px] font-semibold text-blue-600">2026</span>
+            <div class="min-w-0">
+              <div class="ds-ach-meta">
+                <span class="ds-tag ds-tag--accent ds-ach-cat">Leadership</span>
+                <span class="ds-ach-year">2026</span>
+              </div>
+              <h3 class="font-display font-semibold text-lg leading-snug" style="color:var(--ink)">Dr. P. Dhilipkumar</h3>
+              <p class="text-xs font-medium mt-0.5" style="color:var(--ink-muted)">Head of the Department, EE–VDT</p>
+              <p class="ds-ach-desc">Leading the Department of Electronics Engineering – VLSI Design and Technology. Mentoring chip design projects, guiding curriculum development aligned with semiconductor industry demands, and coordinating C2S MeitY initiatives.</p>
+            </div>
+            <div class="ds-ach-side">
+              <span class="view-details-hint">View profile <i class="fa-solid fa-arrow-right text-[10px]" aria-hidden="true"></i></span>
             </div>
           </div>
 
-          <!-- Card 2: Department Faculty Members -->
-          <div class="ach-card surface-card rounded-2xl overflow-hidden border border-slate-200/80 shadow-sm flex flex-col justify-between md:col-span-2" data-aos="fade-up" data-aos-delay="60">
-            <div class="p-7">
-              <div class="mb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-4">
-                <div>
-                  <span class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-mono font-semibold text-blue-700 bg-blue-50 border border-blue-100 mb-1.5">Teaching Faculty</span>
-                  <h3 class="font-display font-bold text-xl text-slate-900">Department Faculty Members</h3>
-                  <p class="text-xs text-slate-600 mt-0.5">EE–VDT Academic &amp; Research Faculty Team</p>
-                </div>
-                <span class="text-xs font-mono font-semibold text-slate-500">5 Faculty Members</span>
+          <div class="ds-ach-row ds-ach-row--full">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-4 mb-2" style="border-bottom:1px solid var(--border)">
+              <div>
+                <span class="ds-tag ds-tag--accent mb-2">Teaching Faculty</span>
+                <h3 class="font-display font-semibold text-xl" style="color:var(--ink)">Department Faculty Members</h3>
+                <p class="text-xs mt-0.5" style="color:var(--ink-secondary)">EE–VDT Academic &amp; Research Faculty Team</p>
               </div>
-              <div id="ach-faculty-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-                <div class="col-span-full text-center py-8 text-slate-400 text-sm">
-                  <i class="fa-solid fa-circle-notch fa-spin text-blue-600 mr-2" aria-hidden="true"></i>Loading Faculty Members...
-                </div>
-              </div>
-              <p class="text-xs text-slate-600 leading-relaxed mt-4 pt-3 border-t border-slate-100">
-                Dedicated mentors providing specialized guidance across digital systems, VLSI architectures, ASIC front-end/back-end design flows, and laboratory experimentation.
-              </p>
+              <span class="font-mono text-xs tabular-nums" style="color:var(--ink-muted)">5 faculty members</span>
             </div>
-            <div class="px-7 pb-6 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
-              <span><i class="fa-solid fa-graduation-cap text-blue-600 mr-1.5" aria-hidden="true"></i>Academic Mentors</span>
-              <span class="font-mono text-[11px] font-semibold text-blue-600">2026</span>
+            <div id="ach-faculty-grid" class="ds-dir-list" data-layout="rows">
+              <div class="py-8 text-center text-sm" style="color:var(--ink-muted)">
+                <i class="fa-solid fa-circle-notch fa-spin mr-2" style="color:var(--accent)" aria-hidden="true"></i>Loading faculty members...
+              </div>
+            </div>
+            <p class="text-xs leading-relaxed mt-4 pt-3" style="border-top:1px solid var(--border);color:var(--ink-secondary)">Dedicated mentors providing specialized guidance across digital systems, VLSI architectures, ASIC front-end/back-end design flows, and laboratory experimentation.</p>
+          </div>
+
+          <div id="ach-lost-silicon-card" class="ach-card ds-ach-row ds-ach-row--person interactive-detail-card" role="button" tabindex="0" aria-haspopup="dialog" aria-label="View THE LOST SILICON event details">
+            <div class="ds-ach-avatar">
+              <picture class="block w-full h-full"><source srcset="../assets/images/faculty/priscillasophia.webp" type="image/webp"><img src="../assets/images/faculty/priscillasophia.webp" alt="Mrs. P. Priscillasophia" width="88" height="88" loading="lazy" decoding="async" onerror="this.style.display='none'"/></picture>
+            </div>
+            <div class="min-w-0">
+              <div class="ds-ach-meta">
+                <span class="ds-tag ds-tag--accent ds-ach-cat">Event Coordination</span>
+                <span class="ds-ach-year">12 Mar 2026</span>
+              </div>
+              <h3 class="font-display font-semibold text-lg leading-snug" style="color:var(--ink)">Mrs. P. Priscillasophia</h3>
+              <p class="text-xs font-medium mt-0.5" style="color:var(--ink-muted)">Staff Coordinator, THE LOST SILICON</p>
+              <p class="ds-ach-desc">Staff Coordinator for THE LOST SILICON technical quiz &amp; debugging challenge on 12 March 2026 in SIET Campus LH 46, steering 3 competitive rounds (Boolean Logic, Circuit Challenge, and Debugging Arena).</p>
+            </div>
+            <div class="ds-ach-side">
+              <span class="view-details-hint">Details <i class="fa-solid fa-arrow-up-right-from-square text-[10px]" aria-hidden="true"></i></span>
             </div>
           </div>
 
-          <!-- Card 3: Staff Coordinator -->
-          <div id="ach-lost-silicon-card" class="ach-card surface-card rounded-2xl overflow-hidden border border-slate-200/80 shadow-sm flex flex-col justify-between interactive-detail-card cursor-pointer" role="button" tabindex="0" aria-haspopup="dialog" aria-label="View THE LOST SILICON event details" data-aos="fade-up" data-aos-delay="120">
-            <div class="p-7">
-              <div class="flex items-start gap-5 mb-5">
-                <picture class="w-20 h-20 flex-shrink-0 block"><source srcset="../assets/images/faculty/priscillasophia.webp" type="image/webp"><img src="../assets/images/faculty/priscillasophia.jpg" alt="Mrs. P. Priscillasophia" width="1728" height="2368" loading="lazy" class="w-20 h-20 rounded-2xl object-cover object-top border border-slate-200 flex-shrink-0 shadow-sm" onerror="this.style.display='none'" decoding="async"></picture>
-                <div>
-                  <span class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-mono font-semibold text-blue-700 bg-blue-50 border border-blue-100 mb-1.5">Event Coordination</span>
-                  <h3 class="font-display font-bold text-lg text-slate-900">Mrs. P. Priscillasophia</h3>
-                  <p class="text-xs font-medium text-slate-600">Staff Coordinator, THE LOST SILICON</p>
-                </div>
+          <div id="ach-training-card" class="ach-card ds-ach-row ds-ach-row--person interactive-detail-card" role="button" tabindex="0" aria-haspopup="dialog" aria-label="View Faculty-Led Technical Training details">
+            <div class="ds-ach-icon-avatar" aria-hidden="true">
+              <i class="fa-solid fa-microchip"></i>
+            </div>
+            <div class="min-w-0">
+              <div class="ds-ach-meta">
+                <span class="ds-tag ds-tag--accent ds-ach-cat">Technical Leadership</span>
+                <span class="ds-ach-year">2026</span>
               </div>
-              <p class="text-xs text-slate-600 leading-relaxed">
-                Staff Coordinator for THE LOST SILICON technical quiz &amp; debugging challenge on 12 March 2026 in SIET Campus LH 46, steering 3 competitive rounds (Boolean Logic, Circuit Challenge, and Debugging Arena).
-              </p>
+              <h3 class="font-display font-semibold text-lg leading-snug" style="color:var(--ink)">Faculty-Led Technical Training</h3>
+              <p class="text-xs font-medium mt-0.5" style="color:var(--ink-muted)">Workshops &amp; Hackathon Organisation</p>
+              <p class="ds-ach-desc">Faculty-led organisation and instruction of the Cadence RTL to GDSII workshops, Synopsys Front-End Design workshops, and the 24-hour VELTRAXX '26 Hackathon, bridging academia with hands-on EDA practice.</p>
             </div>
-            <div class="px-7 pb-6 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
-              <span><i class="fa-solid fa-trophy text-blue-600 mr-1.5" aria-hidden="true"></i>TECKTORS Event Coordinator</span>
-              <span class="font-mono text-[11px] font-semibold text-blue-600">12 Mar 2026</span>
-            </div>
-          </div>
-
-          <!-- Card 4: Technical Workshop Leadership -->
-          <div id="ach-training-card" class="ach-card surface-card rounded-2xl overflow-hidden border border-slate-200/80 shadow-sm flex flex-col justify-between interactive-detail-card cursor-pointer" role="button" tabindex="0" aria-haspopup="dialog" aria-label="View Faculty-Led Technical Training details" data-aos="fade-up" data-aos-delay="180">
-            <div class="p-7">
-              <div class="flex items-start gap-5 mb-5">
-                <div class="w-20 h-20 rounded-2xl flex items-center justify-center flex-shrink-0 bg-blue-50 border border-blue-100">
-                  <i class="fa-solid fa-microchip text-3xl text-blue-600" aria-hidden="true"></i>
-                </div>
-                <div>
-                  <span class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-mono font-semibold text-blue-700 bg-blue-50 border border-blue-100 mb-1.5">Technical Leadership</span>
-                  <h3 class="font-display font-bold text-lg text-slate-900">Faculty-Led Technical Training</h3>
-                  <p class="text-xs font-medium text-slate-600">Workshops &amp; Hackathon Organisation</p>
-                </div>
-              </div>
-              <p class="text-xs text-slate-600 leading-relaxed">
-                Faculty-led organisation and instruction of the Cadence RTL to GDSII workshops, Synopsys Front-End Design workshops, and the 24-hour VELTRAXX '26 Hackathon, bridging academia with hands-on EDA practice.
-              </p>
-            </div>
-            <div class="px-7 pb-6 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
-              <span><i class="fa-solid fa-screwdriver-wrench text-blue-600 mr-1.5" aria-hidden="true"></i>Cadence, Synopsys &amp; VELTRAXX</span>
-              <span class="font-mono text-[11px] font-semibold text-blue-600">2026</span>
+            <div class="ds-ach-side">
+              <span class="view-details-hint">Details <i class="fa-solid fa-arrow-up-right-from-square text-[10px]" aria-hidden="true"></i></span>
             </div>
           </div>
 
@@ -338,438 +292,422 @@
 
       <!-- ================= STUDENTS TAB ================= -->
       <div class="tab-panel" id="tab-student-ach" role="tabpanel" aria-labelledby="ach-tab-btn-student" hidden>
-      <h2 class="sr-only">Student Achievements</h2>
+        <h2 class="sr-only">Student Achievements</h2>
 
-        <!-- Category filter chips -->
-        <div class="flex flex-wrap items-center justify-center gap-2 mb-10" id="student-filter-chips" role="group" aria-label="Filter student achievements by category" data-aos="fade-up">
-          <button type="button" class="ach-chip active px-4 py-1.5 rounded-full text-xs font-semibold" data-filter="all" aria-pressed="true" onclick="filterAchievements('all',this)">All</button>
-          <button type="button" class="ach-chip px-4 py-1.5 rounded-full text-xs font-semibold" data-filter="academic" aria-pressed="false" onclick="filterAchievements('academic',this)">Academic</button>
-          <button type="button" class="ach-chip px-4 py-1.5 rounded-full text-xs font-semibold" data-filter="technical" aria-pressed="false" onclick="filterAchievements('technical',this)">Technical</button>
-          <button type="button" class="ach-chip px-4 py-1.5 rounded-full text-xs font-semibold" data-filter="sports" aria-pressed="false" onclick="filterAchievements('sports',this)">Sports</button>
-          <button type="button" class="ach-chip px-4 py-1.5 rounded-full text-xs font-semibold" data-filter="ncc" aria-pressed="false" onclick="filterAchievements('ncc',this)">NCC</button>
-          <button type="button" class="ach-chip px-4 py-1.5 rounded-full text-xs font-semibold" data-filter="cultural" aria-pressed="false" onclick="filterAchievements('cultural',this)">Cultural</button>
-          <button type="button" class="ach-chip px-4 py-1.5 rounded-full text-xs font-semibold" data-filter="entrepreneurship" aria-pressed="false" onclick="filterAchievements('entrepreneurship',this)">Entrepreneurship</button>
+        <div class="flex flex-wrap items-center gap-2 mb-6" id="student-filter-chips" role="group" aria-label="Filter student achievements by category">
+          <button type="button" class="ach-chip filter-chip active" data-filter="all" aria-pressed="true" onclick="filterAchievements('all',this)">All</button>
+          <button type="button" class="ach-chip filter-chip" data-filter="academic" aria-pressed="false" onclick="filterAchievements('academic',this)">Academic</button>
+          <button type="button" class="ach-chip filter-chip" data-filter="technical" aria-pressed="false" onclick="filterAchievements('technical',this)">Technical</button>
+          <button type="button" class="ach-chip filter-chip" data-filter="sports" aria-pressed="false" onclick="filterAchievements('sports',this)">Sports</button>
+          <button type="button" class="ach-chip filter-chip" data-filter="ncc" aria-pressed="false" onclick="filterAchievements('ncc',this)">NCC</button>
+          <button type="button" class="ach-chip filter-chip" data-filter="cultural" aria-pressed="false" onclick="filterAchievements('cultural',this)">Cultural</button>
+          <button type="button" class="ach-chip filter-chip" data-filter="entrepreneurship" aria-pressed="false" onclick="filterAchievements('entrepreneurship',this)">Entrepreneurship</button>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="student-ach-grid">
+        <div class="ds-ach-list" id="student-ach-grid">
 
-          <!-- 1. Neuromorphic Workshop -->
-          <div class="ach-card surface-card rounded-2xl overflow-hidden border border-slate-200/80 shadow-sm flex flex-col justify-between interactive-detail-card cursor-pointer" data-event-id="neuromorphic-vlsi-workshop" data-render-mode="neuromorphic-summary" data-date="26 September 2026" data-venue="Adishia College of Engineering, Kerala" data-full-width-media="true" role="button" tabindex="0" aria-haspopup="dialog" data-category="technical academic" data-full-desc="IEEE Circuits and Systems Society (CAS) outreach workshop on neuromorphic computing and bio-inspired VLSI architectures held on 26 September 2026 at Adishia College of Engineering, Kerala.&#10;&#10;The workshop provided practical exposure to brain-inspired neuromorphic computing, bio-inspired silicon architectures, and spike-based hardware design." data-gallery="../assets/images/achievements/neuromorphic-ieee-neuro26.jpeg" data-aos="fade-up">
-            <div>
-              <div class="h-48 overflow-hidden bg-slate-100 relative">
-                <picture class="block w-full h-full"><source srcset="../assets/images/achievements/neuromorphic-ieee-neuro26.webp" type="image/webp"><img src="../assets/images/achievements/neuromorphic-ieee-neuro26.jpeg" alt="Four VLSI students at the IEEE NEURO '26 backdrop, Neuromorphic VLSI Outreach Workshop" width="1024" height="768" loading="lazy" class="w-full h-full object-cover transition-transform duration-300 hover:scale-105" style="object-fit: cover; object-position: center top;" onerror="this.parentNode.parentNode.style.display='none'" decoding="async"></picture>
-                <div class="absolute top-3 right-3 bg-white/95 backdrop-blur-sm px-2.5 py-0.5 rounded-full font-mono text-[11px] font-semibold text-blue-700 border border-blue-100 shadow-sm">2026</div>
+          <div class="ach-card ds-ach-row interactive-detail-card" data-event-id="neuromorphic-vlsi-workshop" data-render-mode="neuromorphic-summary" data-date="26 September 2026" data-venue="Adishia College of Engineering, Kerala" data-full-width-media="true" role="button" tabindex="0" aria-haspopup="dialog" data-category="technical academic" data-full-desc="IEEE Circuits and Systems Society (CAS) outreach workshop on neuromorphic computing and bio-inspired VLSI architectures held on 26 September 2026 at Adishia College of Engineering, Kerala.&#10;&#10;The workshop provided practical exposure to brain-inspired neuromorphic computing, bio-inspired silicon architectures, and spike-based hardware design." data-gallery="../assets/images/achievements/neuromorphic-ieee-neuro26.webp">
+            <div class="ds-ach-thumb">
+              <picture class="block w-full h-full"><source srcset="../assets/images/achievements/neuromorphic-ieee-neuro26.webp" type="image/webp"><img src="../assets/images/achievements/neuromorphic-ieee-neuro26.webp" alt="Four VLSI students at the IEEE NEURO '26 backdrop, Neuromorphic VLSI Outreach Workshop" width="1024" height="768" loading="lazy" decoding="async" style="object-position:center top" onerror="this.parentNode.parentNode.style.display='none'"/></picture>
+            </div>
+            <div class="min-w-0">
+              <div class="ds-ach-meta">
+                <span class="ds-tag ds-tag--accent ds-ach-cat">Technical / Academic</span>
+                <span class="ds-ach-year" data-badge-year="2026">2026</span>
               </div>
-              <div class="p-6">
-                <div class="flex items-center gap-2 mb-2.5">
-                  <span class="w-2 h-2 rounded-full bg-blue-600"></span>
-                  <span class="text-xs font-mono uppercase tracking-wider font-semibold text-blue-600">Technical / Academic</span>
-                </div>
-                <h3 class="font-display font-bold text-base text-slate-900 mb-2">Neuromorphic VLSI Outreach Workshop</h3>
-                <p class="text-xs text-slate-600 leading-relaxed mb-3">
-                  26 Sep 2026, Adishia College of Engineering, Kerala (IEEE CAS)<br>
-                  <span data-student-list="neuromorphic-vlsi-workshop" data-render-mode="neuromorphic">Loading student details...</span>
-                </p>
+              <h3 class="font-display font-semibold text-lg leading-snug" style="color:var(--ink)">Neuromorphic VLSI Outreach Workshop</h3>
+              <p class="ds-ach-desc">26 Sep 2026, Adishia College of Engineering, Kerala (IEEE CAS)<br><span data-student-list="neuromorphic-vlsi-workshop" data-render-mode="neuromorphic">Loading student details...</span></p>
+              <div class="ds-ach-footer">
+                <p class="ds-ach-footer-title font-semibold mb-1" style="color:var(--ink)"><i class="fa-solid fa-trophy mr-1.5" style="color:var(--accent)" aria-hidden="true"></i>Winners &amp; Participants:</p>
+                <div data-student-list="neuromorphic-vlsi-workshop" data-render-mode="neuromorphic-summary">Loading student details...</div>
               </div>
             </div>
-            <div class="px-6 pb-5 pt-3 border-t border-slate-100 text-xs text-slate-600"><span class="view-details-hint float-right"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Details</span>
-              <p class="font-semibold text-slate-800 mb-1"><i class="fa-solid fa-trophy text-amber-500 mr-1.5" aria-hidden="true"></i>Winners &amp; Participants:</p>
-              <div data-student-list="neuromorphic-vlsi-workshop" data-render-mode="neuromorphic-summary">Loading student details...</div>
+            <div class="ds-ach-side">
+              <span class="view-details-hint">Details <i class="fa-solid fa-arrow-up-right-from-square text-[10px]" aria-hidden="true"></i></span>
             </div>
           </div>
 
-          <!-- 2. AI-ML Hackathon Roleup -->
-          <div class="ach-card surface-card rounded-2xl overflow-hidden border border-slate-200/80 shadow-sm flex flex-col justify-between interactive-detail-card cursor-pointer" data-event-id="ai-ml-hackathon" data-render-mode="names" data-date="22–23 July 2026" role="button" tabindex="0" aria-haspopup="dialog" data-category="technical" data-aos="fade-up" data-aos-delay="50">
-            <div>
-              <div class="h-48 overflow-hidden bg-slate-100 relative">
-                <picture class="block w-full h-full"><source srcset="../assets/images/achievements/roleup_hackathon.webp" type="image/webp"><img src="../assets/images/achievements/roleup_hackathon.jpg" alt="AI-ML Hackathon Special Mention for Roleup" width="384" height="384" loading="lazy" class="w-full h-full object-cover transition-transform duration-300 hover:scale-105" onerror="this.parentNode.parentNode.style.display='none'" decoding="async"></picture>
-                <div class="absolute top-3 right-3 bg-white/95 backdrop-blur-sm px-2.5 py-0.5 rounded-full font-mono text-[11px] font-semibold text-blue-700 border border-blue-100 shadow-sm">2026</div>
+          <div class="ach-card ds-ach-row interactive-detail-card" data-event-id="ai-ml-hackathon" data-render-mode="names" data-date="22–23 July 2026" role="button" tabindex="0" aria-haspopup="dialog" data-category="technical">
+            <div class="ds-ach-thumb">
+              <picture class="block w-full h-full"><source srcset="../assets/images/achievements/roleup_hackathon.webp" type="image/webp"><img src="../assets/images/achievements/roleup_hackathon.webp" alt="AI-ML Hackathon Special Mention for Roleup" width="384" height="384" loading="lazy" decoding="async" onerror="this.parentNode.parentNode.style.display='none'"/></picture>
+            </div>
+            <div class="min-w-0">
+              <div class="ds-ach-meta">
+                <span class="ds-tag ds-tag--accent ds-ach-cat">Technical / Hackathon</span>
+                <span class="ds-ach-year" data-badge-year="2026">2026</span>
               </div>
-              <div class="p-6">
-                <div class="flex items-center gap-2 mb-2.5">
-                  <span class="w-2 h-2 rounded-full bg-blue-600"></span>
-                  <span class="text-xs font-mono uppercase tracking-wider font-semibold text-blue-600">Technical / Hackathon</span>
-                </div>
-                <h3 class="font-display font-bold text-base text-slate-900 mb-2">AI-ML Hackathon – Special Mention</h3>
-                <p class="text-xs text-slate-600 leading-relaxed mb-3">
-                  22–23 July 2026 – Special Mention distinction awarded for the project <strong>"Roleup"</strong> (Agentic AI for Career Growth and Development), built by VLSI students to provide autonomous interview training and career roadmapping.
-                </p>
+              <h3 class="font-display font-semibold text-lg leading-snug" style="color:var(--ink)">AI-ML Hackathon – Special Mention</h3>
+              <p class="ds-ach-desc">22–23 July 2026 – Special Mention distinction awarded for the project <strong>"Roleup"</strong> (Agentic AI for Career Growth and Development), built by VLSI students to provide autonomous interview training and career roadmapping.</p>
+              <div class="ds-ach-footer">
+                <p class="ds-ach-footer-title font-semibold mb-1" style="color:var(--ink)"><i class="fa-solid fa-users mr-1.5" style="color:var(--accent)" aria-hidden="true"></i>Project Team:</p>
+                <p style="color:var(--ink-muted)" data-student-list="ai-ml-hackathon" data-render-mode="names">Loading student details...</p>
               </div>
             </div>
-            <div class="px-6 pb-5 pt-3 border-t border-slate-100 text-xs text-slate-600"><span class="view-details-hint float-right"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Details</span>
-              <p class="font-semibold text-slate-800 mb-1"><i class="fa-solid fa-users text-blue-600 mr-1.5" aria-hidden="true"></i>Project Team:</p>
-              <p class="text-[11px] text-slate-500" data-student-list="ai-ml-hackathon" data-render-mode="names">Loading student details...</p>
+            <div class="ds-ach-side">
+              <span class="view-details-hint">Details <i class="fa-solid fa-arrow-up-right-from-square text-[10px]" aria-hidden="true"></i></span>
             </div>
           </div>
 
-          <!-- 3. The Lost Silicon -->
-          <div class="ach-card surface-card rounded-2xl overflow-hidden border border-slate-200/80 shadow-sm flex flex-col justify-between interactive-detail-card cursor-pointer" data-event-id="the-lost-silicon" data-render-mode="names" data-date="12 March 2026" data-venue="SIET Campus LH 46" data-footer-suffix="(Staff Coordinator: Mrs. P. Priscillasophia)" role="button" tabindex="0" aria-haspopup="dialog" data-category="technical" data-gallery="../assets/images/achievements/lost-silicon-quiz.jpeg" data-aos="fade-up" data-aos-delay="100">
-            <div>
-              <div class="h-48 overflow-hidden bg-slate-100 relative">
-                <picture class="block w-full h-full"><source srcset="../assets/images/achievements/lost-silicon-quiz.webp" type="image/webp"><img src="../assets/images/achievements/lost-silicon-quiz.jpeg" alt="THE LOST SILICON Quiz and Debugging Session" width="1024" height="362" loading="lazy" class="w-full h-full object-cover transition-transform duration-300 hover:scale-105" onerror="this.parentNode.parentNode.style.display='none'" decoding="async"></picture>
-                <div class="absolute top-3 right-3 bg-white/95 backdrop-blur-sm px-2.5 py-0.5 rounded-full font-mono text-[11px] font-semibold text-blue-700 border border-blue-100 shadow-sm">2026</div>
+          <div class="ach-card ds-ach-row interactive-detail-card" data-event-id="the-lost-silicon" data-render-mode="names" data-date="12 March 2026" data-venue="SIET Campus LH 46" data-footer-suffix="(Staff Coordinator: Mrs. P. Priscillasophia)" role="button" tabindex="0" aria-haspopup="dialog" data-category="technical" data-gallery="../assets/images/achievements/lost-silicon-quiz.webp">
+            <div class="ds-ach-thumb">
+              <picture class="block w-full h-full"><source srcset="../assets/images/achievements/lost-silicon-quiz.webp" type="image/webp"><img src="../assets/images/achievements/lost-silicon-quiz.webp" alt="THE LOST SILICON Quiz and Debugging Session" width="1024" height="362" loading="lazy" decoding="async" onerror="this.parentNode.parentNode.style.display='none'"/></picture>
+            </div>
+            <div class="min-w-0">
+              <div class="ds-ach-meta">
+                <span class="ds-tag ds-tag--accent ds-ach-cat">Technical Competition</span>
+                <span class="ds-ach-year" data-badge-year="2026">2026</span>
               </div>
-              <div class="p-6">
-                <div class="flex items-center gap-2 mb-2.5">
-                  <span class="w-2 h-2 rounded-full bg-blue-600"></span>
-                  <span class="text-xs font-mono uppercase tracking-wider font-semibold text-blue-600">Technical Competition</span>
-                </div>
-                <h3 class="font-display font-bold text-base text-slate-900 mb-2">THE LOST SILICON Technical Challenge</h3>
-                <p class="text-xs text-slate-600 leading-relaxed mb-3">
-                  12 March 2026, SIET Campus LH 46 – VLSI technical quiz &amp; debugging challenge organised by TECKTORS across 3 competitive rounds (Boolean Logic, Circuit Challenge, and Debugging Arena).
-                </p>
+              <h3 class="font-display font-semibold text-lg leading-snug" style="color:var(--ink)">THE LOST SILICON Technical Challenge</h3>
+              <p class="ds-ach-desc">12 March 2026, SIET Campus LH 46 – VLSI technical quiz &amp; debugging challenge organised by TECKTORS across 3 competitive rounds (Boolean Logic, Circuit Challenge, and Debugging Arena).</p>
+              <div class="ds-ach-footer">
+                <p class="ds-ach-footer-title font-semibold mb-1" style="color:var(--ink)"><i class="fa-solid fa-user-check mr-1.5" style="color:var(--accent)" aria-hidden="true"></i>Student Coordinator:</p>
+                <p style="color:var(--ink-muted)"><span data-student-list="the-lost-silicon" data-render-mode="names">Loading student details...</span> (Staff Coordinator: Mrs. P. Priscillasophia)</p>
               </div>
             </div>
-            <div class="px-6 pb-5 pt-3 border-t border-slate-100 text-xs text-slate-600"><span class="view-details-hint float-right"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Details</span>
-              <p class="font-semibold text-slate-800 mb-1"><i class="fa-solid fa-user-check text-blue-600 mr-1.5" aria-hidden="true"></i>Student Coordinator:</p>
-              <p class="text-[11px] text-slate-500"><span data-student-list="the-lost-silicon" data-render-mode="names">Loading student details...</span> (Staff Coordinator: Mrs. P. Priscillasophia)</p>
+            <div class="ds-ach-side">
+              <span class="view-details-hint">Details <i class="fa-solid fa-arrow-up-right-from-square text-[10px]" aria-hidden="true"></i></span>
             </div>
           </div>
 
-          <!-- Semiconductor and Manufacturing Workshop, IIT Tirupati -->
-          <div class="ach-card surface-card rounded-2xl overflow-hidden border border-slate-200/80 shadow-sm flex flex-col justify-between interactive-detail-card cursor-pointer" data-event-id="semiconductor-mfg-iit" data-render-mode="names" data-venue="IIT Tirupati" data-footer-suffix="(Venue: IIT Tirupati)" role="button" tabindex="0" aria-haspopup="dialog" data-category="technical workshop" data-gallery="../assets/images/achievements/iit-tirupati.jpeg" data-aos="fade-up" data-aos-delay="150">
-            <div>
-              <div class="h-48 overflow-hidden bg-slate-100 relative">
-                <picture class="block w-full h-full"><source srcset="../assets/images/achievements/iit-tirupati.webp" type="image/webp"><img src="../assets/images/achievements/iit-tirupati.jpeg" alt="Five SIET VLSI students in front of the IIT Tirupati gate" width="1024" height="769" loading="lazy" class="w-full h-full object-cover transition-transform duration-300 hover:scale-105" onerror="this.parentNode.parentNode.style.display='none'" decoding="async"></picture>
-                <div class="absolute top-3 right-3 bg-white/95 backdrop-blur-sm px-2.5 py-0.5 rounded-full font-mono text-[11px] font-semibold text-blue-700 border border-blue-100 shadow-sm">2026</div>
+          <div class="ach-card ds-ach-row interactive-detail-card" data-event-id="semiconductor-mfg-iit" data-render-mode="names" data-venue="IIT Tirupati" data-footer-suffix="(Venue: IIT Tirupati)" role="button" tabindex="0" aria-haspopup="dialog" data-category="technical workshop" data-gallery="../assets/images/achievements/iit-tirupati.webp">
+            <div class="ds-ach-thumb">
+              <picture class="block w-full h-full"><source srcset="../assets/images/achievements/iit-tirupati.webp" type="image/webp"><img src="../assets/images/achievements/iit-tirupati.webp" alt="Five SIET VLSI students in front of the IIT Tirupati gate" width="1024" height="769" loading="lazy" decoding="async" onerror="this.parentNode.parentNode.style.display='none'"/></picture>
+            </div>
+            <div class="min-w-0">
+              <div class="ds-ach-meta">
+                <span class="ds-tag ds-tag--accent ds-ach-cat">Technical / Workshop</span>
+                <span class="ds-ach-year" data-badge-year="2026">2026</span>
               </div>
-              <div class="p-6">
-                <div class="flex items-center gap-2 mb-2.5">
-                  <span class="w-2 h-2 rounded-full bg-blue-600"></span>
-                  <span class="text-xs font-mono uppercase tracking-wider font-semibold text-blue-600">Technical / Workshop</span>
-                </div>
-                <h3 class="font-display font-bold text-base text-slate-900 mb-2">Semiconductor and Manufacturing Workshop, IIT Tirupati</h3>
-                <p class="text-xs text-slate-600 leading-relaxed mb-3">
-                  Participated in a Semiconductor and Manufacturing Workshop at IIT Tirupati, gained exposure to electronics design, circuit simulation and semiconductor technology. Sessions introduced Virtual Labs, SPICE Online and Tinkercad and gave an overview of semiconductor design and manufacturing concepts. The workshop connected theory with practical simulation tools and strengthened interest in VLSI design and semiconductor technology.
-                </p>
+              <h3 class="font-display font-semibold text-lg leading-snug" style="color:var(--ink)">Semiconductor and Manufacturing Workshop, IIT Tirupati</h3>
+              <p class="ds-ach-desc">Participated in a Semiconductor and Manufacturing Workshop at IIT Tirupati, gained exposure to electronics design, circuit simulation and semiconductor technology. Sessions introduced Virtual Labs, SPICE Online and Tinkercad and gave an overview of semiconductor design and manufacturing concepts. The workshop connected theory with practical simulation tools and strengthened interest in VLSI design and semiconductor technology.</p>
+              <div class="ds-ach-footer">
+                <p class="ds-ach-footer-title font-semibold mb-1" style="color:var(--ink)"><i class="fa-solid fa-users mr-1.5" style="color:var(--accent)" aria-hidden="true"></i>Participants:</p>
+                <p style="color:var(--ink-muted)"><span data-student-list="semiconductor-mfg-iit" data-render-mode="names">Loading student details...</span> (Venue: IIT Tirupati)</p>
               </div>
             </div>
-            <div class="px-6 pb-5 pt-3 border-t border-slate-100 text-xs text-slate-600"><span class="view-details-hint float-right"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Details</span>
-              <p class="font-semibold text-slate-800 mb-1"><i class="fa-solid fa-users text-blue-600 mr-1.5" aria-hidden="true"></i>Participants:</p>
-              <p class="text-[11px] text-slate-500"><span data-student-list="semiconductor-mfg-iit" data-render-mode="names">Loading student details...</span> (Venue: IIT Tirupati)</p>
+            <div class="ds-ach-side">
+              <span class="view-details-hint">Details <i class="fa-solid fa-arrow-up-right-from-square text-[10px]" aria-hidden="true"></i></span>
             </div>
           </div>
 
-          <!-- Samsung Fellowship Students -->
-          <div class="ach-card surface-card rounded-2xl overflow-hidden border border-slate-200/80 shadow-sm flex flex-col justify-between interactive-detail-card cursor-pointer" data-event-id="samsung-fellowship" data-render-mode="names" role="button" tabindex="0" aria-haspopup="dialog" data-category="academic technical" data-full-desc="This achievement recognizes their interest in semiconductor technology and advanced chip design. The learning initiative offers exposure to semiconductor fundamentals, MOSFET and CMOS technologies, and TCAD simulations, helping connect classroom concepts with practical applications.&#10;&#10;The institution congratulates all seven students and wishes them success in their learning journey and future engineering careers." data-aos="fade-up" data-aos-delay="200">
-            <div>
-              <div class="h-48 overflow-hidden bg-slate-100 relative">
-                <picture class="block w-full h-full"><source srcset="../assets/images/achievements/samsung_fellowship_cropped.webp" type="image/webp"><img src="../assets/images/achievements/samsung_fellowship_cropped.jpg" alt="Samsung India Fellowship Recipients" width="536" height="345" loading="lazy" class="w-full h-full object-cover transition-transform duration-300 hover:scale-105" onerror="this.parentNode.parentNode.style.display='none'" decoding="async"></picture>
-                <div class="absolute top-3 right-3 bg-white/95 backdrop-blur-sm px-2.5 py-0.5 rounded-full font-mono text-[11px] font-semibold text-blue-700 border border-blue-100 shadow-sm">2026</div>
+          <div class="ach-card ds-ach-row interactive-detail-card" data-event-id="samsung-fellowship" data-render-mode="names" role="button" tabindex="0" aria-haspopup="dialog" data-category="academic technical" data-full-desc="This achievement recognizes their interest in semiconductor technology and advanced chip design. The learning initiative offers exposure to semiconductor fundamentals, MOSFET and CMOS technologies, and TCAD simulations, helping connect classroom concepts with practical applications.&#10;&#10;The institution congratulates all seven students and wishes them success in their learning journey and future engineering careers.">
+            <div class="ds-ach-thumb">
+              <picture class="block w-full h-full"><source srcset="../assets/images/achievements/samsung_fellowship_cropped.webp" type="image/webp"><img src="../assets/images/achievements/samsung_fellowship_cropped.webp" alt="Samsung India Fellowship Recipients" width="536" height="345" loading="lazy" decoding="async" onerror="this.parentNode.parentNode.style.display='none'"/></picture>
+            </div>
+            <div class="min-w-0">
+              <div class="ds-ach-meta">
+                <span class="ds-tag ds-tag--accent ds-ach-cat">Academic / Fellowship</span>
+                <span class="ds-ach-year" data-badge-year="2026">2026</span>
               </div>
-              <div class="p-6">
-                <div class="flex items-center gap-2 mb-2.5">
-                  <span class="w-2 h-2 rounded-full bg-blue-600"></span>
-                  <span class="text-xs font-mono uppercase tracking-wider font-semibold text-blue-600">Academic / Fellowship</span>
-                </div>
-                <h3 class="font-display font-bold text-base text-slate-900 mb-2">Samsung India Fellowship Recipients</h3>
-                <p class="text-xs text-slate-600 leading-relaxed mb-3">
-                  7 third-year VLSI students chosen for advanced semiconductor training covering MOSFET physics, CMOS fabrication principles, and physical TCAD device simulations.
-                </p>
+              <h3 class="font-display font-semibold text-lg leading-snug" style="color:var(--ink)">Samsung India Fellowship Recipients</h3>
+              <p class="ds-ach-desc">7 third-year VLSI students chosen for advanced semiconductor training covering MOSFET physics, CMOS fabrication principles, and physical TCAD device simulations.</p>
+              <div class="ds-ach-footer">
+                <p class="ds-ach-footer-title font-semibold mb-1" style="color:var(--ink)"><i class="fa-solid fa-user-graduate mr-1.5" style="color:var(--accent)" aria-hidden="true"></i>Fellowship Recipients:</p>
+                <p style="color:var(--ink-muted)" data-student-list="samsung-fellowship" data-render-mode="names">Loading student details...</p>
               </div>
             </div>
-            <div class="px-6 pb-5 pt-3 border-t border-slate-100 text-xs text-slate-600"><span class="view-details-hint float-right"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Details</span>
-              <p class="font-semibold text-slate-800 mb-1"><i class="fa-solid fa-user-graduate text-blue-600 mr-1.5" aria-hidden="true"></i>Fellowship Recipients:</p>
-              <p class="text-[11px] text-slate-500" data-student-list="samsung-fellowship" data-render-mode="names">Loading student details...</p>
+            <div class="ds-ach-side">
+              <span class="view-details-hint">Details <i class="fa-solid fa-arrow-up-right-from-square text-[10px]" aria-hidden="true"></i></span>
             </div>
           </div>
 
-          <!-- 6. InterviewBot (Entrepreneurship) -->
-          <div class="ach-card surface-card rounded-2xl overflow-hidden border border-slate-200/80 shadow-sm flex flex-col justify-between interactive-detail-card cursor-pointer" data-event-id="interviewbot-ai" data-render-mode="awards" role="button" tabindex="0" aria-haspopup="dialog" data-category="entrepreneurship" data-aos="fade-up" data-aos-delay="250">
-            <div>
-              <div class="h-48 overflow-hidden bg-slate-100 relative">
-                <picture class="block w-full h-full"><source srcset="../assets/images/achievements/entrepreneur-new.webp" type="image/webp"><img src="../assets/images/achievements/entrepreneur-new.jpeg" alt="Product Developer of InterviewBot" width="768" height="1024" loading="lazy" class="w-full h-full object-cover object-top transition-transform duration-300 hover:scale-105" onerror="this.parentNode.parentNode.style.display='none'" decoding="async"></picture>
-                <div class="absolute top-3 right-3 bg-white/95 backdrop-blur-sm px-2.5 py-0.5 rounded-full font-mono text-[11px] font-semibold text-emerald-700 border border-emerald-100 shadow-sm">2026</div>
+          <div class="ach-card ds-ach-row interactive-detail-card" data-event-id="interviewbot-ai" data-render-mode="awards" role="button" tabindex="0" aria-haspopup="dialog" data-category="entrepreneurship">
+            <div class="ds-ach-thumb">
+              <picture class="block w-full h-full"><source srcset="../assets/images/achievements/entrepreneur-new.webp" type="image/webp"><img src="../assets/images/achievements/entrepreneur-new.webp" alt="Product Developer of InterviewBot" width="768" height="1024" loading="lazy" decoding="async" style="object-position:top" onerror="this.parentNode.parentNode.style.display='none'"/></picture>
+            </div>
+            <div class="min-w-0">
+              <div class="ds-ach-meta">
+                <span class="ds-tag ds-tag--accent ds-ach-cat">Entrepreneurship</span>
+                <span class="ds-ach-year" data-badge-year="2026">2026</span>
               </div>
-              <div class="p-6">
-                <div class="flex items-center gap-2 mb-2.5">
-                  <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
-                  <span class="text-xs font-mono uppercase tracking-wider font-semibold text-emerald-600">Entrepreneurship</span>
-                </div>
-                <h3 class="font-display font-bold text-base text-slate-900 mb-2">InterviewBot – AI Interview Platform</h3>
-                <p class="text-xs text-slate-600 leading-relaxed mb-3">
-                  Product Developer and AI Engineer who engineered <strong>"InterviewBot"</strong>, an intelligent interview practice platform that helps colleges train hundreds of students through realistic simulated technical evaluations.
-                </p>
+              <h3 class="font-display font-semibold text-lg leading-snug" style="color:var(--ink)">InterviewBot – AI Interview Platform</h3>
+              <p class="ds-ach-desc">Product Developer and AI Engineer who engineered <strong>"InterviewBot"</strong>, an intelligent interview practice platform that helps colleges train hundreds of students through realistic simulated technical evaluations.</p>
+              <div class="ds-ach-footer">
+                <p class="ds-ach-footer-title font-semibold mb-1" style="color:var(--ink)"><i class="fa-solid fa-lightbulb mr-1.5" style="color:var(--accent)" aria-hidden="true"></i>Innovator:</p>
+                <p style="color:var(--ink-muted)" data-student-list="interviewbot-ai" data-render-mode="awards">Loading student details...</p>
               </div>
             </div>
-            <div class="px-6 pb-5 pt-3 border-t border-slate-100 text-xs text-slate-600"><span class="view-details-hint float-right"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Details</span>
-              <p class="font-semibold text-slate-800 mb-1"><i class="fa-solid fa-lightbulb text-emerald-600 mr-1.5" aria-hidden="true"></i>Innovator:</p>
-              <p class="text-[11px] text-slate-500" data-student-list="interviewbot-ai" data-render-mode="awards">Loading student details...</p>
+            <div class="ds-ach-side">
+              <span class="view-details-hint">Details <i class="fa-solid fa-arrow-up-right-from-square text-[10px]" aria-hidden="true"></i></span>
             </div>
           </div>
 
-          <!-- 7. Pistol Shooting Championship -->
-          <div class="ach-card surface-card rounded-2xl overflow-hidden border border-slate-200/80 shadow-sm flex flex-col justify-between interactive-detail-card cursor-pointer" data-event-id="shooting-championship-2026" data-render-mode="awards" role="button" tabindex="0" aria-haspopup="dialog" data-category="sports" data-aos="fade-up">
-            <div>
-              <div class="h-48 overflow-hidden bg-slate-100 relative">
-                <picture class="block w-full h-full"><source srcset="../assets/images/achievements/girl-medal-new.webp" type="image/webp"><img src="../assets/images/achievements/girl-medal-new.jpeg" alt="Shooting Championship winner holding CM Trophy medal and certificate" width="1024" height="581" loading="lazy" class="w-full h-full object-cover transition-transform duration-300 hover:scale-105" onerror="this.parentNode.parentNode.style.display='none'" decoding="async"></picture>
-                <div class="absolute top-3 right-3 bg-white/95 backdrop-blur-sm px-2.5 py-0.5 rounded-full font-mono text-[11px] font-semibold text-amber-700 border border-amber-100 shadow-sm">2026</div>
+          <div class="ach-card ds-ach-row interactive-detail-card" data-event-id="shooting-championship-2026" data-render-mode="awards" role="button" tabindex="0" aria-haspopup="dialog" data-category="sports">
+            <div class="ds-ach-thumb">
+              <picture class="block w-full h-full"><source srcset="../assets/images/achievements/girl-medal-new.webp" type="image/webp"><img src="../assets/images/achievements/girl-medal-new.webp" alt="Shooting Championship winner holding CM Trophy medal and certificate" width="1024" height="581" loading="lazy" decoding="async" onerror="this.parentNode.parentNode.style.display='none'"/></picture>
+            </div>
+            <div class="min-w-0">
+              <div class="ds-ach-meta">
+                <span class="ds-tag ds-tag--accent ds-ach-cat">Sports / Shooting</span>
+                <span class="ds-ach-year" data-badge-year="2026">2026</span>
               </div>
-              <div class="p-6">
-                <div class="flex items-center gap-2 mb-2.5">
-                  <span class="w-2 h-2 rounded-full bg-amber-600"></span>
-                  <span class="text-xs font-mono uppercase tracking-wider font-semibold text-amber-600">Sports / Shooting</span>
-                </div>
-                <h3 class="font-display font-bold text-base text-slate-900 mb-2">Pistol Shooting Championship</h3>
-                <p class="text-xs text-slate-600 leading-relaxed mb-3">
-                  Exceptional pistol marksman earning District, State and South Zone honours. Represented at the XVII South Zone Shooting Championship 2026 (Thiruvananthapuram). Remarkable medal tally: <strong>8 Gold, 4 Silver, 1 Bronze</strong>.
-                </p>
+              <h3 class="font-display font-semibold text-lg leading-snug" style="color:var(--ink)">Pistol Shooting Championship</h3>
+              <p class="ds-ach-desc">Exceptional pistol marksman earning District, State and South Zone honours. Represented at the XVII South Zone Shooting Championship 2026 (Thiruvananthapuram). Remarkable medal tally: <strong>8 Gold, 4 Silver, 1 Bronze</strong>.</p>
+              <div class="ds-ach-footer">
+                <p class="ds-ach-footer-title font-semibold mb-1" style="color:var(--ink)"><i class="fa-solid fa-medal mr-1.5" style="color:var(--accent)" aria-hidden="true"></i>Athlete &amp; Tally:</p>
+                <p style="color:var(--ink-muted)" data-student-list="shooting-championship-2026" data-render-mode="awards">Loading student details...</p>
               </div>
             </div>
-            <div class="px-6 pb-5 pt-3 border-t border-slate-100 text-xs text-slate-600"><span class="view-details-hint float-right"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Details</span>
-              <p class="font-semibold text-slate-800 mb-1"><i class="fa-solid fa-medal text-amber-500 mr-1.5" aria-hidden="true"></i>Athlete &amp; Tally:</p>
-              <p class="text-[11px] text-slate-500" data-student-list="shooting-championship-2026" data-render-mode="awards">Loading student details...</p>
+            <div class="ds-ach-side">
+              <span class="view-details-hint">Details <i class="fa-solid fa-arrow-up-right-from-square text-[10px]" aria-hidden="true"></i></span>
             </div>
           </div>
 
-          <!-- 8. Basketball & Netball -->
-          <div class="ach-card surface-card rounded-2xl overflow-hidden border border-slate-200/80 shadow-sm flex flex-col justify-between interactive-detail-card cursor-pointer" data-event-id="netball-basketball-sports" data-render-mode="awards" data-season="2026-27" role="button" tabindex="0" aria-haspopup="dialog" data-category="sports" data-aos="fade-up" data-aos-delay="50">
-            <div>
-              <div class="h-48 overflow-hidden bg-slate-100 relative">
-                <picture class="block w-full h-full"><source srcset="../assets/images/achievements/volleyball-boy-new.webp" type="image/webp"><img src="../assets/images/achievements/volleyball-boy-new.jpeg" alt="State &amp; National Athlete in Anna University Sports Board jacket" width="571" height="1024" loading="lazy" class="w-full h-full object-cover object-top transition-transform duration-300 hover:scale-105" onerror="this.parentNode.parentNode.style.display='none'" decoding="async"></picture>
-                <div class="absolute top-3 right-3 bg-white/95 backdrop-blur-sm px-2.5 py-0.5 rounded-full font-mono text-[11px] font-semibold text-amber-700 border border-amber-100 shadow-sm">2026</div>
+          <div class="ach-card ds-ach-row interactive-detail-card" data-event-id="netball-basketball-sports" data-render-mode="awards" data-season="2026-27" role="button" tabindex="0" aria-haspopup="dialog" data-category="sports">
+            <div class="ds-ach-thumb">
+              <picture class="block w-full h-full"><source srcset="../assets/images/achievements/volleyball-boy-new.webp" type="image/webp"><img src="../assets/images/achievements/volleyball-boy-new.webp" alt="State &amp; National Athlete in Anna University Sports Board jacket" width="571" height="1024" loading="lazy" decoding="async" style="object-position:top" onerror="this.parentNode.parentNode.style.display='none'"/></picture>
+            </div>
+            <div class="min-w-0">
+              <div class="ds-ach-meta">
+                <span class="ds-tag ds-tag--accent ds-ach-cat">Sports / Basketball &amp; Netball</span>
+                <span class="ds-ach-year" data-badge-year="2026">2026</span>
               </div>
-              <div class="p-6">
-                <div class="flex items-center gap-2 mb-2.5">
-                  <span class="w-2 h-2 rounded-full bg-amber-600"></span>
-                  <span class="text-xs font-mono uppercase tracking-wider font-semibold text-amber-600">Sports / Basketball &amp; Netball</span>
-                </div>
-                <h3 class="font-display font-bold text-base text-slate-900 mb-2">State &amp; National Netball &amp; Basketball</h3>
-                <p class="text-xs text-slate-600 leading-relaxed mb-3">
-                  Anna University South Zone Netball (Bhopal) – Form 3 National Certificate; State Championship 2026–27 – 2nd Place (selected for TN State Team camp); CM Trophy – 4th; Anna University Zone (PSG Tech) basketball – 3rd Place (selected for Inter-Zone).
-                </p>
+              <h3 class="font-display font-semibold text-lg leading-snug" style="color:var(--ink)">State &amp; National Netball &amp; Basketball</h3>
+              <p class="ds-ach-desc">Anna University South Zone Netball (Bhopal) – Form 3 National Certificate; State Championship 2026–27 – 2nd Place (selected for TN State Team camp); CM Trophy – 4th; Anna University Zone (PSG Tech) basketball – 3rd Place (selected for Inter-Zone).</p>
+              <div class="ds-ach-footer">
+                <p class="ds-ach-footer-title font-semibold mb-1" style="color:var(--ink)"><i class="fa-solid fa-basketball mr-1.5" style="color:var(--accent)" aria-hidden="true"></i>Athlete:</p>
+                <p style="color:var(--ink-muted)" data-student-list="netball-basketball-sports" data-render-mode="awards">Loading student details...</p>
               </div>
             </div>
-            <div class="px-6 pb-5 pt-3 border-t border-slate-100 text-xs text-slate-600"><span class="view-details-hint float-right"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Details</span>
-              <p class="font-semibold text-slate-800 mb-1"><i class="fa-solid fa-basketball text-amber-600 mr-1.5" aria-hidden="true"></i>Athlete:</p>
-              <p class="text-[11px] text-slate-500" data-student-list="netball-basketball-sports" data-render-mode="awards">Loading student details...</p>
+            <div class="ds-ach-side">
+              <span class="view-details-hint">Details <i class="fa-solid fa-arrow-up-right-from-square text-[10px]" aria-hidden="true"></i></span>
             </div>
           </div>
 
-          <!-- 9. Kho Kho Championship -->
-          <div class="ach-card surface-card rounded-2xl overflow-hidden border border-slate-200/80 shadow-sm flex flex-col justify-between interactive-detail-card cursor-pointer" data-event-id="kho-kho-championship" data-render-mode="awards" data-season="2024-25 and 2025-26" role="button" tabindex="0" aria-haspopup="dialog" data-category="sports" data-aos="fade-up" data-aos-delay="100">
-            <div>
-              <div class="h-48 overflow-hidden bg-slate-100 relative">
-                <picture class="block w-full h-full"><source srcset="../assets/images/achievements/khokho-new.webp" type="image/webp"><img src="../assets/images/achievements/khokho-new.jpeg" alt="Kho Kho Champion holding Anna University Zone 9 Trophy" width="573" height="1024" loading="lazy" class="w-full h-full object-cover object-top transition-transform duration-300 hover:scale-105" onerror="this.parentNode.parentNode.style.display='none'" decoding="async"></picture>
-                <div class="absolute top-3 right-3 bg-white/95 backdrop-blur-sm px-2.5 py-0.5 rounded-full font-mono text-[11px] font-semibold text-amber-700 border border-amber-100 shadow-sm">2026</div>
+          <div class="ach-card ds-ach-row interactive-detail-card" data-event-id="kho-kho-championship" data-render-mode="awards" data-season="2024-25 and 2025-26" role="button" tabindex="0" aria-haspopup="dialog" data-category="sports">
+            <div class="ds-ach-thumb">
+              <picture class="block w-full h-full"><source srcset="../assets/images/achievements/khokho-new.webp" type="image/webp"><img src="../assets/images/achievements/khokho-new.webp" alt="Kho Kho Champion holding Anna University Zone 9 Trophy" width="573" height="1024" loading="lazy" decoding="async" style="object-position:top" onerror="this.parentNode.parentNode.style.display='none'"/></picture>
+            </div>
+            <div class="min-w-0">
+              <div class="ds-ach-meta">
+                <span class="ds-tag ds-tag--accent ds-ach-cat">Sports / Kho Kho</span>
+                <span class="ds-ach-year" data-badge-year="2026">2026</span>
               </div>
-              <div class="p-6">
-                <div class="flex items-center gap-2 mb-2.5">
-                  <span class="w-2 h-2 rounded-full bg-amber-600"></span>
-                  <span class="text-xs font-mono uppercase tracking-wider font-semibold text-amber-600">Sports / Kho Kho</span>
-                </div>
-                <h3 class="font-display font-bold text-base text-slate-900 mb-2">Kho Kho State &amp; Zonal Champion</h3>
-                <p class="text-xs text-slate-600 leading-relaxed mb-3">
-                  Anna University Zonal 2024–25 1st (CIT); Inter-Zone 2024–25 2nd (Paavai); Anna University Zonal 2025–26 1st (MCET); Inter-Zone 2025–26 3rd (KSR); State Level Inter-Collegiate (GCT) 1st Place.
-                </p>
+              <h3 class="font-display font-semibold text-lg leading-snug" style="color:var(--ink)">Kho Kho State &amp; Zonal Champion</h3>
+              <p class="ds-ach-desc">Anna University Zonal 2024–25 1st (CIT); Inter-Zone 2024–25 2nd (Paavai); Anna University Zonal 2025–26 1st (MCET); Inter-Zone 2025–26 3rd (KSR); State Level Inter-Collegiate (GCT) 1st Place.</p>
+              <div class="ds-ach-footer">
+                <p class="ds-ach-footer-title font-semibold mb-1" style="color:var(--ink)"><i class="fa-solid fa-person-running mr-1.5" style="color:var(--accent)" aria-hidden="true"></i>Athlete:</p>
+                <p style="color:var(--ink-muted)" data-student-list="kho-kho-championship" data-render-mode="awards">Loading student details...</p>
               </div>
             </div>
-            <div class="px-6 pb-5 pt-3 border-t border-slate-100 text-xs text-slate-600"><span class="view-details-hint float-right"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Details</span>
-              <p class="font-semibold text-slate-800 mb-1"><i class="fa-solid fa-person-running text-amber-600 mr-1.5" aria-hidden="true"></i>Athlete:</p>
-              <p class="text-[11px] text-slate-500" data-student-list="kho-kho-championship" data-render-mode="awards">Loading student details...</p>
+            <div class="ds-ach-side">
+              <span class="view-details-hint">Details <i class="fa-solid fa-arrow-up-right-from-square text-[10px]" aria-hidden="true"></i></span>
             </div>
           </div>
 
-          <!-- 10. Athletics Throwing Events -->
-          <div class="ach-card surface-card rounded-2xl overflow-hidden border border-slate-200/80 shadow-sm flex flex-col justify-between interactive-detail-card cursor-pointer" data-event-id="zonal-athletics-field" data-render-mode="awards" data-season="2025-26" role="button" tabindex="0" aria-haspopup="dialog" data-category="sports" data-aos="fade-up" data-aos-delay="150">
-            <div>
-              <div class="h-48 overflow-hidden bg-slate-100 relative">
-                <picture class="block w-full h-full"><source srcset="../assets/images/achievements/sanjey_throwing.webp" type="image/webp"><img src="../assets/images/achievements/sanjey_throwing.jpg" alt="Athletics Throwing Events" width="403" height="344" loading="lazy" class="w-full h-full object-cover transition-transform duration-300 hover:scale-105" onerror="this.parentNode.parentNode.style.display='none'" decoding="async"></picture>
-                <div class="absolute top-3 right-3 bg-white/95 backdrop-blur-sm px-2.5 py-0.5 rounded-full font-mono text-[11px] font-semibold text-amber-700 border border-amber-100 shadow-sm">2026</div>
+          <div class="ach-card ds-ach-row interactive-detail-card" data-event-id="zonal-athletics-field" data-render-mode="awards" data-season="2025-26" role="button" tabindex="0" aria-haspopup="dialog" data-category="sports">
+            <div class="ds-ach-thumb">
+              <picture class="block w-full h-full"><source srcset="../assets/images/achievements/sanjey_throwing.webp" type="image/webp"><img src="../assets/images/achievements/sanjey_throwing.webp" alt="Athletics Throwing Events" width="403" height="344" loading="lazy" decoding="async" onerror="this.parentNode.parentNode.style.display='none'"/></picture>
+            </div>
+            <div class="min-w-0">
+              <div class="ds-ach-meta">
+                <span class="ds-tag ds-tag--accent ds-ach-cat">Sports / Athletics</span>
+                <span class="ds-ach-year" data-badge-year="2026">2026</span>
               </div>
-              <div class="p-6">
-                <div class="flex items-center gap-2 mb-2.5">
-                  <span class="w-2 h-2 rounded-full bg-amber-600"></span>
-                  <span class="text-xs font-mono uppercase tracking-wider font-semibold text-amber-600">Sports / Athletics</span>
-                </div>
-                <h3 class="font-display font-bold text-base text-slate-900 mb-2">Zonal Athletics: Shot Put, Discus &amp; Javelin</h3>
-                <p class="text-xs text-slate-600 leading-relaxed mb-3">
-                  Anna University Zonal Athletic Meet 2025–26 (CIT):<br>
-                  &bull; <strong>Shot Put</strong> – 2nd Place (Silver Medal)<br>
-                  &bull; <strong>Discus Throw</strong> – 3rd Place (Bronze Medal)<br>
-                  &bull; <strong>Javelin Throw</strong> – 3rd Place (Bronze Medal)
-                </p>
+              <h3 class="font-display font-semibold text-lg leading-snug" style="color:var(--ink)">Zonal Athletics: Shot Put, Discus &amp; Javelin</h3>
+              <p class="ds-ach-desc">Anna University Zonal Athletic Meet 2025–26 (CIT):<br>&bull; <strong>Shot Put</strong> – 2nd Place (Silver Medal)<br>&bull; <strong>Discus Throw</strong> – 3rd Place (Bronze Medal)<br>&bull; <strong>Javelin Throw</strong> – 3rd Place (Bronze Medal)</p>
+              <div class="ds-ach-footer">
+                <p class="ds-ach-footer-title font-semibold mb-1" style="color:var(--ink)"><i class="fa-solid fa-medal mr-1.5" style="color:var(--accent)" aria-hidden="true"></i>Athlete &amp; Medals:</p>
+                <p style="color:var(--ink-muted)" data-student-list="zonal-athletics-field" data-render-mode="awards">Loading student details...</p>
               </div>
             </div>
-            <div class="px-6 pb-5 pt-3 border-t border-slate-100 text-xs text-slate-600"><span class="view-details-hint float-right"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Details</span>
-              <p class="font-semibold text-slate-800 mb-1"><i class="fa-solid fa-medal text-amber-500 mr-1.5" aria-hidden="true"></i>Athlete &amp; Medals:</p>
-              <p class="text-[11px] text-slate-500" data-student-list="zonal-athletics-field" data-render-mode="awards">Loading student details...</p>
+            <div class="ds-ach-side">
+              <span class="view-details-hint">Details <i class="fa-solid fa-arrow-up-right-from-square text-[10px]" aria-hidden="true"></i></span>
             </div>
           </div>
 
-          <!-- 11. Badminton Tournament -->
-          <div class="ach-card surface-card rounded-2xl overflow-hidden border border-slate-200/80 shadow-sm flex flex-col justify-between interactive-detail-card cursor-pointer" data-event-id="badminton-zone9" data-render-mode="awards" data-venue="SNS College of Engineering" role="button" tabindex="0" aria-haspopup="dialog" data-category="sports" data-aos="fade-up" data-aos-delay="200">
-            <div>
-              <div class="h-48 overflow-hidden bg-slate-100 relative">
-                <picture class="block w-full h-full"><source srcset="../assets/images/achievements/badminton_team.webp" type="image/webp"><img src="../assets/images/achievements/badminton_team.jpg" alt="Badminton Tournament" width="799" height="333" loading="lazy" class="w-full h-full object-cover transition-transform duration-300 hover:scale-105" onerror="this.parentNode.parentNode.style.display='none'" decoding="async"></picture>
-                <div class="absolute top-3 right-3 bg-white/95 backdrop-blur-sm px-2.5 py-0.5 rounded-full font-mono text-[11px] font-semibold text-amber-700 border border-amber-100 shadow-sm">2026</div>
+          <div class="ach-card ds-ach-row interactive-detail-card" data-event-id="badminton-zone9" data-render-mode="awards" data-venue="SNS College of Engineering" role="button" tabindex="0" aria-haspopup="dialog" data-category="sports">
+            <div class="ds-ach-thumb">
+              <picture class="block w-full h-full"><source srcset="../assets/images/achievements/badminton_team.webp" type="image/webp"><img src="../assets/images/achievements/badminton_team.webp" alt="Badminton Tournament" width="799" height="333" loading="lazy" decoding="async" onerror="this.parentNode.parentNode.style.display='none'"/></picture>
+            </div>
+            <div class="min-w-0">
+              <div class="ds-ach-meta">
+                <span class="ds-tag ds-tag--accent ds-ach-cat">Sports / Badminton</span>
+                <span class="ds-ach-year" data-badge-year="2026">2026</span>
               </div>
-              <div class="p-6">
-                <div class="flex items-center gap-2 mb-2.5">
-                  <span class="w-2 h-2 rounded-full bg-amber-600"></span>
-                  <span class="text-xs font-mono uppercase tracking-wider font-semibold text-amber-600">Sports / Badminton</span>
-                </div>
-                <h3 class="font-display font-bold text-base text-slate-900 mb-2">Anna University Zone 9 Badminton</h3>
-                <p class="text-xs text-slate-600 leading-relaxed mb-3">
-                  Secured <strong>3rd Place</strong> in the competitive Anna University Zone 9 Badminton Tournament held at SNS College of Engineering, demonstrating outstanding athletic agility and sportsmanship.
-                </p>
+              <h3 class="font-display font-semibold text-lg leading-snug" style="color:var(--ink)">Anna University Zone 9 Badminton</h3>
+              <p class="ds-ach-desc">Secured <strong>3rd Place</strong> in the competitive Anna University Zone 9 Badminton Tournament held at SNS College of Engineering, demonstrating outstanding athletic agility and sportsmanship.</p>
+              <div class="ds-ach-footer">
+                <p class="ds-ach-footer-title font-semibold mb-1" style="color:var(--ink)"><i class="fa-solid fa-award mr-1.5" style="color:var(--accent)" aria-hidden="true"></i>Athlete:</p>
+                <p style="color:var(--ink-muted)" data-student-list="badminton-zone9" data-render-mode="awards">Loading student details...</p>
               </div>
             </div>
-            <div class="px-6 pb-5 pt-3 border-t border-slate-100 text-xs text-slate-600"><span class="view-details-hint float-right"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Details</span>
-              <p class="font-semibold text-slate-800 mb-1"><i class="fa-solid fa-award text-amber-500 mr-1.5" aria-hidden="true"></i>Athlete:</p>
-              <p class="text-[11px] text-slate-500" data-student-list="badminton-zone9" data-render-mode="awards">Loading student details...</p>
+            <div class="ds-ach-side">
+              <span class="view-details-hint">Details <i class="fa-solid fa-arrow-up-right-from-square text-[10px]" aria-hidden="true"></i></span>
             </div>
           </div>
 
-          <!-- 12. Karate Championship -->
-          <div class="ach-card surface-card rounded-2xl overflow-hidden border border-slate-200/80 shadow-sm flex flex-col justify-between interactive-detail-card cursor-pointer" data-event-id="karate-championship-2026" data-render-mode="awards" data-venue="Kochi, Kerala" role="button" tabindex="0" aria-haspopup="dialog" data-category="sports" data-aos="fade-up" data-aos-delay="250">
-            <div>
-              <div class="h-48 overflow-hidden bg-slate-100 relative">
-                <picture class="block w-full h-full"><source srcset="../assets/images/achievements/karate_vijay.webp" type="image/webp"><img src="../assets/images/achievements/karate_vijay.jpg" alt="7th International Karate Championship" width="426" height="576" loading="lazy" class="w-full h-full object-cover object-top transition-transform duration-300 hover:scale-105" onerror="this.parentNode.parentNode.style.display='none'" decoding="async"></picture>
-                <div class="absolute top-3 right-3 bg-white/95 backdrop-blur-sm px-2.5 py-0.5 rounded-full font-mono text-[11px] font-semibold text-amber-700 border border-amber-100 shadow-sm">2026</div>
+          <div class="ach-card ds-ach-row interactive-detail-card" data-event-id="karate-championship-2026" data-render-mode="awards" data-venue="Kochi, Kerala" role="button" tabindex="0" aria-haspopup="dialog" data-category="sports">
+            <div class="ds-ach-thumb">
+              <picture class="block w-full h-full"><source srcset="../assets/images/achievements/karate_vijay.webp" type="image/webp"><img src="../assets/images/achievements/karate_vijay.webp" alt="7th International Karate Championship" width="426" height="576" loading="lazy" decoding="async" style="object-position:top" onerror="this.parentNode.parentNode.style.display='none'"/></picture>
+            </div>
+            <div class="min-w-0">
+              <div class="ds-ach-meta">
+                <span class="ds-tag ds-tag--accent ds-ach-cat">Sports / Martial Arts</span>
+                <span class="ds-ach-year" data-badge-year="2026">2026</span>
               </div>
-              <div class="p-6">
-                <div class="flex items-center gap-2 mb-2.5">
-                  <span class="w-2 h-2 rounded-full bg-amber-600"></span>
-                  <span class="text-xs font-mono uppercase tracking-wider font-semibold text-amber-600">Sports / Martial Arts</span>
-                </div>
-                <h3 class="font-display font-bold text-base text-slate-900 mb-2">7th International Karate Championship</h3>
-                <p class="text-xs text-slate-600 leading-relaxed mb-3">
-                  7th International Karate Championship 2026 held at Kochi, Kerala – Clinched <strong>Kumite 1st Place (Gold Medal)</strong> against premier international martial artists.
-                </p>
+              <h3 class="font-display font-semibold text-lg leading-snug" style="color:var(--ink)">7th International Karate Championship</h3>
+              <p class="ds-ach-desc">7th International Karate Championship 2026 held at Kochi, Kerala – Clinched <strong>Kumite 1st Place (Gold Medal)</strong> against premier international martial artists.</p>
+              <div class="ds-ach-footer">
+                <p class="ds-ach-footer-title font-semibold mb-1" style="color:var(--ink)"><i class="fa-solid fa-trophy mr-1.5" style="color:var(--accent)" aria-hidden="true"></i>Gold Medallist:</p>
+                <p style="color:var(--ink-muted)" data-student-list="karate-championship-2026" data-render-mode="awards">Loading student details...</p>
               </div>
             </div>
-            <div class="px-6 pb-5 pt-3 border-t border-slate-100 text-xs text-slate-600"><span class="view-details-hint float-right"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Details</span>
-              <p class="font-semibold text-slate-800 mb-1"><i class="fa-solid fa-trophy text-amber-500 mr-1.5" aria-hidden="true"></i>Gold Medallist:</p>
-              <p class="text-[11px] text-slate-500" data-student-list="karate-championship-2026" data-render-mode="awards">Loading student details...</p>
+            <div class="ds-ach-side">
+              <span class="view-details-hint">Details <i class="fa-solid fa-arrow-up-right-from-square text-[10px]" aria-hidden="true"></i></span>
             </div>
           </div>
 
-          <!-- 13. Illusion Crew - Dance -->
-          <div class="ach-card surface-card rounded-2xl overflow-hidden border border-slate-200/80 shadow-sm flex flex-col justify-between interactive-detail-card cursor-pointer" data-hide-participants="true" role="button" tabindex="0" aria-haspopup="dialog" data-category="cultural" data-aos="fade-up">
-            <div>
-              <div class="h-48 overflow-hidden bg-slate-100 relative">
-                <picture class="block w-full h-full"><source srcset="../assets/images/achievements/illusion_crew.webp" type="image/webp"><img src="../assets/images/achievements/illusion_crew.jpg" alt="Illusion Crew Dance Performance" width="796" height="384" loading="lazy" class="w-full h-full object-cover transition-transform duration-300 hover:scale-105" onerror="this.parentNode.parentNode.style.display='none'" decoding="async"></picture>
-                <div class="absolute top-3 right-3 bg-white/95 backdrop-blur-sm px-2.5 py-0.5 rounded-full font-mono text-[11px] font-semibold text-purple-700 border border-purple-100 shadow-sm">2026</div>
-              </div>
-              <div class="p-6">
-                <div class="flex items-center gap-2 mb-2.5">
-                  <span class="w-2 h-2 rounded-full bg-purple-600"></span>
-                  <span class="text-xs font-mono uppercase tracking-wider font-semibold text-purple-600">Cultural / Dance</span>
-                </div>
-                <h3 class="font-display font-bold text-base text-slate-900 mb-2">Illusion Crew – Inter-Collegiate Dance</h3>
-                <p class="text-xs text-slate-600 leading-relaxed mb-3">
-                  Trio of consecutive 1st prize dance victories across major state inter-collegiate cultural meets:<br>
-                  &bull; <strong>1st Prize</strong> at Karpagam Academy of Higher Education<br>
-                  &bull; <strong>1st Prize</strong> at PPG Institute of Technology<br>
-                  &bull; <strong>1st Prize</strong> at Kumaraguru College of Technology
-                </p>
-              </div>
+          <div class="ach-card ds-ach-row interactive-detail-card" data-hide-participants="true" role="button" tabindex="0" aria-haspopup="dialog" data-category="cultural">
+            <div class="ds-ach-thumb">
+              <picture class="block w-full h-full"><source srcset="../assets/images/achievements/illusion_crew.webp" type="image/webp"><img src="../assets/images/achievements/illusion_crew.webp" alt="Illusion Crew Dance Performance" width="796" height="384" loading="lazy" decoding="async" onerror="this.parentNode.parentNode.style.display='none'"/></picture>
             </div>
-            <div class="px-6 pb-5 pt-3 border-t border-slate-100 text-xs text-slate-600 flex justify-end"><span class="view-details-hint"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Details</span></div>
-          </div>
-
-          <!-- 14. NCC RDC New Delhi -->
-          <div class="ach-card surface-card rounded-2xl overflow-hidden border border-slate-200/80 shadow-sm flex flex-col justify-between interactive-detail-card cursor-pointer" data-event-id="ncc-rdc-2026" data-render-mode="ncc-ranks" data-venue="New Delhi" role="button" tabindex="0" aria-haspopup="dialog" data-category="ncc" data-aos="fade-up" data-aos-delay="50">
-            <div>
-              <div class="h-48 overflow-hidden bg-slate-100 relative">
-                <picture class="block w-full h-full"><source srcset="../assets/images/achievements/ncc_cadets_rdc.webp" type="image/webp"><img src="../assets/images/achievements/ncc_cadets_rdc.jpg" alt="NCC Cadets Republic Day Camp RDC 2026" width="768" height="640" loading="lazy" class="w-full h-full object-cover transition-transform duration-300 hover:scale-105" onerror="this.parentNode.parentNode.style.display='none'" decoding="async"></picture>
-                <div class="absolute top-3 right-3 bg-white/95 backdrop-blur-sm px-2.5 py-0.5 rounded-full font-mono text-[11px] font-semibold text-red-700 border border-red-100 shadow-sm">2026</div>
+            <div class="min-w-0">
+              <div class="ds-ach-meta">
+                <span class="ds-tag ds-tag--accent ds-ach-cat">Cultural / Dance</span>
+                <span class="ds-ach-year" data-badge-year="2026">2026</span>
               </div>
-              <div class="p-6">
-                <div class="flex items-center gap-2 mb-2.5">
-                  <span class="w-2 h-2 rounded-full bg-red-600"></span>
-                  <span class="text-xs font-mono uppercase tracking-wider font-semibold text-red-600">NCC / National Camp</span>
-                </div>
-                <h3 class="font-display font-bold text-base text-slate-900 mb-2">Republic Day Camp (RDC) 2026, New Delhi</h3>
-                <p class="text-xs text-slate-600 leading-relaxed mb-3">
-                  Selected to represent the prestigious Tamil Nadu, Puducherry and Andaman &amp; Nicobar Directorate at the national Republic Day Camp (RDC) 2026, New Delhi.
-                </p>
-              </div>
+              <h3 class="font-display font-semibold text-lg leading-snug" style="color:var(--ink)">Illusion Crew – Inter-Collegiate Dance</h3>
+              <p class="ds-ach-desc">Trio of consecutive 1st prize dance victories across major state inter-collegiate cultural meets:<br>&bull; <strong>1st Prize</strong> at Karpagam Academy of Higher Education<br>&bull; <strong>1st Prize</strong> at PPG Institute of Technology<br>&bull; <strong>1st Prize</strong> at Kumaraguru College of Technology</p>
             </div>
-            <div class="px-6 pb-5 pt-3 border-t border-slate-100 text-xs text-slate-600"><span class="view-details-hint float-right"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Details</span>
-              <p class="font-semibold text-slate-800 mb-1"><i class="fa-solid fa-shield-halved text-red-600 mr-1.5" aria-hidden="true"></i>Cadets:</p>
-              <p class="text-[11px] text-slate-500" data-student-list="ncc-rdc-2026" data-render-mode="ncc-ranks">Loading student details...</p>
+            <div class="ds-ach-side">
+              <span class="view-details-hint">Details <i class="fa-solid fa-arrow-up-right-from-square text-[10px]" aria-hidden="true"></i></span>
             </div>
           </div>
 
-          <!-- 15. National NCC Camps -->
-          <div class="ach-card surface-card rounded-2xl overflow-hidden border border-slate-200/80 shadow-sm flex flex-col justify-between interactive-detail-card cursor-pointer" data-event-id="ncc-national-camps-2026" data-render-mode="ncc-ranks" role="button" tabindex="0" aria-haspopup="dialog" data-category="ncc" data-aos="fade-up" data-aos-delay="100">
-            <div>
-              <div class="h-48 overflow-hidden bg-slate-100 relative">
-                <picture class="block w-full h-full"><source srcset="../assets/images/achievements/ncc_cadets_camp.webp" type="image/webp"><img src="../assets/images/achievements/ncc_cadets_camp.jpg" alt="NCC Cadets at National Camps" width="768" height="640" loading="lazy" class="w-full h-full object-cover transition-transform duration-300 hover:scale-105" onerror="this.parentNode.parentNode.style.display='none'" decoding="async"></picture>
-                <div class="absolute top-3 right-3 bg-white/95 backdrop-blur-sm px-2.5 py-0.5 rounded-full font-mono text-[11px] font-semibold text-red-700 border border-red-100 shadow-sm">2026</div>
+          <div class="ach-card ds-ach-row interactive-detail-card" data-event-id="ncc-rdc-2026" data-render-mode="ncc-ranks" data-venue="New Delhi" role="button" tabindex="0" aria-haspopup="dialog" data-category="ncc">
+            <div class="ds-ach-thumb">
+              <picture class="block w-full h-full"><source srcset="../assets/images/achievements/ncc_cadets_rdc.webp" type="image/webp"><img src="../assets/images/achievements/ncc_cadets_rdc.webp" alt="NCC Cadets Republic Day Camp RDC 2026" width="768" height="640" loading="lazy" decoding="async" onerror="this.parentNode.parentNode.style.display='none'"/></picture>
+            </div>
+            <div class="min-w-0">
+              <div class="ds-ach-meta">
+                <span class="ds-tag ds-tag--accent ds-ach-cat">NCC / National Camp</span>
+                <span class="ds-ach-year" data-badge-year="2026">2026</span>
               </div>
-              <div class="p-6">
-                <div class="flex items-center gap-2 mb-2.5">
-                  <span class="w-2 h-2 rounded-full bg-red-600"></span>
-                  <span class="text-xs font-mono uppercase tracking-wider font-semibold text-red-600">NCC / National Training</span>
-                </div>
-                <h3 class="font-display font-bold text-base text-slate-900 mb-2">National NCC Camps: TSC, AAC &amp; CATC</h3>
-                <p class="text-xs text-slate-600 leading-relaxed mb-3" data-student-list="ncc-national-camps-2026" data-render-mode="ncc-camps-body">
-                  Loading cadet camp details...
-                </p>
+              <h3 class="font-display font-semibold text-lg leading-snug" style="color:var(--ink)">Republic Day Camp (RDC) 2026, New Delhi</h3>
+              <p class="ds-ach-desc">Selected to represent the prestigious Tamil Nadu, Puducherry and Andaman &amp; Nicobar Directorate at the national Republic Day Camp (RDC) 2026, New Delhi.</p>
+              <div class="ds-ach-footer">
+                <p class="ds-ach-footer-title font-semibold mb-1" style="color:var(--ink)"><i class="fa-solid fa-shield-halved mr-1.5" style="color:var(--accent)" aria-hidden="true"></i>Cadets:</p>
+                <p style="color:var(--ink-muted)" data-student-list="ncc-rdc-2026" data-render-mode="ncc-ranks">Loading student details...</p>
               </div>
             </div>
-            <div class="px-6 pb-5 pt-3 border-t border-slate-100 text-xs text-slate-600"><span class="view-details-hint float-right"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Details</span>
-              <p class="font-semibold text-slate-800 mb-1"><i class="fa-solid fa-award text-red-600 mr-1.5" aria-hidden="true"></i>Trained Cadets:</p>
-              <p class="text-[11px] text-slate-500" data-student-list="ncc-national-camps-2026" data-render-mode="ncc-ranks">Loading student details...</p>
+            <div class="ds-ach-side">
+              <span class="view-details-hint">Details <i class="fa-solid fa-arrow-up-right-from-square text-[10px]" aria-hidden="true"></i></span>
+            </div>
+          </div>
+
+          <div class="ach-card ds-ach-row interactive-detail-card" data-event-id="ncc-national-camps-2026" data-render-mode="ncc-ranks" role="button" tabindex="0" aria-haspopup="dialog" data-category="ncc">
+            <div class="ds-ach-thumb">
+              <picture class="block w-full h-full"><source srcset="../assets/images/achievements/ncc_cadets_camp.webp" type="image/webp"><img src="../assets/images/achievements/ncc_cadets_camp.webp" alt="NCC Cadets at National Camps" width="768" height="640" loading="lazy" decoding="async" onerror="this.parentNode.parentNode.style.display='none'"/></picture>
+            </div>
+            <div class="min-w-0">
+              <div class="ds-ach-meta">
+                <span class="ds-tag ds-tag--accent ds-ach-cat">NCC / National Training</span>
+                <span class="ds-ach-year" data-badge-year="2026">2026</span>
+              </div>
+              <h3 class="font-display font-semibold text-lg leading-snug" style="color:var(--ink)">National NCC Camps: TSC, AAC &amp; CATC</h3>
+              <p class="ds-ach-desc" data-student-list="ncc-national-camps-2026" data-render-mode="ncc-camps-body">Loading cadet camp details...</p>
+              <div class="ds-ach-footer">
+                <p class="ds-ach-footer-title font-semibold mb-1" style="color:var(--ink)"><i class="fa-solid fa-award mr-1.5" style="color:var(--accent)" aria-hidden="true"></i>Trained Cadets:</p>
+                <p style="color:var(--ink-muted)" data-student-list="ncc-national-camps-2026" data-render-mode="ncc-ranks">Loading student details...</p>
+              </div>
+            </div>
+            <div class="ds-ach-side">
+              <span class="view-details-hint">Details <i class="fa-solid fa-arrow-up-right-from-square text-[10px]" aria-hidden="true"></i></span>
             </div>
           </div>
 
         </div>
 
-        <!-- Empty state when filtered category has 0 items -->
         <div id="student-ach-empty" class="text-center py-16 hidden">
-          <i class="fa-solid fa-award text-4xl text-slate-300 mb-3" aria-hidden="true"></i>
-          <p class="text-slate-600 font-semibold text-sm">No achievements found in this category.</p>
-          <p class="text-slate-400 text-xs mt-1">Check back later or choose another category filter.</p>
+          <i class="fa-solid fa-award text-3xl mb-3" style="color:var(--ink-muted)" aria-hidden="true"></i>
+          <p class="font-semibold text-sm" style="color:var(--ink)">No achievements found in this category.</p>
+          <p class="text-xs mt-1" style="color:var(--ink-muted)">Check back later or choose another category filter.</p>
         </div>
-
       </div>
 
     </div>
   </section>
 </main>
 
-<!-- FOOTER -->
-<footer style="background:#F5F7FA;border-top:1px solid #e2e8f0;color:#5B6575">
-  <div class="max-w-screen-xl mx-auto px-5 lg:px-8 py-16">
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
-      <div>
+<footer id="site-footer" role="contentinfo">
+  <div class="ds-container">
+    <div class="ds-footer-grid">
+      <div class="ds-footer-brand">
         <div class="flex items-center gap-3 mb-4">
-          <div class="w-10 h-10 rounded-xl flex items-center justify-center text-white font-mono font-semibold text-xs" style="background:linear-gradient(135deg,#1652c4,#2fe6dd)">VLSI</div>
-          <div><p class="font-display font-semibold text-sm" style="color:#111827">SIET</p><p class="text-xs opacity-60">VLSI Design &amp; Technology</p></div>
+          <picture class="flex-shrink-0 inline-flex items-center">
+            <source srcset="../assets/images/college_logo.webp" type="image/webp"/>
+            <img src="../assets/images/college_logo.png" alt="SIET Logo" width="1130" height="928" loading="lazy" class="h-9 w-auto object-contain flex-shrink-0" onerror="this.style.display='none'"/>
+          </picture>
+          <picture class="flex-shrink-0 inline-flex items-center">
+            <source srcset="../assets/images/department_logo.webp" type="image/webp"/>
+            <img src="../assets/images/department_logo.png" alt="VLSI Logo" width="461" height="479" loading="lazy" class="h-9 w-auto object-contain flex-shrink-0" onerror="this.style.display='none'"/>
+          </picture>
+          <div>
+            <p class="text-sm font-semibold font-display" style="color:var(--ink)">SIET</p>
+            <p class="text-xs" style="color:var(--ink-muted)">VLSI Design and Technology</p>
+          </div>
         </div>
-        <p class="text-xs leading-relaxed opacity-60">Department of VLSI Design and Technology, Sri Shakthi Institute of Engineering and Technology, Coimbatore.</p>
-        <div class="flex items-center gap-4 mt-4">
-          <a href="https://www.linkedin.com/in/siet-ee-vlsi-design-and-technology-6bb30541a" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs hover:text-blue-600 transition-colors" style="color:#1652c4"><i class="fa-brands fa-linkedin" aria-hidden="true"></i> LinkedIn</a>
-          <a href="https://www.instagram.com/vlsicrew_28/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs hover:text-blue-600 transition-colors" style="color:#1652c4"><i class="fa-brands fa-instagram" aria-hidden="true"></i> Instagram</a>
+        <p class="text-sm leading-relaxed max-w-sm mb-5" style="color:var(--ink-secondary)">Department of Electronics Engineering (VLSI Design and Technology), Sri Shakthi Institute of Engineering and Technology, Coimbatore.</p>
+        <div class="flex gap-2">
+          <a href="https://www.linkedin.com/in/siet-ee-vlsi-design-and-technology-6bb30541a" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="ds-footer-social"><i class="fa-brands fa-linkedin-in text-sm" aria-hidden="true"></i></a>
+          <a href="https://www.instagram.com/vlsicrew_28/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="ds-footer-social"><i class="fa-brands fa-instagram text-sm" aria-hidden="true"></i></a>
         </div>
       </div>
       <div>
-        <h2 class="font-display font-semibold text-sm mb-4" style="color:#111827">Quick Links</h2>
-        <ul class="space-y-2 text-xs"><li><a href="../index.html" class="hover:text-blue-600 transition-colors">Home</a></li><li><a href="faculty.html" class="hover:text-blue-600 transition-colors">Faculty</a></li><li><a href="students.html" class="hover:text-blue-600 transition-colors">Students</a></li><li><a href="leaderboard.html" class="hover:text-blue-600 transition-colors">Leaderboard</a></li><li><a href="placements.html" class="hover:text-blue-600 transition-colors">Placements</a></li></ul>
+        <h2 class="ds-footer-heading">Explore</h2>
+        <ul class="ds-footer-list">
+          <li><a href="../index.html" class="ds-footer-link">Home</a></li>
+          <li><a href="hod.html" class="ds-footer-link">HOD</a></li>
+          <li><a href="faculty.html" class="ds-footer-link">Faculty</a></li>
+          <li><a href="students.html" class="ds-footer-link">Students</a></li>
+          <li><a href="alumni.html" class="ds-footer-link">Alumni</a></li>
+          <li><a href="placements.html" class="ds-footer-link">Placements</a></li>
+          <li><a href="leaderboard.html" class="ds-footer-link">Leaderboard</a></li>
+        </ul>
       </div>
       <div>
-        <h2 class="font-display font-semibold text-sm mb-4" style="color:#111827">Academics</h2>
-        <ul class="space-y-2 text-xs"><li><a href="resources.html" class="hover:text-blue-600 transition-colors">Resources &amp; Downloads</a></li><li><a href="achievements.html" class="hover:text-blue-600 transition-colors">Achievements</a></li><li><a href="events.html" class="hover:text-blue-600 transition-colors">Events</a></li><li><a href="events-conducted.html" class="hover:text-blue-600 transition-colors">Events Conducted</a></li></ul>
+        <h2 class="ds-footer-heading">Academics</h2>
+        <ul class="ds-footer-list">
+          <li><a href="labs.html" class="ds-footer-link">Laboratories</a></li>
+          <li><a href="research.html" class="ds-footer-link">Research</a></li>
+          <li><a href="resources.html" class="ds-footer-link">Resources and Downloads</a></li>
+          <li><a href="workshops.html" class="ds-footer-link">Workshops</a></li>
+          <li><a href="gallery.html" class="ds-footer-link">Gallery</a></li>
+        </ul>
       </div>
       <div>
-        <h2 class="font-display font-semibold text-sm mb-4" style="color:#111827">Contact</h2>
-        <ul class="space-y-3 text-xs"><li class="flex items-start gap-2"><i class="fa-solid fa-location-dot mt-0.5" style="color:#1652c4" aria-hidden="true"></i>Sri Shakthi Institute of Engineering and Technology, Sri Shakthi Nagar, L&amp;T By-Pass, Chinniyampalayam Post, Coimbatore - 641062, Tamil Nadu, India</li><li class="flex items-center gap-2"><i class="fa-solid fa-envelope" style="color:#1652c4" aria-hidden="true"></i>hodvlsi@siet.ac.in</li><li class="flex items-center gap-2"><i class="fa-solid fa-phone" style="color:#1652c4" aria-hidden="true"></i>+91 96295 61731</li><li class="flex items-center gap-2"><i class="fa-solid fa-clock" style="color:#1652c4" aria-hidden="true"></i>Mon–Sat, 9:00 AM – 4:30 PM</li></ul>
+        <h2 class="ds-footer-heading">Updates</h2>
+        <ul class="ds-footer-list">
+          <li><a href="notices.html" class="ds-footer-link">Notices</a></li>
+          <li><a href="calendar.html" class="ds-footer-link">Calendar</a></li>
+          <li><a href="news.html" class="ds-footer-link">News</a></li>
+          <li><a href="events.html" class="ds-footer-link">Events</a></li>
+          <li><a href="events-conducted.html" class="ds-footer-link">Events conducted</a></li>
+          <li><a href="achievements.html" class="ds-footer-link">Achievements</a></li>
+          <li><a href="stats.html" class="ds-footer-link">Stats</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="ds-footer-heading">Contact</h2>
+        <ul class="ds-footer-list ds-footer-contact-list">
+          <li class="ds-footer-contact-item ds-footer-contact-item--top"><i class="fa-solid fa-location-dot" aria-hidden="true"></i><span class="contact-address">Sri Shakthi Institute of Engineering and Technology, Sri Shakthi Nagar, L&amp;T By-Pass, Chinniyampalayam Post, Coimbatore - 641062, Tamil Nadu, India</span></li>
+          <li class="ds-footer-contact-item"><i class="fa-solid fa-envelope" aria-hidden="true"></i><a href="mailto:hodvlsi@siet.ac.in" class="ds-footer-link">hodvlsi@siet.ac.in</a></li>
+          <li class="ds-footer-contact-item"><i class="fa-solid fa-phone" aria-hidden="true"></i><a href="tel:+919629561731" class="ds-footer-link">+91 96295 61731</a></li>
+          <li class="ds-footer-contact-item"><i class="fa-solid fa-clock" aria-hidden="true"></i><span>Mon–Sat, 9:00 AM – 4:30 PM</span></li>
+          <li class="ds-footer-contact-item"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i><a href="contact.html" class="ds-footer-link">Contact page</a></li>
+        </ul>
       </div>
     </div>
-    <div class="mt-12 pt-6 flex flex-col md:flex-row justify-between items-center gap-4 text-xs" style="border-top:1px solid #e2e8f0">
-      <p>&copy; 2026 Department of VLSI Design and Technology, SIET. All rights reserved.</p>
-      <div class="flex items-center gap-4"><a href="privacy.html" class="hover:text-blue-600 transition-colors">Privacy Policy</a><button type="button"  class="footer-back-to-top hover:text-blue-600 transition-colors">Back to Top ↑</button></div>
+    <div class="ds-footer-bottom">
+      <p>&copy; <span id="current-year">2026</span> Department of VLSI, SIET. All rights reserved.</p>
+      <a href="privacy.html" class="ds-footer-link">Privacy</a>
     </div>
   </div>
 </footer>
 
-<button id="back-to-top" aria-label="Back to top"><i class="fa-solid fa-arrow-up text-sm" aria-hidden="true"></i></button>
+<button id="back-to-top" type="button" aria-label="Back to top"><i class="fa-solid fa-arrow-up text-sm" aria-hidden="true"></i></button>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js" integrity="sha384-n1AULnKdMJlK1oQCLNDL9qZsDgXtH6jRYFCpBtWFc+a9Yve0KSoMn575rk755NJZ" crossorigin="anonymous" defer></script>
 <script src="../js/main.js" defer></script>
 <script src="../data/site-data.js" defer></script>
 <script src="../js/search.js" defer></script>
@@ -781,310 +719,339 @@
 <script src="../js/faculty.js" defer></script>
 <script src="../js/modal.js" defer></script>
 <script>
-document.addEventListener("DOMContentLoaded", function () {
-    if (typeof AOS !== "undefined") AOS.init({duration:480,once:true,offset:60});
-    if (typeof window.initTablistKeyboard === "function") window.initTablistKeyboard('[role="tablist"]');
+document.addEventListener('DOMContentLoaded', function () {
+  if (typeof window.initTablistKeyboard === 'function') window.initTablistKeyboard('[role="tablist"]');
 });
 
 function switchTab(tabId, btn) {
-    document.querySelectorAll('.tab-btn').forEach(function (b) {
-        b.classList.remove('active');
-        b.setAttribute('aria-selected', 'false');
-        b.setAttribute('tabindex', '-1');
-    });
-    document.querySelectorAll('.tab-panel').forEach(function (p) {
-        p.classList.remove('active');
-        p.hidden = true;
-    });
-    if (btn) {
-        btn.classList.add('active');
-        btn.setAttribute('aria-selected', 'true');
-        btn.setAttribute('tabindex', '0');
-    }
-    var target = document.getElementById('tab-' + tabId);
-    if (target) {
-      target.hidden = false;
-      target.classList.add('active');
-      if (typeof AOS !== 'undefined') AOS.refreshHard();
-    }
+  document.querySelectorAll('.tab-btn').forEach(function (b) {
+    b.classList.remove('active');
+    b.setAttribute('aria-selected', 'false');
+    b.setAttribute('tabindex', '-1');
+  });
+  document.querySelectorAll('.tab-panel').forEach(function (p) {
+    p.classList.remove('active');
+    p.hidden = true;
+  });
+  if (btn) {
+    btn.classList.add('active');
+    btn.setAttribute('aria-selected', 'true');
+    btn.setAttribute('tabindex', '0');
+  }
+  var target = document.getElementById('tab-' + tabId);
+  if (target) {
+    target.hidden = false;
+    target.classList.add('active');
+  }
 }
 
-// Dynamic Category Chip Filtering & Hiding of 0-Item Chips
 function initCategoryChips() {
-    var cards = document.querySelectorAll('#student-ach-grid .ach-card');
-    document.querySelectorAll('#student-filter-chips .ach-chip').forEach(chip => {
-        var filter = (chip.getAttribute('data-filter') || '').toLowerCase();
-        if (filter && filter !== 'all') {
-            var count = 0;
-            cards.forEach(card => {
-                var cardCat = (card.getAttribute('data-category') || '').toLowerCase();
-                if (cardCat.indexOf(filter) !== -1) count++;
-            });
-            if (count === 0) {
-                chip.style.display = 'none';
-            } else {
-                chip.style.display = '';
-            }
-        }
-    });
+  var cards = document.querySelectorAll('#student-ach-grid .ach-card');
+  document.querySelectorAll('#student-filter-chips .ach-chip').forEach(function (chip) {
+    var filter = (chip.getAttribute('data-filter') || '').toLowerCase();
+    if (filter && filter !== 'all') {
+      var count = 0;
+      cards.forEach(function (card) {
+        var cardCat = (card.getAttribute('data-category') || '').toLowerCase();
+        if (cardCat.indexOf(filter) !== -1) count++;
+      });
+      chip.style.display = count === 0 ? 'none' : '';
+    }
+  });
 }
 
 function filterAchievements(cat, btn) {
-    document.querySelectorAll('.ach-chip').forEach(function (b) {
-        var active = b === btn;
-        b.classList.toggle('active', active);
-        b.setAttribute('aria-pressed', active ? 'true' : 'false');
-    });
-    var cards = document.querySelectorAll('#student-ach-grid .ach-card');
-    var matchCount = 0;
-    cards.forEach(card => {
-        var cardCat = (card.getAttribute('data-category') || '').toLowerCase();
-        if (cat === 'all' || cardCat.indexOf(cat) !== -1) {
-            card.style.display = '';
-            matchCount++;
-        } else {
-            card.style.display = 'none';
-        }
-    });
-    var emptyState = document.getElementById('student-ach-empty');
-    if (emptyState) {
-        emptyState.style.display = (matchCount === 0) ? 'block' : 'none';
+  document.querySelectorAll('.ach-chip').forEach(function (b) {
+    var active = b === btn;
+    b.classList.toggle('active', active);
+    b.setAttribute('aria-pressed', active ? 'true' : 'false');
+  });
+  var cards = document.querySelectorAll('#student-ach-grid .ach-card');
+  var matchCount = 0;
+  cards.forEach(function (card) {
+    var cardCat = (card.getAttribute('data-category') || '').toLowerCase();
+    if (cat === 'all' || cardCat.indexOf(cat) !== -1) {
+      card.style.display = '';
+      matchCount++;
+    } else {
+      card.style.display = 'none';
     }
-    if (typeof AOS !== 'undefined') AOS.refreshHard();
+  });
+  var emptyState = document.getElementById('student-ach-empty');
+  if (emptyState) {
+    emptyState.classList.toggle('hidden', matchCount !== 0);
+  }
 }
 
 async function loadAchFaculty() {
-    var container = document.getElementById('ach-faculty-grid');
-    if (!container) return;
-    try {
-        var data = null;
-        if (typeof window.fetchDepartmentData === 'function') {
-            data = await window.fetchDepartmentData();
-        }
-        var list = (data && Array.isArray(data.faculty)) ? data.faculty : [];
-        if (list.length === 0 && window.DEPT_FALLBACK_DATA) {
-            list = window.DEPT_FALLBACK_DATA.faculty || [];
-        }
-        container.innerHTML = '';
-        var sortedList = (typeof window.sortFacultyList === 'function') ? window.sortFacultyList(list) : list;
-        sortedList.forEach(function (fac, idx) {
-            if (typeof window.createFacultyCardElement === 'function') {
-                container.appendChild(window.createFacultyCardElement(fac, idx));
-            }
-        });
-        if (typeof AOS !== 'undefined') AOS.refreshHard();
-    } catch (e) {
-        console.error('[Achievements] Error loading faculty cards:', e);
+  var container = document.getElementById('ach-faculty-grid');
+  if (!container) return;
+  if (window.UiStates) {
+    window.UiStates.setOfflineNotice(container, false);
+    window.UiStates.showLoading(container, { message: 'Loading faculty members...' });
+  }
+  try {
+    var data = null;
+    if (typeof window.fetchDepartmentData === 'function') {
+      data = await window.fetchDepartmentData();
     }
+    var deptStatus = (typeof window.getDepartmentDataStatus === 'function') ? window.getDepartmentDataStatus() : {};
+    var list = (data && Array.isArray(data.faculty)) ? data.faculty : [];
+    if (list.length === 0 && window.DEPT_FALLBACK_DATA) {
+      list = window.DEPT_FALLBACK_DATA.faculty || [];
+    }
+    container.replaceChildren();
+    var sortedList = (typeof window.sortFacultyList === 'function') ? window.sortFacultyList(list) : list;
+    if (sortedList.length === 0) {
+      if (window.UiStates) {
+        window.UiStates.showEmpty(container, { icon: 'fa-user-tie', message: 'No faculty records available.' });
+      }
+      return;
+    }
+    sortedList.forEach(function (fac, idx) {
+      if (typeof window.createFacultyRowElement === 'function') {
+        container.appendChild(window.createFacultyRowElement(fac, idx));
+      } else if (typeof window.createFacultyCardElement === 'function') {
+        container.appendChild(window.createFacultyCardElement(fac, idx));
+      }
+    });
+    if (window.UiStates) {
+      window.UiStates.setOfflineNotice(container, Boolean(deptStatus.offline || deptStatus.supabaseError), { onRetry: loadAchFaculty });
+    }
+  } catch (e) {
+    console.error('[Achievements] Error loading faculty rows:', e);
+    if (window.UiStates) {
+      window.UiStates.showError(container, { message: 'Could not load faculty profiles.', onRetry: loadAchFaculty });
+    }
+  }
 }
 
 async function loadDynamicStudentAchievements() {
-    var nodes = document.querySelectorAll('[data-student-list]');
-    if (!nodes.length) return;
+  var nodes = document.querySelectorAll('[data-student-list]');
+  var studentGrid = document.getElementById('student-ach-grid');
+  if (!nodes.length) return;
 
-    var ui = window.StudentAchievementsUI;
-    var eventIds = [];
+  var ui = window.StudentAchievementsUI;
+  var eventIds = [];
+  nodes.forEach(function (el) {
+    var id = el.getAttribute('data-student-list');
+    if (id) eventIds.push(id);
+    if (ui && ui.LOADING_HTML) {
+      el.innerHTML = ui.LOADING_HTML;
+    }
+  });
+
+  if (window.UiStates && studentGrid) {
+    window.UiStates.setOfflineNotice(studentGrid, false);
+  }
+
+  if (typeof window.fetchStudentAchievementsBatch !== 'function') {
     nodes.forEach(function (el) {
-        var id = el.getAttribute('data-student-list');
-        if (id) eventIds.push(id);
-        if (ui && ui.LOADING_HTML) {
-            el.innerHTML = ui.LOADING_HTML;
-        }
+      el.innerHTML = ui ? ui.errorHtml('Student data service unavailable.') : 'Student data unavailable.';
+    });
+    if (window.UiStates && studentGrid) {
+      window.UiStates.setOfflineNotice(studentGrid, true, { message: 'Live student awardee details unavailable; please retry.', onRetry: loadDynamicStudentAchievements });
+    }
+    return;
+  }
+
+  try {
+    var res = await window.fetchStudentAchievementsBatch(eventIds);
+    var map = (res && res.dataByEvent) ? res.dataByEvent : {};
+    var hasError = Boolean(res && res.error);
+    var isOffline = window.UiStates && window.UiStates.isOffline();
+
+    nodes.forEach(function (el) {
+      var id = el.getAttribute('data-student-list');
+      var mode = el.getAttribute('data-render-mode') || 'names';
+      var rows = map[id];
+      if (hasError && !Array.isArray(rows)) {
+        el.innerHTML = ui ? ui.errorHtml('Unable to load student details right now.') : 'Unable to load student details.';
+        return;
+      }
+      if (ui) {
+        el.innerHTML = ui.renderFooterListHtml(rows || [], mode);
+      }
     });
 
-    if (typeof window.fetchStudentAchievementsBatch !== 'function') {
-        nodes.forEach(function (el) {
-            el.innerHTML = ui ? ui.errorHtml('Student data service unavailable.') : 'Student data unavailable.';
-        });
-        return;
+    if (window.UiStates && studentGrid) {
+      window.UiStates.setOfflineNotice(studentGrid, hasError || isOffline, {
+        message: isOffline
+          ? 'Offline mode: live student awardee records could not be synced.'
+          : 'Live student awardee records could not be loaded right now.',
+        onRetry: loadDynamicStudentAchievements
+      });
     }
-
-    try {
-        var res = await window.fetchStudentAchievementsBatch(eventIds);
-        var map = (res && res.dataByEvent) ? res.dataByEvent : {};
-        var hasError = Boolean(res && res.error);
-
-        nodes.forEach(function (el) {
-            var id = el.getAttribute('data-student-list');
-            var mode = el.getAttribute('data-render-mode') || 'names';
-            var rows = map[id];
-            if (hasError && !Array.isArray(rows)) {
-                el.innerHTML = ui ? ui.errorHtml('Unable to load student details right now.') : 'Unable to load student details.';
-                return;
-            }
-            if (ui) {
-                el.innerHTML = ui.renderFooterListHtml(rows || [], mode);
-            }
-        });
-
-        if (typeof AOS !== 'undefined') AOS.refreshHard();
-    } catch (err) {
-        console.error('[Achievements] Failed loading student achievements:', err);
-        nodes.forEach(function (el) {
-            el.innerHTML = ui ? ui.errorHtml('Unable to load student details right now.') : 'Unable to load student details.';
-        });
+  } catch (err) {
+    console.error('[Achievements] Failed loading student achievements:', err);
+    nodes.forEach(function (el) {
+      el.innerHTML = ui ? ui.errorHtml('Unable to load student details right now.') : 'Unable to load student details.';
+    });
+    if (window.UiStates && studentGrid) {
+      window.UiStates.setOfflineNotice(studentGrid, true, {
+        message: 'Live student awardee records could not be loaded right now.',
+        onRetry: loadDynamicStudentAchievements
+      });
     }
+  }
 }
 
-// Modal Click Triggers for All Cards
 document.addEventListener('DOMContentLoaded', function () {
-    initCategoryChips();
-    loadAchFaculty();
-    loadDynamicStudentAchievements();
+  initCategoryChips();
+  loadAchFaculty();
+  loadDynamicStudentAchievements();
 
-    // 1. Faculty Tab Cards
-    var hodCard = document.getElementById('ach-hod-card');
-    if (hodCard) {
-        hodCard.addEventListener('click', function () {
-            if (window.DeptModal) window.DeptModal.openHOD();
-        });
-        hodCard.addEventListener('keydown', function (e) {
-            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (window.DeptModal) window.DeptModal.openHOD(); }
-        });
-    }
-
-    var lostSiliconCard = document.getElementById('ach-lost-silicon-card');
-    if (lostSiliconCard) {
-        var lostSiliconData = {
-            title: 'THE LOST SILICON - Technical Quiz & Debugging Challenge',
-            badge: 'TECKTORS Event Coordination',
-            date: '12 March 2026',
-            venue: 'SIET Campus LH 46',
-            coordinator: 'Mrs. P. Priscillasophia, Assistant Professor',
-            gallery: [
-                '../assets/images/achievements/lost-silicon-quiz.jpeg'
-            ],
-            descriptionHtml: '<div class="space-y-3 text-xs leading-relaxed text-slate-600"><p>Staff Coordinator Mrs. P. Priscillasophia organized and directed the department technical competition <strong>THE LOST SILICON</strong> on 12 March 2026 in SIET Campus LH 46.</p><p>The competition tested technical competence across 3 structured competitive rounds:</p><ul class="list-disc pl-5 space-y-1"><li><strong>Round 1: Boolean Logic & Fundamentals:</strong> Timed multiple-choice evaluations covering semiconductor basics, logic gates, and transistor operation.</li><li><strong>Round 2: Circuit Challenge:</strong> Schematic analysis, timing analysis, and state diagram formulation.</li><li><strong>Round 3: Debugging Arena:</strong> Hands-on silicon and Verilog RTL fault isolation and hardware debugging under tight time constraints.</li></ul></div>'
-        };
-        lostSiliconCard.addEventListener('click', function () {
-            if (window.DeptModal) window.DeptModal.openEvent(lostSiliconData);
-        });
-        lostSiliconCard.addEventListener('keydown', function (e) {
-            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (window.DeptModal) window.DeptModal.openEvent(lostSiliconData); }
-        });
-    }
-
-    var nptelCard = document.getElementById('ach-nptel-2026-card');
-    if (nptelCard) {
-        var nptelData = {
-            eventId: 'nptel-certification-2026',
-            title: 'NPTEL Certification 2026',
-            category: 'National Certification',
-            date: '25 October 2026',
-            venue: 'Multiple exam centres in Coimbatore',
-            gallery: [
-                '../assets/images/achievements/nptel-drones-elite-scorers.jpeg',
-                '../assets/images/achievements/nptel-drones-participants.jpeg',
-                '../assets/images/achievements/nptel-tcad-mohamed-jaim.jpeg'
-            ],
-            descriptionHtml: '<div class="space-y-3 text-xs leading-relaxed text-slate-700">' +
-                '<p>Students from the Department of EE-VLSI Design and Technology, Sri Shakthi Institute of Engineering and Technology, cleared the NPTEL national certification examinations held on <strong>25 October 2026</strong> in TCAD and &ldquo;AI driven Perception, Learning and Mapping for Drones&rdquo;, with several students earning Elite, Silver and Gold certificates.</p>' +
-                '<div class="p-2.5 bg-blue-50/60 rounded-xl border border-blue-100">' +
-                '<div class="font-semibold text-slate-900 mb-1 flex items-center gap-1.5"><i class="fa-solid fa-building-columns text-blue-600" aria-hidden="true"></i> Exam Centres:</div>' +
-                '<p id="dept-modal-nptel-centres-desc" class="text-[11px] text-slate-600 leading-normal">Loading exam centres...</p>' +
-                '</div>' +
-                '</div>'
-        };
-        nptelCard.addEventListener('click', function () {
-            if (window.DeptModal) window.DeptModal.openAchievement(nptelData);
-        });
-        nptelCard.addEventListener('keydown', function (e) {
-            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (window.DeptModal) window.DeptModal.openAchievement(nptelData); }
-        });
-    }
-
-    var trainingCard = document.getElementById('ach-training-card');
-    if (trainingCard) {
-        trainingCard.addEventListener('click', function () {
-            if (window.DeptModal) window.DeptModal.openWorkshops({ title: 'Faculty-Led Technical Training' });
-        });
-        trainingCard.addEventListener('keydown', function (e) {
-            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (window.DeptModal) window.DeptModal.openWorkshops({ title: 'Faculty-Led Technical Training' }); }
-        });
-    }
-
-    // 2. Department & Student Tab Cards (Uncropped full modal with untruncated description & winners list)
-    document.querySelectorAll('#tab-dept .ach-card, #student-ach-grid .ach-card').forEach(card => {
-        if (card.id === 'ach-nptel-2026-card') return; // Handled by explicit listener above
-        function triggerAchModal() {
-            var imgElem = card.querySelector('img');
-            var titleElem = card.querySelector('h3');
-            var catElem = card.querySelector('.font-mono.uppercase');
-            var dateBadge = card.querySelector('.absolute.top-3.right-3');
-            var descElem = card.querySelector('p.text-xs.leading-relaxed');
-            var footerElem = card.querySelector('.px-6.pb-5');
-
-            function serializeSafeInlineHtml(node) {
-                var out = '';
-                node.childNodes.forEach(function (child) {
-                    if (child.nodeType === 3) {
-                        out += window.escapeHtml(child.nodeValue);
-                    } else if (child.nodeType === 1) {
-                        var tag = child.tagName.toLowerCase();
-                        if (tag === 'span' && child.classList.contains('view-details-hint')) return;
-                        if (tag === 'strong' || tag === 'b' || tag === 'em') {
-                            out += '<' + tag + '>' + serializeSafeInlineHtml(child) + '</' + tag + '>';
-                        } else if (tag === 'i' && /^fa-(?:solid|regular|brands)\s+[a-z0-9\s.:_-]+$/i.test(child.className || '')) {
-                            out += '<i class="' + window.escapeHtml(child.className) + '" aria-hidden="true"></i>';
-                        } else if (tag === 'br') {
-                            out += '<br>';
-                        } else if (tag === 'p') {
-                            var cls = window.escapeHtml(child.className || '');
-                            out += '<p' + (cls ? ' class="' + cls + '"' : '') + '>' + serializeSafeInlineHtml(child) + '</p>';
-                        } else {
-                            out += serializeSafeInlineHtml(child);
-                        }
-                    }
-                });
-                return out;
-            }
-
-            var customFullDesc = card.getAttribute('data-full-desc');
-            var descHtml = customFullDesc
-              ? ('<div class="text-xs leading-relaxed text-slate-700 whitespace-pre-line">' + window.escapeHtml(customFullDesc) + '</div>')
-              : (descElem ? ('<div class="text-xs leading-relaxed text-slate-700 whitespace-pre-line">' + serializeSafeInlineHtml(descElem) + '</div>') : '');
-
-            var customGallery = card.getAttribute('data-gallery');
-            var galleryArr = customGallery ? customGallery.split(',').map(function(s){ return s.trim(); }).filter(Boolean) : null;
-            var eventId = card.getAttribute('data-event-id') || '';
-            var renderMode = card.getAttribute('data-render-mode') || 'names';
-            var footerTitleEl = footerElem ? footerElem.querySelector('p.font-semibold') : null;
-            var footerSuffix = card.getAttribute('data-footer-suffix') || '';
-
-            var achData = {
-                eventId: eventId,
-                renderMode: renderMode,
-                hideParticipants: card.getAttribute('data-hide-participants') === 'true',
-                fullWidthMedia: card.getAttribute('data-full-width-media') === 'true',
-                participantsLabel: footerTitleEl ? footerTitleEl.textContent.trim() : '',
-                participantsSuffix: footerSuffix,
-                title: titleElem ? titleElem.textContent.trim() : 'Achievement Details',
-                category: catElem ? catElem.textContent.trim() : 'Department Achievement',
-                date: card.getAttribute('data-date') || '',
-                season: card.getAttribute('data-season') || '',
-                year: card.getAttribute('data-year') || (dateBadge ? dateBadge.textContent.trim() : '2026'),
-                venue: card.getAttribute('data-venue') || '',
-                image: imgElem ? imgElem.src : '',
-                gallery: galleryArr,
-                descriptionHtml: descHtml,
-                participantsHtml: (!eventId && footerElem && card.getAttribute('data-hide-participants') !== 'true' && footerElem.textContent.replace('Details', '').trim())
-                  ? ('<div class="text-xs leading-relaxed text-slate-600">' + serializeSafeInlineHtml(footerElem) + '</div>')
-                  : ''
-            };
-
-            if (window.DeptModal) {
-                window.DeptModal.openAchievement(achData);
-            }
-        }
-
-        card.addEventListener('click', triggerAchModal);
-        card.addEventListener('keydown', function (e) {
-            if (e.key === 'Enter' || e.key === ' ') {
-                e.preventDefault();
-                triggerAchModal();
-            }
-        });
+  var hodCard = document.getElementById('ach-hod-card');
+  if (hodCard) {
+    hodCard.addEventListener('click', function () {
+      if (window.DeptModal) window.DeptModal.openHOD();
     });
+    hodCard.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (window.DeptModal) window.DeptModal.openHOD(); }
+    });
+  }
+
+  var lostSiliconCard = document.getElementById('ach-lost-silicon-card');
+  if (lostSiliconCard) {
+    var lostSiliconData = {
+      title: 'THE LOST SILICON - Technical Quiz & Debugging Challenge',
+      badge: 'TECKTORS Event Coordination',
+      date: '12 March 2026',
+      venue: 'SIET Campus LH 46',
+      coordinator: 'Mrs. P. Priscillasophia, Assistant Professor',
+      gallery: [
+        '../assets/images/achievements/lost-silicon-quiz.webp'
+      ],
+      descriptionHtml: '<div class="space-y-3 text-xs leading-relaxed" style="color:var(--ink-secondary)"><p>Staff Coordinator Mrs. P. Priscillasophia organized and directed the department technical competition <strong>THE LOST SILICON</strong> on 12 March 2026 in SIET Campus LH 46.</p><p>The competition tested technical competence across 3 structured competitive rounds:</p><ul class="list-disc pl-5 space-y-1"><li><strong>Round 1: Boolean Logic &amp; Fundamentals:</strong> Timed multiple-choice evaluations covering semiconductor basics, logic gates, and transistor operation.</li><li><strong>Round 2: Circuit Challenge:</strong> Schematic analysis, timing analysis, and state diagram formulation.</li><li><strong>Round 3: Debugging Arena:</strong> Hands-on silicon and Verilog RTL fault isolation and hardware debugging under tight time constraints.</li></ul></div>'
+    };
+    lostSiliconCard.addEventListener('click', function () {
+      if (window.DeptModal) window.DeptModal.openEvent(lostSiliconData);
+    });
+    lostSiliconCard.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (window.DeptModal) window.DeptModal.openEvent(lostSiliconData); }
+    });
+  }
+
+  var nptelCard = document.getElementById('ach-nptel-2026-card');
+  if (nptelCard) {
+    var nptelData = {
+      eventId: 'nptel-certification-2026',
+      title: 'NPTEL Certification 2026',
+      category: 'National Certification',
+      date: '25 October 2026',
+      venue: 'Multiple exam centres in Coimbatore',
+      gallery: [
+        '../assets/images/achievements/nptel-drones-elite-scorers.webp',
+        '../assets/images/achievements/nptel-drones-participants.webp',
+        '../assets/images/achievements/nptel-tcad-mohamed-jaim.webp'
+      ],
+      descriptionHtml: '<div class="space-y-3 text-xs leading-relaxed" style="color:var(--ink-secondary)">' +
+        '<p>Students from the Department of EE-VLSI Design and Technology, Sri Shakthi Institute of Engineering and Technology, cleared the NPTEL national certification examinations held on <strong>25 October 2026</strong> in TCAD and &ldquo;AI driven Perception, Learning and Mapping for Drones&rdquo;, with several students earning Elite, Silver and Gold certificates.</p>' +
+        '<div class="p-3 rounded border" style="background:var(--surface-muted);border-color:var(--border)">' +
+        '<div class="font-semibold mb-1 flex items-center gap-1.5" style="color:var(--ink)"><i class="fa-solid fa-building-columns" style="color:var(--accent)" aria-hidden="true"></i> Exam Centres:</div>' +
+        '<p id="dept-modal-nptel-centres-desc" class="text-[11px] leading-normal" style="color:var(--ink-secondary)">Loading exam centres...</p>' +
+        '</div>' +
+        '</div>'
+    };
+    nptelCard.addEventListener('click', function () {
+      if (window.DeptModal) window.DeptModal.openAchievement(nptelData);
+    });
+    nptelCard.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (window.DeptModal) window.DeptModal.openAchievement(nptelData); }
+    });
+  }
+
+  var trainingCard = document.getElementById('ach-training-card');
+  if (trainingCard) {
+    trainingCard.addEventListener('click', function () {
+      if (window.DeptModal) window.DeptModal.openWorkshops({ title: 'Faculty-Led Technical Training' });
+    });
+    trainingCard.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (window.DeptModal) window.DeptModal.openWorkshops({ title: 'Faculty-Led Technical Training' }); }
+    });
+  }
+
+  document.querySelectorAll('#tab-dept .ach-card, #student-ach-grid .ach-card').forEach(function (card) {
+    if (card.id === 'ach-nptel-2026-card') return;
+    function triggerAchModal() {
+      var imgElem = card.querySelector('img');
+      var titleElem = card.querySelector('h3');
+      var catElem = card.querySelector('.ds-ach-cat');
+      var dateBadge = card.querySelector('[data-badge-year], .ds-ach-year');
+      var descElem = card.querySelector('.ds-ach-desc');
+      var footerElem = card.querySelector('.ds-ach-footer');
+
+      function serializeSafeInlineHtml(node) {
+        var out = '';
+        node.childNodes.forEach(function (child) {
+          if (child.nodeType === 3) {
+            out += window.escapeHtml(child.nodeValue);
+          } else if (child.nodeType === 1) {
+            var tag = child.tagName.toLowerCase();
+            if (tag === 'span' && child.classList.contains('view-details-hint')) return;
+            if (tag === 'strong' || tag === 'b' || tag === 'em') {
+              out += '<' + tag + '>' + serializeSafeInlineHtml(child) + '</' + tag + '>';
+            } else if (tag === 'i' && /^fa-(?:solid|regular|brands)\s+[a-z0-9\s.:_-]+$/i.test(child.className || '')) {
+              out += '<i class="' + window.escapeHtml(child.className) + '" aria-hidden="true"></i>';
+            } else if (tag === 'br') {
+              out += '<br>';
+            } else if (tag === 'p') {
+              var cls = window.escapeHtml(child.className || '');
+              out += '<p' + (cls ? ' class="' + cls + '"' : '') + '>' + serializeSafeInlineHtml(child) + '</p>';
+            } else {
+              out += serializeSafeInlineHtml(child);
+            }
+          }
+        });
+        return out;
+      }
+
+      var customFullDesc = card.getAttribute('data-full-desc');
+      var descHtml = customFullDesc
+        ? ('<div class="text-xs leading-relaxed whitespace-pre-line" style="color:var(--ink-secondary)">' + window.escapeHtml(customFullDesc) + '</div>')
+        : (descElem ? ('<div class="text-xs leading-relaxed whitespace-pre-line" style="color:var(--ink-secondary)">' + serializeSafeInlineHtml(descElem) + '</div>') : '');
+
+      var customGallery = card.getAttribute('data-gallery');
+      var galleryArr = customGallery ? customGallery.split(',').map(function (s) { return s.trim(); }).filter(Boolean) : null;
+      var eventId = card.getAttribute('data-event-id') || '';
+      var renderMode = card.getAttribute('data-render-mode') || 'names';
+      var footerTitleEl = footerElem ? footerElem.querySelector('.ds-ach-footer-title') : null;
+      var footerSuffix = card.getAttribute('data-footer-suffix') || '';
+
+      var achData = {
+        eventId: eventId,
+        renderMode: renderMode,
+        hideParticipants: card.getAttribute('data-hide-participants') === 'true',
+        fullWidthMedia: card.getAttribute('data-full-width-media') === 'true',
+        participantsLabel: footerTitleEl ? footerTitleEl.textContent.trim() : '',
+        participantsSuffix: footerSuffix,
+        title: titleElem ? titleElem.textContent.trim() : 'Achievement Details',
+        category: catElem ? catElem.textContent.trim() : 'Department Achievement',
+        date: card.getAttribute('data-date') || '',
+        season: card.getAttribute('data-season') || '',
+        year: card.getAttribute('data-year') || (dateBadge ? dateBadge.textContent.trim() : '2026'),
+        venue: card.getAttribute('data-venue') || '',
+        image: imgElem ? imgElem.src : '',
+        gallery: galleryArr,
+        descriptionHtml: descHtml,
+        participantsHtml: (!eventId && footerElem && card.getAttribute('data-hide-participants') !== 'true' && footerElem.textContent.replace('Details', '').trim())
+          ? ('<div class="text-xs leading-relaxed" style="color:var(--ink-secondary)">' + serializeSafeInlineHtml(footerElem) + '</div>')
+          : ''
+      };
+
+      if (window.DeptModal) {
+        window.DeptModal.openAchievement(achData);
+      }
+    }
+
+    card.addEventListener('click', triggerAchModal);
+    card.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        triggerAchModal();
+      }
+    });
+  });
 });
 </script>
 </body>

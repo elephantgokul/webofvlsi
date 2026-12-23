@@ -16,302 +16,323 @@
   <title>Laboratories | VLSI - SIET</title>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha384-t1nt8BQoYMLFN5p42tRAtuAAFQaCQODekUVeKKZrEnEyp4H2R0RHFz0KWpmj7i8g" crossorigin="anonymous"/>
   <link rel="stylesheet" href="../css/tailwind.min.css"/>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" integrity="sha384-/rJKQnzOkEo+daG0jMjU1IwwY9unxt1NBw3Ef2fmOJ3PW/TfAg2KXVoWwMZQZtw9" crossorigin="anonymous"/>
   <link rel="icon" type="image/png" href="../assets/images/department_logo.png"/>
   <link rel="stylesheet" href="../css/main.css"/>
   <link rel="stylesheet" href="../css/spatial.css"/>
   <script src="../js/spatial.js" defer></script>
-  <style>
-    .lab-card { cursor:pointer; transition:transform .35s ease,box-shadow .35s ease,border-color .35s ease; }
-    .lab-card:hover { transform:translateY(-6px); box-shadow:0 28px 52px -20px rgba(11,27,51,.22); border-color:rgba(22,82,196,.3); }
-    /* Modal */
-    #lab-modal { position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:1.25rem;opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s linear .3s; }
-    #lab-modal.is-open { opacity:1;visibility:visible;transition:opacity .3s,visibility 0s; }
-    #lab-modal-backdrop { position:absolute;inset:0;background:rgba(11,27,51,.65);backdrop-filter:blur(6px); }
-    #lab-modal-box { position:relative;z-index:1;background:#fff;border-radius:1.5rem;max-width:720px;width:100%;max-height:90vh;overflow-y:auto;box-shadow:0 40px 80px -24px rgba(11,27,51,.4); }
-  </style>
   <link rel="manifest" href="../manifest.json"/>
-  <meta name="theme-color" content="#ffffff"/>
+  <meta name="theme-color" content="#141210"/>
   <meta name="mobile-web-app-capable" content="yes"/>
   <link rel="apple-touch-icon" href="../assets/images/icon-192.png"/>
 </head>
-<body class="font-body antialiased" style="color:#0b1b33;background:#fff">
+<body class="font-body antialiased">
 <a href="#main-content" class="skip-link sr-only focus:not-sr-only">Skip to main content</a>
 <div id="scroll-progress" aria-hidden="true"></div>
 
-<!-- HEADER -->
-<header id="site-header">
-  <div class="max-w-screen-xl mx-auto px-5 lg:px-8 flex items-center justify-between">
-    <a href="../index.html" class="flex items-center gap-3" aria-label="SIET VLSI Home">
-      <picture class="flex-shrink-0 inline-flex items-center"><source srcset="../assets/images/college_logo.webp" type="image/webp"><img src="../assets/images/college_logo.png" alt="SIET Logo" class="h-9 w-auto max-w-[140px] max-h-9 object-contain flex-shrink-0" onerror="this.style.display='none'" width="1130" height="928" /></picture>
-      <picture class="flex-shrink-0 inline-flex items-center"><source srcset="../assets/images/department_logo.webp" type="image/webp"><img src="../assets/images/department_logo.png" alt="VLSI Logo" class="h-9 w-auto max-w-[140px] max-h-9 object-contain flex-shrink-0" onerror="this.style.display='none'" width="461" height="479" /></picture>
-      <div><p class="brand-text font-display font-semibold text-sm transition-colors">SIET</p><p class="brand-text text-xs opacity-60 mt-0.5 transition-colors">VLSI Design and Technology</p></div>
+<header id="site-header" role="banner">
+  <div>
+    <a href="../index.html" class="brand-link" aria-label="SIET VLSI - Home">
+      <picture class="flex-shrink-0 inline-flex items-center">
+        <source srcset="../assets/images/college_logo.webp" type="image/webp"/>
+        <img src="../assets/images/college_logo.png" alt="SIET Logo" width="1130" height="928" class="h-9 w-auto object-contain flex-shrink-0" onerror="this.style.display='none'"/>
+      </picture>
+      <picture class="flex-shrink-0 inline-flex items-center">
+        <source srcset="../assets/images/department_logo.webp" type="image/webp"/>
+        <img src="../assets/images/department_logo.png" alt="VLSI Logo" width="461" height="479" class="h-9 w-auto object-contain flex-shrink-0" onerror="this.style.display='none'"/>
+      </picture>
+      <div class="leading-none">
+        <p class="brand-text font-display font-semibold text-sm">SIET</p>
+        <p class="brand-sub mt-0.5">VLSI Design and Technology</p>
+      </div>
     </a>
     <nav aria-label="Main navigation" class="hidden lg:flex items-center gap-1">
-      <a href="../index.html#about" class="nav-link px-3.5 py-2 text-sm font-medium rounded-lg transition-all">About</a>
-      <a href="hod.html"            class="nav-link px-3.5 py-2 text-sm font-medium rounded-lg transition-all">HOD</a>
-      <a href="faculty.html"        class="nav-link px-3.5 py-2 text-sm font-medium rounded-lg transition-all">Faculty</a>
-      <a href="students.html"       class="nav-link px-3.5 py-2 text-sm font-medium rounded-lg transition-all">Students</a>
-      <a href="events.html"         class="nav-link px-3.5 py-2 text-sm font-medium rounded-lg transition-all">Events</a>
-      <a href="leaderboard.html"    class="nav-link px-3.5 py-2 text-sm font-medium rounded-lg transition-all">Leaderboard</a>
-      <a href="achievements.html"   class="nav-link px-3.5 py-2 text-sm font-medium rounded-lg transition-all">Achievements</a>
-      <a href="placements.html"     class="nav-link px-3.5 py-2 text-sm font-medium rounded-lg transition-all">Placements</a>
-      <a href="contact.html"        class="nav-link px-3.5 py-2 text-sm font-medium rounded-lg transition-all">Contact</a>
+      <a href="../index.html#about" class="nav-link">About</a>
+      <a href="hod.html" class="nav-link">HOD</a>
+      <a href="faculty.html" class="nav-link">Faculty</a>
+      <a href="students.html" class="nav-link">Students</a>
+      <a href="events.html" class="nav-link">Events</a>
+      <a href="leaderboard.html" class="nav-link">Leaderboard</a>
+      <a href="achievements.html" class="nav-link">Achievements</a>
+      <a href="placements.html" class="nav-link">Placements</a>
+      <a href="contact.html" class="nav-link">Contact</a>
     </nav>
-    <a href="resources.html" class="hidden lg:inline-flex btn-primary text-sm font-semibold text-white rounded-xl">Resources</a>
-    <button id="menu-toggle" class="lg:hidden nav-link w-11 h-11 flex items-center justify-center rounded-xl" aria-expanded="false" aria-label="Toggle menu">
-      <i class="fa-solid fa-bars text-lg" aria-hidden="true"></i><i class="fa-solid fa-xmark text-lg hidden" aria-hidden="true"></i>
+    <div class="hidden lg:flex items-center gap-3">
+      <a href="resources.html" class="btn-primary">Resources</a>
+    </div>
+    <button id="menu-toggle" type="button" class="lg:hidden btn-icon" aria-expanded="false" aria-label="Toggle menu">
+      <i class="fa-solid fa-bars text-lg" aria-hidden="true"></i>
+      <i class="fa-solid fa-xmark text-lg hidden" aria-hidden="true"></i>
     </button>
   </div>
   <nav id="mobile-menu" aria-label="Mobile navigation">
-    <div class="max-w-screen-xl mx-auto px-5 pt-3 pb-5 flex flex-col gap-1" style="background:rgba(255,255,255,.98);backdrop-filter:blur(20px);border-top:1px solid #e2e8f0;box-shadow:0 12px 24px -6px rgba(11,27,51,0.08)">
-      <a href="../index.html#about" class="px-4 py-3 text-sm font-medium text-slate-700 hover:text-blue-600 rounded-xl hover:bg-blue-50 transition-all">About</a>
-      <a href="hod.html" class="px-4 py-3 text-sm font-medium text-slate-700 hover:text-blue-600 rounded-xl hover:bg-blue-50 transition-all">HOD</a>
-      <a href="faculty.html" class="px-4 py-3 text-sm font-medium text-slate-700 hover:text-blue-600 rounded-xl hover:bg-blue-50 transition-all">Faculty</a>
-      <a href="students.html" class="px-4 py-3 text-sm font-medium text-slate-700 hover:text-blue-600 rounded-xl hover:bg-blue-50 transition-all">Students</a>
-      <a href="events.html" class="px-4 py-3 text-sm font-medium text-slate-700 hover:text-blue-600 rounded-xl hover:bg-blue-50 transition-all">Events</a>
-      <a href="leaderboard.html" class="px-4 py-3 text-sm font-medium text-slate-700 hover:text-blue-600 rounded-xl hover:bg-blue-50 transition-all">Leaderboard</a>
-      <a href="achievements.html" class="px-4 py-3 text-sm font-medium text-slate-700 hover:text-blue-600 rounded-xl hover:bg-blue-50 transition-all">Achievements</a>
-      <a href="placements.html" class="px-4 py-3 text-sm font-medium text-slate-700 hover:text-blue-600 rounded-xl hover:bg-blue-50 transition-all">Placements</a>
-      <a href="contact.html" class="px-4 py-3 text-sm font-medium text-slate-700 hover:text-blue-600 rounded-xl hover:bg-blue-50 transition-all">Contact</a>
-      <a href="resources.html" class="mt-2 btn-primary text-sm font-semibold text-white px-4 py-3 rounded-xl text-center">Resources &amp; Downloads</a>
+    <div class="mobile-menu-inner">
+      <a href="../index.html#about" class="mobile-menu-link">About</a>
+      <a href="hod.html" class="mobile-menu-link">HOD</a>
+      <a href="faculty.html" class="mobile-menu-link">Faculty</a>
+      <a href="students.html" class="mobile-menu-link">Students</a>
+      <a href="events.html" class="mobile-menu-link">Events</a>
+      <a href="leaderboard.html" class="mobile-menu-link">Leaderboard</a>
+      <a href="achievements.html" class="mobile-menu-link">Achievements</a>
+      <a href="placements.html" class="mobile-menu-link">Placements</a>
+      <a href="contact.html" class="mobile-menu-link">Contact</a>
+      <a href="resources.html" class="btn-primary mobile-menu-cta">Resources &amp; downloads</a>
     </div>
   </nav>
 </header>
 
 <main id="main-content">
-  <!-- HERO -->
-  <section class="relative flex items-end overflow-hidden" style="min-height:40vh;background:linear-gradient(135deg,#f0f7ff 0%,#e0f0fe 100%);border-bottom:1px solid #bfdbfe;padding:8rem 1.25rem 3.5rem">
-    <div aria-hidden="true" style="position:absolute;inset:0;opacity:.11"><svg width="100%" height="100%" aria-hidden="true"><defs><pattern id="ph" width="80" height="80" patternUnits="userSpaceOnUse"><path d="M0 40H80M40 0V80" stroke="#93c5fd" stroke-width="1" fill="none"/><circle cx="40" cy="40" r="2" fill="#93c5fd"/></pattern></defs><rect width="100%" height="100%" fill="url(#ph)"/></svg></div>
-    <div class="max-w-screen-xl mx-auto w-full relative z-10">
-      <nav aria-label="Breadcrumb" class="mb-4"><ol class="flex items-center gap-2 text-xs font-mono" style="color:#5b6478"><li><a href="../index.html" style="transition:color .2s" onmouseover="this.style.color='#2fe6dd'" onmouseout="this.style.color=''">Home</a></li><li><i class="fa-solid fa-chevron-right text-[10px]" aria-hidden="true"></i></li><li style="color:#1652c4">Laboratories</li></ol></nav>
-      <h1 class="font-display font-bold text-3xl md:text-5xl" style="color:#0b1b33">Laboratories &amp; EDA Environments</h1>
-      <p class="mt-2 text-sm md:text-base" style="color:#5b6478">Toolchains and workspace venues used across B.E. EE-VLSI coursework and hands-on workshops at Sri Shakthi Tech Park.</p>
+  <section class="ds-page-hero">
+    <div class="ds-container">
+      <nav aria-label="Breadcrumb">
+        <ol class="ds-breadcrumb">
+          <li><a href="../index.html">Home</a></li>
+          <li aria-hidden="true"><i class="fa-solid fa-chevron-right text-[10px]"></i></li>
+          <li class="ds-breadcrumb-current" aria-current="page">Laboratories</li>
+        </ol>
+      </nav>
+      <p class="ds-eyebrow">Facilities</p>
+      <h1 class="ds-page-title">Laboratories &amp; EDA environments</h1>
+      <p class="ds-page-sub">Toolchains and workspace venues used across B.E. EE-VLSI coursework and hands-on workshops at Sri Shakthi Tech Park.</p>
     </div>
   </section>
 
-  <!-- VERIFIED FACILITY OVERVIEW -->
   <!-- TODO(Gokul): Confirm official laboratory room names, exact workstation counts, test instruments, faculty-in-charge names, and batch capacities for pages/labs.html. -->
-  <section class="py-16 bg-mist" style="border-bottom:1px solid #e2e8f0">
-    <div class="max-w-screen-xl mx-auto px-5 lg:px-8">
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-        <div class="surface-card rounded-2xl p-5"><p class="font-display font-bold text-lg" style="color:#1652c4">Cadence Suite</p><p class="text-xs mt-1" style="color:#5b6478">RTL-to-GDSII &amp; CMOS design sessions</p></div>
-        <div class="surface-card rounded-2xl p-5"><p class="font-display font-bold text-lg" style="color:#1652c4">Synopsys Flow</p><p class="text-xs mt-1" style="color:#5b6478">Front-end HDL simulation &amp; synthesis workshops</p></div>
-        <div class="surface-card rounded-2xl p-5"><p class="font-display font-bold text-lg" style="color:#1652c4">FPGA Kits</p><p class="text-xs mt-1" style="color:#5b6478">Altera Quartus &amp; hardware prototyping practice</p></div>
-        <div class="surface-card rounded-2xl p-5"><p class="font-display font-bold text-lg" style="color:#1652c4">Tech Park</p><p class="text-xs mt-1" style="color:#5b6478">VLSI Research Lab, Sri Shakthi Tech Park</p></div>
-      </div>
+  <section class="ds-band ds-band--tight" aria-label="Verified facility overview">
+    <div class="ds-container">
+      <dl class="ds-stat-strip ds-stat-strip--4">
+        <div class="ds-stat-cell">
+          <dt class="ds-stat-title">Cadence suite</dt>
+          <dd class="ds-stat-desc">RTL-to-GDSII &amp; CMOS design sessions</dd>
+        </div>
+        <div class="ds-stat-cell">
+          <dt class="ds-stat-title">Synopsys flow</dt>
+          <dd class="ds-stat-desc">Front-end HDL simulation &amp; synthesis workshops</dd>
+        </div>
+        <div class="ds-stat-cell">
+          <dt class="ds-stat-title">FPGA kits</dt>
+          <dd class="ds-stat-desc">Altera Quartus &amp; hardware prototyping practice</dd>
+        </div>
+        <div class="ds-stat-cell">
+          <dt class="ds-stat-title">Tech Park</dt>
+          <dd class="ds-stat-desc">VLSI Research Lab, Sri Shakthi Tech Park</dd>
+        </div>
+      </dl>
     </div>
   </section>
 
-  <!-- LAB CARDS GRID -->
-  <section class="py-24 bg-white">
-    <div class="max-w-screen-xl mx-auto px-5 lg:px-8">
-      <div class="text-center mb-12" data-aos="fade-up">
-        <p class="eyebrow-tag font-mono text-xs uppercase tracking-widest mb-3" style="color:#1652c4">Verified Toolchains &amp; Venues</p>
-        <h2 class="font-display font-bold text-3xl md:text-4xl" style="color:#0b1b33">Confirmed Design Environments</h2>
-        <p class="text-xs max-w-2xl mx-auto mt-3" style="color:#5b6478">Detailed equipment inventories, room numbers, capacities, and faculty-in-charge assignments will be added after department verification.</p>
+  <section class="ds-band ds-band--spacious">
+    <div class="ds-container">
+      <div class="mb-6">
+        <p class="ds-eyebrow"><span class="section-num">01</span>Verified toolchains &amp; venues</p>
+        <h2 class="ds-h2">Confirmed design environments</h2>
+        <p class="ds-body mt-2 text-sm">Detailed equipment inventories, room numbers, capacities, and faculty-in-charge assignments will be added after department verification.</p>
       </div>
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6" id="labs-grid">
-        <!-- JS renders cards -->
+      <div class="ds-dir-list" id="labs-grid">
+        <!-- JS renders ruled environment rows -->
       </div>
     </div>
   </section>
 </main>
 
-<!-- LAB DETAIL MODAL -->
-<div id="lab-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="modal-title">
-  <div id="lab-modal-backdrop"></div>
-  <div id="lab-modal-box">
-    <!-- Hero band -->
-    <div id="modal-hero" class="relative flex items-end" style="min-height:160px;padding:2rem;border-radius:1.5rem 1.5rem 0 0">
-      <div style="position:absolute;inset:0;opacity:.12" aria-hidden="true"><svg width="100%" height="100%" aria-hidden="true"><defs><pattern id="mp" width="60" height="60" patternUnits="userSpaceOnUse"><path d="M0 30H60M30 0V60" stroke="#93c5fd" stroke-width="1" fill="none"/></pattern></defs><rect width="100%" height="100%" fill="url(#mp)"/></svg></div>
-      <div class="relative z-10">
-        <p class="font-mono text-xs mb-2" style="color:rgba(255,255,255,.92)" id="modal-lab-no"></p>
-        <h2 class="font-display font-bold text-xl text-white" id="modal-title"></h2>
+<!-- Lab detail modal -->
+<div id="lab-modal" class="ds-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="modal-title">
+  <div id="lab-modal-backdrop" class="ds-modal-backdrop"></div>
+  <div id="lab-modal-box" class="ds-modal-box">
+    <div class="ds-modal-hero">
+      <div>
+        <p class="font-mono text-xs uppercase tracking-wider mb-1" style="color:rgba(255,255,255,0.75)" id="modal-lab-no"></p>
+        <h2 class="font-display font-semibold text-xl" style="color:#FFFFFF" id="modal-title"></h2>
       </div>
-      <button id="modal-close" class="absolute top-4 right-4 rounded-xl flex items-center justify-center transition-colors" style="width:44px;height:44px;background:rgba(255,255,255,.18);color:#fff" onmouseover="this.style.background='rgba(255,255,255,.3)'" onmouseout="this.style.background='rgba(255,255,255,.15)'" aria-label="Close">
+      <button id="modal-close" type="button" class="ds-modal-close" aria-label="Close">
         <i class="fa-solid fa-xmark" aria-hidden="true"></i>
       </button>
     </div>
-    <!-- Body -->
-    <div class="p-7 md:p-8 space-y-6">
-      <p class="leading-relaxed text-sm" style="color:#5b6478" id="modal-desc"></p>
+    <div class="p-6 md:p-8 space-y-6">
+      <p class="ds-body text-sm" id="modal-desc"></p>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-        <!-- Equipment -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
         <div>
-          <h3 class="font-display font-semibold text-sm mb-3 flex items-center gap-2" style="color:#0b1b33">
-            <i class="fa-solid fa-screwdriver-wrench" style="color:#1652c4" aria-hidden="true"></i> Key Equipment
-          </h3>
+          <h3 class="eyebrow-tag mb-3"><i class="fa-solid fa-screwdriver-wrench mr-1.5" aria-hidden="true"></i>Key equipment</h3>
           <ul id="modal-equipment" class="space-y-2"></ul>
         </div>
-        <!-- Software -->
         <div>
-          <h3 class="font-display font-semibold text-sm mb-3 flex items-center gap-2" style="color:#0b1b33">
-            <i class="fa-solid fa-laptop-code" style="color:#1652c4" aria-hidden="true"></i> Software &amp; Tools
-          </h3>
-          <ul id="modal-software" class="space-y-2"></ul>
+          <h3 class="eyebrow-tag mb-3"><i class="fa-solid fa-laptop-code mr-1.5" aria-hidden="true"></i>Software &amp; tools</h3>
+          <ul id="modal-software" class="flex flex-wrap gap-2"></ul>
         </div>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 pt-2">
-        <!-- Faculty in-charge -->
-        <div class="rounded-2xl p-5" style="background:#f4f7fb">
-          <p class="text-xs font-mono uppercase tracking-wide mb-2" style="color:#5b6478">Faculty In-Charge</p>
-          <p class="font-display font-semibold text-sm" style="color:#0b1b33" id="modal-faculty"></p>
+      <div class="ds-modal-info-row grid grid-cols-1 sm:grid-cols-2 gap-5">
+        <div>
+          <p class="ds-modal-meta-label">Faculty in-charge</p>
+          <p class="ds-modal-meta-val mt-1" id="modal-faculty"></p>
         </div>
-        <!-- Safety / capacity -->
-        <div class="rounded-2xl p-5" style="background:#f4f7fb">
-          <p class="text-xs font-mono uppercase tracking-wide mb-2" style="color:#5b6478">Capacity</p>
-          <p class="font-display font-semibold text-sm" style="color:#0b1b33" id="modal-capacity"></p>
+        <div>
+          <p class="ds-modal-meta-label">Capacity / record</p>
+          <p class="ds-modal-meta-val mt-1" id="modal-capacity"></p>
         </div>
       </div>
 
-      <div class="flex flex-wrap gap-3 pt-2">
-        <a href="resources.html" class="btn-primary flex items-center gap-2 rounded-xl text-sm font-semibold text-white min-h-[44px]">
-          <i class="fa-solid fa-book text-xs" aria-hidden="true"></i> Lab Manual
+      <div class="flex flex-wrap items-center gap-4 pt-1">
+        <a href="resources.html" class="btn-primary">
+          <i class="fa-solid fa-book text-xs" aria-hidden="true"></i> Lab manual
         </a>
-        <a href="gallery.html" class="flex items-center gap-2 rounded-xl text-sm font-semibold border transition-colors min-h-[44px]" style="padding:.6rem 1.25rem;border-color:#e2e8f0;color:#5b6478" onmouseover="this.style.borderColor='#1652c4';this.style.color='#1652c4'" onmouseout="this.style.borderColor='#e2e8f0';this.style.color='#5b6478'">
-          <i class="fa-solid fa-images text-xs" aria-hidden="true"></i> Photo Gallery
+        <a href="gallery.html" class="btn-ghost">
+          <i class="fa-solid fa-images text-xs" aria-hidden="true"></i> Photo gallery
         </a>
       </div>
     </div>
   </div>
 </div>
 
-<footer style="background:#f8fafc;border-top:1px solid #e2e8f0;color:#5b6478">
-  <div class="max-w-screen-xl mx-auto px-5 lg:px-8 py-24">
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
-      <div>
+<footer id="site-footer" role="contentinfo">
+  <div class="ds-container">
+    <div class="ds-footer-grid">
+      <div class="ds-footer-brand">
         <div class="flex items-center gap-3 mb-4">
-          <div class="w-10 h-10 rounded-xl flex items-center justify-center text-white font-mono font-semibold text-xs" style="background:linear-gradient(135deg,#1652c4,#2fe6dd)">VLSI</div>
-          <div><p class="font-display font-semibold text-sm text-slate-900">SIET</p><p class="text-xs opacity-60">VLSI Design &amp; Technology</p></div>
+          <picture class="flex-shrink-0 inline-flex items-center">
+            <source srcset="../assets/images/college_logo.webp" type="image/webp"/>
+            <img src="../assets/images/college_logo.png" alt="SIET Logo" width="1130" height="928" loading="lazy" class="h-9 w-auto object-contain flex-shrink-0" onerror="this.style.display='none'"/>
+          </picture>
+          <picture class="flex-shrink-0 inline-flex items-center">
+            <source srcset="../assets/images/department_logo.webp" type="image/webp"/>
+            <img src="../assets/images/department_logo.png" alt="VLSI Logo" width="461" height="479" loading="lazy" class="h-9 w-auto object-contain flex-shrink-0" onerror="this.style.display='none'"/>
+          </picture>
+          <div>
+            <p class="text-sm font-semibold font-display" style="color:var(--ink)">SIET</p>
+            <p class="text-xs" style="color:var(--ink-muted)">VLSI Design and Technology</p>
+          </div>
         </div>
-        <p class="text-xs leading-relaxed opacity-60">Department of VLSI Design and Technology, Sri Shakthi Institute of Engineering and Technology, Coimbatore.</p>
-        <a href="https://www.linkedin.com/in/siet-ee-vlsi-design-and-technology-6bb30541a" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 mt-4 text-xs hover:text-blue-600 transition-colors" style="color:#1652c4"><i class="fa-brands fa-linkedin" aria-hidden="true"></i> LinkedIn</a>
-        <a href="https://www.instagram.com/vlsicrew_28/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 mt-4 text-xs hover:text-blue-600 transition-colors ml-4" style="color:#1652c4"><i class="fa-brands fa-instagram" aria-hidden="true"></i> Instagram</a>
+        <p class="text-sm leading-relaxed max-w-sm mb-5" style="color:var(--ink-secondary)">Department of Electronics Engineering (VLSI Design and Technology), Sri Shakthi Institute of Engineering and Technology, Coimbatore.</p>
+        <div class="flex gap-2">
+          <a href="https://www.linkedin.com/in/siet-ee-vlsi-design-and-technology-6bb30541a" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="ds-footer-social"><i class="fa-brands fa-linkedin-in text-sm" aria-hidden="true"></i></a>
+          <a href="https://www.instagram.com/vlsicrew_28/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="ds-footer-social"><i class="fa-brands fa-instagram text-sm" aria-hidden="true"></i></a>
+        </div>
       </div>
       <div>
-        <h2 class="font-display font-semibold text-sm text-slate-900 mb-4">Quick Links</h2>
-        <ul class="space-y-2 text-xs">
-          <li><a href="../index.html" class="hover:text-blue-600 transition-colors">Home</a></li>
-          <li><a href="faculty.html" class="hover:text-blue-600 transition-colors">Faculty</a></li>
-          <li><a href="students.html" class="hover:text-blue-600 transition-colors">Students</a></li>
-          <li><a href="events.html" class="hover:text-blue-600 transition-colors">Events</a></li>
-          <li><a href="leaderboard.html" class="hover:text-blue-600 transition-colors">Leaderboard</a></li>
-          <li><a href="labs.html" class="hover:text-blue-600 transition-colors">Laboratories</a></li>
-          <li><a href="research.html" class="hover:text-blue-600 transition-colors">Research</a></li>
-          <li><a href="placements.html" class="hover:text-blue-600 transition-colors">Placements</a></li>
+        <h2 class="ds-footer-heading">Explore</h2>
+        <ul class="ds-footer-list">
+          <li><a href="../index.html" class="ds-footer-link">Home</a></li>
+          <li><a href="hod.html" class="ds-footer-link">HOD</a></li>
+          <li><a href="faculty.html" class="ds-footer-link">Faculty</a></li>
+          <li><a href="students.html" class="ds-footer-link">Students</a></li>
+          <li><a href="alumni.html" class="ds-footer-link">Alumni</a></li>
+          <li><a href="placements.html" class="ds-footer-link">Placements</a></li>
+          <li><a href="leaderboard.html" class="ds-footer-link">Leaderboard</a></li>
         </ul>
       </div>
       <div>
-        <h2 class="font-display font-semibold text-sm text-slate-900 mb-4">Academics</h2>
-        <ul class="space-y-2 text-xs">
-          <li><a href="resources.html" class="hover:text-blue-600 transition-colors">Resources &amp; Downloads</a></li>
-          <li><a href="gallery.html" class="hover:text-blue-600 transition-colors">Gallery</a></li>
-          <li><a href="achievements.html" class="hover:text-blue-600 transition-colors">Achievements</a></li>
-          <li><a href="workshops.html" class="hover:text-blue-600 transition-colors">Workshops</a></li>
-          <li><a href="events.html" class="hover:text-blue-600 transition-colors">Events</a></li>
+        <h2 class="ds-footer-heading">Academics</h2>
+        <ul class="ds-footer-list">
+          <li><a href="labs.html" class="ds-footer-link">Laboratories</a></li>
+          <li><a href="research.html" class="ds-footer-link">Research</a></li>
+          <li><a href="resources.html" class="ds-footer-link">Resources and Downloads</a></li>
+          <li><a href="workshops.html" class="ds-footer-link">Workshops</a></li>
+          <li><a href="gallery.html" class="ds-footer-link">Gallery</a></li>
         </ul>
       </div>
       <div>
-        <h2 class="font-display font-semibold text-sm text-slate-900 mb-4">Contact</h2>
-        <ul class="space-y-3 text-xs">
-          <li class="flex items-start gap-2"><i class="fa-solid fa-location-dot mt-0.5" style="color:#1652c4" aria-hidden="true"></i>Sri Shakthi Institute of Engineering and Technology, Sri Shakthi Nagar, L&amp;T By-Pass, Chinniyampalayam Post, Coimbatore - 641062, Tamil Nadu, India</li>
-          <li class="flex items-center gap-2"><i class="fa-solid fa-envelope" style="color:#1652c4" aria-hidden="true"></i>hodvlsi@siet.ac.in</li>
-          <li class="flex items-center gap-2"><i class="fa-solid fa-phone" style="color:#1652c4" aria-hidden="true"></i>+91 96295 61731</li>
-          <li class="flex items-center gap-2"><i class="fa-solid fa-clock" style="color:#1652c4" aria-hidden="true"></i>Mon–Sat, 9:00 AM – 4:30 PM</li>
+        <h2 class="ds-footer-heading">Updates</h2>
+        <ul class="ds-footer-list">
+          <li><a href="notices.html" class="ds-footer-link">Notices</a></li>
+          <li><a href="calendar.html" class="ds-footer-link">Calendar</a></li>
+          <li><a href="news.html" class="ds-footer-link">News</a></li>
+          <li><a href="events.html" class="ds-footer-link">Events</a></li>
+          <li><a href="events-conducted.html" class="ds-footer-link">Events conducted</a></li>
+          <li><a href="achievements.html" class="ds-footer-link">Achievements</a></li>
+          <li><a href="stats.html" class="ds-footer-link">Stats</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="ds-footer-heading">Contact</h2>
+        <ul class="ds-footer-list ds-footer-contact-list">
+          <li class="ds-footer-contact-item ds-footer-contact-item--top"><i class="fa-solid fa-location-dot" aria-hidden="true"></i><span class="contact-address">Sri Shakthi Institute of Engineering and Technology, Sri Shakthi Nagar, L&amp;T By-Pass, Chinniyampalayam Post, Coimbatore - 641062, Tamil Nadu, India</span></li>
+          <li class="ds-footer-contact-item"><i class="fa-solid fa-envelope" aria-hidden="true"></i><a href="mailto:hodvlsi@siet.ac.in" class="ds-footer-link">hodvlsi@siet.ac.in</a></li>
+          <li class="ds-footer-contact-item"><i class="fa-solid fa-phone" aria-hidden="true"></i><a href="tel:+919629561731" class="ds-footer-link">+91 96295 61731</a></li>
+          <li class="ds-footer-contact-item"><i class="fa-solid fa-clock" aria-hidden="true"></i><span>Mon–Sat, 9:00 AM – 4:30 PM</span></li>
+          <li class="ds-footer-contact-item"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i><a href="contact.html" class="ds-footer-link">Contact page</a></li>
         </ul>
       </div>
     </div>
-    <div class="mt-12 pt-6 flex flex-col md:flex-row justify-between items-center gap-4 text-xs" style="border-top:1px solid #e2e8f0">
-      <p>&copy; <span id="current-year">2026</span> Department of VLSI Design and Technology, SIET. All rights reserved.</p>
-      <div class="flex items-center gap-4"><a href="privacy.html" class="hover:text-blue-600 transition-colors">Privacy Policy</a><button type="button" class="footer-back-to-top hover:text-blue-600 transition-colors">Back to Top ↑</button></div>
+    <div class="ds-footer-bottom">
+      <p>&copy; <span id="current-year">2026</span> Department of VLSI, SIET. All rights reserved.</p>
+      <a href="privacy.html" class="ds-footer-link">Privacy</a>
     </div>
   </div>
 </footer>
-<button id="back-to-top" aria-label="Back to top"><i class="fa-solid fa-arrow-up text-sm" aria-hidden="true"></i></button>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js" integrity="sha384-n1AULnKdMJlK1oQCLNDL9qZsDgXtH6jRYFCpBtWFc+a9Yve0KSoMn575rk755NJZ" crossorigin="anonymous" defer></script>
+<button id="back-to-top" type="button" aria-label="Back to top"><i class="fa-solid fa-arrow-up text-sm" aria-hidden="true"></i></button>
+
 <script src="../js/main.js" defer></script>
 <script src="../data/site-data.js" defer></script>
 <script src="../js/search.js" defer></script>
 <script>
 document.addEventListener("DOMContentLoaded", function () {
-  if (typeof AOS !== "undefined") AOS.init({duration:480,once:true,offset:60});
   var esc = window.escapeHtml;
 
   var labsData = [
     {
-      no:"TRACK 01", name:"VLSI Research Lab (RTL to GDSII)",
-      icon:"fa-draw-polygon", accent:"#1652c4",
-      desc:"Located at Sri Shakthi Tech Park and used for department Cadence and Synopsys training workshops covering CMOS design, RTL simulation, synthesis, floorplanning, placement, and routing.",
-      equipment:["Cadence Virtuoso / Genus / Innovus sessions hosted here","Synopsys Front-End Design workshop venue","Full workstation hardware specifications pending confirmation"],
-      software:["Cadence Virtuoso","Cadence Genus & Innovus","Synopsys EDA Tools"],
-      faculty:"Pending department confirmation",
-      capacity:"Verified in Sri Shakthi Tech Park workshop records"
+      no: "TRACK 01", name: "VLSI Research Lab (RTL to GDSII)",
+      icon: "fa-draw-polygon",
+      desc: "Located at Sri Shakthi Tech Park and used for department Cadence and Synopsys training workshops covering CMOS design, RTL simulation, synthesis, floorplanning, placement, and routing.",
+      equipment: ["Cadence Virtuoso / Genus / Innovus sessions hosted here", "Synopsys Front-End Design workshop venue", "Full workstation hardware specifications pending confirmation"],
+      software: ["Cadence Virtuoso", "Cadence Genus & Innovus", "Synopsys EDA Tools"],
+      faculty: "Pending department confirmation",
+      capacity: "Verified in Sri Shakthi Tech Park workshop records"
     },
     {
-      no:"TRACK 02", name:"FPGA & Digital Design Prototyping",
-      icon:"fa-microchip", accent:"#0b6e8c",
-      desc:"Hands-on digital design and hardware prototyping environment used in department Altera FPGA workshops and Verilog HDL student projects.",
-      equipment:["Altera FPGA boards used during department workshops","Detailed board inventory & quantity pending confirmation"],
-      software:["Altera Quartus / FPGA Flow","Verilog HDL","Testbench Simulation"],
-      faculty:"Pending department confirmation",
-      capacity:"Confirmed through conducted Altera FPGA workshops"
+      no: "TRACK 02", name: "FPGA & Digital Design Prototyping",
+      icon: "fa-microchip",
+      desc: "Hands-on digital design and hardware prototyping environment used in department Altera FPGA workshops and Verilog HDL student projects.",
+      equipment: ["Altera FPGA boards used during department workshops", "Detailed board inventory & quantity pending confirmation"],
+      software: ["Altera Quartus / FPGA Flow", "Verilog HDL", "Testbench Simulation"],
+      faculty: "Pending department confirmation",
+      capacity: "Confirmed through conducted Altera FPGA workshops"
     },
     {
-      no:"TRACK 03", name:"Circuit, Embedded & Student Project Space",
-      icon:"fa-wave-square", accent:"#166444",
-      desc:"Coursework and prototype debugging environment supporting digital logic, signals, microcontroller interfacing, and hackathon team builds such as VELTRAXX '26.",
-      equipment:["Coursework lab equipment list pending confirmation from faculty coordinators"],
-      software:["Verilog HDL","C / Embedded Firmware","SPICE & Digital Simulation"],
-      faculty:"Pending department confirmation",
-      capacity:"Pending department confirmation"
+      no: "TRACK 03", name: "Circuit, Embedded & Student Project Space",
+      icon: "fa-wave-square",
+      desc: "Coursework and prototype debugging environment supporting digital logic, signals, microcontroller interfacing, and hackathon team builds such as VELTRAXX '26.",
+      equipment: ["Coursework lab equipment list pending confirmation from faculty coordinators"],
+      software: ["Verilog HDL", "C / Embedded Firmware", "SPICE & Digital Simulation"],
+      faculty: "Pending department confirmation",
+      capacity: "Pending department confirmation"
     }
   ];
 
-  // Build lab cards
   var grid = document.getElementById('labs-grid');
-  grid.innerHTML = labsData.map(function(lab, i){
-    var safeAccent = esc(lab.accent);
+  grid.innerHTML = labsData.map(function (lab, i) {
     return [
-      '<article class="lab-card surface-card rounded-2xl overflow-hidden" data-index="'+i+'" ',
-        'data-aos="fade-up" data-aos-delay="'+(i%4*60)+'" ',
-        'tabindex="0" role="button" aria-label="View '+esc(lab.name)+' details">',
-        '<div class="h-32 flex items-center justify-center relative" style="background:linear-gradient(135deg,'+safeAccent+','+safeAccent+'dd)">',
-          '<div aria-hidden="true" style="position:absolute;inset:0;opacity:.15"><svg width="100%" height="100%" aria-hidden="true"><defs><pattern id="lg'+i+'" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M0 20H40M20 0V40" stroke="#93c5fd" stroke-width=".8" fill="none"/></pattern></defs><rect width="100%" height="100%" fill="url(#lg'+i+')"/></svg></div>',
-          '<i class="fa-solid '+esc(lab.icon)+' text-4xl text-white relative z-10" style="opacity:.9" aria-hidden="true"></i>',
-          '<span class="absolute top-3 left-3 font-mono text-xs" style="color:rgba(255,255,255,.92)">'+esc(lab.no)+'</span>',
+      '<article class="lab-card ds-lab-row" data-index="' + i + '" tabindex="0" role="button" aria-label="View ' + esc(lab.name) + ' details">',
+        '<div class="ds-lab-meta-col">',
+          '<span class="ds-dir-idx">' + esc(lab.no) + '</span>',
+          '<i class="fa-solid ' + esc(lab.icon) + ' ds-row-icon" aria-hidden="true"></i>',
         '</div>',
-        '<div class="p-5">',
-          '<h3 class="font-display font-semibold text-sm mb-2" style="color:#0b1b33">'+esc(lab.name)+'</h3>',
-          '<p class="text-xs leading-relaxed mb-4" style="color:#5b6478">'+esc(lab.desc.substring(0,100))+'…</p>',
-          '<div class="flex flex-wrap gap-1.5 mb-4">',
-            lab.software.slice(0,3).map(function(s){ return '<span class="px-2 py-0.5 rounded-md text-[10px] font-mono" style="background:#f0f4ff;color:#1652c4">'+esc(s)+'</span>'; }).join(''),
+        '<div>',
+          '<h3 class="ds-row-title">' + esc(lab.name) + '</h3>',
+          '<p class="ds-row-desc">' + esc(lab.desc) + '</p>',
+          '<div class="ds-row-tags">',
+            lab.software.map(function (s) { return '<span class="ds-tag">' + esc(s) + '</span>'; }).join(''),
           '</div>',
-          '<div class="flex items-center justify-between pt-3" style="border-top:1px solid #e2e8f0">',
-            '<span class="text-xs font-mono" style="color:#5b6478">'+esc(lab.capacity)+'</span>',
-            '<span class="flex items-center gap-1 text-xs font-semibold" style="color:#1652c4">Details <i class="fa-solid fa-arrow-right" style="font-size:.65rem" aria-hidden="true"></i></span>',
-          '</div>',
+          '<p class="ds-row-meta"><span>' + esc(lab.capacity) + '</span></p>',
+        '</div>',
+        '<div class="ds-row-actions">',
+          '<span class="text-link">Details <i class="fa-solid fa-arrow-right text-xs" aria-hidden="true"></i></span>',
         '</div>',
       '</article>'
     ].join('');
   }).join('');
 
-  // Modal logic
   var modal = document.getElementById('lab-modal');
-  var modalHero = document.getElementById('modal-hero');
   var modalCloseBtn = document.getElementById('modal-close');
   var labTrap = (window.FocusTrap && typeof window.FocusTrap.create === 'function')
     ? window.FocusTrap.create(modal, { onEscape: closeModal })
     : null;
   var labReturnFocus = null;
 
-  function openModal(idx){
+  function openModal(idx) {
     var lab = labsData[idx];
     if (!lab) return;
     document.getElementById('modal-lab-no').textContent = lab.no;
@@ -319,29 +340,27 @@ document.addEventListener("DOMContentLoaded", function () {
     document.getElementById('modal-desc').textContent = lab.desc;
     document.getElementById('modal-faculty').textContent = lab.faculty;
     document.getElementById('modal-capacity').textContent = lab.capacity;
-    modalHero.style.background = 'linear-gradient(135deg,'+lab.accent+','+lab.accent+'cc)';
 
     var eqEl = document.getElementById('modal-equipment');
-    eqEl.replaceChildren.apply(eqEl, lab.equipment.map(function(item){
+    eqEl.replaceChildren.apply(eqEl, lab.equipment.map(function (item) {
       var li = document.createElement('li');
-      li.className = 'flex gap-2 items-start text-xs';
-      li.style.color = '#5b6478';
+      li.className = 'flex gap-2 items-start text-xs leading-relaxed';
+      li.style.color = 'var(--ink-secondary)';
       var dot = document.createElement('i');
-      dot.className = 'fa-solid fa-circle-dot mt-0.5';
+      dot.className = 'fa-solid fa-minus mt-1 flex-shrink-0';
       dot.setAttribute('aria-hidden', 'true');
-      dot.setAttribute('style', 'color:#2fe6dd;font-size:.55rem;flex-shrink:0');
+      dot.style.color = 'var(--accent)';
+      dot.style.fontSize = '0.6rem';
       li.appendChild(dot);
       li.appendChild(document.createTextNode(item));
       return li;
     }));
 
     var swEl = document.getElementById('modal-software');
-    swEl.replaceChildren.apply(swEl, lab.software.map(function(tool){
+    swEl.replaceChildren.apply(swEl, lab.software.map(function (tool) {
       var li = document.createElement('li');
-      li.className = 'flex gap-2 items-center';
       var badge = document.createElement('span');
-      badge.className = 'px-2.5 py-1 rounded-lg text-xs font-mono';
-      badge.setAttribute('style', 'background:#f0f4ff;color:#1652c4');
+      badge.className = 'ds-tag ds-tag--accent';
       badge.textContent = tool;
       li.appendChild(badge);
       return li;
@@ -349,7 +368,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     modal.classList.add('is-open');
     modal.setAttribute('aria-hidden', 'false');
-    document.body.style.overflow='hidden';
+    document.body.style.overflow = 'hidden';
     if (labTrap) {
       labTrap.activate(modalCloseBtn);
     } else {
@@ -357,11 +376,12 @@ document.addEventListener("DOMContentLoaded", function () {
       if (modalCloseBtn) modalCloseBtn.focus();
     }
   }
-  function closeModal(){
+
+  function closeModal() {
     if (!modal.classList.contains('is-open')) return;
     modal.classList.remove('is-open');
     modal.setAttribute('aria-hidden', 'true');
-    document.body.style.overflow='';
+    document.body.style.overflow = '';
     if (labTrap) {
       labTrap.deactivate();
     } else if (labReturnFocus && typeof labReturnFocus.focus === 'function') {
@@ -370,14 +390,19 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   }
 
-  document.querySelectorAll('.lab-card').forEach(function(card){
-    card.addEventListener('click', function(){ openModal(parseInt(this.dataset.index, 10)); });
-    card.addEventListener('keydown', function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); openModal(parseInt(this.dataset.index, 10)); } });
+  document.querySelectorAll('.lab-card').forEach(function (card) {
+    card.addEventListener('click', function () { openModal(parseInt(this.dataset.index, 10)); });
+    card.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openModal(parseInt(this.dataset.index, 10));
+      }
+    });
   });
   modalCloseBtn.addEventListener('click', closeModal);
   document.getElementById('lab-modal-backdrop').addEventListener('click', closeModal);
   if (!labTrap) {
-    document.addEventListener('keydown', function(e){ if(e.key==='Escape') closeModal(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeModal(); });
   }
 });
 </script>

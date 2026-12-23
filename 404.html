@@ -10,33 +10,102 @@
   <meta property="og:type" content="website"/>
   <meta property="og:url" content="https://elephantgokul.github.io/webofvlsi/404.html"/>
   <meta property="og:image" content="https://elephantgokul.github.io/webofvlsi/assets/images/department_logo.png"/>
+  <meta name="theme-color" content="#141210"/>
   <title>404 | VLSI - SIET</title>
   <link rel="icon" type="image/png" href="assets/images/department_logo.png"/>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha384-t1nt8BQoYMLFN5p42tRAtuAAFQaCQODekUVeKKZrEnEyp4H2R0RHFz0KWpmj7i8g" crossorigin="anonymous"/>
-  <style>
-    *{margin:0;padding:0;box-sizing:border-box}
-    body{font-family:'Inter',sans-serif;background:#ffffff;color:#0b1b33;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:2rem}
-    .wrap{text-align:center;max-width:480px}
-    .code{font-size:clamp(5rem,20vw,9rem);font-family:'Inter',sans-serif;font-weight:700;line-height:1;background:linear-gradient(135deg,#1652c4,#2fe6dd);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-    .title{font-family:'Inter',sans-serif;font-size:1.4rem;font-weight:600;margin:.75rem 0;color:#0b1b33}
-    .sub{font-size:.8rem;color:#5b6478;line-height:1.7;margin-bottom:2rem}
-    .btn{display:inline-flex;align-items:center;gap:.5rem;padding:.7rem 1.6rem;background:#1652c4;color:#fff;border-radius:.85rem;font-size:.82rem;font-weight:700;text-decoration:none;transition:background .25s}
-    .btn:hover{background:#0f3b8c}
-    .trace{width:120px;height:2px;background:linear-gradient(90deg,transparent,#1652c4,transparent);margin:2rem auto 0;opacity:.4}
-      .skip-link{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.skip-link:focus,.skip-link:focus-visible{position:fixed;top:1rem;left:1rem;z-index:9999;width:auto;height:auto;margin:0;padding:.625rem 1rem;overflow:visible;clip:auto;background:#fff;color:#1652c4;font-weight:600;font-size:.875rem;border-radius:.75rem;border:2px solid #1652c4;box-shadow:0 10px 25px rgba(15,23,42,.2);text-decoration:none}
-  </style>
+  <link rel="stylesheet" href="css/tailwind.min.css"/>
+  <link rel="stylesheet" href="css/main.css"/>
 </head>
-<body>
-  <a href="#main-content" class="skip-link">Skip to main content</a>
-  <main id="main-content" class="wrap">
-    <div class="code">404</div>
-    <h1 class="title">Page Not Found</h1>
-    <p class="sub">Looks like this circuit has an open connection.<br/>The page you're looking for doesn't exist or has been moved.</p>
-    <a href="index.html" class="btn"><i class="fa-solid fa-arrow-left" style="font-size:.75rem" aria-hidden="true"></i> Back to Home</a>
-    <div class="trace"></div>
+<body class="font-body antialiased">
+  <a href="#main-content" class="skip-link sr-only focus:not-sr-only">Skip to main content</a>
+  <main id="main-content" class="ds-status-page">
+    <div class="ds-status-box">
+      <p class="ds-eyebrow mb-3">Error</p>
+      <div class="ds-status-code">404</div>
+      <h1 class="font-display font-semibold text-2xl mt-3 mb-2" style="color:var(--ink)">Page not found</h1>
+      <p class="text-sm leading-relaxed mb-6" style="color:var(--ink-secondary)">Looks like this circuit has an open connection. The page you're looking for doesn't exist or has been moved.</p>
+      <a href="index.html" class="btn-primary"><i class="fa-solid fa-arrow-left text-xs" aria-hidden="true"></i> Back to home</a>
+    </div>
   </main>
+
+<footer id="site-footer" role="contentinfo">
+  <div class="ds-container">
+    <div class="ds-footer-grid">
+      <div class="ds-footer-brand">
+        <div class="flex items-center gap-3 mb-4">
+          <picture class="flex-shrink-0 inline-flex items-center">
+            <source srcset="assets/images/college_logo.webp" type="image/webp"/>
+            <img src="assets/images/college_logo.png" alt="SIET Logo" width="1130" height="928" loading="lazy" class="h-9 w-auto object-contain flex-shrink-0" onerror="this.style.display='none'"/>
+          </picture>
+          <picture class="flex-shrink-0 inline-flex items-center">
+            <source srcset="assets/images/department_logo.webp" type="image/webp"/>
+            <img src="assets/images/department_logo.png" alt="VLSI Logo" width="461" height="479" loading="lazy" class="h-9 w-auto object-contain flex-shrink-0" onerror="this.style.display='none'"/>
+          </picture>
+          <div>
+            <p class="text-sm font-semibold font-display" style="color:var(--ink)">SIET</p>
+            <p class="text-xs" style="color:var(--ink-muted)">VLSI Design and Technology</p>
+          </div>
+        </div>
+        <p class="text-sm leading-relaxed max-w-sm mb-5" style="color:var(--ink-secondary)">Department of Electronics Engineering (VLSI Design and Technology), Sri Shakthi Institute of Engineering and Technology, Coimbatore.</p>
+        <div class="flex gap-2">
+          <a href="https://www.linkedin.com/in/siet-ee-vlsi-design-and-technology-6bb30541a" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="ds-footer-social"><i class="fa-brands fa-linkedin-in text-sm" aria-hidden="true"></i></a>
+          <a href="https://www.instagram.com/vlsicrew_28/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="ds-footer-social"><i class="fa-brands fa-instagram text-sm" aria-hidden="true"></i></a>
+        </div>
+      </div>
+      <div>
+        <h2 class="ds-footer-heading">Explore</h2>
+        <ul class="ds-footer-list">
+          <li><a href="index.html" class="ds-footer-link">Home</a></li>
+          <li><a href="pages/hod.html" class="ds-footer-link">HOD</a></li>
+          <li><a href="pages/faculty.html" class="ds-footer-link">Faculty</a></li>
+          <li><a href="pages/students.html" class="ds-footer-link">Students</a></li>
+          <li><a href="pages/alumni.html" class="ds-footer-link">Alumni</a></li>
+          <li><a href="pages/placements.html" class="ds-footer-link">Placements</a></li>
+          <li><a href="pages/leaderboard.html" class="ds-footer-link">Leaderboard</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="ds-footer-heading">Academics</h2>
+        <ul class="ds-footer-list">
+          <li><a href="pages/labs.html" class="ds-footer-link">Laboratories</a></li>
+          <li><a href="pages/research.html" class="ds-footer-link">Research</a></li>
+          <li><a href="pages/resources.html" class="ds-footer-link">Resources and Downloads</a></li>
+          <li><a href="pages/workshops.html" class="ds-footer-link">Workshops</a></li>
+          <li><a href="pages/gallery.html" class="ds-footer-link">Gallery</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="ds-footer-heading">Updates</h2>
+        <ul class="ds-footer-list">
+          <li><a href="pages/notices.html" class="ds-footer-link">Notices</a></li>
+          <li><a href="pages/calendar.html" class="ds-footer-link">Calendar</a></li>
+          <li><a href="pages/news.html" class="ds-footer-link">News</a></li>
+          <li><a href="pages/events.html" class="ds-footer-link">Events</a></li>
+          <li><a href="pages/events-conducted.html" class="ds-footer-link">Events conducted</a></li>
+          <li><a href="pages/achievements.html" class="ds-footer-link">Achievements</a></li>
+          <li><a href="pages/stats.html" class="ds-footer-link">Stats</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="ds-footer-heading">Contact</h2>
+        <ul class="ds-footer-list ds-footer-contact-list">
+          <li class="ds-footer-contact-item ds-footer-contact-item--top"><i class="fa-solid fa-location-dot" aria-hidden="true"></i><span class="contact-address">Sri Shakthi Institute of Engineering and Technology, Sri Shakthi Nagar, L&amp;T By-Pass, Chinniyampalayam Post, Coimbatore - 641062, Tamil Nadu, India</span></li>
+          <li class="ds-footer-contact-item"><i class="fa-solid fa-envelope" aria-hidden="true"></i><a href="mailto:hodvlsi@siet.ac.in" class="ds-footer-link">hodvlsi@siet.ac.in</a></li>
+          <li class="ds-footer-contact-item"><i class="fa-solid fa-phone" aria-hidden="true"></i><a href="tel:+919629561731" class="ds-footer-link">+91 96295 61731</a></li>
+          <li class="ds-footer-contact-item"><i class="fa-solid fa-clock" aria-hidden="true"></i><span>Mon–Sat, 9:00 AM – 4:30 PM</span></li>
+          <li class="ds-footer-contact-item"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i><a href="pages/contact.html" class="ds-footer-link">Contact page</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="ds-footer-bottom">
+      <p>&copy; <span id="current-year">2026</span> Department of VLSI, SIET. All rights reserved.</p>
+      <a href="pages/privacy.html" class="ds-footer-link">Privacy</a>
+    </div>
+  </div>
+</footer>
 </body>
 </html>

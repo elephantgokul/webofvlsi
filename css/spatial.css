@@ -1,50 +1,10 @@
-/* spatial.css - Spatial UI Design System - WHITE THEME (Performance Optimized) */
-:root {
-  --font-sans: 'Inter', system-ui, sans-serif;
-  --bg-color: #ffffff;
-  --text-primary: #0f172a;
-  --text-secondary: #5b6478;
-  --text-muted: #85858b;
-  
-  --accent-color: #1652c4;
-  --accent-gradient: #1652c4;
-  
-  --glass-bg: rgba(255, 255, 255, 0.96);
-  --glass-tint: rgba(255, 255, 255, 0.96);
-  --glass-border: #e2e8f0;
-  --glass-shadow: 0 4px 16px -2px rgba(15, 23, 42, 0.05);
-}
+/* =========================================================================
+   SIET VLSI - Silicon Datasheet Base & Tokens (slim compatibility layer)
+   No stacked overrides, no backdrop-filter, no blue/slate tokens.
+   All palette variables are defined once in css/main.css (:root).
+   ========================================================================= */
 
-
-
-/* Global Overrides */
-body {
-  background-color: var(--bg-color) !important;
-  color: var(--text-primary) !important;
-  transition: background-color 0.3s ease, color 0.3s ease;
-  overflow-x: clip;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-/* Typography & Weights (400 to 600 only), sentence case, tabular figures & mono integrity */
-h1, h2, h3, h4, h5, h6,
-.font-bold, .font-extrabold, .font-black,
-b, strong {
-  font-weight: 600 !important;
-}
-
-h1, h2, h3, h4, h5, h6 {
-  text-transform: none !important;
-}
-
-.font-mono {
-  font-family: var(--font-mono, monospace) !important;
-  font-variant-numeric: tabular-nums !important;
-  font-feature-settings: "tnum" 1, "zero" 1 !important;
-}
-
-/* Tabular figures for numbers, readouts, and stats */
+/* Tabular numerals for readouts, metrics, dates, and tables */
 .readout-value,
 .stat-value,
 .podium-score,
@@ -59,287 +19,39 @@ table td,
   font-feature-settings: "tnum" 1;
 }
 
-/* Modest letter-spacing on uppercase labels & no negative letter-spacing on small text */
 .eyebrow-tag {
-  letter-spacing: 0.06em !important;
+  letter-spacing: 0.06em;
 }
+
 th {
-  letter-spacing: 0.05em !important;
-}
-small, .text-xs, .text-sm {
-  letter-spacing: normal;
-}
-.text-ink-navy, .text-ink-light, .text-slate-900, .text-gray-900, .text-gray-800 {
-  color: var(--text-primary) !important;
-}
-.text-slate-500, .text-gray-500, .text-slate-600 {
-  color: var(--text-secondary) !important;
-}
-.bg-white, .bg-slate-50, .bg-gray-50, .bg-mist, .bg-surface {
-  background-color: transparent !important;
-}
-
-/* Ambient Background - Disabled radial color washes */
-.ambient-bg {
-  display: none !important;
-}
-.orb {
-  display: none !important;
-}
-
-/* ---- Pass 7: Disciplined Details ---- */
-
-/* 1. Surfaces: Solid surfaces without frosted glass or inner highlights */
-.glass, .glass-panel, .modal-content, .sidebar {
-  background: var(--clr-surface) !important;
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
-  border: 1px solid var(--clr-border) !important;
-  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04) !important;
-  border-radius: 12px !important;
-}
-
-#mobile-menu {
-  background: var(--clr-surface) !important;
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
-  border: 1px solid var(--clr-border) !important;
-  box-shadow: 0 10px 24px -10px rgba(15, 23, 42, 0.08) !important;
-  border-radius: 8px !important;
-}
-
-.surface-card, .surface-card-2, article.card, .card {
-  background: var(--clr-surface) !important;
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
-  border: 1px solid var(--clr-border) !important;
-  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04) !important;
-  border-radius: 12px !important;
-  position: relative;
-  overflow: hidden;
-  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease !important;
-  will-change: transform;
-}
-
-
-/* 2. Radius Scale */
-/* 6px: Badges, tags, pills, buttons */
-.badge, .status-badge, .glass-pill, .eyebrow-tag,
-.btn-primary, .btn-ghost, .btn-secondary,
-button:not(.rounded-full):not(#back-to-top):not(.circular-nav-btn):not(.swiper-button-next):not(.swiper-button-prev):not(#lightbox-close):not(#lb-prev):not(#lb-next):not(#lightbox-previous):not(#lightbox-next):not(.gallery-zoom-btn),
-[type="submit"], [type="button"]:not(.rounded-full):not(#lightbox-close):not(#lb-prev):not(#lb-next):not(#lightbox-previous):not(#lightbox-next), .tab-btn, .filter-btn {
-  border-radius: 6px !important;
-}
-
-/* 8px: Inputs, selects, textareas, small cards, dropdowns */
-.glass-input, input:not([type="checkbox"]):not([type="radio"]), select, textarea,
-.readout-card, .dropdown-menu, .popover {
-  border-radius: 8px !important;
-}
-
-/* 12px: Large containers and cards (already set on .surface-card above) */
-
-/* Nested radius = outer radius (12px) minus padding (e.g. 16px) -> 6px for icon boxes */
-.surface-card > img:not(.rounded-full),
-.surface-card .w-12:not(.rounded-full),
-.surface-card [class*="rounded"]:not(.rounded-full) {
-  border-radius: 6px !important;
-}
-
-/* Circular elements: avatars and profile photos, status dots, spinners, toggle thumbs, icon-only round buttons, progress rings */
-.rounded-full,
-.avatar,
-[class*="avatar"],
-img.rounded-full,
-div.rounded-full,
-span.rounded-full,
-.status-dot,
-.signal-dot,
-.notice-dot,
-.pulse-dot,
-.spinner,
-.loading-spinner,
-.progress-ring,
-#back-to-top,
-.circular-nav-btn,
-.swiper-button-next,
-.swiper-button-prev,
-#lightbox-close,
-#lb-prev,
-#lb-next,
-#lightbox-previous,
-#lightbox-next,
-.gallery-zoom-btn,
-.toggle-thumb {
-  border-radius: 50% !important;
-}
-
-.glass-input, input, select, textarea {
-  color: var(--text-primary) !important;
-  background: #ffffff !important;
-  border: 1px solid var(--clr-border) !important;
-}
-
-/* 3. Focus Rings: 2px solid, 2px offset, brand blue #1652c4 */
-*:focus-visible,
-a:focus-visible,
-button:focus-visible,
-input:focus-visible,
-select:focus-visible,
-textarea:focus-visible {
-  outline: 2px solid #1652c4 !important;
-  outline-offset: 2px !important;
-}
-
-
-/* 4. Header: Rectangular bar with 1px hairline bottom border */
-#site-header {
-  position: sticky !important;
-  top: 0 !important;
-  left: 0 !important;
-  right: 0 !important;
-  width: 100% !important;
-  max-width: 100% !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  background: #ffffff !important;
-  border: none !important;
-  border-bottom: 1px solid var(--clr-border) !important;
-  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04) !important;
-  border-radius: 0 !important;
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
-  z-index: 1000 !important;
-  display: block !important;
-  pointer-events: auto !important;
-}
-#site-header > div {
-  background: transparent !important;
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
-  border: none !important;
-  box-shadow: none !important;
-  border-radius: 0 !important;
-  margin: 0 auto !important;
-  padding: 0.75rem 1.25rem !important;
-  max-width: 1280px !important;
-  width: 100% !important;
-}
-#site-header .nav-link {
-  border-radius: 6px !important;
-  padding: 0.375rem 0.75rem !important;
-  color: #334155 !important;
-}
-#site-header .brand-text {
-  color: #0f172a !important;
-}
-#site-header .brand-text.text-xs {
-  color: #475569 !important;
-  opacity: 1 !important;
-}
-#site-header #menu-toggle {
-  color: #0f172a !important;
-}
-
-
-
-@media (max-width: 1024px) {
-  #site-header {
-    top: 0 !important;
-    bottom: auto !important;
-    margin-bottom: 0 !important;
-  }
-  #site-header > div {
-    margin-top: 0 !important;
-    margin-bottom: 0 !important;
-  }
-}
-
-/* 5. Buttons: Brand blue #1652c4 with white text in light and dark; subtle neutral shadow */
-.btn-primary, button[type="submit"] {
-  background: #1652c4 !important;
-  color: #ffffff !important;
-  border: 1px solid transparent !important;
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08) !important;
-  border-radius: 6px !important;
-  transition: transform 0.15s ease, box-shadow 0.15s ease !important;
-}
-@media (hover: hover) {
-  .btn-primary:hover, button[type="submit"]:hover {
-    transform: translateY(-1px) !important;
-    box-shadow: 0 4px 12px -2px rgba(15, 23, 42, 0.12) !important;
-  }
-}
-.btn-primary:active, .glass-pill:active, button:not(#lb-prev):not(#lb-next):not(#lightbox-previous):not(#lightbox-next):active, a:active {
-  transform: scale(0.98) !important;
-}
-#lb-prev:active,
-#lb-next:active,
-#lightbox-previous:active,
-#lightbox-next:active {
-  transform: translateY(-50%) scale(0.96) !important;
-}
-
-/* 6. Card Hover: Subtle neutral shadow, no blue-tinted wash */
-@media (hover: hover) and (min-width: 1024px) {
-  .surface-card:hover {
-    transform: translateY(-2px) !important;
-    border-color: rgba(22, 82, 196, 0.35) !important;
-    box-shadow: 0 4px 12px -2px rgba(15, 23, 42, 0.06) !important;
-  }
-}
-.surface-card::before, .surface-card::after {
-  display: none !important;
-}
-
-/* Tables */
-.table-container { background: transparent !important; box-shadow: none !important; }
-table { width: 100%; border-collapse: separate; border-spacing: 0; }
-th {
-  background: #f8fafc !important;
-  position: sticky;
-  top: 0;
-  z-index: 10;
-  color: var(--text-secondary) !important;
-  font-size: 0.85rem;
-  text-transform: uppercase;
   letter-spacing: 0.05em;
-  padding: 1rem;
-}
-td { padding: 1rem; border-bottom: 1px solid var(--glass-border) !important; color: var(--text-primary) !important; }
-tr:hover td { background: rgba(0, 0, 0, 0.02) !important; }
-
-/* 7. Motion & Reduced Motion */
-[data-aos]:not(.aos-init):not(.aos-animate) {
-  opacity: 1 !important;
-  transform: none !important;
-}
-[data-aos].aos-init:not(.aos-animate) {
-  opacity: 0 !important;
-  transform: translate3d(0, 12px, 0) !important;
-  transition-property: transform, opacity !important;
-}
-[data-aos].aos-animate {
-  opacity: 1 !important;
-  transform: none !important;
-  transition-duration: 400ms !important;
-  transition-timing-function: cubic-bezier(0.2, 0, 0, 1) !important;
-  transition-property: transform, opacity !important;
 }
 
+/* Disable legacy ambient decorative washes */
+.ambient-bg,
+.orb {
+  display: none;
+}
+
+/* Neutral surface helper for subpages that still use .glass classes */
+.glass,
+.glass-panel,
+.modal-content,
+.sidebar {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: none;
+}
+
+/* Keep focus ring consistent in active accent */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Smooth reduced-motion safeguard */
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto !important;
-  }
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.001ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.001ms !important;
-    transition-delay: 0ms !important;
-    scroll-behavior: auto !important;
-  }
   [data-aos],
   [data-aos].aos-init:not(.aos-animate),
   [data-aos].aos-animate {
@@ -347,6 +59,4 @@ tr:hover td { background: rgba(0, 0, 0, 0.02) !important; }
     transform: none !important;
     transition: none !important;
   }
-  .surface-card:hover { transform: none !important; }
-  .surface-card { transition: none !important; }
 }

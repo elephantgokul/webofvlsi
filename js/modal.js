@@ -235,7 +235,7 @@
       '<div class="dept-modal-profile">',
       '  <div class="dept-modal-avatar-col">',
       '    <div class="dept-modal-avatar-wrapper">',
-      '      <img src="' + escapeHtml(photoSrc) + '" alt="' + name + '" class="dept-modal-avatar object-top" data-fallback="' + escapeHtml(localFallback) + '" data-fb2="' + escapeHtml(avatar.secondFallback || defaultAvatar) + '" onerror="var s=(+this.dataset.step||0)+1;this.dataset.step=s;if(s===1&&this.dataset.fallback&&this.src!==this.dataset.fallback){this.src=this.dataset.fallback;}else if(s===2&&this.dataset.fb2&&this.src!==this.dataset.fb2){this.src=this.dataset.fb2;}else{this.onerror=null;this.src=\'' + escapeHtml(defaultAvatar) + '\';}">',
+      '      <img src="' + escapeHtml(photoSrc) + '" alt="' + name + '" width="100" height="100" decoding="async" class="dept-modal-avatar object-top" data-fallback="' + escapeHtml(localFallback) + '" data-fb2="' + escapeHtml(avatar.secondFallback || defaultAvatar) + '" onerror="var s=(+this.dataset.step||0)+1;this.dataset.step=s;if(s===1&&this.dataset.fallback&&this.src!==this.dataset.fallback){this.src=this.dataset.fallback;}else if(s===2&&this.dataset.fb2&&this.src!==this.dataset.fb2){this.src=this.dataset.fb2;}else{this.onerror=null;this.src=\'' + escapeHtml(defaultAvatar) + '\';}">',
       '    </div>',
       '  </div>',
       '  <div class="dept-modal-info-col">',
@@ -294,7 +294,7 @@
       '<div class="dept-modal-profile">',
       '  <div class="dept-modal-avatar-col">',
       '    <div class="dept-modal-avatar-wrapper">',
-      '      <img src="' + escapeHtml(avatar.photoSrc) + '" alt="' + name + '" class="dept-modal-avatar object-top" data-fallback="' + escapeHtml(avatar.localFallback) + '" data-fb2="' + escapeHtml(avatar.secondFallback || avatar.defaultAvatar) + '" onerror="var s=(+this.dataset.step||0)+1;this.dataset.step=s;if(s===1&&this.dataset.fallback&&this.src!==this.dataset.fallback){this.src=this.dataset.fallback;}else if(s===2&&this.dataset.fb2&&this.src!==this.dataset.fb2){this.src=this.dataset.fb2;}else{this.onerror=null;this.src=\'' + escapeHtml(avatar.defaultAvatar) + '\';}">',
+      '      <img src="' + escapeHtml(avatar.photoSrc) + '" alt="' + name + '" width="100" height="100" decoding="async" class="dept-modal-avatar object-top" data-fallback="' + escapeHtml(avatar.localFallback) + '" data-fb2="' + escapeHtml(avatar.secondFallback || avatar.defaultAvatar) + '" onerror="var s=(+this.dataset.step||0)+1;this.dataset.step=s;if(s===1&&this.dataset.fallback&&this.src!==this.dataset.fallback){this.src=this.dataset.fallback;}else if(s===2&&this.dataset.fb2&&this.src!==this.dataset.fb2){this.src=this.dataset.fb2;}else{this.onerror=null;this.src=\'' + escapeHtml(avatar.defaultAvatar) + '\';}">',
       '    </div>',
       '  </div>',
       '  <div class="dept-modal-info-col">',
@@ -347,14 +347,14 @@
     var mediaBlock = '';
     if (eventImages.length > 1) {
       mediaBlock = [
-        '<div class="dept-modal-event-media grid grid-cols-1 sm:grid-cols-2 gap-2 mt-4 p-2 bg-slate-50 rounded-xl border border-slate-200/60">',
+        '<div class="dept-modal-event-media ds-modal-media-grid">',
         eventImages.map(function (src) {
-          return '  <div class="overflow-hidden rounded-lg bg-slate-100 max-h-56"><img src="' + escapeHtml(src) + '" alt="' + title + '" class="w-full h-full object-cover" style="max-height:220px;object-fit:cover;" onerror="this.parentNode.style.display=\'none\';"></div>';
+          return '  <div class="ds-modal-media-tile"><img src="' + escapeHtml(src) + '" alt="' + title + '" loading="lazy" decoding="async" class="w-full h-full object-cover" style="max-height:220px;object-fit:cover;" onerror="this.parentNode.style.display=\'none\';"></div>';
         }).join('\n'),
         '</div>'
       ].join('\n');
     } else if (eventImages.length === 1) {
-      mediaBlock = '<div class="dept-modal-event-media mt-4 overflow-hidden rounded-xl border border-slate-200/60 max-h-64"><img src="' + escapeHtml(eventImages[0]) + '" alt="' + title + '" class="w-full h-full object-cover" style="max-height:260px;object-fit:cover;" onerror="this.parentNode.style.display=\'none\';"></div>';
+      mediaBlock = '<div class="dept-modal-event-media mt-4 overflow-hidden rounded border max-h-64" style="border-color:var(--border)"><img src="' + escapeHtml(eventImages[0]) + '" alt="' + title + '" decoding="async" class="w-full h-full object-cover" style="max-height:260px;object-fit:cover;" onerror="this.parentNode.style.display=\'none\';"></div>';
     }
 
     var bodyHtml = [
@@ -400,17 +400,17 @@
       '  <p class="dept-modal-designation">Curriculum-integrated hands-on industry EDA tool training</p>',
       '</div>',
       '<div class="dept-modal-section space-y-4 mt-6">',
-      '  <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">',
-      '    <h4 class="font-bold text-sm text-slate-900 mb-1 flex items-center gap-2"><i class="fa-solid fa-microchip text-blue-600" aria-hidden="true"></i> Cadence RTL to GDSII Workshop</h4>',
-      '    <p class="text-xs text-slate-600 leading-relaxed">Comprehensive ASIC implementation flow utilizing Cadence digital toolsets. Covers logic synthesis (Genus), automated floorplanning, power planning, Clock Tree Synthesis (CTS), routing, and physical verification signoff (Innovus).</p>',
+      '  <div class="ds-modal-card">',
+      '    <h4 class="font-semibold text-sm mb-1 flex items-center gap-2" style="color:var(--ink)"><i class="fa-solid fa-microchip" style="color:var(--accent)" aria-hidden="true"></i> Cadence RTL to GDSII Workshop</h4>',
+      '    <p class="text-xs leading-relaxed" style="color:var(--ink-secondary)">Comprehensive ASIC implementation flow utilizing Cadence digital toolsets. Covers logic synthesis (Genus), automated floorplanning, power planning, Clock Tree Synthesis (CTS), routing, and physical verification signoff (Innovus).</p>',
       '  </div>',
-      '  <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">',
-      '    <h4 class="font-bold text-sm text-slate-900 mb-1 flex items-center gap-2"><i class="fa-solid fa-laptop-code text-blue-600" aria-hidden="true"></i> Synopsys Front-End Design Workshop</h4>',
-      '    <p class="text-xs text-slate-600 leading-relaxed">Conducted for two batches: external participants (covering RTL synthesis and verification) and 23 second-year internal participants (covering RTL synthesis and simulation). Hands-on labs with Synopsys VCS simulator, Verdi debug platform, and Design Compiler logic synthesis.</p>',
+      '  <div class="ds-modal-card">',
+      '    <h4 class="font-semibold text-sm mb-1 flex items-center gap-2" style="color:var(--ink)"><i class="fa-solid fa-laptop-code" style="color:var(--accent)" aria-hidden="true"></i> Synopsys Front-End Design Workshop</h4>',
+      '    <p class="text-xs leading-relaxed" style="color:var(--ink-secondary)">Conducted for two batches: external participants (covering RTL synthesis and verification) and 23 second-year internal participants (covering RTL synthesis and simulation). Hands-on labs with Synopsys VCS simulator, Verdi debug platform, and Design Compiler logic synthesis.</p>',
       '  </div>',
-      '  <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">',
-      '    <h4 class="font-bold text-sm text-slate-900 mb-1 flex items-center gap-2"><i class="fa-solid fa-bolt text-blue-600" aria-hidden="true"></i> VELTRAXX \'26 24-Hour Hackathon</h4>',
-      '    <p class="text-xs text-slate-600 leading-relaxed">Department flagship 24-hour silicon hackathon challenging student teams to design, simulate, and verify innovative hardware solutions addressing real-world semiconductor computing problems.</p>',
+      '  <div class="ds-modal-card">',
+      '    <h4 class="font-semibold text-sm mb-1 flex items-center gap-2" style="color:var(--ink)"><i class="fa-solid fa-bolt" style="color:var(--accent)" aria-hidden="true"></i> VELTRAXX \'26 24-Hour Hackathon</h4>',
+      '    <p class="text-xs leading-relaxed" style="color:var(--ink-secondary)">Department flagship 24-hour silicon hackathon challenging student teams to design, simulate, and verify innovative hardware solutions addressing real-world semiconductor computing problems.</p>',
       '  </div>',
       '</div>'
     ].join('\n');
@@ -430,7 +430,7 @@
       if ((!data || !data.participantsHtml) && container.parentNode) {
         container.parentNode.style.display = 'none';
       } else {
-        container.innerHTML = '<p class="text-xs text-slate-400 italic">No student achievement records available.</p>';
+        container.innerHTML = '<p class="text-xs italic" style="color:var(--ink-muted)">No student achievement records available.</p>';
       }
       return;
     }
@@ -456,14 +456,14 @@
     var mode = (data && data.renderMode) || 'names';
     var label = (mode === 'neuromorphic-summary') ? '' : ((data && data.participantsLabel) || '');
     var prefixHtml = label
-      ? '<p class="font-semibold text-slate-800 mb-1">' + escapeHtml(label) + '</p>'
+      ? '<p class="font-semibold mb-1" style="color:var(--ink)">' + escapeHtml(label) + '</p>'
       : '';
     var suffixText = (data && data.participantsSuffix) ? (' ' + ui.escapeHtml(data.participantsSuffix)) : '';
     var listHtml = ui.renderFooterListHtml(rows, mode);
     if (mode === 'neuromorphic' || mode === 'neuromorphic-summary' || mode === 'ncc-camps-body') {
-      container.innerHTML = prefixHtml + '<div class="text-xs leading-relaxed text-slate-700">' + listHtml + '</div>';
+      container.innerHTML = prefixHtml + '<div class="text-xs leading-relaxed" style="color:var(--ink-secondary)">' + listHtml + '</div>';
     } else {
-      container.innerHTML = prefixHtml + '<p class="text-[11px] text-slate-500">' + listHtml + suffixText + '</p>';
+      container.innerHTML = prefixHtml + '<p class="text-[11px]" style="color:var(--ink-muted)">' + listHtml + suffixText + '</p>';
     }
   }
 
@@ -506,18 +506,18 @@
           achImages.map(function (item) {
             var src = typeof item === 'string' ? item : (item && item.src ? item.src : '');
             var alt = typeof item === 'object' && item && item.alt ? item.alt : title;
-            return '  <div class="dept-modal-achievement-tile"><img src="' + escapeHtml(src) + '" alt="' + escapeHtml(alt) + '" class="dept-modal-achievement-img dept-modal-achievement-img--full" onerror="this.parentNode.style.display=\'none\';"></div>';
+            return '  <div class="dept-modal-achievement-tile"><img src="' + escapeHtml(src) + '" alt="' + escapeHtml(alt) + '" loading="lazy" decoding="async" class="dept-modal-achievement-img dept-modal-achievement-img--full" onerror="this.parentNode.style.display=\'none\';"></div>';
           }).join('\n'),
           '</div>'
         ].join('\n');
       } else {
-        var gridCols = achImages.length >= 3 ? 'grid-cols-1 md:grid-cols-3' : 'grid-cols-1 sm:grid-cols-2';
+        var gridClass = achImages.length >= 3 ? 'ds-modal-media-grid ds-modal-media-grid--3' : 'ds-modal-media-grid';
         imageBlock = [
-          '<div class="dept-modal-achievement-media grid ' + gridCols + ' gap-3 p-2 bg-slate-50 rounded-xl">',
+          '<div class="dept-modal-achievement-media ' + gridClass + '">',
           achImages.map(function (item) {
             var src = typeof item === 'string' ? item : (item && item.src ? item.src : '');
             var alt = typeof item === 'object' && item && item.alt ? item.alt : title;
-            return '  <div class="overflow-hidden rounded-lg bg-slate-100 flex items-center justify-center p-1"><img src="' + escapeHtml(src) + '" alt="' + escapeHtml(alt) + '" class="dept-modal-achievement-img w-full h-full object-contain" style="max-height:380px;object-fit:contain;" onerror="this.parentNode.style.display=\'none\';"></div>';
+            return '  <div class="ds-modal-media-tile flex items-center justify-center p-1"><img src="' + escapeHtml(src) + '" alt="' + escapeHtml(alt) + '" loading="lazy" decoding="async" class="dept-modal-achievement-img w-full h-full object-contain" style="max-height:380px;object-fit:contain;" onerror="this.parentNode.style.display=\'none\';"></div>';
           }).join('\n'),
           '</div>'
         ].join('\n');
@@ -527,7 +527,7 @@
       var imgClass = 'dept-modal-achievement-img' + (isFullWidth ? ' dept-modal-achievement-img--full' : '');
       imageBlock = [
         '<div class="' + mediaClass + '">',
-        '  <img src="' + escapeHtml(imageSrc) + '" alt="' + title + '" class="' + imgClass + '"' + (isFullWidth ? '' : ' style="object-fit:contain;"') + ' onerror="this.parentNode.style.display=\'none\';">',
+        '  <img src="' + escapeHtml(imageSrc) + '" alt="' + title + '" decoding="async" class="' + imgClass + '"' + (isFullWidth ? '' : ' style="object-fit:contain;"') + ' onerror="this.parentNode.style.display=\'none\';">',
         '</div>'
       ].join('\n');
     }
@@ -578,7 +578,7 @@
       showParticipantsSection ? [
         '  <div class="dept-modal-section mt-5">',
         '    <h3 class="dept-modal-section-title"><i class="fa-solid fa-users" aria-hidden="true"></i> Awardees & Participants</h3>',
-        '    <div id="dept-modal-participants-body" class="text-xs leading-relaxed text-slate-600">' + initialParticipantsBody + '</div>',
+        '    <div id="dept-modal-participants-body" class="text-xs leading-relaxed" style="color:var(--ink-secondary)">' + initialParticipantsBody + '</div>',
         '  </div>'
       ].join('\n') : '',
       '</div>'
@@ -643,7 +643,7 @@
       '<div class="dept-modal-profile">',
       '  <div class="dept-modal-avatar-col">',
       '    <div class="dept-modal-avatar-wrapper">',
-      '      <img src="' + escapeHtml(photoSrc) + '" alt="' + name + '" class="dept-modal-avatar object-top" data-fallback="' + escapeHtml(localFallback) + '" data-fb2="' + escapeHtml(defaultAvatar) + '" onerror="var s=(+this.dataset.step||0)+1;this.dataset.step=s;if(s===1&&this.dataset.fallback&&this.src!==this.dataset.fallback){this.src=this.dataset.fallback;}else if(s===2&&this.dataset.fb2&&this.src!==this.dataset.fb2){this.src=this.dataset.fb2;}else{this.onerror=null;this.src=\'' + escapeHtml(defaultAvatar) + '\';}">',
+      '      <img src="' + escapeHtml(photoSrc) + '" alt="' + name + '" width="100" height="100" decoding="async" class="dept-modal-avatar object-top" data-fallback="' + escapeHtml(localFallback) + '" data-fb2="' + escapeHtml(defaultAvatar) + '" onerror="var s=(+this.dataset.step||0)+1;this.dataset.step=s;if(s===1&&this.dataset.fallback&&this.src!==this.dataset.fallback){this.src=this.dataset.fallback;}else if(s===2&&this.dataset.fb2&&this.src!==this.dataset.fb2){this.src=this.dataset.fb2;}else{this.onerror=null;this.src=\'' + escapeHtml(defaultAvatar) + '\';}">',
       '    </div>',
       '  </div>',
       '  <div class="dept-modal-info-col">',
