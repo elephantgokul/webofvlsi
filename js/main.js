@@ -262,8 +262,9 @@ window.safeUrl = safeUrl;
   document.body.appendChild(container);
 
   window.showToast = function(message, type, duration) {
-    type = type || 'info'; duration = duration || 4000;
     var icons = {success:'fa-circle-check', error:'fa-circle-xmark', info:'fa-circle-info', warning:'fa-triangle-exclamation'};
+    type = Object.prototype.hasOwnProperty.call(icons, type) ? type : 'info';
+    duration = duration || 4000;
     var toast = document.createElement('div');
     toast.className = 'toast toast--' + type;
     toast.setAttribute('role', 'alert');

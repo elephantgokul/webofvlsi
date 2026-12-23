@@ -80,6 +80,10 @@ document.addEventListener('DOMContentLoaded', async () => {
             ? `<p><i class="fa-solid fa-graduation-cap w-4" style="color:var(--accent)" aria-hidden="true"></i> ${escapeHtml(student.programme)}</p>`
             : '';
 
+        const scoring = typeof computeStudentScore === 'function' ? computeStudentScore(student) : null;
+        const showProjectsOverview = Boolean(student.projectsOverview) &&
+            !isProjectsOverviewCovered(student.projectsOverview, scoring && scoring.projects);
+
         root.innerHTML = `
           <div class="ds-student-detail-grid">
             <aside class="ds-student-profile-panel">
@@ -107,7 +111,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                 ${achievementHtml}
               </div>
 
-              ${student.projectsOverview ? `
+              ${showProjectsOverview ? `
               <div class="pt-6" style="border-top:1px solid var(--border)">
                 <p class="eyebrow-tag mb-2"><i class="fa-solid fa-microchip mr-1.5" aria-hidden="true"></i>Projects overview</p>
                 <div class="ds-body text-sm">
@@ -125,7 +129,7 @@ document.addEventListener('DOMContentLoaded', async () => {
               </div>
               ` : ''}
 
-              ${renderProjectScoring(student)}
+              ${renderProjectScoring(student, scoring)}
             </article>
           </div>
         `;
@@ -139,18 +143,67 @@ document.addEventListener('DOMContentLoaded', async () => {
         return formatContent(achievement);
     }
 
+    function tokenizeProjectText(value) {
+        const stopWords = new Set(['the', 'a', 'an', 'of', 'for', 'and', 'with', 'using', 'based', 'in', 'on', 'to', 'from', 'by']);
+        return String(value || '')
+            .toLowerCase()
+            .replace(/[^a-z0-9]+/g, ' ')
+            .trim()
+            .split(/\s+/)
+            .filter(tok => tok && !stopWords.has(tok));
+    }
+
+    function isProjectsOverviewCovered(overviewText, scoredProjects) {
+        const raw = String(overviewText || '').trim();
+        if (!raw || !Array.isArray(scoredProjects) || scoredProjects.length === 0) return false;
+        const entries = raw
+            .split(/\s*[;,\n]\s*/)
+            .map(entry => entry.replace(/^\s*(?:[-*•]\s*|\d+[.)]\s+)/, '').trim())
+            .filter(Boolean);
+        if (!entries.length) return false;
+
+        const projectTokenSets = scoredProjects.map(proj =>
+            new Set(tokenizeProjectText(`${proj.title || ''} ${proj.description || ''}`))
+        );
+
+        return entries.every(entry => {
+            const tokens = tokenizeProjectText(entry);
+            if (!tokens.length) return false;
+            return projectTokenSets.some(tokenSet => tokens.every(tok => tokenSet.has(tok)));
+        });
+    }
+
+    function renderBulletItem(clean, nestedHtml) {
+        return `<li class="flex items-start gap-2 mb-1.5"><span class="w-1.5 h-1.5 rounded-full mt-2 flex-shrink-0" style="background:var(--accent)"></span><div class="min-w-0 flex-1">${escapeHtml(clean)}${nestedHtml || ''}</div></li>`;
+    }
+
     function formatContent(text) {
-        const paragraphs = text.split(/\n\s*\n/);
+        const paragraphs = String(text || '').replace(/\r\n?/g, '\n').split(/\n\s*\n/);
         return paragraphs.map(p => {
-            const lines = p.trim().split('\n');
+            const lines = p.trim().split('\n').filter(l => l.trim() !== '');
+            if (!lines.length) return '';
             const isBulletGroup = lines.every(l => /^[-*•]|\s*-\s+/.test(l.trim()));
 
             if (isBulletGroup) {
-                const items = lines.map(l => {
-                    const clean = l.replace(/^[-*•\s]+/, '').trim();
-                    return `<li class="flex items-start gap-2 mb-1.5"><span class="w-1.5 h-1.5 rounded-full mt-2 flex-shrink-0" style="background:var(--accent)"></span><span>${escapeHtml(clean)}</span></li>`;
-                }).join('');
-                return `<ul class="space-y-1 mb-4 pl-1">${items}</ul>`;
+                const items = [];
+                for (let i = 0; i < lines.length; i++) {
+                    const clean = lines[i].trim().replace(/^[-*•\s]+/, '').trim();
+                    let nestedHtml = '';
+                    if (clean.endsWith(':') && i + 1 < lines.length) {
+                        const subItems = [];
+                        while (i + 1 < lines.length) {
+                            const subClean = lines[i + 1].trim().replace(/^[-*•\s]+/, '').trim();
+                            if (subClean.endsWith(':')) break;
+                            subItems.push(renderBulletItem(subClean));
+                            i++;
+                        }
+                        if (subItems.length > 0) {
+                            nestedHtml = `<ul class="space-y-1 mt-1.5 pl-5">${subItems.join('')}</ul>`;
+                        }
+                    }
+                    items.push(renderBulletItem(clean, nestedHtml));
+                }
+                return `<ul class="space-y-1 mb-4 pl-1">${items.join('')}</ul>`;
             }
 
             const formattedLines = lines.map(l => {
@@ -240,10 +293,9 @@ document.addEventListener('DOMContentLoaded', async () => {
         return window.escapeHtml(value);
     }
 
-    function renderProjectScoring(student) {
-        if (typeof computeStudentScore !== 'function') return '';
-        const scoring = computeStudentScore(student);
-        if (!scoring.projects || scoring.projects.length === 0) {
+    function renderProjectScoring(student, precomputedScoring) {
+        const scoring = precomputedScoring || (typeof computeStudentScore === 'function' ? computeStudentScore(student) : null);
+        if (!scoring || !scoring.projects || scoring.projects.length === 0) {
             return '';
         }
 
@@ -252,13 +304,14 @@ document.addEventListener('DOMContentLoaded', async () => {
             const bonusHtml = proj.bonusDetails.map(function(b) {
                 return `<span class="project-bonus-tag">+${b.points} ${escapeHtml(b.label)}</span>`;
             }).join('');
+            const catColor = escapeHtml(proj.categoryColor);
 
             projectCardsHtml += `
                 <div class="project-detail-card">
                     <div class="project-detail-header">
                         <div>
                             <div class="project-detail-title">${escapeHtml(proj.title)}</div>
-                            <span class="project-category-badge" style="background:${escapeHtml(proj.categoryColor)}15;color:${escapeHtml(proj.categoryColor)};border:1px solid ${escapeHtml(proj.categoryColor)}30;margin-top:4px">
+                            <span class="project-category-badge" style="background:var(--surface);border:1px solid var(--border);background:color-mix(in srgb,${catColor} 10%,transparent);color:${catColor};border-color:color-mix(in srgb,${catColor} 28%,transparent);margin-top:4px">
                                 <i class="fa-solid fa-microchip" style="font-size:0.55rem" aria-hidden="true"></i> ${escapeHtml(proj.categoryLabel)}
                             </span>
                         </div>
@@ -301,7 +354,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                 ${projectCardsHtml}
                 <div style="margin-top:0.75rem;padding:0.75rem 1rem;background:var(--surface-muted);border-radius:var(--radius-card);border:1px solid var(--border)">
                     <div class="flex items-center justify-between text-xs" style="color:var(--ink-secondary)">
-                        <span><i class="fa-solid fa-microchip mr-1" style="color:var(--accent)" aria-hidden="true"></i> Project Points (${scoring.projectCount} projects)</span>
+                        <span><i class="fa-solid fa-microchip mr-1" style="color:var(--accent)" aria-hidden="true"></i> Project Points (${scoring.projectCount} ${scoring.projectCount === 1 ? 'project' : 'projects'})</span>
                         <span class="font-mono font-semibold" style="color:var(--accent)">${scoring.totalProjectPoints}</span>
                     </div>
                     ${achievementSummary}

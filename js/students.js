@@ -168,13 +168,13 @@ document.addEventListener('DOMContentLoaded', async () => {
             const batchText = student.batch ? `Batch ${escapeHtml(student.batch)}` : '';
 
             const achText = student.achievementTitle || student.achievement || '';
-            const cleanAch = achText.replace(/^[-*•\d.\s]+/, '').split('\n')[0];
+            const cleanAch = achText.replace(/^\s*(?:[-*•]\s*|\d+[.)]\s+)/, '').split('\n')[0];
             const achievementPreview = cleanAch
                 ? `<p class="text-xs line-clamp-2 mt-2" style="color:var(--ink-secondary)"><i class="fa-solid fa-trophy mr-1.5" style="color:var(--accent)" aria-hidden="true"></i>${escapeHtml(cleanAch)}</p>`
                 : '';
 
             const projText = student.projectsOverview || student.projects_overview || student.projects || student.project || '';
-            const cleanProj = String(projText).replace(/^[-*•\d.\s]+/, '').split('\n')[0];
+            const cleanProj = String(projText).replace(/^\s*(?:[-*•]\s*|\d+[.)]\s+)/, '').split('\n')[0];
             const projectsPreview = cleanProj
                 ? `<p class="text-xs line-clamp-2 mt-1" style="color:var(--ink-secondary)"><i class="fa-solid fa-microchip mr-1.5" style="color:var(--accent)" aria-hidden="true"></i><span class="font-medium" style="color:var(--ink)">Projects: </span>${escapeHtml(cleanProj)}</p>`
                 : '';
@@ -199,7 +199,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                 if (scoring.totalPoints > 0) {
                     pointsBadgeHtml = `<div class="flex flex-wrap items-center gap-2 mt-2">
                         <span class="ds-student-points">${scoring.totalPoints} pts</span>
-                        ${scoring.projectCount > 0 ? `<span class="ds-tag">${scoring.projectCount} projects</span>` : ''}
+                        ${scoring.projectCount > 0 ? `<span class="ds-tag">${scoring.projectCount} ${scoring.projectCount === 1 ? 'project' : 'projects'}</span>` : ''}
                     </div>`;
                 }
             }

@@ -3,6 +3,15 @@ const GALLERY_BUCKET = "gallery";
 const MAX_GALLERY_BYTES = 20 * 1024 * 1024;
 const MAX_POSTER_BYTES = 5 * 1024 * 1024;
 const MAX_THUMB_BYTES = 1024 * 1024;
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const MIME_TO_EXT: Record<string, string> = {
+  "image/jpeg": "jpg",
+  "image/png": "png",
+  "image/webp": "webp",
+  "image/gif": "gif",
+  "video/mp4": "mp4",
+  "video/webm": "webm",
+};
 
 const allowedOrigins = new Set([
   "https://elephantgokul.github.io",
@@ -219,7 +228,7 @@ async function handleSign(request: Request, origin: string): Promise<Response> {
   }
   const ids = Array.isArray(body.mediaIds) ? body.mediaIds : [];
   const includeDrafts = body.includeDrafts === true;
-  if (!ids.length || ids.length > 30 || ids.some((id: unknown) => typeof id !== "string" || !/^[0-9a-f-]{36}$/i.test(id))) {
+  if (!ids.length || ids.length > 30 || ids.some((id: unknown) => typeof id !== "string" || !UUID_RE.test(id))) {
     return json({ error: "Choose one or more valid media records." }, 400, origin);
   }
 
@@ -263,7 +272,7 @@ async function handleUpload(request: Request, origin: string, kind: string): Pro
 
   const id = crypto.randomUUID();
   const fileName = safeFileName(file.name);
-  const ext = extension(file.name);
+  const ext = MIME_TO_EXT[mime];
   if (poster) {
     const path = `posters/${id}.${ext}`;
     const response = await storageRequest(`/storage/v1/object/events/${encodeStoragePath(path)}`, {
@@ -276,10 +285,10 @@ async function handleUpload(request: Request, origin: string, kind: string): Pro
   }
 
   const categoryId = String(form.get("categoryId") || "");
-  if (!/^[0-9a-f-]{36}$/i.test(categoryId)) return json({ error: "Choose a valid gallery category." }, 400, origin);
+  if (!UUID_RE.test(categoryId)) return json({ error: "Choose a valid gallery category." }, 400, origin);
   const eventIdRaw = String(form.get("eventId") || "");
   const eventId = eventIdRaw || null;
-  if (eventId && !/^[0-9a-f-]{36}$/i.test(eventId)) return json({ error: "Choose a valid event." }, 400, origin);
+  if (eventId && !UUID_RE.test(eventId)) return json({ error: "Choose a valid event." }, 400, origin);
   const categoryResponse = await restRequest(`gallery_categories?id=eq.${categoryId}&is_active=eq.true&select=id`);
   if (!categoryResponse.ok || !(await categoryResponse.json()).length) return json({ error: "The selected category is unavailable." }, 400, origin);
   if (eventId) {
@@ -298,7 +307,7 @@ async function handleUpload(request: Request, origin: string, kind: string): Pro
       if (thumbnail.size > MAX_THUMB_BYTES) throw new Error("Thumbnail exceeds the 1 MB limit.");
       const thumbMime = await detectMime(thumbnail);
       if (!thumbMime || !["image/jpeg", "image/png", "image/webp"].includes(thumbMime)) throw new Error("Thumbnail content is not a supported image.");
-      thumbnailPath = `${prefix}/${id}-thumb.${extension(thumbnail.name)}`;
+      thumbnailPath = `${prefix}/${id}-thumb.${MIME_TO_EXT[thumbMime]}`;
       await uploadObject(thumbnailPath, thumbnail, thumbMime, 31536000);
     }
 
@@ -340,7 +349,7 @@ async function handleDelete(request: Request, origin: string): Promise<Response>
     return json({ error: error instanceof RequestBodyTooLarge ? "Request is too large." : "Invalid request." }, error instanceof RequestBodyTooLarge ? 413 : 400, origin);
   }
   const id = String(body.mediaId || "");
-  if (!/^[0-9a-f-]{36}$/i.test(id)) return json({ error: "Choose a valid media record." }, 400, origin);
+  if (!UUID_RE.test(id)) return json({ error: "Choose a valid media record." }, 400, origin);
 
   const response = await restRequest(`gallery_media?id=eq.${id}&select=id,storage_path,thumbnail_path`);
   if (!response.ok) return json({ error: "Could not load gallery record." }, 502, origin);
