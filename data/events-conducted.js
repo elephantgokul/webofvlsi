@@ -7,7 +7,7 @@
     {
       id: 'altera-fpga',
       title: 'Workshop on Digital Hardware Design and Implementation with Altera (Intel) FPGA',
-      dateLabel: '18.11.2025 – 19.11.2025',
+      dateLabel: '18–19 Nov 2025',
       academicYear: '2025–2026',
       duration: 'Two Days',
       category: 'workshops',
@@ -36,7 +36,7 @@
     {
       id: 'cadence-rtl-gds',
       title: 'Cadence Full Flow from RTL to GDS – 10 Days Hands-on Workshop',
-      dateLabel: '10.12.2025 – 22.12.2025',
+      dateLabel: '10–22 Dec 2025',
       academicYear: '2025–2026',
       duration: 'Ten Days',
       category: 'workshops',
@@ -66,7 +66,7 @@
     {
       id: 'frontend-cadence',
       title: 'Front End Design of Digital Logic Circuits Using Cadence Tool',
-      dateLabel: '05.02.2026 – 06.02.2026',
+      dateLabel: '05–06 Feb 2026',
       academicYear: '2025–2026',
       duration: 'Two Days',
       category: 'technical-training',
@@ -96,7 +96,7 @@
     {
       id: 'synopsys-workshop',
       title: '5 Days Hands-on Workshop from RTL to GDS II Using Synopsys',
-      dateLabel: '16.2.2026 – 20.02.2026',
+      dateLabel: '16–20 Feb 2026',
       academicYear: '2025–2026',
       duration: 'Five Days',
       category: 'workshops',
@@ -125,7 +125,7 @@
     {
       id: 'tecktors-kalam26',
       title: 'TECKTORS – CHIP CREATORS Kalam ’26 Workshop',
-      dateLabel: '12.03.2026–13.06.2026',
+      dateLabel: '12–13 Mar 2026',
       academicYear: '2025–2026',
       duration: 'Two Days',
       category: 'workshops',
@@ -154,7 +154,7 @@
     {
       id: 'backend-cadence',
       title: 'Back End Design of Digital Logic Circuits Using Cadence Tool',
-      dateLabel: '12.06.2026 – 13.06.2026',
+      dateLabel: '12–13 Jun 2026',
       academicYear: '2025–2026',
       duration: 'Two Days',
       category: 'technical-training',
@@ -184,7 +184,7 @@
     {
       id: 'chip-design',
       title: 'Chip Design Using Cadence Tool Chain (RTL to GDSII)',
-      dateLabel: '16.07.2026 – 22.07.2026',
+      dateLabel: '16–22 Jul 2026',
       academicYear: '2025–2026',
       duration: 'Five Days',
       category: 'technical-training',
@@ -215,7 +215,7 @@
     {
       id: 'veltraxx26',
       title: 'VELTRAXX ’26 – 24 Hours Hackathon',
-      dateLabel: '28.08.2026 – 29.08.2026',
+      dateLabel: '28–29 Aug 2026',
       academicYear: '2025–2026',
       duration: '24 hours',
       category: 'hackathons',
@@ -224,7 +224,7 @@
       resourcePerson: 'Dr. P. Dhilipkumar, Mrs. T. Renita Pearlin',
       designation: 'EE faculty members',
       organization: 'Sri Shakthi Institute of Engineering and Technology',
-      speakerBio: 'The EE–VDT Department faculty organized a hands-on hackathon to encourage students to apply their technical knowledge in solving real-world engineering problems. The event provided an opportunity for students to work collaboratively, develop innovative solutions, and strengthen their skills in problem-solving, coding, VLSI design, and rapid prototyping.',
+      speakerBio: 'The EE–VDT Department faculty organized a hands-on hackathon to encourage students to apply their technical knowledge in solving real-world engineering problems. The event provided an opportunity for students to work collaboratively, develop practical solutions, and strengthen their skills in problem-solving, coding, VLSI design, and rapid prototyping.',
       description: 'Students gained practical experience in VLSI design, teamwork, coding, and problem-solving through a 24-hour intensive hackathon.',
       highlights: [
         '24-hour team-based VLSI hackathon focused on innovation and chip design.',

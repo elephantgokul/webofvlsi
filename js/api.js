@@ -299,7 +299,7 @@ function getFallbackData() {
             name: "Dr. P. Dhilipkumar",
             designation: "Associate Professor & Head",
             qualification: "M.E., Ph.D.",
-            message: "Welcome to the Department of Electronics Engineering (VLSI Design and Technology) at Sri Shakthi Institute of Engineering and Technology. Established in 2024, our department is committed to building strong fundamentals in digital electronics, semiconductor devices, VLSI architecture, RTL design, verification, and physical design.",
+            message: "Department of Electronics Engineering (VLSI Design and Technology) — SIET, Coimbatore.",
             contact: "dhilipkumarece@siet.ac.in",
             phone: "+91 96295 61731",
             researchInterests: ["VLSI Design", "Embedded Systems", "Signal Processing"],

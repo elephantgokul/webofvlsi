@@ -224,19 +224,26 @@ window.safeUrl = safeUrl;
 
   const btn = document.getElementById("back-to-top");
   if (!btn) return;
+  const hero = document.getElementById("hero");
+
+  function pastThreshold() {
+    const threshold = hero ? hero.offsetHeight : 500;
+    return window.scrollY > threshold;
+  }
 
   let bttTicking = false;
   function toggle() {
     if (!bttTicking) {
       requestAnimationFrame(() => {
-        btn.classList.toggle("is-visible", window.scrollY > 500);
+        btn.classList.toggle("is-visible", pastThreshold());
         bttTicking = false;
       });
       bttTicking = true;
     }
   }
-  btn.classList.toggle("is-visible", window.scrollY > 500);
+  btn.classList.toggle("is-visible", pastThreshold());
   window.addEventListener("scroll", toggle, { passive: true });
+  window.addEventListener("resize", toggle, { passive: true });
   btn.addEventListener("click", scrollTopFn);
 })();
 

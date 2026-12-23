@@ -2,6 +2,6 @@ User-agent: *
 Allow: /
 Disallow: /pages/admin*
 Disallow: /pages/setup*
+Disallow: /supabase/
 
 Sitemap: https://elephantgokul.github.io/webofvlsi/sitemap.xml
-

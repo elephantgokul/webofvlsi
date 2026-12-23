@@ -74,7 +74,6 @@ The website serves as the primary informational hub for the department, providin
     ├── privacy.html           # Privacy policy
     ├── research.html          # Research areas and publication updates
     ├── resources.html         # Curriculum downloads and course notes
-    ├── setup.html             # Administrative database configuration guide
     ├── stats.html             # Department statistics and metrics
     ├── student-detail.html    # Individual student portfolio
     ├── students.html          # Student directory
