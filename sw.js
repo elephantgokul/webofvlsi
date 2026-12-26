@@ -2,7 +2,7 @@
    SERVICE WORKER (sw.js) - Lightweight offline support & cache
    ========================================================================= */
 
-var CACHE_NAME = 'vlsi-v54';
+var CACHE_NAME = 'vlsi-v55';
 
 var PRECACHE_ASSETS = [
   './offline.html',
@@ -117,19 +117,37 @@ self.addEventListener('activate', function(e) {
 self.addEventListener('fetch', function(e) {
   if (e.request.method !== 'GET') return;
 
-  // Let external CDN and API requests pass through directly
-  var url = e.request.url;
-  var pathname = new URL(url).pathname;
-  if (/\/pages\/admin(?:-gallery|-login)?\.html$/i.test(pathname)) return;
-  if (url.includes('supabase.co') || url.includes('googleapis.com') || url.includes('cdn.') || url.includes('cdnjs.')) {
+  var reqUrl;
+  try {
+    reqUrl = new URL(e.request.url);
+  } catch (err) {
     return;
+  }
+
+  // Only handle same-origin HTTP(S) GET requests; never intercept CDNs, Supabase, or Turnstile.
+  if (reqUrl.protocol !== 'http:' && reqUrl.protocol !== 'https:') return;
+  if (reqUrl.origin !== self.location.origin) return;
+
+  // Never cache admin pages, proxied API paths, authenticated requests, or signed/token URLs.
+  if (/\/pages\/admin(?:[-_][^/]*)?\.html$/i.test(reqUrl.pathname)) return;
+  if (/\/(?:auth|rest|functions|storage)\/v1\//i.test(reqUrl.pathname)) return;
+  if (e.request.headers.has('authorization') || e.request.headers.has('apikey')) return;
+  var sensitiveParams = ['token', 'access_token', 'refresh_token', 'code', 'signature', 'X-Amz-Signature'];
+  for (var i = 0; i < sensitiveParams.length; i++) {
+    if (reqUrl.searchParams.has(sensitiveParams[i])) return;
   }
 
   // Network-first strategy with cache & offline fallback
   e.respondWith(
     fetch(e.request)
       .then(function(response) {
-        if (response && response.status === 200 && response.type === 'basic') {
+        var cacheControl = (response && response.headers && response.headers.get('cache-control')) || '';
+        var canCache = response &&
+          response.status === 200 &&
+          response.type === 'basic' &&
+          !/(?:no-store|private)/i.test(cacheControl) &&
+          !(response.headers && response.headers.has('set-cookie'));
+        if (canCache) {
           var responseToCache = response.clone();
           caches.open(CACHE_NAME).then(function(cache) {
             cache.put(e.request, responseToCache);
