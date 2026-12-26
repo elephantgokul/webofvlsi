@@ -13,6 +13,45 @@
     return window.escapeHtml(str);
   }
 
+  function safeMediaUrl(value) {
+    var raw = String(value == null ? '' : value).trim();
+    if (!raw || /[\u0000-\u001f\u007f]/.test(raw)) return '';
+    if (/^(?:javascript|data|vbscript|mailto|tel):/i.test(raw)) return '';
+    if (/^https?:\/\//i.test(raw)) {
+      try {
+        var parsed = new URL(raw);
+        return (parsed.protocol === 'https:' || parsed.protocol === 'http:') ? parsed.href : '';
+      } catch (e) {
+        return '';
+      }
+    }
+    if (/^(?:\/\/|[a-z][a-z0-9+.-]*:)/i.test(raw)) return '';
+    return raw;
+  }
+
+  function safeLinkUrl(value, allowRelative) {
+    var raw = String(value == null ? '' : value).trim();
+    if (!raw || /[\u0000-\u001f\u007f]/.test(raw)) return '';
+    if (/^(?:https?:\/\/)/i.test(raw)) {
+      try {
+        var parsed = new URL(raw);
+        return (parsed.protocol === 'https:' || parsed.protocol === 'http:') ? parsed.href : '';
+      } catch (e) {
+        return '';
+      }
+    }
+    if (allowRelative && !/^(?:\/\/|[a-z][a-z0-9+.-]*:)/i.test(raw)) {
+      return raw;
+    }
+    return '';
+  }
+
+  function safeEmailAddress(value) {
+    var raw = String(value == null ? '' : value).trim();
+    if (!raw || raw.length > 254 || /[\u0000-\u001f\u007f]/.test(raw)) return '';
+    return /^[^\s@"'<>\\/?#]+@[^\s@"'<>\\/?#]+\.[^\s@"'<>\\/?#]+$/.test(raw) ? raw : '';
+  }
+
   function getModal() {
     var existing = document.getElementById(modalId);
     if (existing) return existing;
@@ -179,7 +218,7 @@
     if (typeof window.resolveSupabaseImageUrl === 'function') {
       return window.resolveSupabaseImageUrl(raw, category, fallbackLocal);
     }
-    if (/^https?:\/\//i.test(raw)) return raw;
+    if (/^https?:\/\//i.test(raw)) return safeMediaUrl(raw);
     var isInsidePages = typeof window !== 'undefined' && window.location && window.location.pathname.replace(/\\/g, '/').includes('/pages/');
     var prefix = isInsidePages ? '../assets/images/' : 'assets/images/';
     var filename = raw.split('/').pop();
@@ -228,7 +267,7 @@
     var qualification = escapeHtml(faculty.qualification || 'M.E.');
     var department = escapeHtml(faculty.department || 'Department of Electronics Engineering (VLSI Design and Technology)');
     var specialization = escapeHtml(faculty.specialization || 'VLSI Design and Technology');
-    var email = faculty.email ? escapeHtml(faculty.email) : '';
+    var email = safeEmailAddress(faculty.email) ? escapeHtml(safeEmailAddress(faculty.email)) : '';
     var bio = (faculty.bio && typeof faculty.bio === 'string' && faculty.bio.trim()) ? escapeHtml(faculty.bio.trim()) : '';
 
     var bodyHtml = [
@@ -279,7 +318,8 @@
     var designation = escapeHtml(data.designation || 'Associate Professor & Head');
     var qualification = escapeHtml(data.qualification || 'M.E., Ph.D.');
     var department = escapeHtml(data.department || 'Department of Electronics Engineering (VLSI Design and Technology)');
-    var email = escapeHtml(data.contact || 'dhilipkumarece@siet.ac.in');
+    var rawHodEmail = safeEmailAddress(data.contact) || 'dhilipkumarece@siet.ac.in';
+    var email = escapeHtml(rawHodEmail);
     var phone = escapeHtml(data.phone || '+91 96295 61731');
     var message = escapeHtml(data.message || 'Department of Electronics Engineering (VLSI Design and Technology) — SIET, Coimbatore.');
     var interests = Array.isArray(data.researchInterests)
@@ -338,11 +378,13 @@
     var venue = escapeHtml(eventData.venue || 'SIET Campus');
     var coordinator = escapeHtml(eventData.coordinator || 'Department Faculty');
     var description = eventData.descriptionHtml || ('<p class="dept-modal-text">' + escapeHtml(eventData.description || '') + '</p>');
-    var eventImages = Array.isArray(eventData.photos)
-      ? eventData.photos.map(function (p) { return typeof p === 'string' ? p : (p && p.src ? p.src : ''); }).filter(Boolean)
+    var eventImages = (Array.isArray(eventData.photos)
+      ? eventData.photos.map(function (p) { return typeof p === 'string' ? p : (p && p.src ? p.src : ''); })
       : (Array.isArray(eventData.gallery)
-        ? eventData.gallery.filter(Boolean)
-        : (eventData.image ? [String(eventData.image)] : []));
+        ? eventData.gallery
+        : (eventData.image ? [String(eventData.image)] : [])))
+      .map(safeMediaUrl)
+      .filter(Boolean);
 
     var mediaBlock = '';
     if (eventImages.length > 1) {
@@ -375,7 +417,7 @@
 
     var footerButtons = [];
     if (eventData.detailHref) {
-      var safeDetail = window.safeUrl ? window.safeUrl(eventData.detailHref, true) : String(eventData.detailHref);
+      var safeDetail = safeLinkUrl(eventData.detailHref, true);
       if (safeDetail) {
         footerButtons.push('<a href="' + escapeHtml(safeDetail) + '" class="dept-modal-btn-primary"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Full Event Page</a>');
       }
@@ -485,16 +527,22 @@
     var safeTimeLabel = escapeHtml(timeLabel);
     var safeTimeValue = escapeHtml(timeValue);
     var venue = data.venue ? escapeHtml(String(data.venue).trim()) : '';
-    var imageSrc = data.image ? String(data.image) : '';
+    var imageSrc = safeMediaUrl(data.image);
     var fullDescription = data.descriptionHtml || ('<p class="dept-modal-text">' + escapeHtml(data.description || '') + '</p>');
     var participantsHtml = data.participantsHtml || '';
     var eventId = data.eventId ? String(data.eventId).trim() : '';
 
-    var achImages = Array.isArray(data.images)
-      ? data.images.filter(Boolean)
+    var achImages = (Array.isArray(data.images)
+      ? data.images
       : (Array.isArray(data.gallery)
-        ? data.gallery.filter(Boolean)
-        : (imageSrc ? [imageSrc] : []));
+        ? data.gallery
+        : (imageSrc ? [imageSrc] : [])))
+      .map(function (item) {
+        var src = safeMediaUrl(typeof item === 'string' ? item : (item && item.src ? item.src : ''));
+        if (!src) return null;
+        return (typeof item === 'object' && item) ? Object.assign({}, item, { src: src }) : src;
+      })
+      .filter(Boolean);
 
     var isFullWidth = Boolean(data.fullWidthMedia);
     var imageBlock = '';
@@ -522,12 +570,15 @@
           '</div>'
         ].join('\n');
       }
-    } else if (imageSrc) {
+    } else if (achImages.length === 1) {
+      var singleItem = achImages[0];
+      var singleSrc = typeof singleItem === 'string' ? singleItem : (singleItem && singleItem.src ? singleItem.src : '');
+      var singleAlt = (typeof singleItem === 'object' && singleItem && singleItem.alt) ? escapeHtml(singleItem.alt) : title;
       var mediaClass = 'dept-modal-achievement-media' + (isFullWidth ? ' dept-modal-achievement-media--full' : '');
       var imgClass = 'dept-modal-achievement-img' + (isFullWidth ? ' dept-modal-achievement-img--full' : '');
       imageBlock = [
         '<div class="' + mediaClass + '">',
-        '  <img src="' + escapeHtml(imageSrc) + '" alt="' + title + '" decoding="async" class="' + imgClass + '"' + (isFullWidth ? '' : ' style="object-fit:contain;"') + ' onerror="this.parentNode.style.display=\'none\';">',
+        '  <img src="' + escapeHtml(singleSrc) + '" alt="' + singleAlt + '" decoding="async" class="' + imgClass + '"' + (isFullWidth ? '' : ' style="object-fit:contain;"') + ' onerror="this.parentNode.style.display=\'none\';">',
         '</div>'
       ].join('\n');
     }
@@ -633,9 +684,7 @@
     var summaryText = (student.description && student.projectsOverview && student.description !== student.projectsOverview)
       ? escapeHtml(student.description)
       : '';
-    var safeLinkedIn = (student.linkedin && typeof window.safeUrl === 'function')
-      ? window.safeUrl(student.linkedin, false)
-      : '';
+    var safeLinkedIn = safeLinkUrl(student.linkedin, false);
     var linkedin = safeLinkedIn ? escapeHtml(safeLinkedIn) : '';
     var detailHref = (isInsidePages ? '' : 'pages/') + 'student-detail.html?id=' + encodeURIComponent(student.id || student.name || '');
 

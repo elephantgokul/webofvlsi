@@ -534,7 +534,7 @@
         document.getElementById('event-reg-deadline').value = ev.registration_deadline || '';
         document.getElementById('event-poster-url').value = ev.poster_url || '';
         if (ev.poster_url) {
-          var safePoster = window.safeUrl ? window.safeUrl(ev.poster_url, true) : (function(u){ return /^https?:\/\//i.test(u) ? u : ''; })(ev.poster_url);
+          var safePoster = validatePosterUrl(ev.poster_url);
           if (safePoster) {
             document.getElementById('poster-preview-img').src = safePoster;
             document.getElementById('poster-preview').classList.remove('hidden');
@@ -585,6 +585,16 @@
         formError.classList.remove('hidden');
         return;
       }
+    }
+
+    if (posterUrl) {
+      var validatedPoster = validatePosterUrl(posterUrl);
+      if (!validatedPoster) {
+        formError.textContent = 'Poster URL must be an https://, http://, or assets/ path.';
+        formError.classList.remove('hidden');
+        return;
+      }
+      posterUrl = validatedPoster;
     }
 
     // Upload poster if a file was selected
@@ -724,6 +734,20 @@
   }
 
   // ========== UTILITIES ==========
+  function validatePosterUrl(value) {
+    var raw = String(value == null ? '' : value).trim();
+    if (!raw || /[\u0000-\u001f\u007f]/.test(raw)) return '';
+    if (/^https?:\/\//i.test(raw)) {
+      try {
+        var parsed = new URL(raw);
+        return (parsed.protocol === 'https:' || parsed.protocol === 'http:') ? parsed.href : '';
+      } catch (e) {
+        return '';
+      }
+    }
+    return /^(?:\.\.?\/)?assets\//i.test(raw) && !/\/(?:\.\.)(?:\/|$)/.test(raw) ? raw : '';
+  }
+
   function escapeHtml(value) {
     return (value == null ? '' : String(value)).replace(/[&<>"']/g, function (character) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[character];
