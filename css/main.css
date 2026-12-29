@@ -642,60 +642,39 @@ body.menu-open {
   position: relative;
   isolation: isolate;
   background: var(--ink);
-  min-height: 82svh;
-  padding: 61px var(--sp-4) var(--sp-7);
+  min-height: 78svh;
+  padding: 6.5rem var(--sp-5) var(--sp-7);
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
   overflow: hidden;
   border-bottom: 1px solid var(--border-strong);
 }
-@media (min-width: 640px) {
-  #hero {
-    min-height: 88svh;
-    padding: 69px var(--sp-5) var(--sp-8);
-  }
-}
 @media (min-width: 768px) {
   #hero {
-    min-height: 90svh;
-    padding: 69px var(--sp-5) var(--sp-8);
-    justify-content: flex-end;
+    min-height: 86svh;
+    padding: 7.5rem var(--sp-5) var(--sp-8);
+    justify-content: center;
   }
 }
 
-/* Keep the video below the fixed header so the top EE-VDT title stays unclipped. */
 .hero-bg-video {
   position: absolute;
-  top: 61px;
-  left: 0;
+  inset: 0;
   z-index: 0;
   width: 100%;
-  height: calc(100% - 61px);
+  height: 100%;
   object-fit: cover;
-  object-position: center top;
+  object-position: center;
   pointer-events: none;
 }
 
 .hero-video-overlay {
   position: absolute;
-  top: 61px;
-  left: 0;
-  right: 0;
-  bottom: 0;
+  inset: 0;
   z-index: 1;
-  background: linear-gradient(to top, rgba(20, 18, 16, 0.8) 0%, rgba(20, 18, 16, 0.56) 52%, rgba(20, 18, 16, 0.28) 100%);
+  background: linear-gradient(to top, rgba(20, 18, 16, 0.8) 0%, rgba(20, 18, 16, 0.58) 55%, rgba(20, 18, 16, 0.54) 100%);
   pointer-events: none;
-}
-
-@media (min-width: 640px) {
-  .hero-bg-video {
-    top: 69px;
-    height: calc(100% - 69px);
-  }
-  .hero-video-overlay {
-    top: 69px;
-  }
 }
 
 .hero-inner {
