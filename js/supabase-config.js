@@ -28,6 +28,25 @@
     students: "sttudents/"
   };
 
+  var LOCAL_FACULTY_FILES = {
+    'dhilipkumar.jpg': 1, 'dhilipkumar.webp': 1,
+    'prema.jpg': 1, 'prema.webp': 1,
+    'priscillasophia.jpg': 1, 'priscillasophia.webp': 1,
+    'renita.jpg': 1, 'renita.webp': 1,
+    'vasanthi.jpg': 1, 'vasanthi.webp': 1
+  };
+
+  var LOCAL_STUDENT_FILES = {
+    'anand-k.jpg': 1, 'gokul.jpg': 1, 'harini-d.jpg': 1, 'k-r-nitin.jpg': 1,
+    'kamalesh-vk.jpg': 1, 'kavya-m.jpg': 1, 'kiruthika-s.jpg': 1, 'mohammed-ayman-m.jpg': 1,
+    'nithikkannan-js.jpg': 1, 'pratheep-d.jpg': 1, 'pugazhendhi-s.jpg': 1, 'roobashri-s.jpg': 1,
+    's-thirumurugan.jpg': 1, 'sakthishree-d.jpg': 1, 'sanjeev-gh.jpg': 1, 'sankames-vs.jpg': 1,
+    'santhosh-kumar-s.jpg': 1, 'soorya-velaa-p.jpg': 1, 'sri-vatsan-p.jpg': 1, 'subhashini-n.jpg': 1,
+    'suman.jpg': 1, 'tharum-rm.jpg': 1, 'tharun-m.jpg': 1, 'tharun-r.jpg': 1,
+    'tharunrajesh.jpg': 1, 'udhaya-r.jpg': 1, 'v-t-raghul-vasun.jpg': 1, 'varsha-v-r.jpg': 1,
+    'winston-churchil.jpg': 1
+  };
+
   var SHOW_ONLY_STUDENTS_WITH_PHOTO = true;
 
   var CANONICAL_FACULTY_NAMES = {
@@ -301,6 +320,14 @@
         window.location &&
         window.location.pathname.replace(/\\/g, '/').includes('/pages/');
       return (isInsidePagesAsset && raw.indexOf('assets/') === 0 ? '../' : '') + raw;
+    }
+
+    // Prefer verified repo-local files for bare filenames to avoid guaranteed 400/NoSuchKey calls.
+    var bareFilename = raw.split('?')[0].split('#')[0].split('/').pop().toLowerCase();
+    var isLocalFacultyFile = (bucket === 'faculty' || raw.indexOf('faculty/') !== -1) && LOCAL_FACULTY_FILES[bareFilename];
+    var isLocalStudentFile = (bucket === 'students' || bucket === 'photo') && LOCAL_STUDENT_FILES[bareFilename];
+    if (isLocalFacultyFile || isLocalStudentFile) {
+      return getLocalAssetFallback(raw, bucket);
     }
 
     if (isConfigured()) {
