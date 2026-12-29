@@ -47,7 +47,7 @@
       return total + (Number.isFinite(event.students) ? event.students : 0);
     }, 0);
     var stats = [
-      { label: 'Total Events', value: String(events.length), note: 'Activities listed in the request' },
+      { label: 'Total Events', value: String(events.length), note: 'Activities recorded in this archive' },
       { label: 'Total Student Participation', value: String(studentParticipations), note: 'Event attendance entries · not unique students' },
       { label: 'Total Workshops', value: String(workshops), note: 'Classified from the activity titles' },
       { label: 'Total Hackathons', value: String(hackathons), note: 'Classified from the activity titles' }

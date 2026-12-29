@@ -17,9 +17,57 @@ function hasRealPhoto(student) {
     return true;
 }
 
+const STUDENT_ATTENDANCE_ORDER = [
+    'anandk',
+    'gokulp',
+    'harinid',
+    'kamaleshvk',
+    'kavyam',
+    'kiruthikas',
+    'mohammedaymanm',
+    'nithikkannanjs',
+    'krnitin',
+    'pratheepd',
+    'pugazhendhis',
+    'vtraghulvasun',
+    'roobashris',
+    'sakthishreed',
+    'sanjeevgh',
+    'sankamesvs',
+    'santhoshkumars',
+    'sooryavelaap',
+    'srivatsanp',
+    'subhashinin',
+    'suman',
+    'tharumrm',
+    'tharunm',
+    'tharunr',
+    'sthirumurugan',
+    'udhayar',
+    'varshavr',
+    'winstonchurchil'
+].reduce((map, key, idx) => {
+    map[key] = idx + 1;
+    return map;
+}, Object.create(null));
+
+function normalizeStudentOrderKey(name) {
+    return String(name || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+}
+
+function sortStudentsByAttendanceOrder(list) {
+    return (Array.isArray(list) ? list.slice() : []).sort((a, b) => {
+        const orderA = STUDENT_ATTENDANCE_ORDER[normalizeStudentOrderKey(a && a.name)] || 9999;
+        const orderB = STUDENT_ATTENDANCE_ORDER[normalizeStudentOrderKey(b && b.name)] || 9999;
+        if (orderA !== orderB) return orderA - orderB;
+        return String((a && a.name) || '').localeCompare(String((b && b.name) || ''), undefined, { sensitivity: 'base' });
+    });
+}
+
 if (typeof window !== 'undefined') {
     window.SHOW_ONLY_STUDENTS_WITH_PHOTO = SHOW_ONLY_STUDENTS_WITH_PHOTO;
     window.hasRealPhoto = hasRealPhoto;
+    window.sortStudentsByAttendanceOrder = sortStudentsByAttendanceOrder;
 }
 
 document.addEventListener('DOMContentLoaded', async () => {
@@ -41,9 +89,10 @@ document.addEventListener('DOMContentLoaded', async () => {
             const data = await fetchDepartmentData();
             const deptStatus = (typeof window.getDepartmentDataStatus === 'function') ? window.getDepartmentDataStatus() : {};
             const normalizedStudents = (data.students || []).map(normalizeStudent);
-            allStudents = SHOW_ONLY_STUDENTS_WITH_PHOTO
+            const filteredStudents = SHOW_ONLY_STUDENTS_WITH_PHOTO
                 ? normalizedStudents.filter(hasRealPhoto)
                 : normalizedStudents;
+            allStudents = sortStudentsByAttendanceOrder(filteredStudents);
             render();
             if (!controlsBound) {
                 controlsBound = true;
@@ -164,7 +213,8 @@ document.addEventListener('DOMContentLoaded', async () => {
                 ? resolveSupabaseImageUrl(primaryPhoto, 'students', fallbackPhoto)
                 : resolveAssetPath(primaryPhoto || fallbackPhoto);
 
-            const photoFallback = '<div class="ds-student-fallback"><i class="fa-solid fa-user-graduate" aria-hidden="true"></i></div>';
+            const photoInitials = String(student.name || '?').trim().split(/\s+/).filter(Boolean).slice(0, 2).map(p => p[0]).join('').toUpperCase() || '?';
+            const photoFallback = `<div class="ds-student-fallback" style="font-family:var(--font-display);font-size:1rem;font-weight:600" aria-hidden="true">${escapeHtml(photoInitials)}</div>`;
             const batchText = student.batch ? `Batch ${escapeHtml(student.batch)}` : '';
 
             const achText = student.achievementTitle || student.achievement || '';
@@ -188,10 +238,9 @@ document.addEventListener('DOMContentLoaded', async () => {
                 ? getLocalAssetFallback(fallbackPhoto, 'students')
                 : resolveAssetPath(fallbackPhoto);
 
-            const fallbackPlaceholderHtml = SHOW_ONLY_STUDENTS_WITH_PHOTO ? '' : photoFallback;
             const photoHtml = photoSrc
-                ? `<div class="ds-student-photo">${fallbackPlaceholderHtml}<img data-src="${escapeHtml(photoSrc)}" alt="${escapeHtml(student.name)}" width="88" height="88" loading="${index < 4 ? 'eager' : 'lazy'}" decoding="async" class="student-photo-img" data-fallback="${escapeHtml(localFallback)}"></div>`
-                : `<div class="ds-student-photo">${fallbackPlaceholderHtml}</div>`;
+                ? `<div class="ds-student-photo">${photoFallback}<img data-src="${escapeHtml(photoSrc)}" alt="${escapeHtml(student.name)}" width="88" height="88" loading="${index < 4 ? 'eager' : 'lazy'}" decoding="async" class="student-photo-img" data-fallback="${escapeHtml(localFallback)}"></div>`
+                : `<div class="ds-student-photo">${photoFallback}</div>`;
 
             let pointsBadgeHtml = '';
             if (typeof computeStudentScore === 'function') {

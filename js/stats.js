@@ -1,55 +1,55 @@
 const TECH_PATTERNS = {
-  'Synopsys': /synopsys/gi,
-  'Cadence': /cadence/gi,
-  'VLSI': /vlsi/gi,
-  'Verilog': /verilog/gi,
-  'SystemVerilog': /systemverilog|system-verilog/gi,
-  'VHDL': /vhdl/gi,
-  'Python': /python/gi,
-  'C/C++': /c\+\+|c\/c\+\+/gi,
-  'MATLAB': /matlab/gi,
-  'Tanner': /tanner/gi,
-  'SPICE': /spice/gi,
-  'FPGA': /fpga/gi,
-  'ASIC': /asic/gi,
-  'RTL': /rtl/gi,
-  'DFT': /dft\b/gi,
-  'STA': /sta\b|static timing/gi,
-  'CDC': /cdc\b|clock domain/gi,
-  'Low Power': /low power|upf|cpf/gi,
-  'Physical Design': /physical design|place.*route|pnr/gi,
-  'Verification': /verification|uvm|ovm/gi,
-  'Analog': /analog/gi,
-  'Layout': /layout/gi,
-  'Perl': /perl/gi,
-  'Tcl/Tk': /tcl\/tk|tcl/gi,
-  'Linux': /linux/gi,
-  'Git': /git\b/gi,
-  'Jenkins': /jenkins/gi,
-  'Docker': /docker/gi,
-  'UVM': /uvm\b/gi,
-  'OVM': /ovm\b/gi,
-  'SystemC': /systemc/gi,
-  'Specman': /specman|e\b/gi,
-  'Vera': /vera\b/gi,
-  'Formal': /formal verification|property checking/gi,
-  'Emulation': /emulation|fpga prototyping/gi,
-  'Simulation': /simulation/gi,
-  'Synthesis': /synthesis/gi,
-  'Place & Route': /place.*route|p\&r|pnr/gi,
-  'Timing Analysis': /timing analysis|sta/gi,
-  'Power Analysis': /power analysis/gi,
-  'Clock Tree': /clock tree|cts/gi,
-  'Floorplanning': /floorplan/gi,
-  'Routing': /routing\b/gi,
-  'DRC': /drc\b/gi,
-  'LVS': /lvs\b/gi,
-  'Antenna': /antenna/gi,
-  'ERC': /erc\b/gi,
-  'IR Drop': /ir drop/gi,
-  'EM': /electromigration|em\b/gi,
-  'Signal Integrity': /signal integrity|si\b/gi,
-  'Crosstalk': /crosstalk/gi
+  'Synopsys': /\bsynopsys\b/gi,
+  'Cadence': /\bcadence\b/gi,
+  'VLSI': /\bvlsi\b/gi,
+  'Verilog': /\bverilog\b/gi,
+  'SystemVerilog': /\bsystem[\s-]?verilog\b/gi,
+  'VHDL': /\bvhdl\b/gi,
+  'Python': /\bpython\b/gi,
+  'C/C++': /\bc\+\+|\bc\/c\+\+/gi,
+  'MATLAB': /\bmatlab\b/gi,
+  'Tanner': /\btanner\b/gi,
+  'SPICE': /\bspice\b/gi,
+  'FPGA': /\bfpga\b/gi,
+  'ASIC': /\basic\b/gi,
+  'RTL': /\brtl\b/gi,
+  'DFT': /\bdft\b/gi,
+  'STA': /\bsta\b|\bstatic timing\b/gi,
+  'CDC': /\bcdc\b|\bclock domain\b/gi,
+  'Low Power': /\blow[\s-]?power\b|\bupf\b|\bcpf\b/gi,
+  'Physical Design': /\bphysical design\b/gi,
+  'Verification': /\bverification\b|\buvm\b|\bovm\b/gi,
+  'Analog': /\banalog\b/gi,
+  'Layout': /\blayout\b/gi,
+  'Perl': /\bperl\b/gi,
+  'Tcl/Tk': /\btcl\/tk\b|\btcl\b/gi,
+  'Linux': /\blinux\b/gi,
+  'Git': /\bgit\b/gi,
+  'Jenkins': /\bjenkins\b/gi,
+  'Docker': /\bdocker\b/gi,
+  'UVM': /\buvm\b/gi,
+  'OVM': /\bovm\b/gi,
+  'SystemC': /\bsystemc\b/gi,
+  'Specman': /\bspecman\b/gi,
+  'Vera': /\bvera\b/gi,
+  'Formal': /\bformal verification\b|\bproperty checking\b/gi,
+  'Emulation': /\bemulation\b|\bfpga prototyping\b/gi,
+  'Simulation': /\bsimulation\b/gi,
+  'Synthesis': /\bsynthesis\b/gi,
+  'Place & Route': /\bplace\s*(?:&|and)\s*route\b|\bp&r\b|\bpnr\b/gi,
+  'Timing Analysis': /\btiming analysis\b/gi,
+  'Power Analysis': /\bpower analysis\b/gi,
+  'Clock Tree': /\bclock tree\b|\bcts\b/gi,
+  'Floorplanning': /\bfloorplan(?:ning)?\b/gi,
+  'Routing': /\brouting\b/gi,
+  'DRC': /\bdrc\b/gi,
+  'LVS': /\blvs\b/gi,
+  'Antenna': /\bantenna\b/gi,
+  'ERC': /\berc\b/gi,
+  'IR Drop': /\bir drop\b/gi,
+  'EM': /\belectromigration\b|\bem\b/gi,
+  'Signal Integrity': /\bsignal integrity\b/gi,
+  'Crosstalk': /\bcrosstalk\b/gi
 };
 
 function computeMetrics(data) {
@@ -177,10 +177,10 @@ function renderCounters(metrics) {
   var counters = [
     { label: 'Total Students', value: metrics.totalStudents, icon: 'fa-user-graduate', color: 'var(--accent)' },
     { label: 'Faculty Members', value: metrics.totalFaculty, icon: 'fa-chalkboard-user', color: 'var(--ink)' },
-    { label: 'Internships Completed', value: metrics.internships, icon: 'fa-briefcase', color: 'var(--success)' },
+    { label: 'Internships Completed', value: metrics.internships, icon: 'fa-briefcase', color: 'var(--ink)' },
     { label: 'Workshops Attended', value: metrics.workshops, icon: 'fa-chalkboard-teacher', color: 'var(--ink-secondary)' },
-    { label: 'Projects Built', value: metrics.projects, icon: 'fa-code', color: 'var(--accent-hover)' },
-    { label: 'Avg Achievement Score', value: metrics.avgScore, icon: 'fa-trophy', color: 'var(--warning)' },
+    { label: 'Projects Built', value: metrics.projects, icon: 'fa-code', color: 'var(--accent)' },
+    { label: 'Avg Achievement Score', value: metrics.avgScore, icon: 'fa-trophy', color: 'var(--ink)' },
     { label: 'LinkedIn Profiles', value: metrics.linkedinPct + '%', icon: 'fa-brands fa-linkedin', color: 'var(--ink)' },
     { label: 'GitHub Profiles', value: metrics.githubPct + '%', icon: 'fa-brands fa-github', color: 'var(--ink-secondary)' }
   ];
@@ -280,11 +280,15 @@ function renderDonutChart(metrics) {
   svg.innerHTML = [
     '<svg width="280" height="280" viewBox="0 0 280 280" role="img" aria-label="Student distribution by year">',
     segmentsHtml,
-    '<text x="140" y="132" dominant-baseline="middle" text-anchor="middle" style="fill:var(--ink);font-family:Bricolage Grotesque,sans-serif;font-weight:700;font-size:2rem">' + total + '</text>',
-    '<text x="140" y="158" dominant-baseline="middle" text-anchor="middle" style="fill:var(--ink-muted);font-family:JetBrains Mono,monospace;font-size:0.65rem;text-transform:uppercase;letter-spacing:0.08em">Total Students</text>',
+    '<text x="140" y="132" dominant-baseline="middle" text-anchor="middle" style="fill:var(--ink);font-family:Bricolage Grotesque,sans-serif;font-weight:600;font-size:2rem">' + total + '</text>',
+    '<text x="140" y="158" dominant-baseline="middle" text-anchor="middle" style="fill:var(--ink-muted);font-family:IBM Plex Sans,sans-serif;font-size:0.75rem">Students with year</text>',
     '</svg>'
   ].join('');
 
+  var unspecified = Math.max(0, (metrics.totalStudents || 0) - total);
+  if (unspecified > 0) {
+    legendHtml += '<div class="donut-legend-item" style="color:var(--ink-muted)"><span>' + unspecified + ' record' + (unspecified === 1 ? '' : 's') + ' without year specified</span></div>';
+  }
   legend.innerHTML = legendHtml;
 }
 
@@ -304,15 +308,14 @@ function renderWordCloud(metrics) {
   }
 
   var maxFreq = entries[0][1];
-  var minSize = 0.75;
-  var maxSize = 2.2;
+  var minSize = 0.78;
+  var maxSize = 1.12;
 
   container.innerHTML = entries.map(function(_ref, idx) {
     var name = _ref[0], freq = _ref[1];
     var ratio = freq / maxFreq;
-    var size = minSize + (maxSize - minSize) * ratio;
-    var opacity = 0.5 + 0.5 * ratio;
-    return '<span class="word-cloud-item" style="font-size:' + size + 'rem;opacity:' + opacity + '">' + window.escapeHtml(name) + '</span>';
+    var size = (minSize + (maxSize - minSize) * ratio).toFixed(2);
+    return '<span class="word-cloud-item" style="font-size:' + size + 'rem">' + window.escapeHtml(name) + ' <span class="font-mono text-xs" style="color:var(--ink-muted)">' + freq + '</span></span>';
   }).join('');
 }
 
@@ -348,7 +351,11 @@ async function initStats() {
     }
 
     if (timestampEl) {
-      timestampEl.textContent = new Date().toLocaleString();
+      var now = new Date();
+      var months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+      var hh = String(now.getHours()).padStart(2, '0');
+      var mm = String(now.getMinutes()).padStart(2, '0');
+      timestampEl.textContent = String(now.getDate()).padStart(2, '0') + ' ' + months[now.getMonth()] + ' ' + now.getFullYear() + ', ' + hh + ':' + mm;
     }
 
     if (typeof AOS !== 'undefined') AOS.refreshHard();

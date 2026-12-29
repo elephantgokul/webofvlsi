@@ -66,22 +66,10 @@ function formatProjectCount(count) {
   return n + (n === 1 ? ' project' : ' projects');
 }
 
-function getMedalSvg(place) {
-  var palettes = {
-    1: { ribbonA: '#d97706', ribbonB: '#f59e0b', rim: '#b45309', face: '#fbbf24', inner: '#fef3c7', text: '#78350f' },
-    2: { ribbonA: '#78716c', ribbonB: '#a8a29e', rim: '#57534e', face: '#e7e5e4', inner: '#f5f5f4', text: '#44403c' },
-    3: { ribbonA: '#9a3412', ribbonB: '#c2631c', rim: '#7c2d12', face: '#d97706', inner: '#ffedd5', text: '#ffffff' }
-  };
-  var p = palettes[place] || palettes[3];
-  return [
-    '<svg class="lbv2-medal-svg" width="32" height="38" viewBox="0 0 32 38" fill="none" aria-hidden="true">',
-      '<path d="M9 2h5.5l2.5 11h-4.5L9 2z" fill="' + p.ribbonA + '"/>',
-      '<path d="M23 2h-5.5L15 13h4.5L23 2z" fill="' + p.ribbonB + '"/>',
-      '<circle cx="16" cy="24" r="11" fill="' + p.face + '" stroke="' + p.rim + '" stroke-width="1.5"/>',
-      '<circle cx="16" cy="24" r="8" stroke="' + p.inner + '" stroke-opacity="0.7" stroke-width="1"/>',
-      '<text x="16" y="28" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="' + p.text + '">' + place + '</text>',
-    '</svg>'
-  ].join('');
+function getRankSeal(place) {
+  var label = String(place).padStart(2, '0');
+  var cls = place === 1 ? 'lbv2-rank-seal lbv2-rank-seal--1' : 'lbv2-rank-seal';
+  return '<span class="' + cls + '" aria-label="Rank ' + place + '">' + label + '</span>';
 }
 
 function renderSkillTags(projects) {
@@ -124,7 +112,7 @@ function renderPodiumSlot(student, placeNum) {
   return [
     '<div class="lbv2-podium-slot lbv2-podium-slot--' + placeNum + '">',
       '<a href="' + detailHref + '" class="lbv2-podium-card">',
-        '<div class="lbv2-podium-medal">' + getMedalSvg(placeNum) + '</div>',
+        '<div class="lbv2-podium-medal">' + getRankSeal(placeNum) + '</div>',
         '<div class="lbv2-podium-photo">' + getPhotoHtml(student, 64) + '</div>',
         '<div class="lbv2-podium-name" title="' + window.escapeHtml(student.name) + '">' + window.escapeHtml(student.name) + '</div>',
         '<div class="lbv2-podium-points">' + student.totalPoints + ' pts</div>',
@@ -430,10 +418,6 @@ async function initLeaderboard() {
     }
 
     if (typeof AOS !== 'undefined') AOS.refreshHard();
-
-    if (leaderboardState.rankedStudents.length > 0) {
-      scheduleConfettiOnView(podium);
-    }
   } catch (err) {
     console.error('[Leaderboard] Error:', err);
     if (window.UiStates) window.UiStates.setOfflineNotice(podium, false);

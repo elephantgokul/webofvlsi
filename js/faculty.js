@@ -235,10 +235,22 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
 
     function setupFilters() {
+        const filterGroup = document.getElementById('filter-buttons');
         const btns = document.querySelectorAll('.filter-btn');
         const searchInput = document.getElementById('faculty-search');
         let activeFilter = 'all';
         let searchQuery = searchInput ? searchInput.value.toLowerCase().trim() : '';
+
+        // Hide redundant specialization chip(s) when every loaded faculty row matches them all.
+        if (filterGroup && btns.length > 1) {
+            const allItems = Array.from(document.querySelectorAll('.faculty-item'));
+            const nonAllBtns = Array.from(btns).filter(b => (b.dataset.filter || 'all').toLowerCase() !== 'all');
+            const anyDistinct = allItems.length > 0 && nonAllBtns.some(b => {
+                const token = (b.dataset.filter || '').toLowerCase();
+                return allItems.some(item => (item.dataset.spec || '').toLowerCase().indexOf(token) === -1);
+            });
+            filterGroup.hidden = !anyDistinct;
+        }
 
         function applyFilters() {
             const items = document.querySelectorAll('.faculty-item');

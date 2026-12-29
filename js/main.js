@@ -330,27 +330,34 @@ window.safeUrl = safeUrl;
   var video = document.querySelector(".hero-bg-video");
   if (!video) return;
 
-  var source = video.querySelector("source[data-src]");
+  var source = video.querySelector("source[data-src], source[data-src-desktop], source[data-src-mobile]");
   var motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
-  var smallScreenPreference = window.matchMedia("(max-width: 1023px)");
-  var coarsePointerPreference = window.matchMedia("(pointer: coarse)");
-  var sourceAssigned = false;
+  var mobileViewport = window.matchMedia("(max-width: 767px)");
+  var assignedSrc = "";
   var heroVisible = false;
+
+  // Enforce silent playback even if an attribute is altered externally.
+  video.muted = true;
+  video.defaultMuted = true;
+  video.volume = 0;
 
   function isConstrainedNetwork() {
     var conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
     if (!conn) return false;
     if (conn.saveData) return true;
     if (conn.effectiveType && /^(?:slow-2g|2g|3g)$/i.test(conn.effectiveType)) return true;
-    if (typeof conn.downlink === "number" && conn.downlink > 0 && conn.downlink < 2.0) return true;
+    if (typeof conn.downlink === "number" && conn.downlink > 0 && conn.downlink < 1.5) return true;
     return false;
   }
 
   function shouldSkipMotion() {
-    return motionPreference.matches ||
-      smallScreenPreference.matches ||
-      coarsePointerPreference.matches ||
-      isConstrainedNetwork();
+    return motionPreference.matches || isConstrainedNetwork();
+  }
+
+  function getPreferredSrc() {
+    if (!source) return "";
+    if (mobileViewport.matches && source.dataset.srcMobile) return source.dataset.srcMobile;
+    return source.dataset.srcDesktop || source.dataset.src || "";
   }
 
   function reconcilePlayback() {
@@ -359,13 +366,14 @@ window.safeUrl = safeUrl;
       return;
     }
 
-    if (!sourceAssigned && source && source.dataset.src) {
-      source.src = source.dataset.src;
-      sourceAssigned = true;
+    var targetSrc = getPreferredSrc();
+    if (targetSrc && targetSrc !== assignedSrc) {
+      source.src = targetSrc;
+      assignedSrc = targetSrc;
       video.load();
     }
 
-    if (sourceAssigned) video.play().catch(function () {});
+    if (assignedSrc) video.play().catch(function () {});
   }
 
   if ("IntersectionObserver" in window) {
@@ -382,8 +390,7 @@ window.safeUrl = safeUrl;
   window.addEventListener("pagehide", function () { video.pause(); });
 
   if (motionPreference.addEventListener) motionPreference.addEventListener("change", reconcilePlayback);
-  if (smallScreenPreference.addEventListener) smallScreenPreference.addEventListener("change", reconcilePlayback);
-  if (coarsePointerPreference.addEventListener) coarsePointerPreference.addEventListener("change", reconcilePlayback);
+  if (mobileViewport.addEventListener) mobileViewport.addEventListener("change", reconcilePlayback);
   if (navigator.connection && navigator.connection.addEventListener) {
     navigator.connection.addEventListener("change", reconcilePlayback);
   }

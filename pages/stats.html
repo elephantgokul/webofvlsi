@@ -123,14 +123,14 @@
       </div>
 
       <div class="ds-panel mb-6">
-        <h2 class="font-display text-xl font-semibold mb-2" style="color:var(--ink)">Skill word cloud</h2>
-        <p class="text-sm mb-4" style="color:var(--ink-secondary)">Frequency of technologies mentioned across all student achievements.</p>
-        <div class="word-cloud" id="word-cloud" role="img" aria-label="Word cloud of skills"></div>
+        <h2 class="font-display text-xl font-semibold mb-2" style="color:var(--ink)">Mentioned technologies</h2>
+        <p class="text-sm mb-4 max-w-2xl" style="color:var(--ink-secondary)">Frequency of VLSI tools, HDLs, and methodologies mentioned across student achievement records.</p>
+        <div class="word-cloud" id="word-cloud" role="list" aria-label="Mentioned technologies"></div>
       </div>
 
       <div class="ds-panel">
         <h2 class="font-display text-xl font-semibold mb-4" style="color:var(--ink)">Data source &amp; methodology</h2>
-        <div class="text-sm space-y-2 leading-relaxed" style="color:var(--ink-secondary)">
+        <div class="text-sm space-y-2 leading-relaxed max-w-3xl" style="color:var(--ink-secondary)">
           <p>All metrics are computed directly from the department's live Supabase dataset (with static fallback data when offline).</p>
           <ul class="list-disc pl-6 space-y-1">
             <li><strong>Student counts:</strong> Direct enumeration from fetched department records</li>
