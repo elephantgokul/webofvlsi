@@ -6,7 +6,7 @@
   'use strict';
 
   window.SITE_CONFIG = Object.assign({
-    SHOW_UPCOMING_EVENTS: false
+    SHOW_UPCOMING_EVENTS: true
   }, window.SITE_CONFIG || {});
 
   /* =========================================================================
@@ -96,13 +96,13 @@
             var now = new Date();
             now.setHours(0, 0, 0, 0);
             supabaseEvents = supabaseEvents.filter(function (e) {
-              return new Date(e.event_date) >= now;
+              return new Date(e.end_date || e.event_date) >= now;
             });
           } else if (opts.upcoming === false) {
             var now2 = new Date();
             now2.setHours(0, 0, 0, 0);
             supabaseEvents = supabaseEvents.filter(function (e) {
-              return new Date(e.event_date) < now2;
+              return new Date(e.end_date || e.event_date) < now2;
             });
           }
         }
@@ -332,7 +332,7 @@
     var now = new Date();
     now.setHours(0, 0, 0, 0);
     var eventDate = new Date(ev.event_date);
-    var isPast = ev.has_exact_date === false || eventDate < now;
+    var isPast = ev.has_exact_date === false || new Date(ev.end_date || ev.event_date) < now;
     var descText = ev.desc || ev.description || '';
     if (descText.length > 180) {
       descText = descText.substring(0, 175) + '…';
@@ -340,7 +340,10 @@
 
     var regButton = '';
     var registrationHref = safeHttpUrl(ev.registration_url);
-    if (ev.reg && registrationHref) {
+    var regClosed = ev.registration_deadline && new Date(ev.registration_deadline + 'T23:59:59') < new Date();
+    if (ev.reg && regClosed) {
+      regButton = '<span class="ds-tag">' + (isPast ? 'Completed' : 'Registration closed') + '</span>';
+    } else if (ev.reg && registrationHref) {
       regButton = '<a href="' + escapeHtml(registrationHref) + '" target="_blank" rel="noopener noreferrer" class="relative z-10 btn-primary text-xs"><i class="fa-solid fa-arrow-up-right-from-square text-[10px]" aria-hidden="true"></i> Register now</a>';
     } else if (ev.reg) {
       regButton = '<span class="ds-tag">Registration link unavailable</span>';
@@ -349,7 +352,7 @@
     }
 
     var typeBadge = '';
-    if (ev.event_type === 'Conducted by Department') {
+    if (ev.event_type === 'Conducted by Department' && isPast) {
       typeBadge = '<span class="ds-tag ds-tag--accent">Conducted by department</span>';
     } else if (ev.event_type === 'Participated') {
       typeBadge = '<span class="ds-tag">Participated</span>';

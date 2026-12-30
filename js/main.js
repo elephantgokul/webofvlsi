@@ -6,7 +6,7 @@
 
 /* ---- Global Feature Flags ---------------------------------------------- */
 window.SITE_CONFIG = Object.assign({
-  SHOW_UPCOMING_EVENTS: false
+  SHOW_UPCOMING_EVENTS: true
 }, window.SITE_CONFIG || {});
 
 /* ---- Utility: escapeHtml ------------------------------------------------ */

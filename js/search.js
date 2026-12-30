@@ -6,6 +6,8 @@
 var FALLBACK_SITE_INDEX = [
   { title: "Home", url: "index.html", keywords: "home landing hero department overview vlsi siet" },
   { title: "About Department", url: "index.html#about", keywords: "about vision mission vlsi design embedded systems signal processing" },
+  { title: "Chairman's Desk", url: "pages/chairman.html", keywords: "chairman desk message thangavelu" },
+  { title: "Internship", url: "pages/internship.html", keywords: "internship vlsi apply opening 3rd year" },
   { title: "HOD", url: "pages/hod.html", keywords: "hod head department message dhilipkumar professor" },
   { title: "Faculty", url: "pages/faculty.html", keywords: "faculty professors teachers staff specialization" },
   { title: "Students", url: "pages/students.html", keywords: "students batch list directory profiles year" },
