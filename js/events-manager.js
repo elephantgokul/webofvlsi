@@ -211,6 +211,32 @@
     ]
   };
 
+  var LOCAL_EVENT_DETAILS = {
+    '89211783-780f-4cc3-9700-05b910b20274': {
+      iicCategory: 'Self-Driven Activity',
+      theme: 'Prototype / Process Design and Development',
+      resourcePerson: 'Aravind G',
+      designation: 'Engineering Manager',
+      organization: 'Maxvy Technologies, Bangalore',
+      academicYear: '2026-27',
+      students: '40 teams (120 Students)',
+      duration: '24 Hrs',
+      staffLabel: 'None',
+      highlights: [
+        '25 Industry-Aligned Problem Statements: Structured across 5 specialized tracks - Core ASIC & Custom Silicon Design, FPGA Hardware & Acceleration, Edge AI & TinyML Systems, Smart Systems & Cyber-Physical IoT, and Open Silicon Innovation.',
+        'Inclusive Junior & Senior Judging: Evaluated 1st- and 2nd-year students separately from senior teams so beginners competed fairly alongside experienced builders.',
+        'Industry Evaluation & Career Outcomes: Assessed by faculty and industry experts on live prototype functionality, awarding top teams a ₹5,000 cash prize pool, trophies, and core VLSI internship opportunities.',
+        'Winners: V.S.B. College of Engineering Technical Campus',
+        'Runner-up: Global Institute of Engineering and Technology (GIET)'
+      ],
+      outcomes: [
+        'Hands-On VLSI & Hardware Prototyping: Students translated theoretical digital design and embedded concepts into functional RTL code, FPGA implementations, and working hardware prototypes under a 24-hour deadline.',
+        'Industry & Peer Networking: Participants built professional connections with semiconductor industry evaluators, faculty mentors, and fellow student innovators from competing institutions across the country.',
+        'Agile Teamwork & Problem-Solving: Teams strengthened their ability to debug hardware-software integration issues, manage time under pressure, and pitch technical solutions effectively to an expert jury.'
+      ]
+    }
+  };
+
   /**
    * Normalize a Supabase event row into a consistent format
    */
@@ -223,7 +249,9 @@
     var monthStr = hasValidDate ? months[eventDate.getMonth()] : 'TBA';
     var yearStr = hasValidDate ? String(eventDate.getFullYear()) : '';
 
-    var localPhotos = LOCAL_EVENT_GALLERIES[String(row.id || '')] || [];
+    var rowKey = String(row.id || '');
+    var localPhotos = LOCAL_EVENT_GALLERIES[rowKey] || [];
+    var localDetails = LOCAL_EVENT_DETAILS[rowKey] || {};
     var posterUrls = String(row.poster_url || '').split(/\s*,\s*/).map(function (u) { return u.trim(); }).filter(Boolean);
     var photos = localPhotos.length
       ? localPhotos.slice()
@@ -232,7 +260,7 @@
       });
     var posterUrl = localPhotos.length ? localPhotos[0].src : (posterUrls[0] || '');
 
-    return {
+    return Object.assign({
       id: row.id,
       title: row.title || '',
       category: row.category || 'event',
@@ -260,7 +288,7 @@
       time: row.event_time || '',
       reg: !!(row.registration_url && row.registration_url.trim()),
       link: row.registration_url || '#'
-    };
+    }, localDetails);
   }
 
   function isEventPast(ev, now) {
