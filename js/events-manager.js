@@ -202,6 +202,15 @@
     return null;
   }
 
+  var LOCAL_EVENT_GALLERIES = {
+    '89211783-780f-4cc3-9700-05b910b20274': [
+      { src: '../assets/images/events/veltraxx2/veltraxx2-hardware-team.webp', alt: 'VELTRAXX 2.0 team building hardware with live timer display' },
+      { src: '../assets/images/events/veltraxx2/veltraxx2-hackathon-hall.webp', alt: 'VELTRAXX 2.0 participants working during the 24-hour hackathon at Tech Park 3C' },
+      { src: '../assets/images/events/veltraxx2/veltraxx2-judging.webp', alt: 'Faculty reviewing evaluation sheets during VELTRAXX 2.0' },
+      { src: '../assets/images/events/veltraxx2/veltraxx2-certificates.webp', alt: 'VELTRAXX 2.0 certificate distribution group photo' }
+    ]
+  };
+
   /**
    * Normalize a Supabase event row into a consistent format
    */
@@ -214,6 +223,15 @@
     var monthStr = hasValidDate ? months[eventDate.getMonth()] : 'TBA';
     var yearStr = hasValidDate ? String(eventDate.getFullYear()) : '';
 
+    var localPhotos = LOCAL_EVENT_GALLERIES[String(row.id || '')] || [];
+    var posterUrls = String(row.poster_url || '').split(/\s*,\s*/).map(function (u) { return u.trim(); }).filter(Boolean);
+    var photos = localPhotos.length
+      ? localPhotos.slice()
+      : posterUrls.map(function (u, i) {
+        return { src: u, alt: (row.title || 'Event') + (posterUrls.length > 1 ? ' photo ' + (i + 1) : ' poster') };
+      });
+    var posterUrl = localPhotos.length ? localPhotos[0].src : (posterUrls[0] || '');
+
     return {
       id: row.id,
       title: row.title || '',
@@ -225,8 +243,8 @@
       end_date: row.end_date || null,
       venue: row.venue || '',
       description: row.description || '',
-      poster_url: row.poster_url || '',
-      photos: row.poster_url ? [{ src: row.poster_url, alt: (row.title || 'Event') + ' poster' }] : [],
+      poster_url: posterUrl,
+      photos: photos,
       registration_url: row.registration_url || '',
       registration_deadline: row.registration_deadline || null,
       status: row.status || 'draft',

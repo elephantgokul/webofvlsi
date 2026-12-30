@@ -2,7 +2,7 @@
    SERVICE WORKER (sw.js) - Lightweight offline support & cache
    ========================================================================= */
 
-var CACHE_NAME = 'vlsi-v72';
+var CACHE_NAME = 'vlsi-v73';
 
 var PRECACHE_ASSETS = [
   './offline.html',
@@ -55,6 +55,10 @@ var PRECACHE_ASSETS = [
   './assets/images/events/frontend-cadence/frontend-cadence-session.webp',
   './assets/images/events/synopsys-workshop/synopsys-workshop-session.webp',
   './assets/images/events/tecktors-kalam26/tecktors-kalam26-session.webp',
+  './assets/images/events/veltraxx2/veltraxx2-certificates.webp',
+  './assets/images/events/veltraxx2/veltraxx2-hackathon-hall.webp',
+  './assets/images/events/veltraxx2/veltraxx2-hardware-team.webp',
+  './assets/images/events/veltraxx2/veltraxx2-judging.webp',
   './assets/images/events/veltraxx26/veltraxx26-team.webp',
   './assets/images/events/veltraxx26/veltraxx26-workshop.webp',
   './assets/images/faculty/dhilipkumar.webp',
