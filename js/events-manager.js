@@ -96,13 +96,13 @@
             var now = new Date();
             now.setHours(0, 0, 0, 0);
             supabaseEvents = supabaseEvents.filter(function (e) {
-              return new Date(e.end_date || e.event_date) >= now;
+              return !isEventPast(e, now);
             });
           } else if (opts.upcoming === false) {
             var now2 = new Date();
             now2.setHours(0, 0, 0, 0);
             supabaseEvents = supabaseEvents.filter(function (e) {
-              return new Date(e.end_date || e.event_date) < now2;
+              return isEventPast(e, now2);
             });
           }
         }
@@ -245,6 +245,15 @@
     };
   }
 
+  function isEventPast(ev, now) {
+    if (!ev || ev.has_exact_date === false) return true;
+    var raw = ev.end_date || ev.event_date;
+    if (!raw) return true;
+    var str = String(raw);
+    var d = /^\d{4}-\d{2}-\d{2}$/.test(str) ? new Date(str + 'T00:00:00') : new Date(str);
+    return isNaN(d.getTime()) ? true : d < now;
+  }
+
   /**
    * Fallback hardcoded events using unified EVENTS_DATA
    */
@@ -259,14 +268,14 @@
     if (opts && opts.upcoming === true) {
       return source.filter(function (e) {
         if (e.has_exact_date === false) return false;
-        return new Date(e.event_date) >= now;
+        return !isEventPast(e, now);
       }).sort(function (a, b) {
         return new Date(a.event_date) - new Date(b.event_date);
       });
     } else if (opts && opts.upcoming === false) {
       var dated = source.filter(function (e) {
         if (e.has_exact_date === false) return false;
-        return new Date(e.event_date) < now;
+        return isEventPast(e, now);
       });
       var undated = source.filter(function (e) {
         return e.has_exact_date === false;
@@ -331,8 +340,7 @@
   function renderEventCard(ev) {
     var now = new Date();
     now.setHours(0, 0, 0, 0);
-    var eventDate = new Date(ev.event_date);
-    var isPast = ev.has_exact_date === false || new Date(ev.end_date || ev.event_date) < now;
+    var isPast = isEventPast(ev, now);
     var descText = ev.desc || ev.description || '';
     if (descText.length > 180) {
       descText = descText.substring(0, 175) + '…';

@@ -2,7 +2,7 @@
    SERVICE WORKER (sw.js) - Lightweight offline support & cache
    ========================================================================= */
 
-var CACHE_NAME = 'vlsi-v70';
+var CACHE_NAME = 'vlsi-v71';
 
 var PRECACHE_ASSETS = [
   './offline.html',
@@ -146,7 +146,7 @@ self.addEventListener('fetch', function(e) {
 
   // Network-first strategy with cache & offline fallback
   e.respondWith(
-    fetch(e.request)
+    fetch(e.request, { cache: 'no-cache' })
       .then(function(response) {
         var cacheControl = (response && response.headers && response.headers.get('cache-control')) || '';
         var canCache = response &&

@@ -402,7 +402,7 @@
       </div>
     </section>
 
-    <!-- Upcoming Events (controlled by SITE_CONFIG.SHOW_UPCOMING_EVENTS) -->
+    <!-- Upcoming Events (shown only after load succeeds with at least one event) -->
     <section id="upcoming-events" class="ds-band" aria-label="Upcoming events" aria-hidden="true" hidden>
       <div class="ds-container">
         <div class="ds-section-head">
@@ -414,12 +414,7 @@
             View all events <i class="fa-solid fa-arrow-right text-xs" aria-hidden="true"></i>
           </a>
         </div>
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="homepage-events-grid">
-          <div class="col-span-full py-10 text-center" style="color:var(--ink-secondary)">
-            <i class="fa-solid fa-spinner fa-spin text-xl mb-3" style="display:block" aria-hidden="true"></i>
-            <p class="text-sm">Loading events...</p>
-          </div>
-        </div>
+        <div class="ds-dir-list" id="homepage-events-grid"></div>
       </div>
     </section>
 
@@ -653,31 +648,21 @@
 
       var homepageFetchedEvents = [];
 
-      function renderHomepageEventsError(grid, offline) {
-        var msg = offline
-          ? 'You appear to be offline. Live event updates could not be reached.'
-          : 'Unable to load upcoming events right now.';
-        grid.innerHTML = '<div class="col-span-full text-center py-10 px-4" style="background:var(--surface-muted);border:1px solid var(--border);border-radius:var(--radius-card);color:var(--ink-secondary)">' +
-          '<i class="fa-solid fa-triangle-exclamation text-2xl mb-3" style="display:block;color:var(--danger)" aria-hidden="true"></i>' +
-          '<p class="text-sm font-semibold" style="color:var(--ink)">' + msg + '</p>' +
-          '<div class="mt-4 flex flex-wrap items-center justify-center gap-3">' +
-          '<button type="button" id="retry-homepage-events" class="btn-primary text-xs">Retry</button>' +
-          '<a href="pages/events.html" class="text-link text-link--accent text-xs">View events archive</a>' +
-          '</div></div>';
+      function setUpcomingSectionVisible(section, visible) {
+        if (!section) return;
+        section.hidden = !visible;
+        if (visible) section.removeAttribute('aria-hidden');
+        else section.setAttribute('aria-hidden', 'true');
       }
 
       async function loadHomepageEvents() {
+        var section = document.getElementById('upcoming-events');
         var grid = document.getElementById('homepage-events-grid');
+        setUpcomingSectionVisible(section, false);
         if (!grid || typeof EventsManager === 'undefined') return;
         if (!grid.dataset.eventsBound) {
           grid.dataset.eventsBound = '1';
           grid.addEventListener('click', async function (e) {
-            var retryBtn = e.target.closest('#retry-homepage-events');
-            if (retryBtn) {
-              grid.innerHTML = '<div class="col-span-full text-center py-12" style="color:var(--ink-secondary)"><i class="fa-solid fa-spinner fa-spin text-xl mb-3" style="display:block" aria-hidden="true"></i><p class="text-sm">Retrying...</p></div>';
-              loadHomepageEvents();
-              return;
-            }
             var card = e.target.closest('.ev-card');
             if (!card || e.target.closest('a')) return;
             var id = card.getAttribute('data-event-id');
@@ -709,30 +694,26 @@
           homepageFetchedEvents = Array.isArray(events) ? events : [];
           var status = typeof EventsManager.getLastFetchStatus === 'function' ? EventsManager.getLastFetchStatus() : {};
           var display = homepageFetchedEvents.slice(0, 3);
-          if (display.length === 0 && (status.offline || status.supabaseError)) {
-            if (window.UiStates) {
-              window.UiStates.setOfflineNotice(grid, false);
-              window.UiStates.showError(grid, { offline: status.offline, message: 'Unable to load upcoming events right now.', onRetry: loadHomepageEvents });
-            } else {
-              renderHomepageEventsError(grid, status.offline);
-            }
-          } else if (display.length === 0) {
-            if (window.UiStates) window.UiStates.setOfflineNotice(grid, false);
-            grid.innerHTML = '<div class="col-span-full text-center py-10" style="color:var(--ink-secondary)"><i class="fa-solid fa-calendar-check text-2xl mb-3" style="display:block;color:var(--accent)" aria-hidden="true"></i><p class="text-sm font-medium" style="color:var(--ink)">No upcoming events scheduled</p><p class="text-xs mt-1">Event schedules are updated as dates are announced. <a href="pages/events.html" class="underline font-semibold" style="color:var(--accent)">Browse past events</a>.</p></div>';
-          } else {
-            grid.innerHTML = display.map(function (ev, i) {
-              return EventsManager.renderEventCard(ev, i);
-            }).join('');
-            if (window.UiStates) {
-              window.UiStates.setOfflineNotice(grid, Boolean(status.offline || status.supabaseError), { onRetry: loadHomepageEvents });
-            }
+          if (window.UiStates) window.UiStates.setOfflineNotice(grid, false);
+
+          if (status.offline || status.supabaseError || display.length === 0) {
+            grid.replaceChildren();
+            setUpcomingSectionVisible(section, false);
+            return;
           }
+
+          grid.innerHTML = display.map(function (ev, i) {
+            return EventsManager.renderEventCard(ev, i);
+          }).join('');
+          setUpcomingSectionVisible(section, true);
           if (typeof AOS !== 'undefined') AOS.refreshHard();
         } catch (err) {
           if (typeof window.isExpectedOfflineError !== 'function' || !window.isExpectedOfflineError(err)) {
             console.error('[Homepage] Events load error:', err);
           }
-          renderHomepageEventsError(grid, typeof navigator !== 'undefined' && navigator.onLine === false);
+          if (window.UiStates) window.UiStates.setOfflineNotice(grid, false);
+          grid.replaceChildren();
+          setUpcomingSectionVisible(section, false);
         }
       }
 
@@ -838,17 +819,8 @@
         });
         var section = document.getElementById('upcoming-events');
         var showUpcoming = !!(window.SITE_CONFIG && window.SITE_CONFIG.SHOW_UPCOMING_EVENTS === true);
-        if (!showUpcoming) {
-          if (section) {
-            section.hidden = true;
-            section.setAttribute('aria-hidden', 'true');
-          }
-          return;
-        }
-        if (section) {
-          section.hidden = false;
-          section.removeAttribute('aria-hidden');
-        }
+        setUpcomingSectionVisible(section, false);
+        if (!showUpcoming) return;
         loadHomepageEvents();
       }
       if (document.readyState === 'loading') {

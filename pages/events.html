@@ -111,24 +111,7 @@
     </div>
   </section>
 
-  <div id="events-tabs-bar" class="ds-tabs" hidden>
-    <div class="ds-container">
-      <div class="flex gap-1 overflow-x-auto" role="tablist" aria-label="Event categories">
-        <button type="button" class="ds-tab-btn active" id="tab-upcoming" role="tab" aria-selected="true" aria-controls="panel-upcoming" tabindex="0" onclick="switchEvTab('upcoming')">
-          <i class="fa-regular fa-calendar-plus" aria-hidden="true"></i>
-          <span>Upcoming</span>
-          <span id="badge-upcoming" class="font-mono text-xs tabular-nums" style="color:var(--ink-muted)">0</span>
-        </button>
-        <button type="button" class="ds-tab-btn" id="tab-past" role="tab" aria-selected="false" aria-controls="panel-past" tabindex="-1" onclick="switchEvTab('past')">
-          <i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i>
-          <span>Past events</span>
-          <span id="badge-past" class="font-mono text-xs tabular-nums" style="color:var(--ink-muted)">0</span>
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <section id="panel-upcoming" role="tabpanel" aria-labelledby="tab-upcoming" class="ds-band ds-band--spacious" hidden style="display:none">
+  <section id="panel-upcoming" class="ds-band ds-band--spacious" aria-label="Upcoming events">
     <div class="ds-container">
       <h2 class="font-display font-semibold text-2xl mb-4" style="color:var(--ink)">Upcoming events</h2>
       <div class="ds-dir-list" id="upcoming-grid">
@@ -139,7 +122,7 @@
     </div>
   </section>
 
-  <section id="panel-past" role="tabpanel" aria-labelledby="tab-past" class="ds-band ds-band--spacious">
+  <section id="panel-past" class="ds-band ds-band--spacious" aria-label="Past events">
     <div class="ds-container">
       <div id="past-section-header" class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 pb-5 mb-2" style="border-bottom:1px solid var(--border)">
         <div>
@@ -275,43 +258,17 @@ function renderPastList(list, status) {
       });
     }
   }
-  var badgePast = document.getElementById('badge-past');
-  if (badgePast) badgePast.textContent = list.length;
   var pastCountPill = document.getElementById('past-count-pill');
   if (pastCountPill) pastCountPill.textContent = list.length + (list.length === 1 ? ' event' : ' events');
 }
 
 function renderInitialStaticEvents() {
-  syncUpcomingVisibility();
   if (typeof EventsManager === 'undefined' || typeof EventsManager.getFallbackEvents !== 'function') return;
   var staticPast = EventsManager.getFallbackEvents({ upcoming: false }).filter(function (e) {
     return !e.event_type || e.event_type === 'Conducted by Department';
   });
   cachedPageEvents = staticPast.slice();
   renderPastList(staticPast, null);
-}
-
-function showUpcomingEnabled() {
-  return !!(window.SITE_CONFIG && window.SITE_CONFIG.SHOW_UPCOMING_EVENTS === true);
-}
-
-function syncUpcomingVisibility() {
-  var enabled = showUpcomingEnabled();
-  var tabsBar = document.getElementById('events-tabs-bar');
-  var panelUp = document.getElementById('panel-upcoming');
-  var panelPast = document.getElementById('panel-past');
-  var pastHeader = document.getElementById('past-section-header');
-
-  if (tabsBar) tabsBar.hidden = true;
-  if (panelUp) {
-    panelUp.hidden = !enabled;
-    panelUp.style.display = enabled ? 'block' : 'none';
-  }
-  if (panelPast) {
-    panelPast.hidden = false;
-    panelPast.style.display = 'block';
-  }
-  if (pastHeader) pastHeader.hidden = false;
 }
 
 function renderEventsErrorBlock(offline) {
@@ -327,74 +284,57 @@ function renderEventsErrorBlock(offline) {
 }
 
 async function loadEventsPage() {
-  var enabled = showUpcomingEnabled();
-  syncUpcomingVisibility();
   try {
-    var upcoming = enabled ? await EventsManager.fetchEvents({ upcoming: true }) : [];
-    var upStatus = enabled && typeof EventsManager.getLastFetchStatus === 'function' ? EventsManager.getLastFetchStatus() : {};
+    var upcoming = await EventsManager.fetchEvents({ upcoming: true });
+    var upStatus = typeof EventsManager.getLastFetchStatus === 'function' ? EventsManager.getLastFetchStatus() : {};
     var past = await EventsManager.fetchEvents({ upcoming: false });
     var pastStatus = typeof EventsManager.getLastFetchStatus === 'function' ? EventsManager.getLastFetchStatus() : {};
     cachedPageEvents = upcoming.concat(past);
 
-    if (enabled) {
-      var upGrid = document.getElementById('upcoming-grid');
-      if (upGrid) {
-        if (upcoming.length === 0 && (upStatus.offline || upStatus.supabaseError)) {
-          if (window.UiStates) {
-            window.UiStates.showError(upGrid, { offline: upStatus.offline, message: 'Failed to load live events.', onRetry: loadEventsPage });
-          } else {
-            upGrid.innerHTML = renderEventsErrorBlock(upStatus.offline);
-          }
-        } else if (upcoming.length === 0) {
-          if (window.UiStates) {
-            window.UiStates.showEmpty(upGrid, { icon: 'fa-calendar-xmark', message: 'No upcoming events', hint: 'Check back later for new events.' });
-          } else {
-            upGrid.innerHTML = '<div class="py-12 text-center" style="color:var(--ink-muted)"><i class="fa-solid fa-calendar-xmark text-3xl mb-3" aria-hidden="true"></i><p class="text-sm font-medium" style="color:var(--ink)">No upcoming events</p><p class="text-xs mt-1">Check back later for new events.</p></div>';
-          }
+    var upGrid = document.getElementById('upcoming-grid');
+    if (upGrid) {
+      if (upcoming.length === 0 && (upStatus.offline || upStatus.supabaseError)) {
+        if (window.UiStates) {
+          window.UiStates.showError(upGrid, { offline: upStatus.offline, message: 'Failed to load live events.', onRetry: loadEventsPage });
         } else {
-          upGrid.innerHTML = upcoming.map(function (ev, i) {
-            return EventsManager.renderEventCard(ev, i);
-          }).join('');
+          upGrid.innerHTML = renderEventsErrorBlock(upStatus.offline);
         }
+      } else if (upcoming.length === 0) {
+        if (window.UiStates) {
+          window.UiStates.showEmpty(upGrid, { icon: 'fa-calendar-xmark', message: 'There are no upcoming events. The event is coming soon.' });
+        } else {
+          upGrid.innerHTML = '<div class="py-12 text-center" style="color:var(--ink-muted)"><i class="fa-solid fa-calendar-xmark text-3xl mb-3" aria-hidden="true"></i><p class="text-sm font-medium" style="color:var(--ink)">There are no upcoming events. The event is coming soon.</p></div>';
+        }
+      } else {
+        upGrid.innerHTML = upcoming.map(function (ev, i) {
+          return EventsManager.renderEventCard(ev, i);
+        }).join('');
       }
-      var badgeUpcoming = document.getElementById('badge-upcoming');
-      if (badgeUpcoming) badgeUpcoming.textContent = upcoming.length;
     }
 
     renderPastList(past, pastStatus);
   } catch (err) {
     console.error('[Events Page] Error loading events:', err);
+    var isOff = typeof navigator !== 'undefined' && navigator.onLine === false;
+    var upGridErr = document.getElementById('upcoming-grid');
+    if (upGridErr) {
+      if (window.UiStates) {
+        window.UiStates.showError(upGridErr, { offline: isOff, message: 'Failed to load live events.', onRetry: loadEventsPage });
+      } else {
+        upGridErr.innerHTML = renderEventsErrorBlock(isOff);
+      }
+    }
     if (cachedPageEvents.length === 0) {
-      var isOff = typeof navigator !== 'undefined' && navigator.onLine === false;
-      var targetIds = enabled ? ['upcoming-grid', 'past-grid'] : ['past-grid'];
-      targetIds.forEach(function (id) {
-        var grid = document.getElementById(id);
-        if (!grid) return;
+      var pastGridErr = document.getElementById('past-grid');
+      if (pastGridErr) {
         if (window.UiStates) {
-          window.UiStates.showError(grid, { offline: isOff, message: 'Failed to load live events.', onRetry: loadEventsPage });
+          window.UiStates.showError(pastGridErr, { offline: isOff, message: 'Failed to load live events.', onRetry: loadEventsPage });
         } else {
-          grid.innerHTML = renderEventsErrorBlock(isOff);
+          pastGridErr.innerHTML = renderEventsErrorBlock(isOff);
         }
-      });
+      }
     }
   }
-}
-
-function switchEvTab(which) {
-  ['upcoming', 'past'].forEach(function (t) {
-    var panel = document.getElementById('panel-' + t);
-    var btn = document.getElementById('tab-' + t);
-    var active = t === which;
-    if (panel) {
-      panel.hidden = !active;
-      panel.style.display = active ? 'block' : 'none';
-    }
-    if (btn) {
-      btn.setAttribute('aria-selected', active ? 'true' : 'false');
-      btn.setAttribute('tabindex', active ? '0' : '-1');
-      btn.classList.toggle('active', active);
-    }
-  });
 }
 
 document.addEventListener('click', function (e) {
