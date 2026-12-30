@@ -286,6 +286,21 @@
     add(heading, element('h1', 'ed-title', safeTitle));
     add(heading, element('p', 'ed-intro', event.description || event.desc || 'An event summary and outcomes will be added from the activity report.'));
 
+    var externalReg = (window.EventsManager && typeof window.EventsManager.getExternalRegistrationInfo === 'function')
+      ? window.EventsManager.getExternalRegistrationInfo(event)
+      : null;
+    if (externalReg) {
+      var regBlock = add(heading, element('div', 'ed-reg-block'));
+      var regBtn = add(regBlock, element('a', 'btn-primary text-xs'));
+      regBtn.href = externalReg.href;
+      regBtn.target = '_blank';
+      regBtn.rel = 'noopener noreferrer';
+      var regIcon = add(regBtn, element('i', 'fa-solid fa-arrow-up-right-from-square text-[10px]'));
+      regIcon.setAttribute('aria-hidden', 'true');
+      regBtn.appendChild(document.createTextNode(' Register now'));
+      add(regBlock, element('p', 'ds-reg-note ds-reg-note--left', externalReg.note));
+    }
+
     var overview = add(root, element('section', 'ed-overview'));
     var factsPanel = add(overview, element('section', 'ed-panel'));
     add(factsPanel, element('h2', '', 'Event information'));

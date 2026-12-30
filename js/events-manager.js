@@ -337,6 +337,36 @@
      3. EVENT CARD RENDERER
      ========================================================================= */
 
+  function isRegistrationClosed(ev) {
+    if (!ev || !ev.registration_deadline) return false;
+    var raw = String(ev.registration_deadline).trim();
+    var deadline = /^\d{4}-\d{2}-\d{2}$/.test(raw) ? new Date(raw + 'T23:59:59') : new Date(raw);
+    return !isNaN(deadline.getTime()) && deadline < new Date();
+  }
+
+  function getExternalRegistrationInfo(ev) {
+    if (!ev || !ev.registration_url) return null;
+    var now = new Date();
+    now.setHours(0, 0, 0, 0);
+    if (isEventPast(ev, now) || isRegistrationClosed(ev)) return null;
+    var href = safeHttpUrl(ev.registration_url);
+    if (!href) return null;
+    try {
+      var parsed = new URL(href);
+      var currentHost = (typeof window !== 'undefined' && window.location && window.location.hostname)
+        ? window.location.hostname.toLowerCase()
+        : '';
+      if (currentHost && parsed.hostname.toLowerCase() === currentHost) return null;
+      return {
+        href: href,
+        domain: parsed.hostname,
+        note: 'Registration continues on the workshop website (' + parsed.hostname + ').'
+      };
+    } catch (_) {
+      return null;
+    }
+  }
+
   function renderEventCard(ev) {
     var now = new Date();
     now.setHours(0, 0, 0, 0);
@@ -348,11 +378,15 @@
 
     var regButton = '';
     var registrationHref = safeHttpUrl(ev.registration_url);
-    var regClosed = ev.registration_deadline && new Date(ev.registration_deadline + 'T23:59:59') < new Date();
+    var regClosed = isRegistrationClosed(ev);
+    var externalReg = getExternalRegistrationInfo(ev);
     if (ev.reg && regClosed) {
       regButton = '<span class="ds-tag">' + (isPast ? 'Completed' : 'Registration closed') + '</span>';
     } else if (ev.reg && registrationHref) {
-      regButton = '<a href="' + escapeHtml(registrationHref) + '" target="_blank" rel="noopener noreferrer" class="relative z-10 btn-primary text-xs"><i class="fa-solid fa-arrow-up-right-from-square text-[10px]" aria-hidden="true"></i> Register now</a>';
+      regButton = '<div class="ds-reg-block">' +
+        '<a href="' + escapeHtml(registrationHref) + '" target="_blank" rel="noopener noreferrer" class="relative z-10 btn-primary text-xs"><i class="fa-solid fa-arrow-up-right-from-square text-[10px]" aria-hidden="true"></i> Register now</a>' +
+        (externalReg ? '<p class="ds-reg-note">' + escapeHtml(externalReg.note) + '</p>' : '') +
+        '</div>';
     } else if (ev.reg) {
       regButton = '<span class="ds-tag">Registration link unavailable</span>';
     } else {
@@ -473,7 +507,8 @@
     getCategoryIcon: getCategoryIcon,
     CATEGORY_COLORS: CATEGORY_COLORS,
     CATEGORY_ICONS: CATEGORY_ICONS,
-    getFallbackEvents: getFallbackEvents
+    getFallbackEvents: getFallbackEvents,
+    getExternalRegistrationInfo: getExternalRegistrationInfo
   };
 
 })(typeof window !== 'undefined' ? window : this);
