@@ -35,6 +35,8 @@
 
   <link rel="stylesheet" href="css/main.css" />
   <link rel="stylesheet" href="css/spatial.css" />
+  <link rel="preload" as="image" href="assets/images/hero-poster-desktop.webp" media="(min-width: 768px)" fetchpriority="high" />
+  <link rel="preload" as="image" href="assets/images/hero-poster-mobile.webp" media="(max-width: 767px)" fetchpriority="high" />
   <script src="js/spatial.js" defer></script>
   <meta property="og:site_name" content="SIET VLSI" />
   <meta property="og:title" content="Department of VLSI Design and Technology | SIET Coimbatore" />
@@ -151,10 +153,17 @@
 
     <!-- Hero -->
     <section id="hero" aria-label="Department overview">
-      <video class="hero-bg-video" muted loop playsinline webkit-playsinline preload="none"
-        poster="assets/images/department-hero-poster.svg" aria-hidden="true" tabindex="-1">
-        <source data-src-desktop="assets/video/hero-desktop.mp4" data-src-mobile="assets/video/hero-mobile.mp4"
-          data-src="assets/video/hero-desktop.mp4" type="video/mp4" />
+      <picture class="hero-poster" aria-hidden="true">
+        <source srcset="assets/images/hero-poster-mobile.webp" media="(max-width: 767px)" type="image/webp" />
+        <img src="assets/images/hero-poster-desktop.webp" alt="" width="1280" height="720" fetchpriority="high" decoding="sync" />
+      </picture>
+
+      <video class="hero-bg-video" muted playsinline webkit-playsinline preload="auto"
+        data-start-time="3" aria-hidden="true" tabindex="-1">
+        <source src="assets/video/hero-mobile.mp4#t=3" media="(max-width: 767px) and (prefers-reduced-motion: no-preference)"
+          data-src-mobile="assets/video/hero-mobile.mp4" type="video/mp4" />
+        <source src="assets/video/hero-desktop.mp4#t=3" media="(min-width: 768px) and (prefers-reduced-motion: no-preference)"
+          data-src-desktop="assets/video/hero-desktop.mp4" data-src="assets/video/hero-desktop.mp4" type="video/mp4" />
         Your browser does not support the video tag.
       </video>
 
@@ -189,6 +198,68 @@
         <span>SCROLL</span>
       </div>
     </section>
+
+    <script>
+      (function () {
+        var v = document.querySelector(".hero-bg-video");
+        if (!v) return;
+        var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        var conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+        var slowNet = conn && (conn.saveData || /^(?:slow-2g|2g)$/i.test(conn.effectiveType || ""));
+        if (reduce || slowNet) {
+          v.pause();
+          return;
+        }
+
+        var isMobile = window.matchMedia && window.matchMedia("(max-width: 767px)").matches;
+        var src = isMobile ? "assets/video/hero-mobile.mp4" : "assets/video/hero-desktop.mp4";
+        var startAt = parseFloat(v.getAttribute("data-start-time")) || 0;
+        var revealAt = Math.max(0, startAt - 0.35);
+
+        v.muted = true;
+        v.defaultMuted = true;
+        v.volume = 0;
+        v.dataset.heroSrc = src;
+        v.dataset.heroBound = "1";
+
+        function revealIfReady() {
+          if (v.currentTime >= revealAt) v.classList.add("is-ready");
+        }
+        function ensureAtStart() {
+          if (startAt > 0 && Math.abs(v.currentTime - startAt) > 0.25) {
+            try { v.currentTime = startAt; } catch (_) {}
+          }
+        }
+        if (v.readyState >= 1) {
+          ensureAtStart();
+          revealIfReady();
+        } else {
+          v.addEventListener("loadedmetadata", function () {
+            ensureAtStart();
+            if (document.visibilityState === "visible") v.play().catch(function () {});
+          }, { once: true });
+        }
+        v.addEventListener("seeked", function () {
+          var alreadyReady = v.classList.contains("is-ready");
+          revealIfReady();
+          if (!alreadyReady && v.paused && document.visibilityState === "visible") v.play().catch(function () {});
+        });
+        v.addEventListener("timeupdate", function onFirst() {
+          if (v.currentTime >= revealAt) {
+            v.classList.add("is-ready");
+            v.removeEventListener("timeupdate", onFirst);
+          }
+        });
+        v.addEventListener("ended", function () {
+          try { v.currentTime = startAt; } catch (_) {}
+          var r = (v.closest("#hero") || v).getBoundingClientRect();
+          if (r.bottom > 0 && r.top < window.innerHeight && document.visibilityState === "visible") {
+            v.play().catch(function () {});
+          }
+        });
+        v.play().catch(function () {});
+      })();
+    </script>
 
     <!-- About (asymmetric 7+5 split with hairline spec rows) -->
     <section id="about" class="ds-band" aria-label="About the department" data-aos="fade-up">

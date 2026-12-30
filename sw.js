@@ -2,7 +2,7 @@
    SERVICE WORKER (sw.js) - Lightweight offline support & cache
    ========================================================================= */
 
-var CACHE_NAME = 'vlsi-v67';
+var CACHE_NAME = 'vlsi-v68';
 
 var PRECACHE_ASSETS = [
   './offline.html',
@@ -11,6 +11,8 @@ var PRECACHE_ASSETS = [
   './assets/images/icon-512.png',
   './assets/images/icon-512-maskable.png',
   './assets/images/department-hero-poster.svg',
+  './assets/images/hero-poster-desktop.webp',
+  './assets/images/hero-poster-mobile.webp',
   './css/tailwind.min.css',
   './css/main.css',
   './css/spatial.css',
@@ -127,6 +129,10 @@ self.addEventListener('fetch', function(e) {
   // Only handle same-origin HTTP(S) GET requests; never intercept CDNs, Supabase, or Turnstile.
   if (reqUrl.protocol !== 'http:' && reqUrl.protocol !== 'https:') return;
   if (reqUrl.origin !== self.location.origin) return;
+
+  // Bypass streaming video and Range requests so the browser handles 206 playback directly.
+  if (e.request.headers.has('range')) return;
+  if (e.request.destination === 'video' || /\.(?:mp4|webm|mov|m4v)$/i.test(reqUrl.pathname)) return;
 
   // Never cache admin pages, proxied API paths, authenticated requests, or signed/token URLs.
   if (/\/pages\/admin(?:[-_][^/]*)?\.html$/i.test(reqUrl.pathname)) return;

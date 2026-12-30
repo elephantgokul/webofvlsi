@@ -658,6 +658,22 @@ body.menu-open {
   }
 }
 
+.hero-poster {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.hero-poster img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  filter: contrast(1.08) saturate(1.12) brightness(1.02);
+}
+
 .hero-bg-video {
   position: absolute;
   inset: 0;
@@ -667,7 +683,13 @@ body.menu-open {
   object-fit: cover;
   object-position: center;
   filter: contrast(1.08) saturate(1.12) brightness(1.02);
+  opacity: 0;
+  transition: opacity 220ms cubic-bezier(0.22, 1, 0.36, 1);
   pointer-events: none;
+}
+
+.hero-bg-video.is-ready {
+  opacity: 1;
 }
 
 .hero-video-overlay {
