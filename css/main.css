@@ -666,6 +666,7 @@ body.menu-open {
   height: 100%;
   object-fit: cover;
   object-position: center;
+  filter: contrast(1.08) saturate(1.12) brightness(1.02);
   pointer-events: none;
 }
 
@@ -673,7 +674,9 @@ body.menu-open {
   position: absolute;
   inset: 0;
   z-index: 1;
-  background: linear-gradient(to top, rgba(20, 18, 16, 0.8) 0%, rgba(20, 18, 16, 0.58) 55%, rgba(20, 18, 16, 0.54) 100%);
+  background:
+    linear-gradient(90deg, rgba(14, 12, 10, 0.72) 0%, rgba(14, 12, 10, 0.44) 48%, rgba(14, 12, 10, 0.14) 100%),
+    linear-gradient(to top, rgba(14, 12, 10, 0.72) 0%, rgba(14, 12, 10, 0.16) 45%, rgba(14, 12, 10, 0.28) 100%);
   pointer-events: none;
 }
 
@@ -693,19 +696,21 @@ body.menu-open {
   font-size: var(--text-xs);
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.86);
+  color: rgba(255, 255, 255, 0.94);
+  text-shadow: 0 1px 10px rgba(10, 8, 6, 0.55);
   margin-bottom: var(--sp-5);
   padding-bottom: var(--sp-2);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.28);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.36);
 }
 
 .hero-title {
   font-family: var(--font-display);
   font-size: var(--text-hero);
-  font-weight: 600;
+  font-weight: 700;
   line-height: 1.04;
   letter-spacing: -0.025em;
   color: #FFFFFF;
+  text-shadow: 0 2px 18px rgba(10, 8, 6, 0.55);
   margin: 0;
   max-width: 14ch;
 }
@@ -720,7 +725,8 @@ body.menu-open {
   max-width: 54ch;
   font-size: var(--text-base);
   line-height: 1.6;
-  color: rgba(255, 255, 255, 0.86);
+  color: rgba(255, 255, 255, 0.94);
+  text-shadow: 0 1px 12px rgba(10, 8, 6, 0.55);
 }
 @media (min-width: 768px) {
   .hero-subhead {

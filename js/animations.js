@@ -46,15 +46,15 @@ function heroIntro() {
   if (!hero) return;
 
   const tl = gsap.timeline({
-    defaults: { ease: "power3.out", duration: 0.9 },
+    defaults: { ease: "power3.out", duration: 0.45 },
   });
 
-  tl.from(".hero-eyebrow", { y: 16, opacity: 0 })
-    .from(".hero-line", { y: "100%", opacity: 0, stagger: 0.12 }, "-=0.5")
-    .from(".hero-subhead", { y: 20, opacity: 0 }, "-=0.5")
-    .from(".hero-cta > *", { y: 16, opacity: 0, stagger: 0.1 }, "-=0.4")
-    .from(".hero-badges", { y: 16, opacity: 0 }, "-=0.5")
-    .from(".scroll-cue", { opacity: 0, duration: 0.6 }, "-=0.3");
+  tl.from(".hero-eyebrow", { y: 10 })
+    .from(".hero-line", { y: 16, stagger: 0.08 }, "-=0.3")
+    .from(".hero-subhead", { y: 10 }, "-=0.25")
+    .from(".hero-cta > *", { y: 8, stagger: 0.06 }, "-=0.25")
+    .from(".hero-badges", { y: 10 }, "-=0.25")
+    .from(".scroll-cue", { opacity: 0, duration: 0.35 }, "-=0.2");
 }
 
 if (document.readyState === "loading") {
